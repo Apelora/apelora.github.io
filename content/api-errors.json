@@ -1,5 +1,5 @@
 {
- "openapiSha256": "637a76e3eae5470df937ac2bdfd1ee2417099f92f02909c7a9ebfa0a2fe97044",
+ "openapiSha256": "b95320d017ae64bb800473dc520fcc1e362e064888f061fdcca9c51806cbe13f",
  "operations": {
   "acknowledge_alert": {
    "400": [
@@ -2334,7 +2334,11 @@
     "database_not_configured"
    ]
   },
-  "system": {},
+  "system": {
+   "503": [
+    "sector_not_configured"
+   ]
+  },
   "take_volume_snapshot": {
    "400": [
     "invalid_request"

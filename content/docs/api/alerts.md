@@ -73,9 +73,9 @@ Content-Type: `application/json`.
       "threshold": 1,
       "comparison": "at-least",
       "unit": "failed jobs in 15 minutes",
-      "startedAt": "2026-12-10T12:46:59.813913Z",
-      "firedAt": "2026-12-10T12:46:59.813913Z",
-      "lastSeenAt": "2026-12-10T12:47:10.275048Z",
+      "startedAt": "2026-12-10T13:12:21.72121Z",
+      "firedAt": "2026-12-10T13:12:21.72121Z",
+      "lastSeenAt": "2026-12-10T13:12:31.812533Z",
       "resolvedAt": null,
       "clearingSince": null,
       "acknowledged": null,
@@ -91,10 +91,10 @@ Content-Type: `application/json`.
     "needsAttention": 1
   },
   "evaluator": {
-    "lastPassAt": "2026-12-10T12:47:10.275048Z",
+    "lastPassAt": "2026-12-10T13:12:31.812533Z",
     "everySecs": 5,
     "worker": "docs-worker",
-    "durationSecs": 0.133327834,
+    "durationSecs": 0.053555167,
     "stale": false,
     "message": "Evaluated every 5 s by docs-worker."
   },
@@ -182,15 +182,15 @@ Content-Type: `application/json`.
   "threshold": 1,
   "comparison": "at-least",
   "unit": "failed jobs in 15 minutes",
-  "startedAt": "2026-12-10T12:46:59.813913Z",
-  "firedAt": "2026-12-10T12:46:59.813913Z",
-  "lastSeenAt": "2026-12-10T12:47:10.275048Z",
+  "startedAt": "2026-12-10T13:12:21.72121Z",
+  "firedAt": "2026-12-10T13:12:21.72121Z",
+  "lastSeenAt": "2026-12-10T13:12:31.812533Z",
   "resolvedAt": null,
   "clearingSince": null,
   "acknowledged": {
     "by": "token:docs-verifier",
     "byName": "docs-verifier",
-    "at": "2026-12-10T12:47:12.575609Z",
+    "at": "2026-12-10T13:12:32.128743Z",
     "note": "Looking into the failed job"
   },
   "silencedBy": null,
@@ -243,7 +243,7 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "ad39ecc3-cc0e-4522-8614-815edb545c8d",
+      "id": "db709c08-705c-4e32-989d-4360ff069c41",
       "name": "On-call webhook",
       "kind": "webhook",
       "host": "hooks.example.invalid",
@@ -257,9 +257,9 @@ Content-Type: `application/json`.
         "lastError": null,
         "lastDeliveredAt": null
       },
-      "createdAt": "2026-12-10T12:46:54.177201Z",
+      "createdAt": "2026-12-10T13:12:16.416706Z",
       "createdBy": "token:docs-verifier",
-      "updatedAt": "2026-12-10T12:46:54.192088Z"
+      "updatedAt": "2026-12-10T13:12:16.424104Z"
     }
   ],
   "secretPrefix": "APELORA_ALERT_SECRET_",
@@ -340,7 +340,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "ad39ecc3-cc0e-4522-8614-815edb545c8d",
+  "id": "db709c08-705c-4e32-989d-4360ff069c41",
   "name": "On-call webhook",
   "kind": "webhook",
   "host": "hooks.example.invalid",
@@ -354,9 +354,9 @@ Content-Type: `application/json`.
     "lastError": null,
     "lastDeliveredAt": null
   },
-  "createdAt": "2026-12-10T12:46:54.177201Z",
+  "createdAt": "2026-12-10T13:12:16.416706Z",
   "createdBy": "token:docs-verifier",
-  "updatedAt": "2026-12-10T12:46:54.177201Z"
+  "updatedAt": "2026-12-10T13:12:16.416706Z"
 }
 ```
 
@@ -409,7 +409,7 @@ Changes a webhook channel. Needs `alert.configure`; audited as `alert.channel.up
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/alerts/channels/ad39ecc3-cc0e-4522-8614-815edb545c8d" \
+curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/alerts/channels/db709c08-705c-4e32-989d-4360ff069c41" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \
@@ -419,7 +419,7 @@ curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/alerts/channels/ad39ecc3-c
 **TypeScript:**
 
 ```ts
-const result = await client.request("update_alert_channel", { params: { id: "ad39ecc3-cc0e-4522-8614-815edb545c8d" }, body /* the request body above */ });
+const result = await client.request("update_alert_channel", { params: { id: "db709c08-705c-4e32-989d-4360ff069c41" }, body /* the request body above */ });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -430,7 +430,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "ad39ecc3-cc0e-4522-8614-815edb545c8d",
+  "id": "db709c08-705c-4e32-989d-4360ff069c41",
   "name": "On-call webhook",
   "kind": "webhook",
   "host": "hooks.example.invalid",
@@ -444,9 +444,9 @@ Content-Type: `application/json`.
     "lastError": null,
     "lastDeliveredAt": null
   },
-  "createdAt": "2026-12-10T12:46:54.177201Z",
+  "createdAt": "2026-12-10T13:12:16.416706Z",
   "createdBy": "token:docs-verifier",
-  "updatedAt": "2026-12-10T12:46:54.192088Z"
+  "updatedAt": "2026-12-10T13:12:16.424104Z"
 }
 ```
 
@@ -480,14 +480,14 @@ Deletes a webhook channel; messages still waiting for it are dropped by the rela
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/alerts/channels/ad39ecc3-cc0e-4522-8614-815edb545c8d" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/alerts/channels/db709c08-705c-4e32-989d-4360ff069c41" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("delete_alert_channel", { params: { id: "ad39ecc3-cc0e-4522-8614-815edb545c8d" } });
+await client.request("delete_alert_channel", { params: { id: "db709c08-705c-4e32-989d-4360ff069c41" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -520,7 +520,7 @@ Queues a test notification for one channel through the same outbox path as real 
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/alerts/channels/ad39ecc3-cc0e-4522-8614-815edb545c8d/test" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/alerts/channels/db709c08-705c-4e32-989d-4360ff069c41/test" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -528,7 +528,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/alerts/channels/ad39ecc3-
 **TypeScript:**
 
 ```ts
-const result = await client.request("test_alert_channel", { params: { id: "ad39ecc3-cc0e-4522-8614-815edb545c8d" } });
+const result = await client.request("test_alert_channel", { params: { id: "db709c08-705c-4e32-989d-4360ff069c41" } });
 ```
 
 **Response `202`** — Accepted: the work is queued; the response says how to follow it..
@@ -672,7 +672,7 @@ Content-Type: `application/json`.
       "sourceState": "ok",
       "firing": 1,
       "runbook": "alerts.md#jobs-are-failing",
-      "updatedAt": "2026-12-10T12:46:54.242179Z",
+      "updatedAt": "2026-12-10T13:12:16.451775Z",
       "updatedBy": "token:docs-verifier"
     },
     {
@@ -807,7 +807,7 @@ Content-Type: `application/json`.
   "sourceState": "unknown",
   "firing": 0,
   "runbook": "alerts.md#jobs-are-failing",
-  "updatedAt": "2026-12-10T12:46:54.242179Z",
+  "updatedAt": "2026-12-10T13:12:16.451775Z",
   "updatedBy": "token:docs-verifier"
 }
 ```
@@ -875,12 +875,12 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "aae5dd91-9176-41ea-aa60-a391c0410641",
+  "id": "41eb37e3-1e30-4546-9448-e415eec0e072",
   "rule": "backup-age",
   "ruleTitle": "A backup is overdue",
   "subject": null,
-  "startsAt": "2026-12-10T12:46:54.266713Z",
-  "endsAt": "2026-12-10T14:46:54.266713Z",
+  "startsAt": "2026-12-10T13:12:16.465598Z",
+  "endsAt": "2026-12-10T15:12:16.465598Z",
   "note": "Backup pool maintenance tonight",
   "createdBy": "token:docs-verifier",
   "createdByName": "docs-verifier"
@@ -915,14 +915,14 @@ Ends a silence now. Needs `alert.respond`; audited as `alert.silence.end`. 404 w
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/alerts/silences/aae5dd91-9176-41ea-aa60-a391c0410641" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/alerts/silences/41eb37e3-1e30-4546-9448-e415eec0e072" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("end_alert_silence", { params: { id: "aae5dd91-9176-41ea-aa60-a391c0410641" } });
+await client.request("end_alert_silence", { params: { id: "41eb37e3-1e30-4546-9448-e415eec0e072" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.

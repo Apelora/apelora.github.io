@@ -86,7 +86,7 @@
 <p>Apelora uses two client certificates, called identities:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Identity</th><th scope="col">Who uses it</th><th scope="col">What it may do</th><th scope="col">Settings that point at it</th></tr></thead><tbody><tr><td><strong>Deploy identity</strong></td><td>The control plane and the worker</td><td>Only the deploy projects (it is restricted)</td><td><code>APELORA_INCUS_CLIENT_CERT</code>, <code>APELORA_INCUS_CLIENT_KEY</code></td></tr><tr><td><strong>Admin identity</strong></td><td>The control plane only</td><td>Cluster administration (it is unrestricted)</td><td><code>APELORA_INCUS_ADMIN_CLIENT_CERT</code>, <code>APELORA_INCUS_ADMIN_CLIENT_KEY</code></td></tr></tbody></table></div>
 <h2 id="see-when-they-expire">See when they expire</h2>
-<ol><li><strong>Open the certificates list.</strong> In the Fabric Console, open <strong>Servers → Certificates</strong>. Each certificate shows the days left and the date it expires. A certificate within 30 days of expiry shows &quot;rotate it soon&quot;. An expired one shows &quot;Expired … rotate it&quot;.</li></ol>
+<ol><li><strong>Open the certificates list.</strong> In the Fabric Console, open <strong>Administration → System → Certificates</strong>. Each certificate shows what it is used for, its subject and issuer, the days left and the date it expires. A certificate within 30 days of expiry shows &quot;renew it soon&quot; and comes first. An expired one shows &quot;Expired … renew it&quot;. The alerts <strong>A certificate expires soon</strong> (30 days) and <strong>A certificate expires within a week</strong> (7 days) fire for the same certificates.</li></ol>
 <p>Certificates made as <a href="/docs/install/apelora-project/#3-make-the-two-client-certificates">the project and identities page</a> shows last 90 days. Rotate them well before then.</p>
 <h2 id="rotate-one-certificate">Rotate one certificate</h2>
 <p>Rotate one identity at a time. Repeat these steps for the other.</p>
@@ -122,7 +122,7 @@ sudo systemctl restart apelora-control-plane apelora-deployment-worker</code></p
 <ol start="7"><li><p><strong>Remove the old certificate from the trust store.</strong> On a cluster member:</p>
 <blockquote><p><strong>Warning:</strong> after this command, the old certificate no longer works anywhere.</p></blockquote>
 <pre data-lang="sh" tabindex="0"><code>incus config trust remove &quot;$OLD_FP&quot;</code></pre></li></ol>
-<ol start="8"><li><strong>Check that Apelora works.</strong> <strong>Servers → Preflight</strong> passes. <strong>Workloads → Instances</strong> lists the instances. The audit log shows normal activity. <strong>Servers → Certificates</strong> shows the new expiry date.</li></ol>
+<ol start="8"><li><strong>Check that Apelora works.</strong> <strong>Servers → Preflight</strong> passes. <strong>Workloads → Instances</strong> lists the instances. The audit log shows normal activity. <strong>Administration → System → Certificates</strong> shows the new expiry date.</li></ol>
 <h2 id="if-a-key-may-have-leaked">If a key may have leaked</h2>
 <p>Rotate that identity at once, following the steps above. The leaked certificate stops working the moment it leaves the trust store (step 7). Then follow <a href="/docs/runbooks/security-incident/">a security incident</a>.</p>
 <h2 id="if-something-goes-wrong">If something goes wrong</h2>

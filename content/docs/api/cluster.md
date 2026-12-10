@@ -81,7 +81,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T12:47:13.673997Z"
+    "observedAt": "2026-12-10T13:12:32.962755Z"
   },
   "items": [
     {
@@ -140,12 +140,12 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T12:46:53.995985Z"
+    "observedAt": "2026-12-10T13:12:16.340079Z"
   },
   "items": [
     {
       "memberName": "rack2-01",
-      "expiresAt": "2026-12-10T13:46:53.990732Z"
+      "expiresAt": "2026-12-10T14:12:16.335788Z"
     }
   ]
 }
@@ -209,7 +209,7 @@ Content-Type: `application/json`.
 ```json
 {
   "memberName": "rack2-01",
-  "expiresAt": "2026-12-10T13:46:53.990732Z",
+  "expiresAt": "2026-12-10T14:12:16.335788Z",
   "token": "<token, shown once>",
   "warnings": []
 }
@@ -302,7 +302,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T12:46:53.880339Z"
+    "observedAt": "2026-12-10T13:12:16.280383Z"
   },
   "clustered": true,
   "members": [
@@ -528,7 +528,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T12:46:53.891686Z"
+    "observedAt": "2026-12-10T13:12:16.287523Z"
   },
   "plan": {
     "member": "mock-member-03",
@@ -719,7 +719,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T12:46:53.933373Z"
+    "observedAt": "2026-12-10T13:12:16.304192Z"
   },
   "plan": {
     "member": "mock-member-03",
@@ -916,7 +916,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T12:46:54.025099Z"
+    "observedAt": "2026-12-10T13:12:16.358488Z"
   },
   "items": []
 }
@@ -965,7 +965,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T12:46:54.021072Z"
+    "observedAt": "2026-12-10T13:12:16.35532Z"
   },
   "identity": "admin",
   "items": [
@@ -1203,7 +1203,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T12:47:13.892645Z"
+    "observedAt": "2026-12-10T13:12:33.144963Z"
   },
   "items": [
     {
@@ -1222,12 +1222,12 @@ Content-Type: `application/json`.
       "nextStep": "None.",
       "warnings": [],
       "registeredBy": "token:docs-verifier",
-      "registeredAt": "2026-12-10T12:46:54.04125Z",
+      "registeredAt": "2026-12-10T13:12:16.368981Z",
       "approvedBy": null,
       "approvedAt": null,
       "approvalExpiresAt": null,
       "admittedBy": "token:docs-verifier",
-      "admittedAt": "2026-12-10T12:46:54.062996Z"
+      "admittedAt": "2026-12-10T13:12:16.384222Z"
     }
   ]
 }
@@ -1310,7 +1310,7 @@ Content-Type: `application/json`.
   "nextStep": "Install Incus on the server, then approve it.",
   "warnings": [],
   "registeredBy": "token:docs-verifier",
-  "registeredAt": "2026-12-10T12:46:54.02891Z",
+  "registeredAt": "2026-12-10T13:12:16.361482Z",
   "approvedBy": null,
   "approvedAt": null,
   "approvalExpiresAt": null,
@@ -1411,7 +1411,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T12:46:54.055023Z"
+    "observedAt": "2026-12-10T13:12:16.37868Z"
   },
   "name": "mock-member-03",
   "admissible": true,
@@ -1484,7 +1484,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T12:46:54.063037Z"
+    "observedAt": "2026-12-10T13:12:16.383913Z"
   },
   "name": "mock-member-03",
   "admissible": true,
@@ -1598,7 +1598,7 @@ Content-Type: `application/json`.
 ```json
 {
   "name": "rack2-01",
-  "expiresAt": "2026-12-10T13:46:54.07869Z",
+  "expiresAt": "2026-12-10T14:12:16.393392Z",
   "token": "<token, shown once>",
   "enrolCommand": "sudo bash scripts/enrol/enrol-member.sh --name rack2-01 --address <this server's cluster address> --pool-size <size of the local loop pool, such as 20GiB>",
   "warnings": []
@@ -1651,7 +1651,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T12:47:13.94167Z"
+    "observedAt": "2026-12-10T13:12:33.191288Z"
   },
   "configured": false,
   "items": []
@@ -1988,7 +1988,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T12:46:53.96409Z"
+    "observedAt": "2026-12-10T13:12:16.322181Z"
   },
   "items": [
     {
@@ -2016,7 +2016,7 @@ Content-Type: `application/json`.
         "APELORA_SECTOR_SITE_B_SERVER_CERT"
       ],
       "addedBy": "token:docs-verifier",
-      "addedAt": "2026-12-10 12:46:53.939442 +00:00:00",
+      "addedAt": "2026-12-10 13:12:16.30688 +00:00:00",
       "projects": [
         {
           "name": "shop-prod",
@@ -2105,7 +2105,7 @@ Content-Type: `application/json`.
     "APELORA_SECTOR_SITE_B_SERVER_CERT"
   ],
   "addedBy": "token:docs-verifier",
-  "addedAt": "2026-12-10 12:46:53.939442 +00:00:00",
+  "addedAt": "2026-12-10 13:12:16.30688 +00:00:00",
   "projects": []
 }
 ```
@@ -2187,7 +2187,7 @@ Content-Type: `application/json`.
     "APELORA_SECTOR_SITE_B_SERVER_CERT"
   ],
   "addedBy": "token:docs-verifier",
-  "addedAt": "2026-12-10 12:46:53.939442 +00:00:00",
+  "addedAt": "2026-12-10 13:12:16.30688 +00:00:00",
   "projects": [
     {
       "name": "shop-prod",

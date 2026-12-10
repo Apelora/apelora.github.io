@@ -145,7 +145,7 @@
   &quot;incus&quot;: {
     &quot;connected&quot;: false
   },
-  &quot;checkedAt&quot;: &quot;2026-12-10T12:46:43.633686Z&quot;
+  &quot;checkedAt&quot;: &quot;2026-12-10T13:12:11.800038Z&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr></tbody></table></div>
@@ -163,14 +163,14 @@
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;checkedAt&quot;: &quot;2026-12-10T12:47:13.715058Z&quot;,
+  &quot;checkedAt&quot;: &quot;2026-12-10T13:12:32.994757Z&quot;,
   &quot;overall&quot;: &quot;degraded&quot;,
   &quot;controlPlane&quot;: {
     &quot;state&quot;: &quot;healthy&quot;,
     &quot;version&quot;: &quot;0.0.0-dev&quot;,
     &quot;apiVersion&quot;: &quot;v1&quot;,
-    &quot;startedAt&quot;: &quot;2026-12-10T12:46:54.474078Z&quot;,
-    &quot;uptimeSecs&quot;: 19,
+    &quot;startedAt&quot;: &quot;2026-12-10T13:12:16.547212Z&quot;,
+    &quot;uptimeSecs&quot;: 16,
     &quot;auth&quot;: &quot;tokens&quot;,
     &quot;provider&quot;: &quot;mock&quot;,
     &quot;reason&quot;: null,
@@ -179,8 +179,8 @@
   &quot;database&quot;: {
     &quot;state&quot;: &quot;healthy&quot;,
     &quot;roundTripMs&quot;: 1.9,
-    &quot;schemaVersion&quot;: 37,
-    &quot;expectedSchemaVersion&quot;: 37,
+    &quot;schemaVersion&quot;: 38,
+    &quot;expectedSchemaVersion&quot;: 38,
     &quot;reason&quot;: null,
     &quot;nextStep&quot;: null
   },
@@ -191,9 +191,9 @@
         &quot;id&quot;: &quot;docs-worker&quot;,
         &quot;host&quot;: &quot;unknown&quot;,
         &quot;version&quot;: &quot;0.0.0-dev&quot;,
-        &quot;startedAt&quot;: &quot;2026-12-10T12:46:54.599675Z&quot;,
-        &quot;lastSeen&quot;: &quot;2026-12-10T12:47:09.630635Z&quot;,
-        &quot;secondsSinceSeen&quot;: 4,
+        &quot;startedAt&quot;: &quot;2026-12-10T13:12:16.662366Z&quot;,
+        &quot;lastSeen&quot;: &quot;2026-12-10T13:12:31.667404Z&quot;,
+        &quot;secondsSinceSeen&quot;: 1,
         &quot;state&quot;: &quot;running&quot;
       }
     ],
@@ -270,7 +270,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T12:47:13.718632Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-10T13:12:32.998059Z&quot;
   },
   &quot;clustered&quot;: true,
   &quot;items&quot;: [
@@ -573,10 +573,10 @@
       &quot;id&quot;: &quot;docs-worker&quot;,
       &quot;host&quot;: &quot;unknown&quot;,
       &quot;version&quot;: &quot;0.0.0-dev&quot;,
-      &quot;lastSeen&quot;: &quot;2026-12-10T12:47:09.630635Z&quot;
+      &quot;lastSeen&quot;: &quot;2026-12-10T13:12:31.667404Z&quot;
     }
   ],
-  &quot;readAt&quot;: &quot;2026-12-10T12:46:54.474078Z&quot;
+  &quot;readAt&quot;: &quot;2026-12-10T13:12:16.547212Z&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code>, <code>store_unavailable</code></td></tr></tbody></table></div>
@@ -623,7 +623,7 @@
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;token&quot;: &quot;&lt;token, shown once&gt;&quot;,
-  &quot;expiresAt&quot;: &quot;2026-12-10T20:46:45.14706Z&quot;,
+  &quot;expiresAt&quot;: &quot;2026-12-10T21:12:12.78073Z&quot;,
   &quot;name&quot;: &quot;Ada Lovelace&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
@@ -677,15 +677,15 @@
 <p>Binary download; the command saves the response to a file. For a tar bundle, list the files after a successful download:</p>
 <pre data-lang="sh" tabindex="0"><code>tar -tf support-bundle.tar</code></pre>
 <p><strong>Example contents:</strong></p>
-<pre data-lang="text" tabindex="0"><code>apelora-support-20261210-124713/manifest.json
-apelora-support-20261210-124713/versions.json
-apelora-support-20261210-124713/settings.json
-apelora-support-20261210-124713/health.json
-apelora-support-20261210-124713/preflight.json
-apelora-support-20261210-124713/jobs-failed.json
-apelora-support-20261210-124713/metrics.txt
-apelora-support-20261210-124713/logs/README.txt
-apelora-support-20261210-124713/README.txt</code></pre>
+<pre data-lang="text" tabindex="0"><code>apelora-support-20261210-131233/manifest.json
+apelora-support-20261210-131233/versions.json
+apelora-support-20261210-131233/settings.json
+apelora-support-20261210-131233/health.json
+apelora-support-20261210-131233/preflight.json
+apelora-support-20261210-131233/jobs-failed.json
+apelora-support-20261210-131233/metrics.txt
+apelora-support-20261210-131233/logs/README.txt
+apelora-support-20261210-131233/README.txt</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
 <h3 id="get-apiv1system"><code>GET /api/v1/system</code></h3>
@@ -717,7 +717,7 @@ apelora-support-20261210-124713/README.txt</code></pre>
   }
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code>, <code>store_unavailable</code></td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>sector_not_configured</code>, <code>database_not_configured</code>, <code>store_unavailable</code></td></tr></tbody></table></div>
 <h3 id="get-apiv1whoami"><code>GET /api/v1/whoami</code></h3>
 <p>Who is calling, with the role assignments and permissions in force.</p>
 <p><strong>Operation ID:</strong> <code>whoami</code></p>
