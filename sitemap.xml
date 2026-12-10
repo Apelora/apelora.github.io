@@ -54,12 +54,15 @@
   <url><loc>https://apelora.github.io/docs/decisions/0015-application-lifecycle-verbs/</loc></url>
   <url><loc>https://apelora.github.io/docs/decisions/0016-group-mappings-name-their-source/</loc></url>
   <url><loc>https://apelora.github.io/docs/decisions/0017-follow-the-newest-incus-release/</loc></url>
+  <url><loc>https://apelora.github.io/docs/decisions/0019-certificates-and-tls/</loc></url>
+  <url><loc>https://apelora.github.io/docs/decisions/0020-names-for-published-applications/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/alerts/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/application-deployment/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/application-readiness/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/applications-view/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/capacity-global-fabric/</loc></url>
+  <url><loc>https://apelora.github.io/docs/design/certificates-and-names/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/health-and-capacity/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/mobility-and-ha/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/node-enrolment/</loc></url>
