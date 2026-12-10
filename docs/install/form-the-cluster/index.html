@@ -87,6 +87,7 @@
 <pre data-lang="sh" tabindex="0"><code>MEMBER=srv1
 SERVER_IP=10.0.10.11
 POOL_DISK=/dev/disk/by-id/nvme-SAMSUNG_MZ7L3960_S6ABC123</code></pre>
+<p><code>POOL_DISK</code> is the disk you chose in <a href="/docs/install/install-incus/#35-the-disk-for-the-storage-pool">install Incus, step 3.5</a>: a <code>/dev/disk/by-id/</code> name, or a <code>/dev/disk/by-path/</code> name for a virtual disk without a serial number.</p>
 <p>Write the answers to <code>incus admin init</code> as a preseed and apply it:</p>
 <pre data-lang="sh" tabindex="0"><code>incus admin init --preseed &lt;&lt;EOF
 config:
@@ -162,24 +163,21 @@ unset TOKEN</code></pre>
 <p>Servers you add <strong>after Apelora is installed</strong> are better enrolled through Apelora: it registers and approves the server, gives you the token, and holds the new member out of placement until it passes its checks (<a href="/docs/runbooks/member-join/">add a server to the cluster</a>). The script it uses, <code>scripts/enrol/enrol-member.sh</code>, writes the same preseed as step 2.</p>
 <h2 id="4-check-the-cluster">4. Check the cluster</h2>
 <pre data-lang="sh" tabindex="0"><code>incus cluster list</code></pre>
-<p>The lab's four members look like this:</p>
-<pre data-lang="text" tabindex="0"><code>┌────────────────┬────────────────────────────┬────────┬──────────────────┬────────────────┬─────────────┬───────────────────┐
-│      NAME      │            URL             │ STATE  │      ROLES       │ FAILURE DOMAIN │ DESCRIPTION │      MESSAGE      │
-├────────────────┼────────────────────────────┼────────┼──────────────────┼────────────────┼─────────────┼───────────────────┤
-│ apelora-test-1 │ https://192.168.104.1:8443 │ ONLINE │ database-leader  │ default        │             │ Fully operational │
-│                │                            │        │ database         │                │             │                   │
-├────────────────┼────────────────────────────┼────────┼──────────────────┼────────────────┼─────────────┼───────────────────┤
-│ apelora-test-2 │ https://192.168.104.3:8443 │ ONLINE │ database         │ default        │             │ Fully operational │
-├────────────────┼────────────────────────────┼────────┼──────────────────┼────────────────┼─────────────┼───────────────────┤
-│ apelora-test-3 │ https://192.168.104.4:8443 │ ONLINE │ database         │ default        │             │ Fully operational │
-├────────────────┼────────────────────────────┼────────┼──────────────────┼────────────────┼─────────────┼───────────────────┤
-│ apelora-test-4 │ https://192.168.104.5:8443 │ ONLINE │ database-standby │ default        │             │ Fully operational │
-└────────────────┴────────────────────────────┴────────┴──────────────────┴────────────────┴─────────────┴───────────────────┘</code></pre>
-<p>Good: every member <code>ONLINE</code> and <code>Fully operational</code>; three with <code>database</code> (one of them also <code>database-leader</code>); the fourth and fifth <code>database-standby</code>.</p>
-<p>Also check that every member runs the same release, and that the pool exists everywhere:</p>
-<pre data-lang="sh" tabindex="0"><code>for m in $(incus cluster list -f csv -c n); do echo &quot;$m $(incus query &quot;/1.0?target=$m&quot; | jq -r .environment.server_version)&quot;; done
+<p>A two-server trial on Incus 7.7 looks like this. Incus 7.7 shows the roles and the architecture before the state:</p>
+<pre data-lang="text" tabindex="0"><code>┌────────┬────────────────────────────┬──────────────────┬──────────────┬────────────────┬─────────────┬────────┬───────────────────┐
+│  NAME  │            URL             │      ROLES       │ ARCHITECTURE │ FAILURE DOMAIN │ DESCRIPTION │ STATE  │      MESSAGE      │
+├────────┼────────────────────────────┼──────────────────┼──────────────┼────────────────┼─────────────┼────────┼───────────────────┤
+│ walk-1 │ https://192.168.108.1:8443 │ database-leader  │ aarch64      │ default        │             │ ONLINE │ Fully operational │
+│        │                            │ database         │              │                │             │        │                   │
+├────────┼────────────────────────────┼──────────────────┼──────────────┼────────────────┼─────────────┼────────┼───────────────────┤
+│ walk-2 │ https://192.168.108.3:8443 │ database-standby │ aarch64      │ default        │             │ ONLINE │ Fully operational │
+└────────┴────────────────────────────┴──────────────────┴──────────────┴────────────────┴─────────────┴────────┴───────────────────┘</code></pre>
+<p>Good: every member <code>ONLINE</code> and <code>Fully operational</code>. With three or more servers, three have <code>database</code> (one of them also <code>database-leader</code>), and the fourth and fifth have <code>database-standby</code>, as on the lab's four members. With two servers, as above, the second is a stand-by.</p>
+<p>Also check that every member runs the same release, and that the pool exists everywhere. The first command installs <code>jq</code>, which reads the version out of Incus's answer:</p>
+<pre data-lang="sh" tabindex="0"><code>apt-get install -y jq
+for m in $(incus cluster list -f csv -c n); do echo &quot;$m $(incus query &quot;/1.0?target=$m&quot; | jq -r .environment.server_version)&quot;; done
 incus storage list</code></pre>
-<p>Good: the same version on every line (install <code>jq</code> with <code>apt-get install -y jq</code> if needed), and <code>local</code> with state <code>CREATED</code>.</p>
+<p>Good: the same version on every line, for example <code>srv1 7.7</code>, and <code>local</code> with state <code>CREATED</code>.</p>
 <h2 id="5-the-database-roles">5. The database roles</h2>
 <p>Incus keeps the cluster's state (members, instances, networks, configuration) in a database replicated between members. Members take one of three roles, automatically:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Role</th><th scope="col">How many</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><strong>Voter</strong> (<code>database</code>, one of them also <code>database-leader</code>)</td><td>3 by default (<code>cluster.max_voters</code>)</td><td>Holds the database and votes. A change needs a majority of voters: two of three.</td></tr><tr><td><strong>Stand-by</strong> (<code>database-standby</code>)</td><td>up to 2 by default (<code>cluster.max_standby</code>)</td><td>Holds a copy and is promoted when a voter is lost.</td></tr><tr><td><strong>Spare</strong> (no role)</td><td>the rest</td><td>Runs instances only.</td></tr></tbody></table></div>
@@ -192,7 +190,7 @@ incus config get cluster.join_token_expiry</code></pre>
 <p>Good: every server <code>ONLINE</code>, three voters, <code>local</code> <code>CREATED</code>, and <code>30M</code>.</p>
 <p>Next: <a href="/docs/install/incus-storage/">storage pools</a>.</p>
 <h2 id="before-you-rely-on-it">Before you rely on it</h2>
-<ul><li>The first member's preseed and the joins are those the lab's four members were built with, except: the lab's pool is a 20 GiB file (so <code>source</code> on a real disk has not been run), and the lab's first member answers its API on <code>[::]:8443</code> because the workstation reaches it on a second network; its cluster address is specific, as here.</li><li>Physical servers have not been tried. Plan a trial on your own servers before production.</li></ul>
+<ul><li>The first member's preseed and the joins are those the lab's four members were built with. The lab's pool is a 20 GiB file, and the lab's first member answers its API on <code>[::]:8443</code> because the workstation reaches it on a second network; its cluster address is specific, as here.</li><li>The preseeds on this page, with <code>source</code> on a dedicated disk, were run as written on two fresh virtual machines, each with a second, empty virtual disk named by <code>/dev/disk/by-path/</code>. Three or more fresh servers have not been formed this way.</li><li>Physical servers have not been tried. Plan a trial on your own servers before production.</li></ul>
         </div>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/guides/form-the-cluster.md">docs/guides/form-the-cluster.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/guides/form-the-cluster.md">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/install/install-incus/"><span>Previous</span>Install Incus</a><a class="next" href="/docs/install/incus-storage/"><span>Next</span>Storage pools</a></nav>

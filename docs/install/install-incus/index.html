@@ -160,7 +160,7 @@ network:
 EOF
 chmod 0600 /etc/netplan/60-apelora-static.yaml
 netplan try        # applies it, and reverts after 120 seconds unless you press Enter</code></pre>
-<p>If the server came from a cloud image, also stop cloud-init from writing its own network file at boot, and move its file away:</p>
+<p>If the server came from a cloud image, also stop cloud-init from writing its own network file at boot, and move its file away. Read <code>/etc/netplan/50-cloud-init.yaml</code> first: if it also configures another card you still need, copy that card's lines into your own file before you move it.</p>
 <pre data-lang="sh" tabindex="0"><code>echo 'network: {config: disabled}' &gt;/etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
 mv /etc/netplan/50-cloud-init.yaml /root/50-cloud-init.yaml.orig
 netplan apply</code></pre>
@@ -184,7 +184,9 @@ systemctl restart systemd-timesyncd
 timedatectl</code></pre>
 <p>Good: <code>System clock synchronized: yes</code> and <code>NTP service: active</code>. If you prefer <code>chrony</code>, install it (<code>apt-get install -y chrony</code>); it replaces <code>systemd-timesyncd</code>, and <code>timedatectl</code> reports it the same way.</p>
 <h3 id="34-firewall">3.4 Firewall</h3>
-<p>The lab has <strong>no host firewall</strong> of its own: only the nftables tables Incus manages for its networks (<code>inet incus</code>, <code>ip nat</code>). If your servers need one, the rules below allow what Incus, OVN and Apelora use on the management interface and drop everything else that arrives there. They leave other interfaces (bridges, the uplink, instance traffic) alone, so they do not interfere with Incus's own rules. <em>These rules have not been tried on our lab.</em> Add a rule for anything else you run (monitoring agents, backups).</p>
+<p>The lab has <strong>no host firewall</strong> of its own: only the nftables tables Incus manages for its networks (<code>inet incus</code>, <code>ip nat</code>). If your servers need one, the rules below allow what Incus, OVN and Apelora use on the management interface and drop everything else that arrives there. They leave other interfaces (bridges, the uplink, instance traffic) alone, so they do not interfere with Incus's own rules. Add a rule for anything else you run (monitoring agents, backups).</p>
+<p>If this server will also run Apelora (the control plane and its web server), browsers must reach it on ports 80 and 443. Add this line just before the final <code>drop</code>:</p>
+<pre data-lang="text" tabindex="0"><code>    tcp dport { 80, 443 } accept                                 # only on the Apelora host: browsers</code></pre>
 <pre data-lang="sh" tabindex="0"><code>apt-get install -y nftables
 cat &gt;/etc/nftables.conf &lt;&lt;EOF
 #!/usr/sbin/nft -f
@@ -207,16 +209,20 @@ table inet apelora_host {
 }
 EOF
 nft -c -f /etc/nftables.conf &amp;&amp; systemctl enable --now nftables &amp;&amp; nft list table inet apelora_host</code></pre>
-<p>Good: <code>nft -c</code> prints nothing, and the last command prints the table. The file replaces Debian's default <code>/etc/nftables.conf</code> on purpose: the default starts with <code>flush ruleset</code>, which would also delete the rules Incus creates for its networks whenever the <code>nftables</code> service starts. Test from another server and from the Apelora host that <code>nc -zv $SERVER_IP 8443</code> connects once Incus runs. The full list of ports, including optional ones (iSCSI, the fence probe, metrics), is in <a href="/docs/install/servers-and-network/#network-layouts">servers and network</a>.</p>
+<p>Good: <code>nft -c</code> prints nothing, and the last command prints the table. Once Incus has networks, <code>nft list tables</code> shows <code>inet apelora_host</code> next to Incus's <code>inet incus</code> and <code>ip nat</code>, also after a restart. The file replaces Debian's default <code>/etc/nftables.conf</code> on purpose: the default starts with <code>flush ruleset</code>, which would also delete the rules Incus creates for its networks whenever the <code>nftables</code> service starts. Test from another server and from the Apelora host that <code>nc -zv $SERVER_IP 8443</code> connects once Incus runs. The full list of ports, including optional ones (iSCSI, the fence probe, metrics), is in <a href="/docs/install/servers-and-network/#network-layouts">servers and network</a>.</p>
 <h3 id="35-the-disk-for-the-storage-pool">3.5 The disk for the storage pool</h3>
 <p>Pick the disk by a name that does not change between boots:</p>
 <pre data-lang="sh" tabindex="0"><code>ls -l /dev/disk/by-id/ | grep -v -- -part
 lsblk -o NAME,SIZE,TYPE,MODEL,SERIAL,MOUNTPOINTS</code></pre>
-<p>Choose the entry whose model and serial match the empty disk, for example <code>/dev/disk/by-id/nvme-SAMSUNG_MZ7L3960_S6ABC123</code>. Check it is not mounted and holds nothing you need, then clear old signatures:</p>
+<p>Choose the entry whose model and serial match the empty disk, for example <code>/dev/disk/by-id/nvme-SAMSUNG_MZ7L3960_S6ABC123</code>.</p>
+<p>A virtual disk often has no serial number. Then <code>/dev/disk/by-id/</code> does not list it, or does not exist at all (<code>ls: cannot access '/dev/disk/by-id/': No such file or directory</code>). Use the disk's slot name instead, which also stays the same between boots:</p>
+<pre data-lang="sh" tabindex="0"><code>ls -l /dev/disk/by-path/ | grep -v -- -part</code></pre>
+<p>Choose the entry that points at the empty disk, for example <code>/dev/disk/by-path/virtio-pci-0000:00:07.0 -&gt; ../../vdb</code>.</p>
+<p>Check it is not mounted and holds nothing you need, then clear old signatures:</p>
 <pre data-lang="sh" tabindex="0"><code>POOL_DISK=/dev/disk/by-id/nvme-SAMSUNG_MZ7L3960_S6ABC123
 lsblk &quot;$POOL_DISK&quot;                   # no MOUNTPOINTS, no partitions you want
 wipefs --all &quot;$POOL_DISK&quot;            # erases partition tables and file system signatures</code></pre>
-<p><strong><code>wipefs</code> destroys what is on the disk.</strong> Check the name twice. <a href="/docs/install/incus-storage/">Storage pools</a> explains which driver to use; the pool itself is created when the cluster is formed. <em>The lab uses a file-backed pool instead of a disk, so this step has not been run on it.</em></p>
+<p><strong><code>wipefs</code> destroys what is on the disk.</strong> Check the name twice. It lists each signature it erases, and prints nothing for a disk that was already empty. <a href="/docs/install/incus-storage/">Storage pools</a> explains which driver to use; the pool itself is created when the cluster is formed.</p>
 <h2 id="4-install-incus">4. Install Incus</h2>
 <p>Do this on every server. It takes about two minutes.</p>
 <ol><li><p>Read the channel Apelora is tested with:</p>
@@ -245,11 +251,11 @@ apt-get update &amp;&amp; apt-get install -y incus</code></pre>
 <ol start="4"><li><p>Check the version against the pin:</p>
 <pre data-lang="sh" tabindex="0"><code>incus version
 apt-cache policy incus | head -3</code></pre>
-<p>Good: <code>Client version: 7.7</code> and <code>Server version: 7.7</code>, and the installed package comes from <code>pkgs.zabbly.com/incus/stable</code>. The <code>stable</code> channel keeps only its newest release, so a server installed days after a new release may get a newer one than the pin. That works: install the <strong>same release on every server</strong>, and the Fabric Console says it is newer than the tested one.</p></li></ol>
+<p>Good: <code>Client version: 7.7</code> and <code>Server version: 7.7</code>, and the installed package comes from <code>pkgs.zabbly.com/incus/stable</code>. On a new server <code>incus version</code> also suggests running <code>incus admin init</code> and launching a first container: ignore that, the next page initialises Incus. The <code>stable</code> channel keeps only its newest release, so a server installed days after a new release may get a newer one than the pin. That works: install the <strong>same release on every server</strong>, and the Fabric Console says it is newer than the tested one.</p></li></ol>
 <ol start="5"><li><p>Hold the packages, so that an unattended <code>apt upgrade</code> never upgrades one server alone:</p>
 <pre data-lang="sh" tabindex="0"><code>apt-mark hold incus incus-base incus-client
 apt-mark showhold</code></pre>
-<p>Good: the three names. You upgrade all servers together, on purpose (<a href="/docs/install/incus-troubleshooting/#upgrading-incus-later">upgrades</a>). <em>The lab's packages are not held; the hold has not been tried there.</em></p></li></ol>
+<p>Good: <code>incus set on hold.</code> for each package, then the three names. You upgrade all servers together, on purpose (<a href="/docs/install/incus-troubleshooting/#upgrading-incus-later">upgrades</a>). The lab's own packages are not held.</p></li></ol>
 <p>Incus is now installed but not configured. Do not run <code>incus admin init</code> yet: the next page does it with the right answers.</p>
 <p><strong>The long-term series.</strong> You may install from <code>lts-7.0</code> instead (set <code>CHANNEL=lts-7.0</code>): Apelora needs only the API extensions its preflight checks. That series was last tested with Apelora on 7.0.2. Later Apelora versions are tested on the pinned release only, and releases before 7.7 get the security warning. The reasoning is in <a href="/docs/contribute/upstream-incus/">upstream Incus</a>.</p>
 <h2 id="check-that-it-works">Check that it works</h2>
@@ -260,7 +266,7 @@ ls -l /dev/kvm</code></pre>
 <p>Good: the host name, the static address, <code>System clock synchronized: yes</code>, the same Incus version on every server, and <code>/dev/kvm</code>.</p>
 <p>Next: <a href="/docs/install/form-the-cluster/">form the cluster</a>.</p>
 <h2 id="before-you-rely-on-it">Before you rely on it</h2>
-<ul><li>Every step was run on the lab (Debian 13 arm64 virtual machines, one network card each) except these, which have not been tried there: the static address (the lab's addresses come from a DHCP server that keeps them fixed), the host firewall rules, wiping a real disk, holding the packages, amd64 servers, other distributions and IncusOS.</li><li>Physical servers and physical network cards have not been tried. Plan a trial on your own servers before production.</li></ul>
+<ul><li>Every step was run on the lab (Debian 13 arm64 virtual machines, one network card each). The static address with netplan, the host firewall rules, wiping a second disk and holding the packages were run as written on two fresh Debian 13 arm64 virtual machines that then formed a cluster, ran OVN and Apelora, and came back after a restart with their names, addresses and firewall intact. Not tried: amd64 servers, other distributions and IncusOS.</li><li>Physical servers and physical network cards have not been tried. Plan a trial on your own servers before production.</li></ul>
         </div>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/guides/install-incus.md">docs/guides/install-incus.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/guides/install-incus.md">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/install/servers-and-network/"><span>Previous</span>Servers and network</a><a class="next" href="/docs/install/form-the-cluster/"><span>Next</span>Form the cluster</a></nav>

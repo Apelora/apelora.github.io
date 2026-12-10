@@ -128,7 +128,7 @@ openssl x509 -in &quot;$DIR/deploy.crt&quot; -noout -text | grep -E 'Version|Pub
 <p>Good: <code>Version: 3 (0x2)</code>, <code>Public-Key: (384 bit)</code> and <code>TLS Web Client Authentication</code>. Version 3 matters: without the extensions, some <code>openssl</code> versions make version 1 certificates, which TLS libraries, Apelora's included, refuse.</p>
 <p>They last 90 days. Replacing them has its own runbook: <a href="/docs/runbooks/certificates/">rotate Apelora's Incus certificates</a>.</p>
 <h2 id="4-trust-them">4. Trust them</h2>
-<p>Copy the two <strong>certificates</strong> (not the keys) to a member, and add them to Incus's trust store:</p>
+<p>Copy the two <strong>certificates</strong> (not the keys) to a member, and add them to Incus's trust store. If you made them on a member, copy them with <code>cp</code> instead of <code>scp</code>:</p>
 <pre data-lang="sh" tabindex="0"><code>scp /root/apelora-incus/deploy.crt /root/apelora-incus/admin.crt root@10.0.10.11:/root/    # from where you made them</code></pre>
 <pre data-lang="sh" tabindex="0"><code># on that member
 incus config trust add-certificate /root/deploy.crt --name apelora-deploy --restricted --projects &quot;$PROJECT&quot;
@@ -146,7 +146,7 @@ incus config trust list -c ntrp</code></pre>
 <p>(The list also shows each member as a <code>server</code>.)</p>
 <ul><li>The <strong>deploy</strong> identity is restricted to the project. The control plane and the worker use it.</li><li>The <strong>admin</strong> identity is unrestricted. Only the control plane gets it, for join tokens, evacuation, moves and preparing projects. Never give it to a worker.</li></ul>
 <h2 id="5-collect-what-apelora-needs">5. Collect what Apelora needs</h2>
-<ol><li><p><strong>A member's address:</strong> <code>https://10.0.10.11:8443</code>. Any member works.</p></li><li><p><strong>The cluster certificate</strong>, which Apelora pins: <code>/var/lib/incus/cluster.crt</code> on any member (it is the same on all). Copy it to where you made the client certificates:</p>
+<ol><li><p><strong>A member's address:</strong> <code>https://10.0.10.11:8443</code>. Any member works.</p></li><li><p><strong>The cluster certificate</strong>, which Apelora pins: <code>/var/lib/incus/cluster.crt</code> on any member (it is the same on all). Copy it to where you made the client certificates. On a member, <code>cp /var/lib/incus/cluster.crt /root/apelora-incus/cluster.crt</code> does the same:</p>
 <pre data-lang="sh" tabindex="0"><code>scp root@10.0.10.11:/var/lib/incus/cluster.crt /root/apelora-incus/cluster.crt</code></pre></li></ol>
 <ol start="3"><li><p><strong>The name inside that certificate</strong>, which Apelora checks it against. It is the first member's host name at the time the cluster was created, not the address:</p>
 <pre data-lang="sh" tabindex="0"><code>openssl x509 -in /root/apelora-incus/cluster.crt -noout -text | grep -o 'DNS:[^,]*' | head -1</code></pre>
@@ -163,7 +163,7 @@ curl -sS -k --pinnedpubkey &quot;$PIN&quot; --cert admin.crt  --key admin.key  h
 <p>The deploy identity sees <strong>only</strong> its project. If the first command lists more projects, the certificate is not restricted; if it answers <code>403</code> or <code>not authorized</code>, it is not trusted or not granted the project. A wrong pin fails with <code>SSL: public key does not match pinned public key</code>.</p>
 <p>You now have everything Apelora needs from Incus. Next: <a href="/docs/install/install-on-your-servers/">install Apelora Fabric</a>. Its preflight checks this whole setup from Apelora's side.</p>
 <h2 id="before-you-rely-on-it">Before you rely on it</h2>
-<ul><li>The project settings, the certificates, the trust commands and the checks are the lab's (the lab's project was made by <code>scripts/test-cluster/up.sh</code> and <code>ovn.sh</code>, and its identities are those of <code>up.sh</code>). The check commands were run against the lab as written.</li><li>On the lab the certificates were made on the workstation, not on the Apelora host.</li></ul>
+<ul><li>The project settings, the certificates, the trust commands and the checks are the lab's (the lab's project was made by <code>scripts/test-cluster/up.sh</code> and <code>ovn.sh</code>, and its identities are those of <code>up.sh</code>). The check commands were run against the lab as written.</li><li>On the lab the certificates were made on the workstation. On a fresh two-server trial, every step of this page was run as written with the certificates made on the Apelora host, which was also a member, and the checks gave the answers shown.</li></ul>
         </div>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/guides/apelora-project.md">docs/guides/apelora-project.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/guides/apelora-project.md">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/install/ovn-networking/"><span>Previous</span>OVN networking</a><a class="next" href="/docs/install/incus-troubleshooting/"><span>Next</span>Incus upgrades and troubleshooting</a></nav>

@@ -121,9 +121,9 @@ issue srv3 srv3 IP:10.0.10.13,DNS:srv3
 issue srv4 srv4 IP:10.0.10.14,DNS:srv4      # one line per member, database server or not
 issue incus incus-ovn DNS:incus              # Incus's client certificate
 ls</code></pre>
-<p>Good: <code>ca.crt</code>, <code>ca.key</code>, and a <code>.crt</code> and <code>.key</code> per server and for <code>incus</code>. Keep <code>-sha256</code>: some <code>openssl</code> builds (macOS's) sign with SHA-1 otherwise, and Debian's OpenSSL refuses such a certificate, so OVN never starts TLS. Check with <code>openssl x509 -in srv1.crt -noout -text | grep 'Signature Algorithm'</code>, which should say <code>ecdsa-with-SHA256</code>.</p>
+<p>Good: <code>ca.crt</code>, <code>ca.key</code>, <code>ca.srl</code> (the CA's serial-number counter), and a <code>.crt</code> and <code>.key</code> per server and for <code>incus</code>. Keep <code>-sha256</code>: some <code>openssl</code> builds (macOS's) sign with SHA-1 otherwise, and Debian's OpenSSL refuses such a certificate, so OVN never starts TLS. Check with <code>openssl x509 -in srv1.crt -noout -text | grep 'Signature Algorithm'</code>, which should say <code>ecdsa-with-SHA256</code>.</p>
 <p>These certificates expire after 90 days, the same as the lab's. Choose a longer life if you prefer, and plan to replace them before they expire. <em>Replacing OVN certificates on a running cluster has not been tried.</em></p>
-<p>Copy each server's files to it, then install them on the server:</p>
+<p>Copy each server's files to it, then install them on the server. If the server does not accept SSH logins as root, copy the files to your own account's home directory instead, and change <code>/root/</code> in the <code>install</code> and <code>rm</code> lines to that directory:</p>
 <pre data-lang="sh" tabindex="0"><code>scp ca.crt srv1.crt srv1.key root@10.0.10.11:/root/       # from the workstation; same for each server</code></pre>
 <pre data-lang="sh" tabindex="0"><code># on that server (srv1 here)
 install -d -m 0755 /etc/ovn/apelora
@@ -197,7 +197,8 @@ EOF</code></pre>
 <ol><li><p><strong>On <code>DB1</code></strong>, restart them with the new options:</p>
 <pre data-lang="sh" tabindex="0"><code>systemctl stop ovn-northd ovn-ovsdb-server-nb ovn-ovsdb-server-sb
 systemctl start ovn-ovsdb-server-nb ovn-ovsdb-server-sb ovn-northd
-systemctl enable ovn-central ovn-ovsdb-server-nb ovn-ovsdb-server-sb ovn-northd</code></pre></li></ol>
+systemctl enable ovn-central ovn-ovsdb-server-nb ovn-ovsdb-server-sb ovn-northd</code></pre>
+<p>On <code>DB1</code> the start turns the empty database that the package created into a one-server cluster. It keeps the old files next to the new ones (<code>ls /var/lib/ovn</code> shows <code>ovnnb_db.db.backup…</code> and <code>ovnsb_db.db.backup…</code>); leave them.</p></li></ol>
 <ol start="2"><li><p><strong>On <code>DB2</code>, then on <code>DB3</code></strong>, do the same, but delete the empty databases the package created first. A server joins a cluster only when it starts without database files:</p>
 <pre data-lang="sh" tabindex="0"><code>systemctl stop ovn-northd ovn-ovsdb-server-nb ovn-ovsdb-server-sb
 rm -f /var/lib/ovn/ovnnb_db.db /var/lib/ovn/ovnsb_db.db
@@ -212,7 +213,7 @@ ovn-sbctl set-connection pssl:6642</code></pre>
 <pre data-lang="sh" tabindex="0"><code>ovn-appctl -t /var/run/ovn/ovnnb_db.ctl cluster/status OVN_Northbound
 ovn-appctl -t /var/run/ovn/ovnsb_db.ctl cluster/status OVN_Southbound
 ovn-nbctl --no-leader-only get-connection</code></pre>
-<p>Good: <code>Status: cluster member</code>, a <code>Role</code> (one server is <code>leader</code>, the others <code>follower</code>), and three entries under <code>Servers:</code>, each <code>at ssl:…:6643</code> (northbound) or <code>:6644</code> (southbound). The lab's northbound, on its leader:</p>
+<p>Good: <code>Status: cluster member</code>, a <code>Role</code> (one server is <code>leader</code>, the others <code>follower</code>), and three entries under <code>Servers:</code>, each <code>at ssl:…:6643</code> (northbound) or <code>:6644</code> (southbound). The answer starts with the server's short id on a line of its own. The lab's northbound, on its leader:</p>
 <pre data-lang="text" tabindex="0"><code>Name: OVN_Northbound
 Address: ssl:192.168.104.1:6643
 Status: cluster member
@@ -339,7 +340,7 @@ Network ovn-check deleted</code></pre>
 <p>The container has an address from the OVN network, the router's uplink address is in <code>ROUTER_RANGE</code>, and both pings answer. If the container has no address after a minute, check that every member is a chassis (step 6) and that UDP 6081 passes between members.</p>
 <p>Next: <a href="/docs/install/apelora-project/">the project and identities for Apelora</a>.</p>
 <h2 id="before-you-rely-on-it">Before you rely on it</h2>
-<ul><li>The three-database OVN cluster with TLS (steps 2 to 7) is what the lab runs, with OVN 25.03: stopping the leader's databases elected another server, existing access rules were unchanged, and an instance kept reaching its router. The lab built it by converting the single-database layout (<code>scripts/test-cluster/ovn-ha.sh</code>); following these steps on freshly installed packages has not been run as such. Step 9 was run on the lab as written.</li><li>Not tried: a physical uplink (8a), a bridge on a single physical card, BGP, replacing OVN's certificates, and IPv6 for the servers' own addresses. The lab's uplink is the managed bridge of 8b.</li></ul>
+<ul><li>The three-database OVN cluster with TLS (steps 2 to 7) is what the lab runs, with OVN 25.03: stopping the leader's databases elected another server, existing access rules were unchanged, and an instance kept reaching its router. The lab built it by converting the single-database layout (<code>scripts/test-cluster/ovn-ha.sh</code>). Step 9 was run on the lab as written.</li><li>Steps 1 to 9, with the bridge uplink of 8b, were also run as written on freshly installed packages on a two-server trial, with the certificates made by macOS's <code>openssl</code>. That trial had two database servers, not three: the second joined the first over TLS, both controllers registered, Incus connected to both databases, and step 9 passed. A third database server joining a fresh cluster has not been run.</li><li>Not tried: a physical uplink (8a), a bridge on a single physical card, BGP, replacing OVN's certificates, and IPv6 for the servers' own addresses. The lab's uplink is the managed bridge of 8b.</li></ul>
         </div>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/guides/ovn-networking.md">docs/guides/ovn-networking.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/guides/ovn-networking.md">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/install/incus-storage/"><span>Previous</span>Storage pools</a><a class="next" href="/docs/install/apelora-project/"><span>Next</span>Project and identities</a></nav>
