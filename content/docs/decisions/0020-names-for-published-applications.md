@@ -7,7 +7,7 @@ label:
 source: docs/adr/0020-names-for-published-applications.md
 summary: Inside an application, modules find each other through the APELORA_SERVICE_<MODULE> environment and the optional resolver (ADR 0004). Outside, nothing gives a published application a name: users need…
 ---
-Status: **proposed** (2026-12-10; nothing built) · Extends [ADR 0004](0004-service-discovery.md) (names inside an application) · Design: [certificates and names](../design/certificates-and-names.md)
+Status: **accepted** (2026-12-10; the owner took the recommended answers to the design's open questions, §1.6; not built yet: names are slice 4) · Extends [ADR 0004](0004-service-discovery.md) (names inside an application) · Design: [certificates and names](../design/certificates-and-names.md)
 
 ## Context
 

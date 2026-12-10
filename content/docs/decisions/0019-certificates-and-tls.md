@@ -7,7 +7,7 @@ label:
 source: docs/adr/0019-certificates-and-tls.md
 summary: Published applications are reached over layer 4 today. Nothing gives a deployed module a TLS certificate: the NGINX class's certificate setting and the gateway's Terminate TLS are kept in the design…
 ---
-Status: **proposed** (2026-12-10; nothing built) · Design: [certificates and names](../design/certificates-and-names.md)
+Status: **accepted** (2026-12-10; the owner took the recommended answers to the design's open questions, §1.6; slice 1 in progress) · Design: [certificates and names](../design/certificates-and-names.md)
 
 ## Context
 

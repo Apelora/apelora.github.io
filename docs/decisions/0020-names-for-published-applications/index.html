@@ -80,7 +80,7 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/decisions/">Decisions</a></nav>
         <h1>ADR 0020 — Names for published applications: granted domains, fed to the organisation's DNS</h1>
         <div class="prose">
-<p>Status: <strong>proposed</strong> (2026-12-10; nothing built) · Extends <a href="/docs/decisions/0004-service-discovery/">ADR 0004</a> (names inside an application) · Design: <a href="/docs/design/certificates-and-names/">certificates and names</a></p>
+<p>Status: <strong>accepted</strong> (2026-12-10; the owner took the recommended answers to the design's open questions, §1.6; not built yet: names are slice 4) · Extends <a href="/docs/decisions/0004-service-discovery/">ADR 0004</a> (names inside an application) · Design: <a href="/docs/design/certificates-and-names/">certificates and names</a></p>
 <h2 id="context">Context</h2>
 <p>Inside an application, modules find each other through the <code>APELORA_SERVICE_&lt;MODULE&gt;</code> environment and the optional resolver (ADR 0004). Outside, nothing gives a published application a name: users need someone to create DNS records by hand, and to change them when a service address changes. ACME's DNS-01 challenge also needs TXT records written on demand.</p>
 <p>Facts (Incus 7.7 documentation):</p>
