@@ -145,7 +145,7 @@
   &quot;incus&quot;: {
     &quot;connected&quot;: false
   },
-  &quot;checkedAt&quot;: &quot;2026-12-10T09:16:15.174379Z&quot;
+  &quot;checkedAt&quot;: &quot;2026-12-10T10:33:05.216112Z&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr></tbody></table></div>
@@ -163,14 +163,14 @@
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;checkedAt&quot;: &quot;2026-12-10T09:16:33.552303Z&quot;,
+  &quot;checkedAt&quot;: &quot;2026-12-10T10:33:24.568115Z&quot;,
   &quot;overall&quot;: &quot;degraded&quot;,
   &quot;controlPlane&quot;: {
     &quot;state&quot;: &quot;healthy&quot;,
     &quot;version&quot;: &quot;0.0.0&quot;,
     &quot;apiVersion&quot;: &quot;v1&quot;,
-    &quot;startedAt&quot;: &quot;2026-12-10T09:16:18.072851Z&quot;,
-    &quot;uptimeSecs&quot;: 15,
+    &quot;startedAt&quot;: &quot;2026-12-10T10:33:08.554089Z&quot;,
+    &quot;uptimeSecs&quot;: 16,
     &quot;auth&quot;: &quot;tokens&quot;,
     &quot;provider&quot;: &quot;mock&quot;,
     &quot;reason&quot;: null,
@@ -178,7 +178,7 @@
   },
   &quot;database&quot;: {
     &quot;state&quot;: &quot;healthy&quot;,
-    &quot;roundTripMs&quot;: 1.3,
+    &quot;roundTripMs&quot;: 1.2,
     &quot;schemaVersion&quot;: 36,
     &quot;expectedSchemaVersion&quot;: 36,
     &quot;reason&quot;: null,
@@ -191,8 +191,8 @@
         &quot;id&quot;: &quot;docs-worker&quot;,
         &quot;host&quot;: &quot;unknown&quot;,
         &quot;version&quot;: &quot;0.0.0&quot;,
-        &quot;startedAt&quot;: &quot;2026-12-10T09:16:18.159046Z&quot;,
-        &quot;lastSeen&quot;: &quot;2026-12-10T09:16:33.163088Z&quot;,
+        &quot;startedAt&quot;: &quot;2026-12-10T10:33:08.647026Z&quot;,
+        &quot;lastSeen&quot;: &quot;2026-12-10T10:33:23.650189Z&quot;,
         &quot;secondsSinceSeen&quot;: 0,
         &quot;state&quot;: &quot;running&quot;
       }
@@ -270,7 +270,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T09:16:33.555037Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-10T10:33:24.570055Z&quot;
   },
   &quot;clustered&quot;: true,
   &quot;items&quot;: [
@@ -573,10 +573,10 @@
       &quot;id&quot;: &quot;docs-worker&quot;,
       &quot;host&quot;: &quot;unknown&quot;,
       &quot;version&quot;: &quot;0.0.0&quot;,
-      &quot;lastSeen&quot;: &quot;2026-12-10T09:16:33.163088Z&quot;
+      &quot;lastSeen&quot;: &quot;2026-12-10T10:33:23.650189Z&quot;
     }
   ],
-  &quot;readAt&quot;: &quot;2026-12-10T09:16:18.072851Z&quot;
+  &quot;readAt&quot;: &quot;2026-12-10T10:33:08.554089Z&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code>, <code>store_unavailable</code></td></tr></tbody></table></div>
@@ -605,7 +605,7 @@
 <p><strong>Operation ID:</strong> <code>sign_in_with_password</code></p>
 <p><strong>Sign-in:</strong> none; this operation is public.</p>
 <p><strong>Request body</strong> (JSON):</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>directory</code></td><td>string (uuid) or null</td><td>no</td><td>Sign in against this directory instead of a local account.</td></tr><tr><td><code>password</code></td><td>string</td><td>yes</td><td>—</td></tr><tr><td><code>username</code></td><td>string</td><td>yes</td><td>—</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>directory</code></td><td>string (uuid) or null</td><td>no</td><td>Sign in against this directory instead of a local account.</td></tr><tr><td><code>password</code></td><td>string</td><td>yes</td><td>The password.</td></tr><tr><td><code>username</code></td><td>string</td><td>yes</td><td>The local account's or the directory's username.</td></tr></tbody></table></div>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;username&quot;: &quot;ada&quot;,
   &quot;password&quot;: &quot;&lt;password&gt;&quot;
@@ -623,7 +623,7 @@
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;token&quot;: &quot;&lt;token, shown once&gt;&quot;,
-  &quot;expiresAt&quot;: &quot;2026-12-10T17:16:15.735983Z&quot;,
+  &quot;expiresAt&quot;: &quot;2026-12-10T18:33:05.913455Z&quot;,
   &quot;name&quot;: &quot;Ada Lovelace&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
@@ -633,7 +633,7 @@
 <p><strong>Operation ID:</strong> <code>complete_password_setup</code></p>
 <p><strong>Sign-in:</strong> none; this operation is public.</p>
 <p><strong>Request body</strong> (JSON):</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>password</code></td><td>string</td><td>yes</td><td>—</td></tr><tr><td><code>token</code></td><td>string</td><td>yes</td><td>The token from the setup link.</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>password</code></td><td>string</td><td>yes</td><td>The new password: 12 to 128 characters.</td></tr><tr><td><code>token</code></td><td>string</td><td>yes</td><td>The token from the setup link.</td></tr></tbody></table></div>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;token&quot;: &quot;&lt;setup token from the setup link&gt;&quot;,
   &quot;password&quot;: &quot;&lt;new password&gt;&quot;
@@ -677,15 +677,15 @@
 <p>Binary download; the command saves the response to a file. For a tar bundle, list the files after a successful download:</p>
 <pre data-lang="sh" tabindex="0"><code>tar -tf support-bundle.tar</code></pre>
 <p><strong>Example contents:</strong></p>
-<pre data-lang="text" tabindex="0"><code>apelora-support-20261210-091633/manifest.json
-apelora-support-20261210-091633/versions.json
-apelora-support-20261210-091633/settings.json
-apelora-support-20261210-091633/health.json
-apelora-support-20261210-091633/preflight.json
-apelora-support-20261210-091633/jobs-failed.json
-apelora-support-20261210-091633/metrics.txt
-apelora-support-20261210-091633/logs/README.txt
-apelora-support-20261210-091633/README.txt</code></pre>
+<pre data-lang="text" tabindex="0"><code>apelora-support-20261210-103324/manifest.json
+apelora-support-20261210-103324/versions.json
+apelora-support-20261210-103324/settings.json
+apelora-support-20261210-103324/health.json
+apelora-support-20261210-103324/preflight.json
+apelora-support-20261210-103324/jobs-failed.json
+apelora-support-20261210-103324/metrics.txt
+apelora-support-20261210-103324/logs/README.txt
+apelora-support-20261210-103324/README.txt</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
 <h3 id="get-apiv1system"><code>GET /api/v1/system</code></h3>

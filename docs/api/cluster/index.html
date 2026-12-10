@@ -101,7 +101,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T09:16:33.526039Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-10T10:33:24.544151Z&quot;
   },
   &quot;items&quot;: [
     {
@@ -133,12 +133,12 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T09:16:17.945095Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-10T10:33:08.435996Z&quot;
   },
   &quot;items&quot;: [
     {
       &quot;memberName&quot;: &quot;rack2-01&quot;,
-      &quot;expiresAt&quot;: &quot;2026-12-10T10:16:17.941754Z&quot;
+      &quot;expiresAt&quot;: &quot;2026-12-10T11:33:08.433926Z&quot;
     }
   ]
 }</code></pre>
@@ -167,7 +167,7 @@
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;memberName&quot;: &quot;rack2-01&quot;,
-  &quot;expiresAt&quot;: &quot;2026-12-10T10:16:17.941754Z&quot;,
+  &quot;expiresAt&quot;: &quot;2026-12-10T11:33:08.433926Z&quot;,
   &quot;token&quot;: &quot;&lt;token, shown once&gt;&quot;,
   &quot;warnings&quot;: []
 }</code></pre>
@@ -203,7 +203,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T09:16:17.913004Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-10T10:33:08.394672Z&quot;
   },
   &quot;clustered&quot;: true,
   &quot;members&quot;: [
@@ -357,7 +357,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T09:16:17.917088Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-10T10:33:08.398912Z&quot;
   },
   &quot;plan&quot;: {
     &quot;member&quot;: &quot;mock-member-03&quot;,
@@ -474,7 +474,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T09:16:17.92649Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-10T10:33:08.419922Z&quot;
   },
   &quot;plan&quot;: {
     &quot;member&quot;: &quot;mock-member-03&quot;,
@@ -564,7 +564,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T09:16:17.958034Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-10T10:33:08.444252Z&quot;
   },
   &quot;items&quot;: []
 }</code></pre>
@@ -586,7 +586,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T09:16:17.95634Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-10T10:33:08.442754Z&quot;
   },
   &quot;identity&quot;: &quot;admin&quot;,
   &quot;items&quot;: [
@@ -615,7 +615,7 @@
 <p><strong>Operation ID:</strong> <code>change_cluster_settings</code></p>
 <p><strong>Needs:</strong> <code>cluster.sensitive_change</code> and another person's approval of <code>cluster-settings:&lt;keys joined by /&gt;</code> (<code>Apelora-Approval</code>), spent before the change, and is audited with the old and new values.</p>
 <p><strong>Request body</strong> (JSON):</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>changes</code></td><td>object</td><td>yes</td><td>—</td></tr><tr><td><code>changes.&lt;key&gt;</code></td><td>string or null</td><td>no</td><td>Any key.</td></tr><tr><td><code>dryRun</code></td><td>boolean</td><td>no</td><td>Only report what would change and what to watch for; nothing is changed and no approval is needed.</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>changes</code></td><td>object</td><td>yes</td><td>The settings to change, by key; an empty or null value removes the setting so Incus's default applies.</td></tr><tr><td><code>changes.&lt;key&gt;</code></td><td>string or null</td><td>no</td><td>Any key.</td></tr><tr><td><code>dryRun</code></td><td>boolean</td><td>no</td><td>Only report what would change and what to watch for; nothing is changed and no approval is needed.</td></tr></tbody></table></div>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;changes&quot;: {
     &quot;cluster.join_token_expiry&quot;: &quot;3H&quot;
@@ -712,7 +712,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T09:16:33.657857Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-10T10:33:24.65109Z&quot;
   },
   &quot;items&quot;: [
     {
@@ -731,12 +731,12 @@
       &quot;nextStep&quot;: &quot;None.&quot;,
       &quot;warnings&quot;: [],
       &quot;registeredBy&quot;: &quot;token:docs-verifier&quot;,
-      &quot;registeredAt&quot;: &quot;2026-12-10T09:16:17.964124Z&quot;,
+      &quot;registeredAt&quot;: &quot;2026-12-10T10:33:08.449088Z&quot;,
       &quot;approvedBy&quot;: null,
       &quot;approvedAt&quot;: null,
       &quot;approvalExpiresAt&quot;: null,
       &quot;admittedBy&quot;: &quot;token:docs-verifier&quot;,
-      &quot;admittedAt&quot;: &quot;2026-12-10T09:16:17.970251Z&quot;
+      &quot;admittedAt&quot;: &quot;2026-12-10T10:33:08.45558Z&quot;
     }
   ]
 }</code></pre>
@@ -747,7 +747,7 @@
 <p><strong>Operation ID:</strong> <code>register_machine</code></p>
 <p><strong>Needs:</strong> <code>manage-infrastructure</code>; audited.</p>
 <p><strong>Request body</strong> (JSON):</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>description</code></td><td>string</td><td>no</td><td>—</td></tr><tr><td><code>name</code></td><td>string</td><td>yes</td><td>The name it will have as a cluster member.</td></tr><tr><td><code>provider</code></td><td>one of <code>manual</code>, <code>maas</code> or null</td><td>no</td><td>—</td></tr><tr><td><code>systemId</code></td><td>string or null</td><td>no</td><td>For a <code>maas</code> machine: its MAAS system id (from <code>GET /api/v1/provisioners/maas/machines</code>).</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>description</code></td><td>string</td><td>no</td><td>A free-text description.</td></tr><tr><td><code>name</code></td><td>string</td><td>yes</td><td>The name it will have as a cluster member.</td></tr><tr><td><code>provider</code></td><td>one of <code>manual</code>, <code>maas</code> or null</td><td>no</td><td>—</td></tr><tr><td><code>systemId</code></td><td>string or null</td><td>no</td><td>For a <code>maas</code> machine: its MAAS system id (from <code>GET /api/v1/provisioners/maas/machines</code>).</td></tr></tbody></table></div>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;name&quot;: &quot;rack2-01&quot;,
   &quot;description&quot;: &quot;Second rack, slot 1&quot;,
@@ -781,7 +781,7 @@
   &quot;nextStep&quot;: &quot;Install Incus on the server, then approve it.&quot;,
   &quot;warnings&quot;: [],
   &quot;registeredBy&quot;: &quot;token:docs-verifier&quot;,
-  &quot;registeredAt&quot;: &quot;2026-12-10T09:16:17.959555Z&quot;,
+  &quot;registeredAt&quot;: &quot;2026-12-10T10:33:08.445464Z&quot;,
   &quot;approvedBy&quot;: null,
   &quot;approvedAt&quot;: null,
   &quot;approvalExpiresAt&quot;: null,
@@ -821,7 +821,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T09:16:17.968154Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-10T10:33:08.453361Z&quot;
   },
   &quot;name&quot;: &quot;mock-member-03&quot;,
   &quot;admissible&quot;: true,
@@ -860,7 +860,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T09:16:17.970165Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-10T10:33:08.455588Z&quot;
   },
   &quot;name&quot;: &quot;mock-member-03&quot;,
   &quot;admissible&quot;: true,
@@ -912,7 +912,7 @@
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;name&quot;: &quot;rack2-01&quot;,
-  &quot;expiresAt&quot;: &quot;2026-12-10T10:16:17.97492Z&quot;,
+  &quot;expiresAt&quot;: &quot;2026-12-10T11:33:08.46018Z&quot;,
   &quot;token&quot;: &quot;&lt;token, shown once&gt;&quot;,
   &quot;enrolCommand&quot;: &quot;sudo bash scripts/enrol/enrol-member.sh --name rack2-01 --address &lt;this server's cluster address&gt; --pool-size &lt;size of the local loop pool, such as 20GiB&gt;&quot;,
   &quot;warnings&quot;: []
@@ -935,7 +935,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T09:16:33.681969Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-10T10:33:24.672217Z&quot;
   },
   &quot;configured&quot;: false,
   &quot;items&quot;: []
@@ -977,7 +977,7 @@
 <p><strong>Needs:</strong> <code>hardware.deploy</code> and the hostname typed again.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>systemId</code></td><td>path</td><td>string</td><td>yes</td><td>—</td><td>MAAS system id</td></tr></tbody></table></div>
 <p><strong>Request body</strong> (JSON):</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>confirm</code></td><td>string</td><td>yes</td><td>—</td></tr><tr><td><code>distroSeries</code></td><td>string</td><td>yes</td><td>MAAS's series name, such as <code>noble</code>.</td></tr><tr><td><code>userData</code></td><td>string</td><td>yes</td><td>Cloud-init. Sent to MAAS and not stored. A join token in it is not kept.</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>confirm</code></td><td>string</td><td>yes</td><td>The machine's hostname, typed again.</td></tr><tr><td><code>distroSeries</code></td><td>string</td><td>yes</td><td>MAAS's series name, such as <code>noble</code>.</td></tr><tr><td><code>userData</code></td><td>string</td><td>yes</td><td>Cloud-init. Sent to MAAS and not stored. A join token in it is not kept.</td></tr></tbody></table></div>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;confirm&quot;: &quot;rack3-04&quot;,
   &quot;distroSeries&quot;: &quot;noble&quot;,
@@ -1008,7 +1008,7 @@
 <p><strong>Needs:</strong> <code>hardware.deploy</code> and the hostname typed again. <code>hardware.delete</code> as well and is off unless asked.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>systemId</code></td><td>path</td><td>string</td><td>yes</td><td>—</td><td>MAAS system id</td></tr></tbody></table></div>
 <p><strong>Request body</strong> (JSON):</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>confirm</code></td><td>string</td><td>yes</td><td>—</td></tr><tr><td><code>eraseDisks</code></td><td>boolean</td><td>no</td><td>Wipe the installed system. Off unless the caller sets it. A secure wipe is not offered.</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>confirm</code></td><td>string</td><td>yes</td><td>The machine's hostname, typed again.</td></tr><tr><td><code>eraseDisks</code></td><td>boolean</td><td>no</td><td>Wipe the installed system. Off unless the caller sets it. A secure wipe is not offered.</td></tr></tbody></table></div>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;confirm&quot;: &quot;rack3-04&quot;,
   &quot;eraseDisks&quot;: true
@@ -1038,7 +1038,7 @@
 <p><strong>Needs:</strong> <code>hardware.commission</code> and the hostname typed again.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>systemId</code></td><td>path</td><td>string</td><td>yes</td><td>—</td><td>MAAS system id</td></tr></tbody></table></div>
 <p><strong>Request body</strong> (JSON):</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>confirm</code></td><td>string</td><td>yes</td><td>—</td></tr><tr><td><code>scripts</code></td><td>list of string</td><td>no</td><td>MAAS test script or tag names (up to 16). Empty runs MAAS's default tests.</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>confirm</code></td><td>string</td><td>yes</td><td>The machine's hostname, typed again.</td></tr><tr><td><code>scripts</code></td><td>list of string</td><td>no</td><td>MAAS test script or tag names (up to 16). Empty runs MAAS's default tests.</td></tr></tbody></table></div>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;confirm&quot;: &quot;rack3-04&quot;,
   &quot;scripts&quot;: [
@@ -1080,7 +1080,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T09:16:17.933008Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-10T10:33:08.426344Z&quot;
   },
   &quot;items&quot;: [
     {
@@ -1107,7 +1107,7 @@
         &quot;APELORA_SECTOR_SITE_B_SERVER_CERT&quot;
       ],
       &quot;addedBy&quot;: &quot;token:docs-verifier&quot;,
-      &quot;addedAt&quot;: &quot;2026-12-10 9:16:17.92818 +00:00:00&quot;
+      &quot;addedAt&quot;: &quot;2026-12-10 10:33:08.421364 +00:00:00&quot;
     }
   ],
   &quot;note&quot;: &quot;Applications deploy to the home sector only. Registered sectors are read for their state and count towards the sites a second deployment could use; deploying to them is a later step.&quot;
@@ -1152,7 +1152,7 @@
     &quot;APELORA_SECTOR_SITE_B_SERVER_CERT&quot;
   ],
   &quot;addedBy&quot;: &quot;token:docs-verifier&quot;,
-  &quot;addedAt&quot;: &quot;2026-12-10 9:16:17.92818 +00:00:00&quot;
+  &quot;addedAt&quot;: &quot;2026-12-10 10:33:08.421364 +00:00:00&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code>, <code>invalid_sector</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>409</code></td><td><code>sector_exists</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>invalid_place</code>, <code>internal</code></td></tr><tr><td><code>503</code></td><td><code>no_database</code>, <code>database_not_configured</code>, <code>store_unavailable</code></td></tr></tbody></table></div>

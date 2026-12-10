@@ -425,30 +425,7 @@
       "intro": "Built-in alerts, acknowledgement and silences, and the webhook channels that receive them."
     }
   },
-  "apiParamNotes": {
-    "applications.includeArchived": {
-      "description": "Also list archived applications.",
-      "default": false
-    },
-    "assignments.principalType": {
-      "description": "Only the assignments of one principal: its kind. Give it together with `principalId`.",
-      "values": [
-        "user",
-        "group",
-        "service"
-      ]
-    },
-    "assignments.principalId": {
-      "description": "Only the assignments of one principal: its id. Give it together with `principalType`."
-    },
-    "assignments.includeRevoked": {
-      "description": "Also list revoked assignments.",
-      "default": false
-    },
-    "projects.organization": {
-      "description": "Only the projects of this organisation (its id)."
-    }
-  },
+  "apiParamNotes": {},
   "moved": {
     "/docs/start/servers-and-network/": "/docs/install/servers-and-network/",
     "/docs/start/install-incus/": "/docs/install/install-incus/",

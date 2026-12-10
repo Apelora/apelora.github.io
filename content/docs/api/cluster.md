@@ -80,7 +80,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T09:16:33.526039Z"
+    "observedAt": "2026-12-10T10:33:24.544151Z"
   },
   "items": [
     {
@@ -137,12 +137,12 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T09:16:17.945095Z"
+    "observedAt": "2026-12-10T10:33:08.435996Z"
   },
   "items": [
     {
       "memberName": "rack2-01",
-      "expiresAt": "2026-12-10T10:16:17.941754Z"
+      "expiresAt": "2026-12-10T11:33:08.433926Z"
     }
   ]
 }
@@ -205,7 +205,7 @@ Content-Type: `application/json`.
 ```json
 {
   "memberName": "rack2-01",
-  "expiresAt": "2026-12-10T10:16:17.941754Z",
+  "expiresAt": "2026-12-10T11:33:08.433926Z",
   "token": "<token, shown once>",
   "warnings": []
 }
@@ -296,7 +296,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T09:16:17.913004Z"
+    "observedAt": "2026-12-10T10:33:08.394672Z"
   },
   "clustered": true,
   "members": [
@@ -521,7 +521,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T09:16:17.917088Z"
+    "observedAt": "2026-12-10T10:33:08.398912Z"
   },
   "plan": {
     "member": "mock-member-03",
@@ -709,7 +709,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T09:16:17.92649Z"
+    "observedAt": "2026-12-10T10:33:08.419922Z"
   },
   "plan": {
     "member": "mock-member-03",
@@ -902,7 +902,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T09:16:17.958034Z"
+    "observedAt": "2026-12-10T10:33:08.444252Z"
   },
   "items": []
 }
@@ -949,7 +949,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T09:16:17.95634Z"
+    "observedAt": "2026-12-10T10:33:08.442754Z"
   },
   "identity": "admin",
   "items": [
@@ -995,7 +995,7 @@ Changes cluster settings through Incus with the admin identity. Every key must b
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `changes` | object | yes | — |
+| `changes` | object | yes | The settings to change, by key; an empty or null value removes the setting so Incus's default applies. |
 | `changes.<key>` | string or null | no | Any key. |
 | `dryRun` | boolean | no | Only report what would change and what to watch for; nothing is changed and no approval is needed. |
 
@@ -1184,7 +1184,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T09:16:33.657857Z"
+    "observedAt": "2026-12-10T10:33:24.65109Z"
   },
   "items": [
     {
@@ -1203,12 +1203,12 @@ Content-Type: `application/json`.
       "nextStep": "None.",
       "warnings": [],
       "registeredBy": "token:docs-verifier",
-      "registeredAt": "2026-12-10T09:16:17.964124Z",
+      "registeredAt": "2026-12-10T10:33:08.449088Z",
       "approvedBy": null,
       "approvedAt": null,
       "approvalExpiresAt": null,
       "admittedBy": "token:docs-verifier",
-      "admittedAt": "2026-12-10T09:16:17.970251Z"
+      "admittedAt": "2026-12-10T10:33:08.45558Z"
     }
   ]
 }
@@ -1236,7 +1236,7 @@ Registers a machine. A name that is already an eligible member is adopted as adm
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `description` | string | no | — |
+| `description` | string | no | A free-text description. |
 | `name` | string | yes | The name it will have as a cluster member. |
 | `provider` | one of `manual`, `maas` or null | no | — |
 | `systemId` | string or null | no | For a `maas` machine: its MAAS system id (from `GET /api/v1/provisioners/maas/machines`). |
@@ -1290,7 +1290,7 @@ Content-Type: `application/json`.
   "nextStep": "Install Incus on the server, then approve it.",
   "warnings": [],
   "registeredBy": "token:docs-verifier",
-  "registeredAt": "2026-12-10T09:16:17.959555Z",
+  "registeredAt": "2026-12-10T10:33:08.445464Z",
   "approvedBy": null,
   "approvedAt": null,
   "approvalExpiresAt": null,
@@ -1389,7 +1389,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T09:16:17.968154Z"
+    "observedAt": "2026-12-10T10:33:08.453361Z"
   },
   "name": "mock-member-03",
   "admissible": true,
@@ -1461,7 +1461,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T09:16:17.970165Z"
+    "observedAt": "2026-12-10T10:33:08.455588Z"
   },
   "name": "mock-member-03",
   "admissible": true,
@@ -1573,7 +1573,7 @@ Content-Type: `application/json`.
 ```json
 {
   "name": "rack2-01",
-  "expiresAt": "2026-12-10T10:16:17.97492Z",
+  "expiresAt": "2026-12-10T11:33:08.46018Z",
   "token": "<token, shown once>",
   "enrolCommand": "sudo bash scripts/enrol/enrol-member.sh --name rack2-01 --address <this server's cluster address> --pool-size <size of the local loop pool, such as 20GiB>",
   "warnings": []
@@ -1625,7 +1625,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T09:16:33.681969Z"
+    "observedAt": "2026-12-10T10:33:24.672217Z"
   },
   "configured": false,
   "items": []
@@ -1727,7 +1727,7 @@ Installs an operating system. Needs `hardware.deploy` and the hostname typed aga
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `confirm` | string | yes | — |
+| `confirm` | string | yes | The machine's hostname, typed again. |
 | `distroSeries` | string | yes | MAAS's series name, such as `noble`. |
 | `userData` | string | yes | Cloud-init. Sent to MAAS and not stored. A join token in it is not kept. |
 
@@ -1800,7 +1800,7 @@ Returns the machine to MAAS's pool. Needs `hardware.deploy` and the hostname typ
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `confirm` | string | yes | — |
+| `confirm` | string | yes | The machine's hostname, typed again. |
 | `eraseDisks` | boolean | no | Wipe the installed system. Off unless the caller sets it. A secure wipe is not offered. |
 
 ```json
@@ -1871,7 +1871,7 @@ Starts a hardware test run (burn-in) through MAAS. Needs `hardware.commission` a
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `confirm` | string | yes | — |
+| `confirm` | string | yes | The machine's hostname, typed again. |
 | `scripts` | list of string | no | MAAS test script or tag names (up to 16). Empty runs MAAS's default tests. |
 
 ```json
@@ -1961,7 +1961,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T09:16:17.933008Z"
+    "observedAt": "2026-12-10T10:33:08.426344Z"
   },
   "items": [
     {
@@ -1988,7 +1988,7 @@ Content-Type: `application/json`.
         "APELORA_SECTOR_SITE_B_SERVER_CERT"
       ],
       "addedBy": "token:docs-verifier",
-      "addedAt": "2026-12-10 9:16:17.92818 +00:00:00"
+      "addedAt": "2026-12-10 10:33:08.421364 +00:00:00"
     }
   ],
   "note": "Applications deploy to the home sector only. Registered sectors are read for their state and count towards the sites a second deployment could use; deploying to them is a later step."
@@ -2069,7 +2069,7 @@ Content-Type: `application/json`.
     "APELORA_SECTOR_SITE_B_SERVER_CERT"
   ],
   "addedBy": "token:docs-verifier",
-  "addedAt": "2026-12-10 9:16:17.92818 +00:00:00"
+  "addedAt": "2026-12-10 10:33:08.421364 +00:00:00"
 }
 ```
 

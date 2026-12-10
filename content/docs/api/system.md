@@ -133,7 +133,7 @@ Content-Type: `application/json`.
   "incus": {
     "connected": false
   },
-  "checkedAt": "2026-12-10T09:16:15.174379Z"
+  "checkedAt": "2026-12-10T10:33:05.216112Z"
 }
 ```
 
@@ -173,14 +173,14 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "checkedAt": "2026-12-10T09:16:33.552303Z",
+  "checkedAt": "2026-12-10T10:33:24.568115Z",
   "overall": "degraded",
   "controlPlane": {
     "state": "healthy",
     "version": "0.0.0",
     "apiVersion": "v1",
-    "startedAt": "2026-12-10T09:16:18.072851Z",
-    "uptimeSecs": 15,
+    "startedAt": "2026-12-10T10:33:08.554089Z",
+    "uptimeSecs": 16,
     "auth": "tokens",
     "provider": "mock",
     "reason": null,
@@ -188,7 +188,7 @@ Content-Type: `application/json`.
   },
   "database": {
     "state": "healthy",
-    "roundTripMs": 1.3,
+    "roundTripMs": 1.2,
     "schemaVersion": 36,
     "expectedSchemaVersion": 36,
     "reason": null,
@@ -201,8 +201,8 @@ Content-Type: `application/json`.
         "id": "docs-worker",
         "host": "unknown",
         "version": "0.0.0",
-        "startedAt": "2026-12-10T09:16:18.159046Z",
-        "lastSeen": "2026-12-10T09:16:33.163088Z",
+        "startedAt": "2026-12-10T10:33:08.647026Z",
+        "lastSeen": "2026-12-10T10:33:23.650189Z",
         "secondsSinceSeen": 0,
         "state": "running"
       }
@@ -304,7 +304,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T09:16:33.555037Z"
+    "observedAt": "2026-12-10T10:33:24.570055Z"
   },
   "clustered": true,
   "items": [
@@ -680,10 +680,10 @@ Content-Type: `application/json`.
       "id": "docs-worker",
       "host": "unknown",
       "version": "0.0.0",
-      "lastSeen": "2026-12-10T09:16:33.163088Z"
+      "lastSeen": "2026-12-10T10:33:23.650189Z"
     }
   ],
-  "readAt": "2026-12-10T09:16:18.072851Z"
+  "readAt": "2026-12-10T10:33:08.554089Z"
 }
 ```
 
@@ -751,8 +751,8 @@ Public. Signs a person in with a username and password and returns an Apelora se
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `directory` | string (uuid) or null | no | Sign in against this directory instead of a local account. |
-| `password` | string | yes | — |
-| `username` | string | yes | — |
+| `password` | string | yes | The password. |
+| `username` | string | yes | The local account's or the directory's username. |
 
 ```json
 {
@@ -787,7 +787,7 @@ Content-Type: `application/json`.
 ```json
 {
   "token": "<token, shown once>",
-  "expiresAt": "2026-12-10T17:16:15.735983Z",
+  "expiresAt": "2026-12-10T18:33:05.913455Z",
   "name": "Ada Lovelace"
 }
 ```
@@ -815,7 +815,7 @@ Public. Sets a local account's password with its one-time setup link (24 hours, 
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `password` | string | yes | — |
+| `password` | string | yes | The new password: 12 to 128 characters. |
 | `token` | string | yes | The token from the setup link. |
 
 ```json
@@ -921,15 +921,15 @@ tar -tf support-bundle.tar
 **Example contents:**
 
 ```text
-apelora-support-20261210-091633/manifest.json
-apelora-support-20261210-091633/versions.json
-apelora-support-20261210-091633/settings.json
-apelora-support-20261210-091633/health.json
-apelora-support-20261210-091633/preflight.json
-apelora-support-20261210-091633/jobs-failed.json
-apelora-support-20261210-091633/metrics.txt
-apelora-support-20261210-091633/logs/README.txt
-apelora-support-20261210-091633/README.txt
+apelora-support-20261210-103324/manifest.json
+apelora-support-20261210-103324/versions.json
+apelora-support-20261210-103324/settings.json
+apelora-support-20261210-103324/health.json
+apelora-support-20261210-103324/preflight.json
+apelora-support-20261210-103324/jobs-failed.json
+apelora-support-20261210-103324/metrics.txt
+apelora-support-20261210-103324/logs/README.txt
+apelora-support-20261210-103324/README.txt
 ```
 
 **Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.

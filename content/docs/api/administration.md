@@ -53,13 +53,13 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "1fb60b66-6112-4671-92ac-2d0a6513301d",
+      "id": "51dac1bc-dab1-4178-8a28-1c1b227893db",
       "name": "docs-verifier",
       "role": "fabric-admin",
-      "createdAt": "2026-12-10T09:16:15.048139Z",
-      "expiresAt": "2026-12-11T09:16:15.013701Z",
+      "createdAt": "2026-12-10T10:33:05.090692Z",
+      "expiresAt": "2026-12-11T10:33:05.060193Z",
       "revokedAt": null,
-      "lastUsedAt": "2026-12-10T09:16:17.672301Z"
+      "lastUsedAt": "2026-12-10T10:33:08.107571Z"
     }
   ]
 }
@@ -92,7 +92,7 @@ Creates an API token, shown only in this response. Needs `manage-tokens` and eve
 |---|---|---|---|
 | `expiresInDays` | integer or null | no | 1–365 days; 90 when omitted. |
 | `name` | string | yes | Who or what uses it, e.g. "ci" or a person's name. |
-| `role` | one of `fabric-admin`, `operator`, `studio-designer`, `auditor` | yes | Who may do what. Every API route names the permission it needs; roles map to permissions here and nowhere else. |
+| `role` | one of `fabric-admin`, `operator`, `studio-designer`, `auditor` | yes | `fabric-admin` (platform administration), `operator` (deploy and operate), `studio-designer` (design only) or `auditor` (read only). |
 
 ```json
 {
@@ -142,11 +142,11 @@ Content-Type: `application/json`.
 {
   "token": "<token, shown once>",
   "info": {
-    "id": "409bd9b9-2d96-470e-9e7c-7cf0f056a723",
+    "id": "a4dbe17a-f9f5-4481-8de6-3987741aeba2",
     "name": "monitoring",
     "role": "operator",
-    "createdAt": "2026-12-10T09:16:17.677007Z",
-    "expiresAt": "2027-03-10T09:16:17.676534Z",
+    "createdAt": "2026-12-10T10:33:08.112058Z",
+    "expiresAt": "2027-03-10T10:33:08.111992Z",
     "revokedAt": null,
     "lastUsedAt": null
   }
@@ -181,14 +181,14 @@ Revokes an API token; it stops working at once. Needs `manage-tokens`.
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/tokens/409bd9b9-2d96-470e-9e7c-7cf0f056a723" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/tokens/a4dbe17a-f9f5-4481-8de6-3987741aeba2" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("revoke_token", { params: { id: "409bd9b9-2d96-470e-9e7c-7cf0f056a723" } });
+await client.request("revoke_token", { params: { id: "a4dbe17a-f9f5-4481-8de6-3987741aeba2" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.

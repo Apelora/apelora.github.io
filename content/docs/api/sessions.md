@@ -121,9 +121,9 @@ Opens a session: checks the caller, the instance and the approval rule, and answ
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `cols` | integer | no | — |
-| `kind` | one of `terminal`, `powershell`, `rdp` | yes | What a person can open on a module. |
-| `rows` | integer | no | — |
+| `cols` | integer | no | The terminal's width in characters; 80 when omitted. |
+| `kind` | one of `terminal`, `powershell`, `rdp` | yes | `terminal` (Linux), `powershell` (Windows) or `rdp` (Windows, when the remote desktop gateway is on). |
+| `rows` | integer | no | The terminal's height in lines; 24 when omitted. |
 
 ```json
 {
@@ -159,9 +159,9 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "85377eff-7f30-40b4-be62-bbb6ce6db478",
+  "id": "9f56c81f-65d0-4f30-9ade-3d9326281e0e",
   "ticket": "<one-time session ticket>",
-  "expiresAt": "2026-12-10T09:17:32.988151Z",
+  "expiresAt": "2026-12-10T10:34:24.004379Z",
   "connectPath": "/api/v1/sessions/connect",
   "protocol": "apelora.session.v1",
   "kind": "terminal",
@@ -243,14 +243,14 @@ Ends a session now. Allowed for the person who has it and for whoever may operat
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/sessions/85377eff-7f30-40b4-be62-bbb6ce6db478" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/sessions/9f56c81f-65d0-4f30-9ade-3d9326281e0e" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("end_remote_session", { params: { id: "85377eff-7f30-40b4-be62-bbb6ce6db478" } });
+await client.request("end_remote_session", { params: { id: "9f56c81f-65d0-4f30-9ade-3d9326281e0e" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
