@@ -135,7 +135,7 @@ Content-Type: `application/json`.
   "incus": {
     "connected": false
   },
-  "checkedAt": "2026-12-10T12:25:31.363906Z"
+  "checkedAt": "2026-12-10T12:46:43.633686Z"
 }
 ```
 
@@ -175,14 +175,14 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "checkedAt": "2026-12-10T12:26:18.811175Z",
+  "checkedAt": "2026-12-10T12:47:13.715058Z",
   "overall": "degraded",
   "controlPlane": {
     "state": "healthy",
     "version": "0.0.0-dev",
     "apiVersion": "v1",
-    "startedAt": "2026-12-10T12:25:50.168621Z",
-    "uptimeSecs": 28,
+    "startedAt": "2026-12-10T12:46:54.474078Z",
+    "uptimeSecs": 19,
     "auth": "tokens",
     "provider": "mock",
     "reason": null,
@@ -190,7 +190,7 @@ Content-Type: `application/json`.
   },
   "database": {
     "state": "healthy",
-    "roundTripMs": 3.3,
+    "roundTripMs": 1.9,
     "schemaVersion": 37,
     "expectedSchemaVersion": 37,
     "reason": null,
@@ -203,9 +203,9 @@ Content-Type: `application/json`.
         "id": "docs-worker",
         "host": "unknown",
         "version": "0.0.0-dev",
-        "startedAt": "2026-12-10T12:25:50.510588Z",
-        "lastSeen": "2026-12-10T12:26:05.575334Z",
-        "secondsSinceSeen": 13,
+        "startedAt": "2026-12-10T12:46:54.599675Z",
+        "lastSeen": "2026-12-10T12:47:09.630635Z",
+        "secondsSinceSeen": 4,
         "state": "running"
       }
     ],
@@ -308,7 +308,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T12:26:18.876381Z"
+    "observedAt": "2026-12-10T12:47:13.718632Z"
   },
   "clustered": true,
   "items": [
@@ -671,7 +671,7 @@ Content-Type: `application/json`.
       "known": true
     },
     {
-      "name": "identity.api_tokens",
+      "name": "auth.api_tokens",
       "value": "accepted",
       "set": false,
       "isDefault": true,
@@ -690,10 +690,10 @@ Content-Type: `application/json`.
       "id": "docs-worker",
       "host": "unknown",
       "version": "0.0.0-dev",
-      "lastSeen": "2026-12-10T12:26:05.575334Z"
+      "lastSeen": "2026-12-10T12:47:09.630635Z"
     }
   ],
-  "readAt": "2026-12-10T12:25:50.168621Z"
+  "readAt": "2026-12-10T12:46:54.474078Z"
 }
 ```
 
@@ -798,7 +798,7 @@ Content-Type: `application/json`.
 ```json
 {
   "token": "<token, shown once>",
-  "expiresAt": "2026-12-10T20:25:34.315715Z",
+  "expiresAt": "2026-12-10T20:46:45.14706Z",
   "name": "Ada Lovelace"
 }
 ```
@@ -935,15 +935,15 @@ tar -tf support-bundle.tar
 **Example contents:**
 
 ```text
-apelora-support-20261210-122620/manifest.json
-apelora-support-20261210-122620/versions.json
-apelora-support-20261210-122620/settings.json
-apelora-support-20261210-122620/health.json
-apelora-support-20261210-122620/preflight.json
-apelora-support-20261210-122620/jobs-failed.json
-apelora-support-20261210-122620/metrics.txt
-apelora-support-20261210-122620/logs/README.txt
-apelora-support-20261210-122620/README.txt
+apelora-support-20261210-124713/manifest.json
+apelora-support-20261210-124713/versions.json
+apelora-support-20261210-124713/settings.json
+apelora-support-20261210-124713/health.json
+apelora-support-20261210-124713/preflight.json
+apelora-support-20261210-124713/jobs-failed.json
+apelora-support-20261210-124713/metrics.txt
+apelora-support-20261210-124713/logs/README.txt
+apelora-support-20261210-124713/README.txt
 ```
 
 **Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
