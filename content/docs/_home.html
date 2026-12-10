@@ -1,23 +1,38 @@
 <article class="docs-body docs-home">
         <h1>Documentation</h1>
-        <p class="lead">Install Apelora Fabric on your servers, design and deploy applications, and keep them running.</p>
+        <p class="lead">Apelora Fabric lets you design an application from modules and run it on your own Linux servers. Choose the path that matches what you do.</p>
+        <p>New here? Read <a href="/docs/start/what-you-need/">before you start</a>, then <a href="/docs/start/try-it-on-your-workstation/">try it on your workstation</a>. Both work without any servers.</p>
 
-        <h2 id="start-here">Start here: from nothing to a managed application</h2>
+        <h2 id="design-and-deploy">Design and deploy applications</h2>
+        <p>For people who build applications in Apelora Studio and run them. You need the Studio's address and a way to sign in.</p>
         <ol class="journey">
-          <li><a href="/docs/start/what-you-need/"><span class="n">1</span><b>Before you start</b><small>What Apelora is made of and what you need.</small></a></li>
-          <li><a href="/docs/start/try-it-on-your-workstation/"><span class="n">2</span><b>Try it</b><small>The designer in a minute; the whole stack in a lab on your machine.</small></a></li>
-          <li><a href="/docs/install/servers-and-network/"><span class="n">3</span><b>Servers and network</b><small>How many servers, how many network cards, which IP addresses.</small></a></li>
-          <li><a href="/docs/install/install-incus/"><span class="n">4</span><b>Install Incus</b><small>Where to download it, how to form the cluster, networking and certificates.</small></a></li>
-          <li><a href="/docs/install/install-on-your-servers/"><span class="n">5</span><b>Install Apelora</b><small>PostgreSQL, control plane, worker, the two screens, the first administrator.</small></a></li>
-          <li><a href="/docs/install/sign-in/"><span class="n">6</span><b>Sign in</b><small>A token to begin with, your identity provider for people.</small></a></li>
-          <li><a href="/docs/start/design-your-first-application/"><span class="n">7</span><b>Design</b><small>Modules, cables, replicas and resources in Studio.</small></a></li>
-          <li><a href="/docs/start/deploy-it/"><span class="n">8</span><b>Deploy</b><small>Review the plan, deploy, watch it come up.</small></a></li>
-          <li><a href="/docs/start/manage-it/"><span class="n">9</span><b>Manage</b><small>Health, servers, applications, operations, audit.</small></a></li>
-          <li><a href="/docs/start/when-something-goes-wrong/"><span class="n">10</span><b>When something goes wrong</b><small>Where to look, and which runbook to open.</small></a></li>
+          <li><a href="/docs/start/your-first-application/"><span class="n">1</span><b>Your first application</b><small>From an empty canvas to NGINX running as two copies, step by step.</small></a></li>
+          <li><a href="/docs/start/design-in-the-studio/"><span class="n">2</span><b>Design in the Studio</b><small>Modules, ports, cables, settings, volumes, and what each validation message means.</small></a></li>
+          <li><a href="/docs/start/deploy-and-update/"><span class="n">3</span><b>Deploy and update</b><small>Read the plan, deploy, update and roll back, then start, stop or move an application.</small></a></li>
+          <li><a href="/docs/reference/module-catalog/"><span class="n">4</span><b>Module catalog</b><small>Every module you can place, and which ones deploy today.</small></a></li>
+        </ol>
+
+        <h2 id="install-and-operate">Install and operate</h2>
+        <p>For system administrators who set up the servers and keep Apelora running. You need three or more Linux servers.</p>
+        <ol class="journey">
+          <li><a href="/docs/install/servers-and-network/"><span class="n">1</span><b>Servers and network</b><small>How many servers and network cards, and which IP addresses to plan.</small></a></li>
+          <li><a href="/docs/install/install-incus/"><span class="n">2</span><b>Install Incus</b><small>Install it on each server and form the cluster.</small></a></li>
+          <li><a href="/docs/install/install-on-your-servers/"><span class="n">3</span><b>Install Apelora</b><small>PostgreSQL, the control plane, the worker, the two screens and the first administrator.</small></a></li>
+          <li><a href="/docs/install/sign-in/"><span class="n">4</span><b>Sign in</b><small>A token to begin with, then your identity provider for people.</small></a></li>
+          <li><a href="/docs/start/manage-it/"><span class="n">5</span><b>Manage in the Fabric Console</b><small>Every page of the administrator's screen, and who sees it.</small></a></li>
+          <li><a href="/docs/runbooks/overview/"><span class="n">6</span><b>Runbooks</b><small>Step-by-step procedures for maintenance and for failures.</small></a></li>
+        </ol>
+
+        <h2 id="automate">Automate through the API</h2>
+        <p>For advanced users who drive Apelora from scripts or CI. You need a running installation and a token.</p>
+        <ol class="journey">
+          <li><a href="/docs/api/overview/"><span class="n">1</span><b>API overview</b><small>The address, tokens, errors, safe retries and the TypeScript client.</small></a></li>
+          <li><a href="/docs/api/applications/"><span class="n">2</span><b>Applications API</b><small>Drafts, versions, plans, deployments and Start or Stop, with a request for every operation.</small></a></li>
+          <li><a href="/docs/api/identity/"><span class="n">3</span><b>Identity and access API</b><small>Service identities and their tokens, for automation with only the rights it needs.</small></a></li>
         </ol>
 
         <div class="home-shots">
-          <a href="/docs/start/design-your-first-application/"><img src="/assets/docs/img/15-networked-stack-link-tags-1440x900.webp" width="1440" height="900" loading="lazy" alt="Apelora Studio with a gateway, a load balancer, two web servers, a PostgreSQL database and Grafana connected on the canvas."><span>Design in Studio</span></a>
+          <a href="/docs/start/design-in-the-studio/"><img src="/assets/docs/img/15-networked-stack-link-tags-1440x900.webp" width="1440" height="900" loading="lazy" alt="Apelora Studio with a gateway, a load balancer, two web servers, a PostgreSQL database and Grafana connected on the canvas."><span>Design in Studio</span></a>
           <a href="/docs/start/manage-it/"><img src="/assets/docs/img/31-console-servers-members-1440x900.webp" width="1440" height="900" loading="lazy" alt="Fabric Console, Servers: the cluster database and four members with status and capacity."><span>Operate in Fabric Console</span></a>
         </div>
 
@@ -25,20 +40,19 @@
         <div class="table-wrap" tabindex="0" role="region" aria-label="Tasks and where they are described"><table>
           <thead><tr><th scope="col">Task</th><th scope="col">Go to</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Choose servers and network cards, and plan IP addresses</th><td><a href="/docs/install/servers-and-network/">Servers and network</a></td></tr>
-            <tr><th scope="row">Download and install Incus, and form the cluster</th><td><a href="/docs/install/install-incus/">Install Incus</a></td></tr>
-            <tr><th scope="row">Call the API from a script</th><td><a href="/docs/api/overview/">API overview</a>, then one page per group with a request for every operation</td></tr>
-            <tr><th scope="row">Look up a setting</th><td><a href="/docs/install/settings/">Settings reference</a></td></tr>
             <tr><th scope="row">Try it without buying hardware</th><td><a href="/docs/start/try-it-on-your-workstation/">Try it on your workstation</a></td></tr>
-            <tr><th scope="row">Add a server to the cluster</th><td><a href="/docs/runbooks/member-join/">Add a server</a></td></tr>
+            <tr><th scope="row">See which modules exist, and which deploy</th><td><a href="/docs/reference/module-catalog/">Module catalog</a></td></tr>
+            <tr><th scope="row">Update a running application, or roll it back</th><td><a href="/docs/start/deploy-and-update/">Deploy and update</a></td></tr>
+            <tr><th scope="row">Look up a setting</th><td><a href="/docs/install/settings/">Settings reference</a></td></tr>
             <tr><th scope="row">Set up sign-in with your identity provider</th><td><a href="/docs/install/signing-in/">Identity providers</a></td></tr>
             <tr><th scope="row">Open a terminal into a module</th><td><a href="/docs/install/terminal-sessions/">Terminal access</a></td></tr>
-            <tr><th scope="row">Know what happens when a server dies</th><td><a href="/docs/runbooks/member-failure/">A server fails</a></td></tr>
+            <tr><th scope="row">Add a server to the cluster</th><td><a href="/docs/runbooks/member-join/">Add a server</a></td></tr>
             <tr><th scope="row">Take a server out for maintenance</th><td><a href="/docs/runbooks/member-maintenance/">Maintenance on a server</a></td></tr>
+            <tr><th scope="row">Know what happens when a server fails</th><td><a href="/docs/runbooks/member-failure/">A server fails</a></td></tr>
+            <tr><th scope="row">Find out why something failed</th><td><a href="/docs/start/when-something-goes-wrong/">When something goes wrong</a></td></tr>
             <tr><th scope="row">Back up Apelora's database</th><td><a href="/docs/runbooks/apelora-database-backup/">Back up and restore</a></td></tr>
             <tr><th scope="row">Run without internet access</th><td><a href="/docs/concepts/disconnected/">Without internet access</a></td></tr>
             <tr><th scope="row">Understand who can do what</th><td><a href="/docs/concepts/access-and-roles/">Access, roles and security</a></td></tr>
-            <tr><th scope="row">See which modules exist, and which deploy</th><td><a href="/docs/reference/module-catalog/">Module catalog</a></td></tr>
             <tr><th scope="row">Understand how the pieces fit</th><td><a href="/docs/concepts/platform-architecture/">Platform architecture</a></td></tr>
           </tbody>
         </table></div>
@@ -47,6 +61,6 @@
         {{sections}}
 
         <p class="docs-project">Project status, roadmap, design notes and decisions: {{project}}.</p>
-        <p class="docs-source">These pages are snapshots of the documentation in the <a href="https://github.com/Apelora/apelora-fabric/tree/main/docs">product repository</a>, which is the source of truth. Screenshots show sample data.</p>
+        <p class="docs-source">Most pages are snapshots of the documentation in the <a href="https://github.com/Apelora/apelora-fabric/tree/main/docs">product repository</a>, which is the source of truth. Screenshots show sample data.</p>
       </article>
       <div class="docs-toc"></div>

@@ -3,7 +3,7 @@
     {
       "id": "start",
       "title": "Get started",
-      "blurb": "From nothing to a running application: try it, design, deploy and manage."
+      "blurb": "Try it on your computer, build your first application, then design, deploy and manage."
     },
     {
       "id": "install",
@@ -143,7 +143,20 @@
       "development/UPSTREAM-INCUS",
       "development/MCP-HOSTING"
     ],
-    "start": [],
+    "start": [
+      {
+        "src": "guides/first-application",
+        "order": 2
+      },
+      {
+        "src": "guides/studio",
+        "order": 3
+      },
+      {
+        "src": "guides/deploying-applications",
+        "order": 4
+      }
+    ],
     "install": [
       {
         "src": "guides/servers-and-network",
@@ -201,7 +214,10 @@
     "architecture/STUDIO-MVP": "studio-architecture",
     "architecture/STUDIO-UI-SPEC": "studio-interface",
     "guides/installing-apelora": "install-on-your-servers",
-    "architecture/SETTINGS": "settings"
+    "architecture/SETTINGS": "settings",
+    "guides/first-application": "your-first-application",
+    "guides/studio": "design-in-the-studio",
+    "guides/deploying-applications": "deploy-and-update"
   },
   "labels": {
     "runbooks/README": "Runbooks: start here",
@@ -232,7 +248,11 @@
     "guides/install-incus": "Install Incus",
     "guides/installing-apelora": "Install Apelora",
     "architecture/SETTINGS": "Settings reference",
-    "design/provisioner-maas": "Installing a server with MAAS"
+    "design/provisioner-maas": "Installing a server with MAAS",
+    "guides/first-application": "Your first application",
+    "guides/studio": "Design in the Studio",
+    "guides/deploying-applications": "Deploy and update",
+    "guides/fabric-console": "Manage in the Fabric Console"
   },
   "extraImages": [
     "01-commerce-stack-1440x900",
@@ -344,9 +364,10 @@
     "decisions/0015-application-lifecycle-verbs": "Why an application has Shut down, Stop and Migrate beside Start and Restart, and what each does.",
     "decisions/0016-group-mappings-name-their-source": "Why a group mapped from an identity provider or directory names the source it trusts, not only a group name.",
     "decisions/0017-follow-the-newest-incus-release": "Why Apelora follows the newest Incus release instead of staying on the long-term series.",
-    "start/servers-and-network": "Hardware, how many network cards, and which IP addresses Incus and Apelora use.",
-    "start/install-incus": "Where to get Incus, how to install it on each server, form the cluster, set up OVN and create the project and identities Apelora needs.",
-    "start/install-on-your-servers": "PostgreSQL, the programs, their settings, the two screens, the first administrator.",
+    "start/your-first-application": "From an empty canvas to NGINX running as two copies: sign in, design, publish, deploy, watch it run, then shut it down and tidy up.",
+    "start/design-in-the-studio": "Everything the designer does: modules, ports, cables and what they become, settings, volumes, saving, shortcuts and every validation message.",
+    "start/deploy-and-update": "Publish a version, read the plan, deploy, update and roll back, and start, shut down, stop or migrate an application.",
+    "start/fabric-console": "Every page of the administrator's screen: what it is for, who sees it, its main actions, and which runbook to open.",
     "reference/settings": "Every environment variable the control plane and the worker read, with its default. Generated from the code.",
     "design/certificates-and-names": "Proposed: TLS certificates for published applications and for Apelora itself, including the organisation's own CA, and DNS names for published applications. Not built yet.",
     "decisions/0019-certificates-and-tls": "Proposed: how certificates are issued, stored, renewed and used, for applications and for Apelora.",
@@ -441,6 +462,8 @@
     "/docs/reference/current-state/": "/docs/project/current-state/",
     "/docs/concepts/global-fabric/": "/docs/project/global-fabric/",
     "/docs/concepts/hypervisor-providers/": "/docs/project/hypervisor-providers/",
-    "/docs/concepts/cloud-roadmap/": "/docs/project/cloud-roadmap/"
+    "/docs/concepts/cloud-roadmap/": "/docs/project/cloud-roadmap/",
+    "/docs/start/design-your-first-application/": "/docs/start/your-first-application/",
+    "/docs/start/deploy-it/": "/docs/start/deploy-and-update/"
   }
 }

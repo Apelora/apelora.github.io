@@ -2,7 +2,7 @@
 title: Manage it
 section: start
 slug: manage-it
-order: 8
+order: 5
 label: Manage it
 summary: A tour of Fabric Console: health, servers, applications, operations, audit, and adding servers.
 ---

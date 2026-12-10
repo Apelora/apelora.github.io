@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-riitXBKGtl5y5ccA7GF6ccqJuwEVP5tm8j0ff/fbw9U='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Your first application · Get started · Apelora</title>
+  <meta name="description" content="From an empty canvas to NGINX running as two copies: sign in, design, publish, deploy, watch it run, then shut it down and tidy up.">
+  <link rel="canonical" href="https://apelora.github.io/docs/start/your-first-application/">
+  <meta name="theme-color" content="#ffffff">
+  
+  
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Apelora">
+  <meta property="og:title" content="Your first application · Get started · Apelora">
+  <meta property="og:description" content="From an empty canvas to NGINX running as two copies: sign in, design, publish, deploy, watch it run, then shut it down and tidy up.">
+  <meta property="og:url" content="https://apelora.github.io/docs/start/your-first-application/">
+  <meta property="og:image" content="https://apelora.github.io/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>document.documentElement.className += " js";</script>
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Apelora, home">
+        <img src="/assets/img/logo.svg" alt="" width="32" height="32">
+        <span>Apelora</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.25 6 8l4-3.75" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/product/">Product</a>
+        <a href="/services/">Services</a>
+        <a href="/training/">Training</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/docs/" aria-current="page">Documentation</a>
+        <a class="nav-gh" href="https://github.com/Apelora/apelora-fabric" aria-label="Apelora Fabric on GitHub" title="Apelora Fabric on GitHub">
+          <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span class="nav-gh-text">GitHub</span>
+        </a>
+        <a class="btn btn-primary btn-sm nav-cta" href="/contact/?type=demo">Request a demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="docs">
+    <div class="wrap docs-wrap">
+      <button class="docs-menu-btn" type="button" aria-expanded="false" aria-controls="docs-nav" hidden>Documentation menu<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+      <div class="docs-search" role="search">
+        <label for="docs-q" class="sr-only">Search the documentation</label>
+        <input id="docs-q" type="search" role="combobox" aria-autocomplete="list" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="docs-results" aria-expanded="false" hidden>
+        <ul id="docs-results" class="docs-results" role="listbox" aria-label="Search results" hidden></ul>
+      </div>
+      <a class="dn-home" href="/docs/">Documentation home</a>
+      <details class="dn-group" open><summary>Get started<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/start/what-you-need/">Before you start</a></li><li><a href="/docs/start/try-it-on-your-workstation/">Try it on your workstation</a></li><li><a href="/docs/start/your-first-application/" aria-current="page">Your first application</a></li><li><a href="/docs/start/design-in-the-studio/">Design in the Studio</a></li><li><a href="/docs/start/deploy-and-update/">Deploy and update</a></li><li><a href="/docs/start/manage-it/">Manage it</a></li><li><a href="/docs/start/when-something-goes-wrong/">When something goes wrong</a></li></ul></details>
+      <details class="dn-group"><summary>Install and configure<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/install/servers-and-network/">Servers and network</a></li><li><a href="/docs/install/install-incus/">Install Incus</a></li><li><a href="/docs/install/install-on-your-servers/">Install Apelora</a></li><li><a href="/docs/install/sign-in/">Sign in</a></li><li><a href="/docs/install/signing-in/">Identity providers</a></li><li><a href="/docs/install/terminal-sessions/">Terminal access</a></li><li><a href="/docs/install/settings/">Settings reference</a></li></ul></details>
+      <details class="dn-group"><summary>Operate<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/runbooks/overview/">Runbooks: start here</a></li><li><a href="/docs/runbooks/member-join/">Add a server to the cluster</a></li><li><a href="/docs/runbooks/member-maintenance/">Maintenance on a server</a></li><li><a href="/docs/runbooks/member-failure/">A server fails</a></li><li><a href="/docs/runbooks/member-removal/">Remove a server from the cluster for good</a></li><li><a href="/docs/runbooks/quorum-loss/">The cluster loses quorum</a></li><li><a href="/docs/runbooks/incus-rolling-upgrade/">Reading quorum, and a rolling Incus upgrade</a></li><li><a href="/docs/runbooks/replica-unhealthy/">A replica fails its health check</a></li><li><a href="/docs/runbooks/volumes/">An application's volumes: kept, missing or to be deleted</a></li><li><a href="/docs/runbooks/storage-incident/">A storage problem: a pool filling up, a pool that is down, or backups that stop</a></li><li><a href="/docs/runbooks/network-incident/">Network incidents (OVN)</a></li><li><a href="/docs/runbooks/api-outage/">The control plane or the worker is down</a></li><li><a href="/docs/runbooks/health-page/">Reading the Health page</a></li><li><a href="/docs/runbooks/alerts/">Alerts</a></li><li><a href="/docs/runbooks/troubleshooting/">Troubleshooting with logs and the audit trail</a></li><li><a href="/docs/runbooks/certificates/">Rotate Apelora's Incus certificates</a></li><li><a href="/docs/runbooks/deploy-identity/">The deploy identity cannot see its project</a></li><li><a href="/docs/runbooks/access-revocation/">Revoke access</a></li><li><a href="/docs/runbooks/security-incident/">A security incident: a stolen credential, a misused account or a session you did not expect</a></li><li><a href="/docs/runbooks/tenancy-quotas/">Tenancy: environments' Incus projects and quotas</a></li><li><a href="/docs/runbooks/apelora-database-backup/">Back up and restore Apelora's own database</a></li><li><a href="/docs/runbooks/offline-update/">Update Apelora without internet access</a></li></ul></details>
+      <details class="dn-group"><summary>API<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/api/overview/">Overview</a></li><li><a href="/docs/api/system/">System</a></li><li><a href="/docs/api/inventory/">Inventory</a></li><li><a href="/docs/api/deployment/">Deployment</a></li><li><a href="/docs/api/applications/">Applications</a></li><li><a href="/docs/api/cluster/">Cluster</a></li><li><a href="/docs/api/administration/">Administration</a></li><li><a href="/docs/api/audit/">Audit</a></li><li><a href="/docs/api/identity/">Identity and access</a></li><li><a href="/docs/api/sessions/">Sessions</a></li><li><a href="/docs/api/alerts/">Alerts</a></li></ul></details>
+      <details class="dn-group"><summary>Reference<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/reference/module-catalog/">Module catalog</a></li><li><a href="/docs/reference/module-ports/">Module ports</a></li></ul></details>
+      <details class="dn-group"><summary>Concepts<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/concepts/platform-architecture/">Platform architecture</a></li><li><a href="/docs/concepts/component-model/">Component model</a></li><li><a href="/docs/concepts/connections-and-scale/">Connections and scale</a></li><li><a href="/docs/concepts/every-size/">One design at every size</a></li><li><a href="/docs/concepts/storage/">Storage</a></li><li><a href="/docs/concepts/access-and-roles/">Access, roles and security</a></li><li><a href="/docs/concepts/identity-and-authorization/">Identity and authorization</a></li><li><a href="/docs/concepts/monitoring/">Monitoring</a></li><li><a href="/docs/concepts/disconnected/">Without internet access</a></li></ul></details>
+      <p class="dn-heading">Project and engineering</p>
+      <details class="dn-group"><summary>Project status and roadmap<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/project/current-state/">What works today</a></li><li><a href="/docs/project/testing-without-hardware/">Testing without hardware</a></li><li><a href="/docs/project/global-fabric/">The global fabric</a></li><li><a href="/docs/project/hypervisor-providers/">Runtime providers</a></li><li><a href="/docs/project/cloud-roadmap/">Roadmap to a full cloud</a></li></ul></details>
+      <details class="dn-group"><summary>Design notes<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/design/application-deployment/">Deploying an application from the Studio</a></li><li><a href="/docs/design/applications-view/">Applications view: create an application, open its canvas</a></li><li><a href="/docs/design/application-readiness/">Application-level readiness</a></li><li><a href="/docs/design/health-and-capacity/">Health and capacity</a></li><li><a href="/docs/design/alerts/">Alerts</a></li><li><a href="/docs/design/mobility-and-ha/">Moving modules and surviving failures</a></li><li><a href="/docs/design/vm-recovery-on-shared-storage/">Restarting a virtual machine</a></li><li><a href="/docs/design/node-enrolment/">Enrolling a server</a></li><li><a href="/docs/design/provisioner-maas/">Installing a server with MAAS</a></li><li><a href="/docs/design/sign-in-methods/">Sign-in methods: local accounts and a directory</a></li><li><a href="/docs/design/tenancy-isolation/">Tenancy isolation and quotas</a></li><li><a href="/docs/design/capacity-global-fabric/">Capacity: a global fabric</a></li><li><a href="/docs/design/studio-architecture/">Studio architecture</a></li><li><a href="/docs/design/studio-interface/">Studio interface</a></li><li><a href="/docs/design/certificates-and-names/">Certificates and names</a></li></ul></details>
+      <details class="dn-group"><summary>Decisions<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/decisions/0001-incus-first/">0001 · Incus-first runtime and control-plane boundaries</a></li><li><a href="/docs/decisions/0002-bare-metal-provisioning-maas/">0002 · Bare-metal provisioning through MAAS</a></li><li><a href="/docs/decisions/0003-incus-identities-and-cluster-join/">0003 · Two Incus identities; members join with single-use tokens</a></li><li><a href="/docs/decisions/0004-service-discovery/">0004 · Service discovery: stable addresses, delivered as environment; DNS optional later</a></li><li><a href="/docs/decisions/0005-access-model/">0005 · Access model: roles bound to scopes, applications owned by projects</a></li><li><a href="/docs/decisions/0006-modules/">0006 · The parts of an application are called modules</a></li><li><a href="/docs/decisions/0007-sign-in-methods/">0007 · Sign-in methods: identity providers, local accounts and a directory</a></li><li><a href="/docs/decisions/0008-sectors/">0008 · Sectors: linking Incus clusters into one fabric</a></li><li><a href="/docs/decisions/0009-global-fabric/">0009 · A global fabric: regions, sites and sectors, with a control plane per region</a></li><li><a href="/docs/decisions/0010-disconnected-installations/">0010 · Installations without internet access (air-gapped and disconnected)</a></li><li><a href="/docs/decisions/0011-one-design-every-size/">0011 · One design at every size: same mechanisms from three servers to the global fabric</a></li><li><a href="/docs/decisions/0012-tenancy-on-incus-projects/">0012 · Environments own restricted Incus projects that Apelora prepares; quotas are Apelora's, mirrored as Incus limits</a></li><li><a href="/docs/decisions/0013-fencing-before-restart/">0013 · Fencing before a module restarts on another server</a></li><li><a href="/docs/decisions/0014-bmc-power-off-fencing/">0014 · Fencing by switching a server off through its BMC</a></li><li><a href="/docs/decisions/0015-application-lifecycle-verbs/">0015 · Application lifecycle verbs: Shut down, Stop, and Migrate</a></li><li><a href="/docs/decisions/0016-group-mappings-name-their-source/">0016 · A group mapped from outside Apelora names its source</a></li><li><a href="/docs/decisions/0017-follow-the-newest-incus-release/">0017 · Apelora follows the newest Incus release</a></li><li><a href="/docs/decisions/0019-certificates-and-tls/">0019 · Certificates and TLS: issuers, an encrypted store, an edge per application, one trust bundle</a></li><li><a href="/docs/decisions/0020-names-for-published-applications/">0020 · Names for published applications: granted domains, fed to the organisation's DNS</a></li></ul></details>
+      <details class="dn-group"><summary>Contribute<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/contribute/test-cluster/">Disposable Incus test cluster</a></li><li><a href="/docs/contribute/ci/">Continuous integration</a></li><li><a href="/docs/contribute/implementation-phases/">Implementation phases</a></li><li><a href="/docs/contribute/console-plan/">Fabric Console: what is missing, and the build plan</a></li><li><a href="/docs/contribute/lessons-learned/">Lessons learned</a></li><li><a href="/docs/contribute/mutation-testing/">Mutation testing</a></li><li><a href="/docs/contribute/upstream-incus/">Staying in sync with upstream Incus</a></li><li><a href="/docs/contribute/mcp-hosting/">MCP and tooling: what runs where</a></li></ul></details>
+    </nav>
+      <article class="docs-body">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/start/">Get started</a></nav>
+        <h1>Your first application</h1>
+        <div class="prose">
+<p>This tutorial takes you from an empty canvas to NGINX running as two replicas, then stops it and tidies up. You need an Apelora installation you may deploy to and a way to sign in, such as an API token with the operator role.</p>
+<p>No cluster yet? Two ways to follow along:</p>
+<ul><li><strong>The test cluster</strong> on your workstation: <a href="/docs/project/testing-without-hardware/">testing without hardware</a> starts a disposable Incus cluster, the control plane and the worker.</li><li><strong>The simulated cluster</strong>, nothing installed but the repository: start the development database (<code>docker compose -f infra/dev/compose.yaml up -d</code>), then the control plane with a worker inside it on simulated Incus, <code>APELORA_MOCK_WORKER=1 cargo run -p apelora-control-plane --features dev-worker</code>, and the Studio, <code>npm run dev</code> (it opens at <code>http://127.0.0.1:5173</code>). Create a token with <code>cargo run -p apelora-control-plane -- token create --name me --role fabric-admin</code>; it is shown once. Every step below works, but nothing really runs, and the screens say <em>mock</em>.</li></ul>
+<h2 id="1-sign-in-to-the-studio">1. Sign in to the Studio</h2>
+<p>Open the Studio. The header chip says <strong>This browser · not connected</strong>. Choose it; the dialog <strong>Connect to a control plane</strong> opens. Sign in with your organisation's identity provider or your Apelora account, or choose <strong>Use an access token instead</strong> and paste your token as <code>&lt;token&gt;</code>. Choose <strong>Connect</strong>.</p>
+<p>Expected: the chip turns green and says <strong>Control plane · <em>your name</strong></em>. The <strong>Applications</strong> list now comes from the control plane. If the token is refused, see <a href="/docs/install/signing-in/">signing in</a>.</p>
+<h2 id="2-create-the-application">2. Create the application</h2>
+<p>Choose <strong>New application</strong>. Fill in:</p>
+<ul><li><strong>Name:</strong> <code>hello-web</code> (lowercase letters, digits and hyphens; it cannot change later, because the instances are named after it);</li><li><strong>Where it lives:</strong> the project and environment to deploy into. A new installation has one, <code>default / Default · Default</code>;</li><li><strong>Start from:</strong> <strong>A blank canvas</strong>.</li></ul>
+<p>Choose <strong>Create application</strong>.</p>
+<p>Expected: the Designer opens on an empty canvas, and the breadcrumb says <em>Applications / hello-web / Designer</em> with <strong>All changes saved</strong>. If <strong>Where it lives</strong> is empty, you have no environment you may create applications in; ask an administrator.</p>
+<h2 id="3-add-nginx">3. Add NGINX</h2>
+<p>Type <code>nginx</code> in <strong>Search modules</strong> in the catalog on the left, and drag the <strong>NGINX</strong> tile onto the canvas (or click it).</p>
+<p>Expected: a module named <code>nginx-01</code> with an input <code>in</code> on the left and outputs on the right. The validation chip at the bottom left reports one error: <em>nginx-01: required input &quot;in&quot; is not connected.</em> Something must send it requests.</p>
+<h2 id="4-connect-a-gateway">4. Connect a gateway</h2>
+<p>A gateway stands for the outside world: what it is cabled to becomes reachable from outside the application. Add a <strong>Gateway</strong> from the catalog, then drag from its output <code>lan</code> (right) to the input <code>in</code> of <code>nginx-01</code>. Inputs are on the left of a module, outputs on the right.</p>
+<p>Expected: a cable labelled <code>http</code>, and the validation chip says <strong>No issues</strong>. The gateway itself is never deployed; it only marks what is published. Publishing works only where the installation has a network uplink and a range of service addresses; otherwise the review in step 7 says <em>not published</em> and everything else works the same. The details are in <a href="/docs/start/design-in-the-studio/#cables-and-what-they-become">designing in the Studio</a>.</p>
+<h2 id="5-give-nginx-two-replicas">5. Give NGINX two replicas</h2>
+<p>Double-click <code>nginx-01</code>. In the Properties window, on <strong>General</strong>, set <strong>Availability → Replicas</strong> to <code>2</code> and press Enter. Leave <strong>Resources (request)</strong> at 1 vCPU and 512 MiB. Close the window.</p>
+<p>Expected: the header's capacity chip says whether two replicas fit (<strong>Capacity: fits on one server</strong> or <strong>fits across servers</strong>). With the simulated cluster it starts with <em>Mock ·</em>.</p>
+<h2 id="6-publish-a-version">6. Publish a version</h2>
+<p>Choose <strong>Publish version…</strong> in the header, give a label such as <code>first try</code>, and choose <strong>Publish</strong>.</p>
+<p>Expected: <em>Published version 1.</em> The draft is now frozen as version 1; later edits do not change it.</p>
+<h2 id="7-deploy-it-and-read-the-plan">7. Deploy it and read the plan</h2>
+<p>Choose <strong>Applications</strong> in the breadcrumb. On the <code>hello-web</code> card choose <strong>Deploy…</strong>, keep <strong>Version 1</strong>, and choose <strong>Review deployment</strong>.</p>
+<p>Expected: the dialog <em>Deploy version 1 of hello-web</em> lists <code>nginx-01</code> with <em>× 2 replicas</em>, and <code>gateway-01</code> as <em>Design only</em>. Under <strong>Setup</strong>, <code>gateway-01 · Public DNS name</code> and <code>nginx-01 · Server name</code> are asked now; leave them as they are.</p>
+<p>Choose <strong>Preview changes</strong>. Expected: two rows, <code>hello-web-nginx-01</code> and <code>hello-web-nginx-01-r2</code>, each <strong>Create</strong>, <em>not deployed yet</em>. Nothing has changed yet.</p>
+<p>Choose <strong>Deploy 2 changes</strong>.</p>
+<p>Expected: the dialog says <em>Revision 1 saved</em> and follows both jobs until they succeed. A toast says <em>Deployed version 1 of hello-web</em>. Choose <strong>Close</strong>.</p>
+<h2 id="8-watch-it-run">8. Watch it run</h2>
+<p>On the list, the card's status goes to <strong>Running</strong> and its health counts the replicas. Choose <strong>Open</strong>, then the <strong>Designer</strong> tab.</p>
+<p>Expected: the header says <em>Live · 2 running</em> (with the simulated cluster: <em>Mock data</em>), and <code>nginx-01</code> has a green dot. Hover the dot: each replica, the server it runs on, and its service address. The <strong>Monitoring</strong> tab lists both instances with their location and health.</p>
+<h2 id="9-shut-it-down-and-start-it-again">9. Shut it down and start it again</h2>
+<p>On the list, choose <strong>Shut down</strong> on <code>hello-web</code>. The dialog explains that each instance is asked to shut down and its data is kept; choose <strong>Shut down</strong>.</p>
+<p>Expected: the status goes through <strong>Stopping</strong> to <strong>Stopped</strong>, and <strong>Start</strong> becomes available. Choose <strong>Start</strong>: the status goes back to <strong>Running</strong>.</p>
+<h2 id="10-tidy-up">10. Tidy up</h2>
+<ol><li>Choose <strong>Shut down</strong> again and wait for <strong>Stopped</strong>.</li><li>Open the application, go to <strong>Settings</strong>, choose <strong>Archive application…</strong>, then <strong>Archive</strong>.</li></ol>
+<p>Expected: <code>hello-web</code> leaves the list (<strong>Show archived</strong> finds it). Its drafts and versions are kept, and so are its stopped instances; <strong>Restore application</strong> on its Settings tab brings it back. Archiving a running application is refused with <em>stop the application before archiving it</em>.</p>
+<h2 id="next">Next</h2>
+<ul><li><a href="/docs/start/design-in-the-studio/">Designing in the Studio</a>: modules, ports, cables, settings, volumes and validation.</li><li><a href="/docs/start/deploy-and-update/">Deploying and updating applications</a>: the plan in detail, updates and rollbacks, Restart, Stop and Migrate.</li></ul>
+<h2 id="if-it-goes-wrong">If it goes wrong</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">You see</th><th scope="col">Why</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>The connect dialog refuses the token</td><td>It was mistyped, revoked or has expired</td><td>Create a new one (<a href="/docs/install/signing-in/">signing in</a>)</td></tr><tr><td><strong>Deploy…</strong> is greyed out</td><td>Not connected, or nothing published yet; its tooltip says which</td><td>Connect, then publish (step 6)</td></tr><tr><td><em>The Apelora control plane is not reachable…</em></td><td>The control plane is not running</td><td>Start it (<a href="/docs/runbooks/api-outage/">the control plane or the worker is down</a>)</td></tr><tr><td>Jobs stay <em>queued</em></td><td>No worker is running</td><td>Start the worker, or the control plane with <code>APELORA_MOCK_WORKER=1</code> as above</td></tr><tr><td>A job fails with an Incus error</td><td>The deploy identity cannot use its project, or the cluster is full</td><td><a href="/docs/runbooks/deploy-identity/">Deploy identity</a>, <a href="/docs/runbooks/troubleshooting/">troubleshooting</a></td></tr><tr><td>You may not deploy or operate</td><td>Your role does not include it</td><td>Ask for the Application Operator role on the project</td></tr></tbody></table></div>
+        </div>
+        <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/guides/first-application.md">docs/guides/first-application.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/guides/first-application.md">Suggest a change</a>.</p>
+        <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/start/try-it-on-your-workstation/"><span>Previous</span>Try it on your workstation</a><a class="next" href="/docs/start/design-in-the-studio/"><span>Next</span>Design in the Studio</a></nav>
+      </article>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#1-sign-in-to-the-studio">1. Sign in to the Studio</a></li><li class="l2"><a href="#2-create-the-application">2. Create the application</a></li><li class="l2"><a href="#3-add-nginx">3. Add NGINX</a></li><li class="l2"><a href="#4-connect-a-gateway">4. Connect a gateway</a></li><li class="l2"><a href="#5-give-nginx-two-replicas">5. Give NGINX two replicas</a></li><li class="l2"><a href="#6-publish-a-version">6. Publish a version</a></li><li class="l2"><a href="#7-deploy-it-and-read-the-plan">7. Deploy it and read the plan</a></li><li class="l2"><a href="#8-watch-it-run">8. Watch it run</a></li><li class="l2"><a href="#9-shut-it-down-and-start-it-again">9. Shut it down and start it again</a></li><li class="l2"><a href="#10-tidy-up">10. Tidy up</a></li><li class="l2"><a href="#next">Next</a></li><li class="l2"><a href="#if-it-goes-wrong">If it goes wrong</a></li></ul></nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot">
+        <div class="foot-brand">
+          <a class="brand" href="/" aria-label="Apelora, home"><img src="/assets/img/logo.svg" alt="" width="32" height="32"><span>Apelora</span></a>
+          <p>Design applications, control infrastructure. Open source, on your own Linux servers.</p>
+        </div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/product/">Product</a></li>
+            <li><a href="/use-cases/">Use cases</a></li>
+            <li><a href="/compare/">Compare</a></li>
+            <li><a href="/services/">Services</a></li>
+            <li><a href="/training/">Training</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/docs/">Documentation</a></li>
+            <li><a href="https://github.com/Apelora/apelora-fabric">Source code</a></li>
+            <li><a href="/docs/project/current-state/">What works today</a></li>
+            <li><a href="https://github.com/Apelora/apelora-fabric/issues">Report a problem</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Talk to us</h2>
+          <ul>
+            <li><a href="/contact/?type=demo">Request a demo</a></li>
+            <li><a href="/contact/?type=support">Ask about support</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="/legal/#licence">Licence: AGPL-3.0</a></li>
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/terms/">Terms of use</a></li>
+            <li><a href="/refunds/">Refunds and cancellation</a></li>
+            <li><a href="/cookies/">Cookie policy</a></li>
+            <li><a href="/legal/#names">Names and logos</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legalese">Apelora is an independent open-source project. Incus is a project of the Linux Containers community. Product names and logos in screenshots belong to their owners and appear only to show the modules the catalog offers; they imply no endorsement.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
