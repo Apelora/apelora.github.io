@@ -65,7 +65,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:40.553046Z"
+    "observedAt": "2026-12-10T12:26:18.608559Z"
   },
   "named": true,
   "volumePool": "mock-local",
@@ -121,7 +121,9 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/cluster`
 
@@ -155,7 +157,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:40.556195Z"
+    "observedAt": "2026-12-10T12:26:18.654402Z"
   },
   "server": {
     "apiVersion": "1.0",
@@ -213,7 +215,9 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/instances`
 
@@ -247,7 +251,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:22.035109Z"
+    "observedAt": "2026-12-10T12:25:47.198737Z"
   },
   "items": [
     {
@@ -281,7 +285,9 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/instances/{project}/{name}`
 
@@ -320,7 +326,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:22.04589Z"
+    "observedAt": "2026-12-10T12:25:47.226656Z"
   },
   "instance": {
     "name": "mock-web-01",
@@ -416,6 +422,7 @@ Content-Type: `application/json`.
 | `403` | `project_not_allowed`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `database_not_configured` |
 
@@ -465,7 +472,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:22.103986Z"
+    "observedAt": "2026-12-10T12:25:47.39923Z"
   },
   "file": "console",
   "tailKib": 64,
@@ -486,6 +493,7 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `database_not_configured` |
 
@@ -526,7 +534,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:22.05397Z"
+    "observedAt": "2026-12-10T12:25:47.329495Z"
   },
   "files": [
     "lxc.log"
@@ -543,6 +551,7 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `database_not_configured` |
 
@@ -593,7 +602,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:22.060653Z"
+    "observedAt": "2026-12-10T12:25:47.369215Z"
   },
   "file": "lxc.log",
   "tailKib": 64,
@@ -614,6 +623,7 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `database_not_configured` |
 
@@ -649,7 +659,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:40.825292Z"
+    "observedAt": "2026-12-10T12:26:19.656143Z"
   },
   "items": [
     {
@@ -676,7 +686,9 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/networks/applications`
 
@@ -710,7 +722,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:40.833511Z"
+    "observedAt": "2026-12-10T12:26:19.680781Z"
   },
   "incusError": null,
   "items": [
@@ -753,6 +765,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/networks/settings`
@@ -787,7 +800,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:40.840763Z"
+    "observedAt": "2026-12-10T12:26:19.700866Z"
   },
   "uplink": null,
   "serviceRange": null,
@@ -837,7 +850,9 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/preflight`
 
@@ -871,7 +886,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:40.844245Z"
+    "observedAt": "2026-12-10T12:26:19.709488Z"
   },
   "overall": "fail",
   "checks": [
@@ -898,7 +913,9 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/projects`
 
@@ -932,7 +949,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:40.84753Z"
+    "observedAt": "2026-12-10T12:26:19.715699Z"
   },
   "items": [
     {
@@ -956,7 +973,9 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/storage/orphans`
 
@@ -990,7 +1009,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:40.883483Z"
+    "observedAt": "2026-12-10T12:26:19.867387Z"
   },
   "projects": [
     "acme-shop-staging",
@@ -1009,6 +1028,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `database_not_configured` |
 
@@ -1044,7 +1064,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:40.886178Z"
+    "observedAt": "2026-12-10T12:26:19.969359Z"
   },
   "volumePool": "mock-local",
   "backupPool": "mock-local",
@@ -1085,7 +1105,9 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/storage/volumes`
 
@@ -1119,7 +1141,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:24.410202Z"
+    "observedAt": "2026-12-10T12:25:52.931521Z"
   },
   "backupPool": "mock-local",
   "incusError": null,
@@ -1177,5 +1199,6 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 

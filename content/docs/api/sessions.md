@@ -102,6 +102,7 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/applications/{name}/instances/{instance}/sessions`
@@ -159,9 +160,9 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "9ae225aa-fd50-42a8-8835-560857c536ce",
+  "id": "beda0333-9d95-4c02-9f58-81ba5987412b",
   "ticket": "<one-time session ticket>",
-  "expiresAt": "2026-12-10T11:14:39.469054Z",
+  "expiresAt": "2026-12-10T12:27:13.070793Z",
   "connectPath": "/api/v1/sessions/connect",
   "protocol": "apelora.session.v1",
   "kind": "terminal",
@@ -182,6 +183,7 @@ Content-Type: `application/json`.
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `instance_state_unknown`, `session_unavailable` |
 | `429` | `too_many_sessions`, `rate_limited` |
+| `500` | `store_error` |
 | `503` | `console_disabled`, `no_randomness`, `database_not_configured` |
 
 ### `GET /api/v1/sessions`
@@ -225,6 +227,8 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `DELETE /api/v1/sessions/{id}`
 
@@ -243,14 +247,14 @@ Ends a session now. Allowed for the person who has it and for whoever may operat
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/sessions/9ae225aa-fd50-42a8-8835-560857c536ce" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/sessions/beda0333-9d95-4c02-9f58-81ba5987412b" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("end_remote_session", { params: { id: "9ae225aa-fd50-42a8-8835-560857c536ce" } });
+await client.request("end_remote_session", { params: { id: "beda0333-9d95-4c02-9f58-81ba5987412b" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -263,5 +267,6 @@ await client.request("end_remote_session", { params: { id: "9ae225aa-fd50-42a8-8
 | `403` | `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 

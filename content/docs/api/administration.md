@@ -53,13 +53,13 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "31ce10e2-d565-4a84-be43-de03ad12bf60",
+      "id": "19e92b92-fd9c-49bb-8646-b021261ee337",
       "name": "docs-verifier",
       "role": "fabric-admin",
-      "createdAt": "2026-12-10T11:13:15.262924Z",
-      "expiresAt": "2026-12-11T11:13:15.212278Z",
+      "createdAt": "2026-12-10T12:25:31.001115Z",
+      "expiresAt": "2026-12-11T12:25:30.934859Z",
       "revokedAt": null,
-      "lastUsedAt": "2026-12-10T11:13:21.378341Z"
+      "lastUsedAt": "2026-12-10T12:25:45.450125Z"
     }
   ]
 }
@@ -72,6 +72,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/tokens`
@@ -142,11 +143,11 @@ Content-Type: `application/json`.
 {
   "token": "<token, shown once>",
   "info": {
-    "id": "7201fcef-71ff-4b15-b79b-9ebee2adc78d",
+    "id": "04cd4230-4bb4-423f-a3a8-faaedb153825",
     "name": "monitoring",
     "role": "operator",
-    "createdAt": "2026-12-10T11:13:21.399735Z",
-    "expiresAt": "2027-03-10T11:13:21.396058Z",
+    "createdAt": "2026-12-10T12:25:45.482658Z",
+    "expiresAt": "2027-03-10T12:25:45.481417Z",
     "revokedAt": null,
     "lastUsedAt": null
   }
@@ -162,6 +163,7 @@ Content-Type: `application/json`.
 | `403` | `approval_unavailable`, `token_exceeds_caller`, `forbidden`, `mfa_required` |
 | `409` | `approval_invalid`, `approval_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `DELETE /api/v1/tokens/{id}`
@@ -181,14 +183,14 @@ Revokes an API token; it stops working at once. Needs `manage-tokens`.
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/tokens/7201fcef-71ff-4b15-b79b-9ebee2adc78d" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/tokens/04cd4230-4bb4-423f-a3a8-faaedb153825" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("revoke_token", { params: { id: "7201fcef-71ff-4b15-b79b-9ebee2adc78d" } });
+await client.request("revoke_token", { params: { id: "04cd4230-4bb4-423f-a3a8-faaedb153825" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -201,5 +203,6 @@ await client.request("revoke_token", { params: { id: "7201fcef-71ff-4b15-b79b-9e
 | `403` | `forbidden`, `mfa_required` |
 | `404` | — |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 

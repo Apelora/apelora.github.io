@@ -1,5 +1,5 @@
 {
- "openapiSha256": "f9a4fd2cf3b7ea3b2094c9b1846139a4a0389685063bbce44ad32efbaccd7d48",
+ "openapiSha256": "56a8ba205410891e146b318b603886467436bff062dad32f209fdeb5cd2304de",
  "operations": {
   "acknowledge_alert": {
    "400": [

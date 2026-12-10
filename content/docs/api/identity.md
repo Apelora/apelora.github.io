@@ -117,15 +117,15 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "bfd20ae7-1e55-4b8d-a1e9-755f8201d1bd",
+      "id": "a48d4799-8c34-4892-b932-a3f1df51baa5",
       "action": "hardware.delete",
       "target": "machine:rack1-07",
       "requester": "token:docs-verifier",
       "approver": null,
       "state": "pending",
       "reason": "Retire the old storage server",
-      "createdAt": "2026-12-10T11:13:21.186162Z",
-      "expiresAt": "2026-12-11T11:13:21Z"
+      "createdAt": "2026-12-10T12:25:45.146943Z",
+      "expiresAt": "2026-12-11T12:25:45Z"
     }
   ]
 }
@@ -138,6 +138,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/approvals`
@@ -190,15 +191,15 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "bfd20ae7-1e55-4b8d-a1e9-755f8201d1bd",
+  "id": "a48d4799-8c34-4892-b932-a3f1df51baa5",
   "action": "hardware.delete",
   "target": "machine:rack1-07",
   "requester": "token:docs-verifier",
   "approver": null,
   "state": "pending",
   "reason": "Retire the old storage server",
-  "createdAt": "2026-12-10T11:13:21.186162Z",
-  "expiresAt": "2026-12-11T11:13:21Z"
+  "createdAt": "2026-12-10T12:25:45.146943Z",
+  "expiresAt": "2026-12-11T12:25:45Z"
 }
 ```
 
@@ -210,6 +211,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `too_many_open_requests`, `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/approvals/{id}/approve`
@@ -229,7 +231,7 @@ Approves a request made by someone else. Needs `approval.grant`, held by a signe
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/approvals/c680f194-c915-46e4-866e-55e3c90473dc/approve" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/approvals/3e476b6e-d1bb-44a4-a7fb-1dec196830f4/approve" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -237,7 +239,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/approvals/c680f194-c915-4
 **TypeScript:**
 
 ```ts
-const result = await client.request("approve_approval", { params: { id: "c680f194-c915-46e4-866e-55e3c90473dc" } });
+const result = await client.request("approve_approval", { params: { id: "3e476b6e-d1bb-44a4-a7fb-1dec196830f4" } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -248,15 +250,15 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "c680f194-c915-46e4-866e-55e3c90473dc",
+  "id": "3e476b6e-d1bb-44a4-a7fb-1dec196830f4",
   "action": "token.create_admin",
   "target": "token:fabric-admin",
-  "requester": "user:d7f46e46-470f-42f0-940d-8543439f0918",
-  "approver": "user:fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1",
+  "requester": "user:242443dc-2c92-4be9-9207-850a27dcc4cb",
+  "approver": "user:d8d68d6a-a8e0-4452-8c89-a011427bb0f0",
   "state": "approved",
   "reason": "A second administrator token for the backup site",
-  "createdAt": "2026-12-10T11:13:21.321774Z",
-  "expiresAt": "2026-12-10T11:43:21Z"
+  "createdAt": "2026-12-10T12:25:45.353638Z",
+  "expiresAt": "2026-12-10T12:55:45Z"
 }
 ```
 
@@ -270,6 +272,7 @@ Content-Type: `application/json`.
 | `409` | — |
 | `410` | — |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/approvals/{id}/cancel`
@@ -289,7 +292,7 @@ Withdraws your own pending request. Needs `approval.request`.
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/approvals/cdef3ec7-c037-45da-aa10-ce897ecc30b0/cancel" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/approvals/aa78e2c2-9621-404f-9e44-c6065c599a7c/cancel" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -297,7 +300,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/approvals/cdef3ec7-c037-4
 **TypeScript:**
 
 ```ts
-const result = await client.request("cancel_approval", { params: { id: "cdef3ec7-c037-45da-aa10-ce897ecc30b0" } });
+const result = await client.request("cancel_approval", { params: { id: "aa78e2c2-9621-404f-9e44-c6065c599a7c" } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -308,15 +311,15 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "cdef3ec7-c037-45da-aa10-ce897ecc30b0",
+  "id": "aa78e2c2-9621-404f-9e44-c6065c599a7c",
   "action": "hardware.delete",
   "target": "machine:rack1-08",
   "requester": "token:docs-verifier",
   "approver": null,
   "state": "cancelled",
   "reason": "Retire the spare server",
-  "createdAt": "2026-12-10T11:13:21.273973Z",
-  "expiresAt": "2026-12-11T11:13:21Z"
+  "createdAt": "2026-12-10T12:25:45.213901Z",
+  "expiresAt": "2026-12-11T12:25:45Z"
 }
 ```
 
@@ -329,6 +332,7 @@ Content-Type: `application/json`.
 | `404` | — |
 | `409` | — |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/approvals/{id}/reject`
@@ -348,7 +352,7 @@ Rejects a request. Needs `approval.grant`, held by a signed-in person (API token
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/approvals/bfd20ae7-1e55-4b8d-a1e9-755f8201d1bd/reject" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/approvals/a48d4799-8c34-4892-b932-a3f1df51baa5/reject" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -356,7 +360,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/approvals/bfd20ae7-1e55-4
 **TypeScript:**
 
 ```ts
-const result = await client.request("reject_approval", { params: { id: "bfd20ae7-1e55-4b8d-a1e9-755f8201d1bd" } });
+const result = await client.request("reject_approval", { params: { id: "a48d4799-8c34-4892-b932-a3f1df51baa5" } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -367,15 +371,15 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "bfd20ae7-1e55-4b8d-a1e9-755f8201d1bd",
+  "id": "a48d4799-8c34-4892-b932-a3f1df51baa5",
   "action": "hardware.delete",
   "target": "machine:rack1-07",
   "requester": "token:docs-verifier",
-  "approver": "user:fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1",
+  "approver": "user:d8d68d6a-a8e0-4452-8c89-a011427bb0f0",
   "state": "rejected",
   "reason": "Retire the old storage server",
-  "createdAt": "2026-12-10T11:13:21.186162Z",
-  "expiresAt": "2026-12-11T11:13:21Z"
+  "createdAt": "2026-12-10T12:25:45.146943Z",
+  "expiresAt": "2026-12-11T12:25:45Z"
 }
 ```
 
@@ -387,7 +391,9 @@ Content-Type: `application/json`.
 | `403` | `approval_needs_a_person`, `forbidden`, `mfa_required` |
 | `404` | — |
 | `409` | — |
+| `410` | — |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/identity/assignments`
@@ -415,7 +421,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/assignments" \
 **With options** (`principalType`, `principalId`, `includeRevoked`):
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/assignments?principalType=group&principalId=ce5b24f0-c9df-493b-b77c-d3c048cc39ed&includeRevoked=true" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/assignments?principalType=group&principalId=39785e8e-b9f6-452b-965a-d0107a73e2a8&includeRevoked=true" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -423,7 +429,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/assignments?princ
 **TypeScript:**
 
 ```ts
-const result = await client.request("assignments", { query: { principalType: "group", principalId: "ce5b24f0-c9df-493b-b77c-d3c048cc39ed", includeRevoked: true } });
+const result = await client.request("assignments", { query: { principalType: "group", principalId: "39785e8e-b9f6-452b-965a-d0107a73e2a8", includeRevoked: true } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -436,19 +442,19 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "9ea1cbe0-cc16-4ed8-be65-afa59e7f7a02",
+      "id": "9cfd2bce-5f3d-4d92-8819-e2224d587628",
       "principal": {
         "type": "group",
-        "id": "ce5b24f0-c9df-493b-b77c-d3c048cc39ed"
+        "id": "39785e8e-b9f6-452b-965a-d0107a73e2a8"
       },
       "role": {
         "type": "custom",
-        "id": "05199300-e2cb-4a6f-97af-131791338cfb"
+        "id": "20405376-e12f-4549-9c48-e95fe7c164f1"
       },
       "roleName": "Release manager",
       "scope": {
         "type": "project",
-        "id": "d42a1db0-3a57-4804-82e6-f13ac1e6d805"
+        "id": "6fe918a0-cb42-4e79-994b-2ab0e7f93209"
       },
       "conditions": {
         "requireMfa": false,
@@ -460,14 +466,14 @@ Content-Type: `application/json`.
       "expiresAt": null,
       "reason": "The shop team releases to production",
       "createdBy": "token:docs-verifier",
-      "createdAt": "2026-12-10T11:13:20.516838Z",
+      "createdAt": "2026-12-10T12:25:43.979773Z",
       "revokedAt": null
     },
     {
-      "id": "d322e384-6d77-4e2c-a8e5-50b8d89e6c01",
+      "id": "9033b1d2-d14e-4e3a-953e-d44204a7d813",
       "principal": {
         "type": "user",
-        "id": "d7f46e46-470f-42f0-940d-8543439f0918"
+        "id": "242443dc-2c92-4be9-9207-850a27dcc4cb"
       },
       "role": {
         "type": "builtin",
@@ -484,7 +490,7 @@ Content-Type: `application/json`.
       "expiresAt": null,
       "reason": "Platform administrators of this installation",
       "createdBy": "token:docs-verifier",
-      "createdAt": "2026-12-10T11:13:18.376161Z",
+      "createdAt": "2026-12-10T12:25:38.997249Z",
       "revokedAt": null
     }
   ]
@@ -499,6 +505,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/identity/assignments`
@@ -534,15 +541,15 @@ Grants a role to a person, group or automation identity at a scope. Needs `role.
 {
   "principal": {
     "type": "group",
-    "id": "ce5b24f0-c9df-493b-b77c-d3c048cc39ed"
+    "id": "39785e8e-b9f6-452b-965a-d0107a73e2a8"
   },
   "role": {
     "type": "custom",
-    "id": "05199300-e2cb-4a6f-97af-131791338cfb"
+    "id": "20405376-e12f-4549-9c48-e95fe7c164f1"
   },
   "scope": {
     "type": "project",
-    "id": "d42a1db0-3a57-4804-82e6-f13ac1e6d805"
+    "id": "6fe918a0-cb42-4e79-994b-2ab0e7f93209"
   },
   "conditions": {
     "environments": [
@@ -563,7 +570,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/assignments" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \
-  --data-raw '{"principal":{"type":"group","id":"ce5b24f0-c9df-493b-b77c-d3c048cc39ed"},"role":{"type":"custom","id":"05199300-e2cb-4a6f-97af-131791338cfb"},"scope":{"type":"project","id":"d42a1db0-3a57-4804-82e6-f13ac1e6d805"},"conditions":{"environments":["production"],"requireMfa":false},"reason":"The shop team releases to production"}'
+  --data-raw '{"principal":{"type":"group","id":"39785e8e-b9f6-452b-965a-d0107a73e2a8"},"role":{"type":"custom","id":"20405376-e12f-4549-9c48-e95fe7c164f1"},"scope":{"type":"project","id":"6fe918a0-cb42-4e79-994b-2ab0e7f93209"},"conditions":{"environments":["production"],"requireMfa":false},"reason":"The shop team releases to production"}'
 ```
 
 **TypeScript:**
@@ -580,19 +587,19 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "9ea1cbe0-cc16-4ed8-be65-afa59e7f7a02",
+  "id": "9cfd2bce-5f3d-4d92-8819-e2224d587628",
   "principal": {
     "type": "group",
-    "id": "ce5b24f0-c9df-493b-b77c-d3c048cc39ed"
+    "id": "39785e8e-b9f6-452b-965a-d0107a73e2a8"
   },
   "role": {
     "type": "custom",
-    "id": "05199300-e2cb-4a6f-97af-131791338cfb"
+    "id": "20405376-e12f-4549-9c48-e95fe7c164f1"
   },
   "roleName": "Release manager",
   "scope": {
     "type": "project",
-    "id": "d42a1db0-3a57-4804-82e6-f13ac1e6d805"
+    "id": "6fe918a0-cb42-4e79-994b-2ab0e7f93209"
   },
   "conditions": {
     "requireMfa": false,
@@ -604,7 +611,7 @@ Content-Type: `application/json`.
   "expiresAt": null,
   "reason": "The shop team releases to production",
   "createdBy": "token:docs-verifier",
-  "createdAt": "2026-12-10T11:13:20.516838Z",
+  "createdAt": "2026-12-10T12:25:43.979773Z",
   "revokedAt": null
 }
 ```
@@ -619,6 +626,7 @@ Content-Type: `application/json`.
 | `404` | `not_found` |
 | `409` | `user_disabled` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `DELETE /api/v1/identity/assignments/{assignment}`
@@ -638,14 +646,14 @@ Revokes an assignment; the person loses it on their next request. Needs `role.as
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/identity/assignments/9ea1cbe0-cc16-4ed8-be65-afa59e7f7a02" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/identity/assignments/9cfd2bce-5f3d-4d92-8819-e2224d587628" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("revoke_assignment", { params: { assignment: "9ea1cbe0-cc16-4ed8-be65-afa59e7f7a02" } });
+await client.request("revoke_assignment", { params: { assignment: "9cfd2bce-5f3d-4d92-8819-e2224d587628" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -660,6 +668,7 @@ await client.request("revoke_assignment", { params: { assignment: "9ea1cbe0-cc16
 | `404` | `not_found` |
 | `409` | `last_super_admin` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/identity/assignments/preview`
@@ -695,15 +704,15 @@ Shows what an assignment would give before it is saved: what the person can alre
 {
   "principal": {
     "type": "group",
-    "id": "ce5b24f0-c9df-493b-b77c-d3c048cc39ed"
+    "id": "39785e8e-b9f6-452b-965a-d0107a73e2a8"
   },
   "role": {
     "type": "custom",
-    "id": "05199300-e2cb-4a6f-97af-131791338cfb"
+    "id": "20405376-e12f-4549-9c48-e95fe7c164f1"
   },
   "scope": {
     "type": "project",
-    "id": "d42a1db0-3a57-4804-82e6-f13ac1e6d805"
+    "id": "6fe918a0-cb42-4e79-994b-2ab0e7f93209"
   },
   "conditions": {
     "environments": [
@@ -724,7 +733,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/assignments/prev
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \
-  --data-raw '{"principal":{"type":"group","id":"ce5b24f0-c9df-493b-b77c-d3c048cc39ed"},"role":{"type":"custom","id":"05199300-e2cb-4a6f-97af-131791338cfb"},"scope":{"type":"project","id":"d42a1db0-3a57-4804-82e6-f13ac1e6d805"},"conditions":{"environments":["production"],"requireMfa":false},"reason":"The shop team releases to production"}'
+  --data-raw '{"principal":{"type":"group","id":"39785e8e-b9f6-452b-965a-d0107a73e2a8"},"role":{"type":"custom","id":"20405376-e12f-4549-9c48-e95fe7c164f1"},"scope":{"type":"project","id":"6fe918a0-cb42-4e79-994b-2ab0e7f93209"},"conditions":{"environments":["production"],"requireMfa":false},"reason":"The shop team releases to production"}'
 ```
 
 **TypeScript:**
@@ -760,6 +769,7 @@ Content-Type: `application/json`.
 | `403` | `forbidden` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/identity/audit`
@@ -816,30 +826,30 @@ Content-Type: `application/json`.
   "items": [
     {
       "id": 131,
-      "at": "2026-12-10T11:13:39.467248Z",
-      "actor": "user:fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1",
+      "at": "2026-12-10T12:26:13.047739Z",
+      "actor": "user:d8d68d6a-a8e0-4452-8c89-a011427bb0f0",
       "actorType": "user",
       "actorName": "ada",
       "action": "session.request",
       "target": "instance:shop/shop-db-01",
       "outcome": "success",
       "scope": {
-        "application": "2f546d53-df4b-4fdb-aa6c-270705a8787c",
-        "organization": "6a8cbfef-3542-41bc-a991-3eeccbc50873",
-        "project": "d42a1db0-3a57-4804-82e6-f13ac1e6d805"
+        "application": "724a7288-4aa4-4f48-adb0-a4351f0c308c",
+        "organization": "1b1eccec-a645-4ee6-afa7-860712dfcdb0",
+        "project": "6fe918a0-cb42-4e79-994b-2ab0e7f93209"
       },
       "detail": {
-        "approval": "026874af-fdbe-4ab0-9456-092aaee31863",
+        "approval": "7c37092c-a56c-47cd-9950-385523f58608",
         "kind": "terminal",
         "name": "ada",
-        "requestId": "e800d989-7157-4d60-90ab-ff4dd201d953",
-        "session": "9ae225aa-fd50-42a8-8835-560857c536ce"
+        "requestId": "1f44df19-1983-4316-bd1e-0452c53d1306",
+        "session": "beda0333-9d95-4c02-9f58-81ba5987412b"
       }
     },
     {
       "id": 130,
-      "at": "2026-12-10T11:13:39.436234Z",
-      "actor": "user:d7f46e46-470f-42f0-940d-8543439f0918",
+      "at": "2026-12-10T12:26:12.747597Z",
+      "actor": "user:242443dc-2c92-4be9-9207-850a27dcc4cb",
       "actorType": "user",
       "actorName": "grace",
       "action": "approval.grant",
@@ -849,10 +859,10 @@ Content-Type: `application/json`.
       "detail": {
         "action": "instance.console",
         "emergencyAccess": true,
-        "id": "026874af-fdbe-4ab0-9456-092aaee31863",
+        "id": "7c37092c-a56c-47cd-9950-385523f58608",
         "name": "grace",
-        "requestId": "18ed2cfe-3633-46ed-bafe-a6878b2c626a",
-        "requester": "user:fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1"
+        "requestId": "508f86a0-fb3d-45d7-8b6a-4cdfcd60f094",
+        "requester": "user:d8d68d6a-a8e0-4452-8c89-a011427bb0f0"
       }
     }
   ],
@@ -868,6 +878,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/identity/emergency-access`
@@ -889,7 +900,7 @@ Grants a person a platform role for a short time, with a recorded reason (break-
 
 ```json
 {
-  "userId": "d7f46e46-470f-42f0-940d-8543439f0918",
+  "userId": "242443dc-2c92-4be9-9207-850a27dcc4cb",
   "role": "fabric-administrator",
   "minutes": 30,
   "reason": "Restore access during the identity provider outage"
@@ -905,7 +916,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/emergency-access
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \
-  --data-raw '{"userId":"d7f46e46-470f-42f0-940d-8543439f0918","role":"fabric-administrator","minutes":30,"reason":"Restore access during the identity provider outage"}'
+  --data-raw '{"userId":"242443dc-2c92-4be9-9207-850a27dcc4cb","role":"fabric-administrator","minutes":30,"reason":"Restore access during the identity provider outage"}'
 ```
 
 **TypeScript:**
@@ -922,10 +933,10 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "0c9edad1-d5dc-41ac-bb33-4926ce94e342",
+  "id": "5a85073f-ee8e-4b97-920c-f2cc98b6fec2",
   "principal": {
     "type": "user",
-    "id": "d7f46e46-470f-42f0-940d-8543439f0918"
+    "id": "242443dc-2c92-4be9-9207-850a27dcc4cb"
   },
   "role": {
     "type": "builtin",
@@ -939,10 +950,10 @@ Content-Type: `application/json`.
     "requireMfa": false
   },
   "kind": "emergency",
-  "expiresAt": "2026-12-10T11:43:20.666587Z",
+  "expiresAt": "2026-12-10T12:55:44.279181Z",
   "reason": "Restore access during the identity provider outage",
-  "createdBy": "user:fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1",
-  "createdAt": "2026-12-10T11:13:20.669133Z",
+  "createdBy": "user:d8d68d6a-a8e0-4452-8c89-a011427bb0f0",
+  "createdAt": "2026-12-10T12:25:44.284992Z",
   "revokedAt": null
 }
 ```
@@ -957,6 +968,7 @@ Content-Type: `application/json`.
 | `404` | `not_found` |
 | `409` | `self_grant`, `user_disabled` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/identity/environments/{id}/incus-project`
@@ -976,7 +988,7 @@ Creates or adopts the environment's Incus project now (idempotent): the restrict
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/environments/019b1323-ad3b-4026-b824-32d8d41e6ecc/incus-project" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/environments/38e493a3-53e3-47ae-a9dd-35c2ea07d7e0/incus-project" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -984,7 +996,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/environments/019
 **TypeScript:**
 
 ```ts
-const result = await client.request("prepare_incus_project", { params: { id: "019b1323-ad3b-4026-b824-32d8d41e6ecc" } });
+const result = await client.request("prepare_incus_project", { params: { id: "38e493a3-53e3-47ae-a9dd-35c2ea07d7e0" } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -995,13 +1007,13 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "environmentId": "019b1323-ad3b-4026-b824-32d8d41e6ecc",
+  "environmentId": "38e493a3-53e3-47ae-a9dd-35c2ea07d7e0",
   "incusProject": "shop-prod",
   "state": "created",
   "detail": "Incus project shop-prod created by Apelora with the baseline restrictions",
   "findings": [],
   "limits": {
-    "environmentId": "019b1323-ad3b-4026-b824-32d8d41e6ecc",
+    "environmentId": "38e493a3-53e3-47ae-a9dd-35c2ea07d7e0",
     "environment": "Production",
     "incusProject": "shop-prod",
     "result": "unchanged",
@@ -1020,6 +1032,7 @@ Content-Type: `application/json`.
 | `404` | `not_found` |
 | `409` | `incus_project_exists` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `cluster_admin_not_configured`, `database_not_configured` |
 
 ### `GET /api/v1/identity/groups`
@@ -1054,8 +1067,8 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "ce5b24f0-c9df-493b-b77c-d3c048cc39ed",
-      "organizationId": "6a8cbfef-3542-41bc-a991-3eeccbc50873",
+      "id": "39785e8e-b9f6-452b-965a-d0107a73e2a8",
+      "organizationId": "1b1eccec-a645-4ee6-afa7-860712dfcdb0",
       "name": "shop-operators",
       "externalName": null,
       "externalSource": null,
@@ -1074,6 +1087,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/identity/groups`
@@ -1098,7 +1112,7 @@ Creates a group: an organisation's (needs `group.manage` there) or a platform gr
 {
   "name": "shop-operators",
   "description": "People who run the online shop",
-  "organizationId": "6a8cbfef-3542-41bc-a991-3eeccbc50873"
+  "organizationId": "1b1eccec-a645-4ee6-afa7-860712dfcdb0"
 }
 ```
 
@@ -1111,7 +1125,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/groups" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \
-  --data-raw '{"name":"shop-operators","description":"People who run the online shop","organizationId":"6a8cbfef-3542-41bc-a991-3eeccbc50873"}'
+  --data-raw '{"name":"shop-operators","description":"People who run the online shop","organizationId":"1b1eccec-a645-4ee6-afa7-860712dfcdb0"}'
 ```
 
 **TypeScript:**
@@ -1128,8 +1142,8 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "ce5b24f0-c9df-493b-b77c-d3c048cc39ed",
-  "organizationId": "6a8cbfef-3542-41bc-a991-3eeccbc50873",
+  "id": "39785e8e-b9f6-452b-965a-d0107a73e2a8",
+  "organizationId": "1b1eccec-a645-4ee6-afa7-860712dfcdb0",
   "name": "shop-operators",
   "externalName": null,
   "externalSource": null,
@@ -1148,6 +1162,7 @@ Content-Type: `application/json`.
 | `404` | `not_found` |
 | `409` | — |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `PUT /api/v1/identity/groups/{group}/external`
@@ -1171,7 +1186,7 @@ Maps a platform group onto a group of an identity provider or directory, or sets
 
 ```json
 {
-  "source": "directory:14629dfd-776b-4f42-a39f-25a835917aa4",
+  "source": "directory:e4e729cc-f749-4b9c-890c-d4b3b5cb79d2",
   "name": "cn=admins,ou=groups,dc=acme,dc=example"
 }
 ```
@@ -1181,17 +1196,17 @@ Maps a platform group onto a group of an identity provider or directory, or sets
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/identity/groups/1636495e-c8dc-4fdb-b411-21a61860257f/external" \
+curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/identity/groups/dd1b5517-0c42-461c-bbcc-6f55ef442fe9/external" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \
-  --data-raw '{"source":"directory:14629dfd-776b-4f42-a39f-25a835917aa4","name":"cn=admins,ou=groups,dc=acme,dc=example"}'
+  --data-raw '{"source":"directory:e4e729cc-f749-4b9c-890c-d4b3b5cb79d2","name":"cn=admins,ou=groups,dc=acme,dc=example"}'
 ```
 
 **TypeScript:**
 
 ```ts
-const result = await client.request("set_group_external", { params: { group: "1636495e-c8dc-4fdb-b411-21a61860257f" }, body /* the request body above */ });
+const result = await client.request("set_group_external", { params: { group: "dd1b5517-0c42-461c-bbcc-6f55ef442fe9" }, body /* the request body above */ });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -1202,11 +1217,11 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "1636495e-c8dc-4fdb-b411-21a61860257f",
+  "id": "dd1b5517-0c42-461c-bbcc-6f55ef442fe9",
   "organizationId": null,
   "name": "head-office-admins",
   "externalName": "cn=admins,ou=groups,dc=acme,dc=example",
-  "externalSource": "directory:14629dfd-776b-4f42-a39f-25a835917aa4",
+  "externalSource": "directory:e4e729cc-f749-4b9c-890c-d4b3b5cb79d2",
   "needsSource": false,
   "description": "Administrators from the head office directory"
 }
@@ -1222,6 +1237,7 @@ Content-Type: `application/json`.
 | `404` | `not_found` |
 | `409` | — |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/identity/groups/{group}/members`
@@ -1239,7 +1255,7 @@ Members of a group. Needs `user.view` or `group.manage` on the group's organisat
 **Example request.** Replace sample names, IDs and body values with resources and settings from your installation.
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/groups/ce5b24f0-c9df-493b-b77c-d3c048cc39ed/members" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/groups/39785e8e-b9f6-452b-965a-d0107a73e2a8/members" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -1247,7 +1263,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/groups/ce5b24f0-c
 **TypeScript:**
 
 ```ts
-const result = await client.request("group_members", { params: { group: "ce5b24f0-c9df-493b-b77c-d3c048cc39ed" } });
+const result = await client.request("group_members", { params: { group: "39785e8e-b9f6-452b-965a-d0107a73e2a8" } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -1260,13 +1276,13 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "34f31043-38b9-4803-9cae-dff985c203ba",
+      "id": "8328d00a-5d51-4903-a50e-d9bf6e00fd27",
       "username": "lin",
       "email": "lin@example.org",
       "displayName": "Lin Chen",
       "issuer": "apelora:local",
-      "createdAt": "2026-12-10T11:13:17.593639Z",
-      "lastSeenAt": "2026-12-10T11:13:18.326974Z",
+      "createdAt": "2026-12-10T12:25:36.583222Z",
+      "lastSeenAt": "2026-12-10T12:25:38.724842Z",
       "disabled": false
     }
   ]
@@ -1280,6 +1296,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `PUT /api/v1/identity/groups/{group}/members/{user}`
@@ -1300,14 +1317,14 @@ Adds a person to a group. Needs `group.manage`, and, since a member receives the
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/identity/groups/ce5b24f0-c9df-493b-b77c-d3c048cc39ed/members/34f31043-38b9-4803-9cae-dff985c203ba" \
+curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/identity/groups/39785e8e-b9f6-452b-965a-d0107a73e2a8/members/8328d00a-5d51-4903-a50e-d9bf6e00fd27" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("add_group_member", { params: { group: "ce5b24f0-c9df-493b-b77c-d3c048cc39ed", user: "34f31043-38b9-4803-9cae-dff985c203ba" } });
+await client.request("add_group_member", { params: { group: "39785e8e-b9f6-452b-965a-d0107a73e2a8", user: "8328d00a-5d51-4903-a50e-d9bf6e00fd27" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -1321,6 +1338,7 @@ await client.request("add_group_member", { params: { group: "ce5b24f0-c9df-493b-
 | `404` | `not_found` |
 | `409` | `last_super_admin`, `managed_by_provider` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `DELETE /api/v1/identity/groups/{group}/members/{user}`
@@ -1341,14 +1359,14 @@ Removes a person from a group; their access through it ends on their next reques
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/identity/groups/ce5b24f0-c9df-493b-b77c-d3c048cc39ed/members/34f31043-38b9-4803-9cae-dff985c203ba" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/identity/groups/39785e8e-b9f6-452b-965a-d0107a73e2a8/members/8328d00a-5d51-4903-a50e-d9bf6e00fd27" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("remove_group_member", { params: { group: "ce5b24f0-c9df-493b-b77c-d3c048cc39ed", user: "34f31043-38b9-4803-9cae-dff985c203ba" } });
+await client.request("remove_group_member", { params: { group: "39785e8e-b9f6-452b-965a-d0107a73e2a8", user: "8328d00a-5d51-4903-a50e-d9bf6e00fd27" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -1362,6 +1380,7 @@ await client.request("remove_group_member", { params: { group: "ce5b24f0-c9df-49
 | `404` | `not_found` |
 | `409` | `last_super_admin`, `managed_by_provider` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/identity/local-accounts`
@@ -1415,17 +1434,17 @@ Content-Type: `application/json`.
 ```json
 {
   "user": {
-    "id": "fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1",
+    "id": "d8d68d6a-a8e0-4452-8c89-a011427bb0f0",
     "username": "ada",
     "email": "ada@example.org",
     "displayName": "Ada Lovelace",
     "issuer": "apelora:local",
-    "createdAt": "2026-12-10T11:13:16.1169Z",
+    "createdAt": "2026-12-10T12:25:32.295257Z",
     "lastSeenAt": null,
     "disabled": false
   },
   "setupToken": "<setup token, shown once>",
-  "setupExpiresAt": "2026-12-11T11:13:16.1169Z"
+  "setupExpiresAt": "2026-12-11T12:25:32.295257Z"
 }
 ```
 
@@ -1438,6 +1457,7 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `409` | `approval_invalid`, `approval_required`, `username_taken` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/identity/local-accounts/{id}/reset`
@@ -1457,7 +1477,7 @@ Takes a local account's password away, revokes every session of theirs and retur
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/local-accounts/34f31043-38b9-4803-9cae-dff985c203ba/reset" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/local-accounts/8328d00a-5d51-4903-a50e-d9bf6e00fd27/reset" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -1465,7 +1485,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/local-accounts/3
 **TypeScript:**
 
 ```ts
-const result = await client.request("reset_local_account", { params: { id: "34f31043-38b9-4803-9cae-dff985c203ba" } });
+const result = await client.request("reset_local_account", { params: { id: "8328d00a-5d51-4903-a50e-d9bf6e00fd27" } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -1477,7 +1497,7 @@ Content-Type: `application/json`.
 ```json
 {
   "setupToken": "<setup token, shown once>",
-  "setupExpiresAt": "2026-12-11T11:13:18.427735Z"
+  "setupExpiresAt": "2026-12-11T12:25:39.292127Z"
 }
 ```
 
@@ -1491,6 +1511,7 @@ Content-Type: `application/json`.
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `self_reset` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/identity/organizations`
@@ -1525,17 +1546,17 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "6a8cbfef-3542-41bc-a991-3eeccbc50873",
+      "id": "1b1eccec-a645-4ee6-afa7-860712dfcdb0",
       "slug": "acme",
       "name": "Acme Corporation",
-      "createdAt": "2026-12-10T11:13:15.645619Z",
+      "createdAt": "2026-12-10T12:25:31.503565Z",
       "disabled": false
     },
     {
       "id": "00000000-0000-0000-0000-000000000001",
       "slug": "default",
       "name": "Default",
-      "createdAt": "2026-12-10T11:13:14.749748Z",
+      "createdAt": "2026-12-10T12:25:30.119934Z",
       "disabled": false
     }
   ]
@@ -1549,6 +1570,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/identity/organizations`
@@ -1599,10 +1621,10 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "6a8cbfef-3542-41bc-a991-3eeccbc50873",
+  "id": "1b1eccec-a645-4ee6-afa7-860712dfcdb0",
   "slug": "acme",
   "name": "Acme Corporation",
-  "createdAt": "2026-12-10T11:13:15.645619Z",
+  "createdAt": "2026-12-10T12:25:31.503565Z",
   "disabled": false
 }
 ```
@@ -1616,6 +1638,7 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `409` | — |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/identity/organizations/{org}/projects`
@@ -1649,7 +1672,7 @@ Creates a project in an organisation. Needs `project.create` on the organisation
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/organizations/6a8cbfef-3542-41bc-a991-3eeccbc50873/projects" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/organizations/1b1eccec-a645-4ee6-afa7-860712dfcdb0/projects" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \
@@ -1659,7 +1682,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/organizations/6a
 **TypeScript:**
 
 ```ts
-const result = await client.request("create_project", { params: { org: "6a8cbfef-3542-41bc-a991-3eeccbc50873" }, body: { slug: "shop", name: "Online shop" } });
+const result = await client.request("create_project", { params: { org: "1b1eccec-a645-4ee6-afa7-860712dfcdb0" }, body: { slug: "shop", name: "Online shop" } });
 ```
 
 **Response `201`** — Created; the response describes what was created..
@@ -1670,12 +1693,12 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "d42a1db0-3a57-4804-82e6-f13ac1e6d805",
-  "organizationId": "6a8cbfef-3542-41bc-a991-3eeccbc50873",
+  "id": "6fe918a0-cb42-4e79-994b-2ab0e7f93209",
+  "organizationId": "1b1eccec-a645-4ee6-afa7-860712dfcdb0",
   "organizationSlug": "acme",
   "slug": "shop",
   "name": "Online shop",
-  "createdAt": "2026-12-10T11:13:15.66573Z"
+  "createdAt": "2026-12-10T12:25:31.549943Z"
 }
 ```
 
@@ -1689,6 +1712,7 @@ Content-Type: `application/json`.
 | `404` | `not_found` |
 | `409` | — |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/identity/permissions`
@@ -1745,7 +1769,10 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `401` | `unauthenticated`, `invalid_token` |
+| `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/identity/personal-tokens`
 
@@ -1770,7 +1797,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/personal-tokens" 
 **With options** (`user`):
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/personal-tokens?user=fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/personal-tokens?user=d8d68d6a-a8e0-4452-8c89-a011427bb0f0" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -1778,7 +1805,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/personal-tokens?u
 **TypeScript:**
 
 ```ts
-const result = await client.request("personal_tokens", { query: { user: "fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1" } });
+const result = await client.request("personal_tokens", { query: { user: "d8d68d6a-a8e0-4452-8c89-a011427bb0f0" } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -1791,13 +1818,13 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "42e9ddab-3eca-4f04-b806-743056f27041",
+      "id": "38ef9ec0-0917-4f42-b4f6-f4158ba9a59e",
       "name": "backup-script",
-      "userId": "fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1",
+      "userId": "d8d68d6a-a8e0-4452-8c89-a011427bb0f0",
       "owner": "ada",
       "state": "active",
-      "createdAt": "2026-12-10T11:13:19.449057Z",
-      "expiresAt": "2026-12-17T11:13:19.449057Z",
+      "createdAt": "2026-12-10T12:25:42.094776Z",
+      "expiresAt": "2026-12-17T12:25:42.094776Z",
       "lastUsedAt": null,
       "revokedAt": null,
       "revokedBy": null,
@@ -1806,17 +1833,17 @@ Content-Type: `application/json`.
       "current": false
     },
     {
-      "id": "1563909f-d2c4-45b5-bc65-4a3c6ae69e3e",
+      "id": "be6d1f48-4ea8-43cc-b374-2783a606d3f2",
       "name": "laptop-cli",
-      "userId": "fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1",
+      "userId": "d8d68d6a-a8e0-4452-8c89-a011427bb0f0",
       "owner": "ada",
       "state": "active",
-      "createdAt": "2026-12-10T11:13:19.400263Z",
-      "expiresAt": "2027-01-09T11:13:19.400263Z",
+      "createdAt": "2026-12-10T12:25:42.013901Z",
+      "expiresAt": "2027-01-09T12:25:42.013901Z",
       "lastUsedAt": null,
       "revokedAt": null,
       "revokedBy": null,
-      "rotatedFrom": "a4ab1a91-daf9-4f6d-8c06-19dde1eafb45",
+      "rotatedFrom": "ddd86a6e-05a9-4e57-96f8-39117ad967bc",
       "successor": null,
       "current": false
     }
@@ -1832,6 +1859,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `DELETE /api/v1/identity/personal-tokens/{id}`
@@ -1851,14 +1879,14 @@ Revokes anyone's live personal token. Needs `token.manage` on the platform.
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/identity/personal-tokens/42e9ddab-3eca-4f04-b806-743056f27041" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/identity/personal-tokens/38ef9ec0-0917-4f42-b4f6-f4158ba9a59e" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("revoke_personal_token", { params: { id: "42e9ddab-3eca-4f04-b806-743056f27041" } });
+await client.request("revoke_personal_token", { params: { id: "38ef9ec0-0917-4f42-b4f6-f4158ba9a59e" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -1871,6 +1899,7 @@ await client.request("revoke_personal_token", { params: { id: "42e9ddab-3eca-4f0
 | `403` | `forbidden`, `mfa_required` |
 | `404` | — |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/identity/policies`
@@ -1905,7 +1934,7 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "7f1d3105-88e0-4572-9991-40ab6668157d",
+      "id": "2dea5f57-fb30-4713-aae0-a4ac95751267",
       "name": "approve-machine-removal",
       "kind": "approval",
       "parameters": {
@@ -1915,7 +1944,7 @@ Content-Type: `application/json`.
       },
       "enabled": true,
       "updatedBy": "token:docs-verifier",
-      "updatedAt": "2026-12-10T11:13:20.767877Z"
+      "updatedAt": "2026-12-10T12:25:44.435444Z"
     }
   ]
 }
@@ -1928,6 +1957,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `PUT /api/v1/identity/policies`
@@ -1986,7 +2016,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "7f1d3105-88e0-4572-9991-40ab6668157d",
+  "id": "2dea5f57-fb30-4713-aae0-a4ac95751267",
   "name": "approve-machine-removal",
   "kind": "approval",
   "parameters": {
@@ -1996,7 +2026,7 @@ Content-Type: `application/json`.
   },
   "enabled": true,
   "updatedBy": "token:docs-verifier",
-  "updatedAt": "2026-12-10T11:13:20.767877Z"
+  "updatedAt": "2026-12-10T12:25:44.435444Z"
 }
 ```
 
@@ -2008,7 +2038,9 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `404` | `not_found` |
+| `409` | — |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `DELETE /api/v1/identity/policies/{id}`
@@ -2028,14 +2060,14 @@ Deletes a policy. Needs `access_policy.manage`.
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/identity/policies/7f1d3105-88e0-4572-9991-40ab6668157d" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/identity/policies/2dea5f57-fb30-4713-aae0-a4ac95751267" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("delete_policy", { params: { id: "7f1d3105-88e0-4572-9991-40ab6668157d" } });
+await client.request("delete_policy", { params: { id: "2dea5f57-fb30-4713-aae0-a4ac95751267" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -2048,6 +2080,7 @@ await client.request("delete_policy", { params: { id: "7f1d3105-88e0-4572-9991-4
 | `403` | `forbidden`, `mfa_required` |
 | `404` | — |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/identity/projects`
@@ -2073,7 +2106,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/projects" \
 **With options** (`organization`):
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/projects?organization=6a8cbfef-3542-41bc-a991-3eeccbc50873" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/projects?organization=1b1eccec-a645-4ee6-afa7-860712dfcdb0" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -2081,7 +2114,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/projects?organiza
 **TypeScript:**
 
 ```ts
-const result = await client.request("projects", { query: { organization: "6a8cbfef-3542-41bc-a991-3eeccbc50873" } });
+const result = await client.request("projects", { query: { organization: "1b1eccec-a645-4ee6-afa7-860712dfcdb0" } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -2094,12 +2127,12 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "d42a1db0-3a57-4804-82e6-f13ac1e6d805",
-      "organizationId": "6a8cbfef-3542-41bc-a991-3eeccbc50873",
+      "id": "6fe918a0-cb42-4e79-994b-2ab0e7f93209",
+      "organizationId": "1b1eccec-a645-4ee6-afa7-860712dfcdb0",
       "organizationSlug": "acme",
       "slug": "shop",
       "name": "Online shop",
-      "createdAt": "2026-12-10T11:13:15.66573Z"
+      "createdAt": "2026-12-10T12:25:31.549943Z"
     },
     {
       "id": "00000000-0000-0000-0000-000000000002",
@@ -2107,7 +2140,7 @@ Content-Type: `application/json`.
       "organizationSlug": "default",
       "slug": "default",
       "name": "Default",
-      "createdAt": "2026-12-10T11:13:14.749748Z"
+      "createdAt": "2026-12-10T12:25:30.119934Z"
     }
   ]
 }
@@ -2120,6 +2153,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/identity/projects/{projectId}/environments`
@@ -2137,7 +2171,7 @@ Environments of a project. Needs `project.view` on it.
 **Example request.** Replace sample names, IDs and body values with resources and settings from your installation.
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/projects/d42a1db0-3a57-4804-82e6-f13ac1e6d805/environments" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/projects/6fe918a0-cb42-4e79-994b-2ab0e7f93209/environments" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -2145,7 +2179,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/projects/d42a1db0
 **TypeScript:**
 
 ```ts
-const result = await client.request("environments", { params: { projectId: "d42a1db0-3a57-4804-82e6-f13ac1e6d805" } });
+const result = await client.request("environments", { params: { projectId: "6fe918a0-cb42-4e79-994b-2ab0e7f93209" } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -2158,8 +2192,8 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "019b1323-ad3b-4026-b824-32d8d41e6ecc",
-      "projectId": "d42a1db0-3a57-4804-82e6-f13ac1e6d805",
+      "id": "38e493a3-53e3-47ae-a9dd-35c2ea07d7e0",
+      "projectId": "6fe918a0-cb42-4e79-994b-2ab0e7f93209",
       "slug": "production",
       "name": "Production",
       "kind": "production",
@@ -2196,8 +2230,8 @@ Content-Type: `application/json`.
       "incusDetail": "Incus project shop-prod created by Apelora with the baseline restrictions"
     },
     {
-      "id": "3db292dd-0af5-4e6c-8174-253a99230545",
-      "projectId": "d42a1db0-3a57-4804-82e6-f13ac1e6d805",
+      "id": "61f60042-7629-43f6-82c5-49e2c2610da8",
+      "projectId": "6fe918a0-cb42-4e79-994b-2ab0e7f93209",
       "slug": "staging",
       "name": "Staging",
       "kind": "staging",
@@ -2245,6 +2279,7 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/identity/projects/{projectId}/environments`
@@ -2282,7 +2317,7 @@ Creates an environment. The Incus project it maps to is derived from the names (
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/projects/d42a1db0-3a57-4804-82e6-f13ac1e6d805/environments" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/projects/6fe918a0-cb42-4e79-994b-2ab0e7f93209/environments" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \
@@ -2292,7 +2327,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/projects/d42a1db
 **TypeScript:**
 
 ```ts
-const result = await client.request("create_environment", { params: { projectId: "d42a1db0-3a57-4804-82e6-f13ac1e6d805" }, body: { slug: "production", name: "Production", kind: "production", incusProject: "shop-prod" } });
+const result = await client.request("create_environment", { params: { projectId: "6fe918a0-cb42-4e79-994b-2ab0e7f93209" }, body: { slug: "production", name: "Production", kind: "production", incusProject: "shop-prod" } });
 ```
 
 **Response `201`** — Created; the response describes what was created..
@@ -2303,8 +2338,8 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "019b1323-ad3b-4026-b824-32d8d41e6ecc",
-  "projectId": "d42a1db0-3a57-4804-82e6-f13ac1e6d805",
+  "id": "38e493a3-53e3-47ae-a9dd-35c2ea07d7e0",
+  "projectId": "6fe918a0-cb42-4e79-994b-2ab0e7f93209",
   "slug": "production",
   "name": "Production",
   "kind": "production",
@@ -2352,6 +2387,7 @@ Content-Type: `application/json`.
 | `404` | `not_found` |
 | `409` | `incus_project_exists`, `reserved_name` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/identity/quotas/{scope}/{id}`
@@ -2370,7 +2406,7 @@ A scope's quota and use. Needs `organization.view` (organisation) or `project.vi
 **Example request.** Replace sample names, IDs and body values with resources and settings from your installation.
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/quotas/project/d42a1db0-3a57-4804-82e6-f13ac1e6d805" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/quotas/project/6fe918a0-cb42-4e79-994b-2ab0e7f93209" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -2378,7 +2414,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/quotas/project/d4
 **TypeScript:**
 
 ```ts
-const result = await client.request("quota", { params: { scope: "project", id: "d42a1db0-3a57-4804-82e6-f13ac1e6d805" } });
+const result = await client.request("quota", { params: { scope: "project", id: "6fe918a0-cb42-4e79-994b-2ab0e7f93209" } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -2390,7 +2426,7 @@ Content-Type: `application/json`.
 ```json
 {
   "kind": "project",
-  "id": "d42a1db0-3a57-4804-82e6-f13ac1e6d805",
+  "id": "6fe918a0-cb42-4e79-994b-2ab0e7f93209",
   "name": "Online shop",
   "quota": {
     "instances": 20,
@@ -2412,7 +2448,7 @@ Content-Type: `application/json`.
   },
   "usageError": null,
   "updatedBy": "token:docs-verifier",
-  "updatedAt": "2026-12-10T11:13:15.903281Z",
+  "updatedAt": "2026-12-10T12:25:31.911551Z",
   "canSet": true
 }
 ```
@@ -2426,6 +2462,7 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `PUT /api/v1/identity/quotas/{scope}/{id}`
@@ -2464,7 +2501,7 @@ Sets a scope's quota (all limits empty removes it), then mirrors the tightest ap
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/identity/quotas/project/d42a1db0-3a57-4804-82e6-f13ac1e6d805" \
+curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/identity/quotas/project/6fe918a0-cb42-4e79-994b-2ab0e7f93209" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \
@@ -2474,7 +2511,7 @@ curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/identity/quotas/project/d4
 **TypeScript:**
 
 ```ts
-const result = await client.request("set_quota", { params: { scope: "project", id: "d42a1db0-3a57-4804-82e6-f13ac1e6d805" }, body: { cpu: 16, memoryGib: 64, diskGib: 500, instances: 20 } });
+const result = await client.request("set_quota", { params: { scope: "project", id: "6fe918a0-cb42-4e79-994b-2ab0e7f93209" }, body: { cpu: 16, memoryGib: 64, diskGib: 500, instances: 20 } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -2493,7 +2530,7 @@ Content-Type: `application/json`.
   },
   "environments": [
     {
-      "environmentId": "019b1323-ad3b-4026-b824-32d8d41e6ecc",
+      "environmentId": "38e493a3-53e3-47ae-a9dd-35c2ea07d7e0",
       "environment": "Production",
       "incusProject": "shop-prod",
       "result": "applied",
@@ -2506,7 +2543,7 @@ Content-Type: `application/json`.
       "detail": "Incus enforces these limits"
     },
     {
-      "environmentId": "3db292dd-0af5-4e6c-8174-253a99230545",
+      "environmentId": "61f60042-7629-43f6-82c5-49e2c2610da8",
       "environment": "Staging",
       "incusProject": "acme-shop-staging",
       "result": "applied",
@@ -2531,6 +2568,7 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/identity/roles`
@@ -2613,6 +2651,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/identity/roles`
@@ -2670,10 +2709,10 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "key": "custom:05199300-e2cb-4a6f-97af-131791338cfb",
+  "key": "custom:20405376-e12f-4549-9c48-e95fe7c164f1",
   "reference": {
     "type": "custom",
-    "id": "05199300-e2cb-4a6f-97af-131791338cfb"
+    "id": "20405376-e12f-4549-9c48-e95fe7c164f1"
   },
   "name": "Release manager",
   "description": "Publishes and deploys application versions",
@@ -2702,6 +2741,7 @@ Content-Type: `application/json`.
 | `403` | `would_escalate`, `forbidden`, `mfa_required` |
 | `409` | — |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `DELETE /api/v1/identity/roles/{role}`
@@ -2721,14 +2761,14 @@ Deletes a custom role that no assignment uses. Needs `role.manage`.
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/identity/roles/396a6b6e-7b42-490f-a314-8f90c18a6805" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/identity/roles/b3e47584-5b30-4435-a35e-a65cbd0d1482" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("delete_role", { params: { role: "396a6b6e-7b42-490f-a314-8f90c18a6805" } });
+await client.request("delete_role", { params: { role: "b3e47584-5b30-4435-a35e-a65cbd0d1482" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -2742,6 +2782,7 @@ await client.request("delete_role", { params: { role: "396a6b6e-7b42-490f-a314-8
 | `404` | — |
 | `409` | — |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/identity/service-identities`
@@ -2776,7 +2817,7 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "86bcb0e5-f21e-47a7-83ea-0c7540a18aab",
+      "id": "96c3c521-c522-45e5-b6b3-1ecc1270ba15",
       "name": "ci-pipeline",
       "kind": "automation",
       "backend": "apelora",
@@ -2784,8 +2825,8 @@ Content-Type: `application/json`.
       "credentialRef": null,
       "restrictions": {},
       "createdBy": "token:docs-verifier",
-      "createdAt": "2026-12-10T11:13:20.696229Z",
-      "expiresAt": "2027-03-10T11:13:20.694573Z",
+      "createdAt": "2026-12-10T12:25:44.330502Z",
+      "expiresAt": "2027-03-10T12:25:44.327182Z",
       "disabled": false,
       "lastUsedAt": null,
       "apiAccess": true
@@ -2801,6 +2842,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/identity/service-identities`
@@ -2857,7 +2899,7 @@ Content-Type: `application/json`.
 {
   "token": "<token, shown once>",
   "identity": {
-    "id": "86bcb0e5-f21e-47a7-83ea-0c7540a18aab",
+    "id": "96c3c521-c522-45e5-b6b3-1ecc1270ba15",
     "name": "ci-pipeline",
     "kind": "automation",
     "backend": "apelora",
@@ -2865,8 +2907,8 @@ Content-Type: `application/json`.
     "credentialRef": null,
     "restrictions": {},
     "createdBy": "token:docs-verifier",
-    "createdAt": "2026-12-10T11:13:20.696229Z",
-    "expiresAt": "2027-03-10T11:13:20.694573Z",
+    "createdAt": "2026-12-10T12:25:44.330502Z",
+    "expiresAt": "2027-03-10T12:25:44.327182Z",
     "disabled": false,
     "lastUsedAt": null,
     "apiAccess": true
@@ -2883,6 +2925,7 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `409` | — |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/identity/service-identities/{id}/disable`
@@ -2902,14 +2945,14 @@ Disables a service identity at once. Needs `service_identity.manage`.
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/service-identities/86bcb0e5-f21e-47a7-83ea-0c7540a18aab/disable" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/service-identities/96c3c521-c522-45e5-b6b3-1ecc1270ba15/disable" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("disable_service_identity", { params: { id: "86bcb0e5-f21e-47a7-83ea-0c7540a18aab" } });
+await client.request("disable_service_identity", { params: { id: "96c3c521-c522-45e5-b6b3-1ecc1270ba15" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -2922,6 +2965,7 @@ await client.request("disable_service_identity", { params: { id: "86bcb0e5-f21e-
 | `403` | `forbidden`, `mfa_required` |
 | `404` | — |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/identity/service-identities/{id}/enable`
@@ -2941,14 +2985,14 @@ Re-enables a service identity. Needs `service_identity.manage`.
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/service-identities/86bcb0e5-f21e-47a7-83ea-0c7540a18aab/enable" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/service-identities/96c3c521-c522-45e5-b6b3-1ecc1270ba15/enable" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("enable_service_identity", { params: { id: "86bcb0e5-f21e-47a7-83ea-0c7540a18aab" } });
+await client.request("enable_service_identity", { params: { id: "96c3c521-c522-45e5-b6b3-1ecc1270ba15" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -2961,6 +3005,7 @@ await client.request("enable_service_identity", { params: { id: "86bcb0e5-f21e-4
 | `403` | `forbidden`, `mfa_required` |
 | `404` | — |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/identity/sign-in`
@@ -3014,6 +3059,8 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `PUT /api/v1/identity/sign-in/api-tokens`
 
@@ -3075,6 +3122,7 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `409` | `approval_invalid`, `approval_required`, `locked_by_environment`, `would_lock_out` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/identity/sign-in/check`
@@ -3138,7 +3186,9 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | `provider_unreachable`, an `incus_…` code |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/identity/sign-in/directories`
 
@@ -3172,7 +3222,7 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "14629dfd-776b-4f42-a39f-25a835917aa4",
+      "id": "e4e729cc-f749-4b9c-890c-d4b3b5cb79d2",
       "name": "Head office directory",
       "url": "ldaps://ldap.example.invalid",
       "startTls": false,
@@ -3205,6 +3255,8 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/identity/sign-in/directories`
 
@@ -3272,7 +3324,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "14629dfd-776b-4f42-a39f-25a835917aa4",
+  "id": "e4e729cc-f749-4b9c-890c-d4b3b5cb79d2",
   "name": "Head office directory",
   "url": "ldaps://ldap.example.invalid",
   "startTls": false,
@@ -3306,6 +3358,7 @@ Content-Type: `application/json`.
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `conflict`, `directory_exists` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `PUT /api/v1/identity/sign-in/directories/{id}`
@@ -3359,7 +3412,7 @@ Changes a directory (including turning it off). Needs `platform.security.manage`
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/identity/sign-in/directories/14629dfd-776b-4f42-a39f-25a835917aa4" \
+curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/identity/sign-in/directories/e4e729cc-f749-4b9c-890c-d4b3b5cb79d2" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \
@@ -3369,7 +3422,7 @@ curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/identity/sign-in/directori
 **TypeScript:**
 
 ```ts
-const result = await client.request("update_directory", { params: { id: "14629dfd-776b-4f42-a39f-25a835917aa4" }, body /* the request body above */ });
+const result = await client.request("update_directory", { params: { id: "e4e729cc-f749-4b9c-890c-d4b3b5cb79d2" }, body /* the request body above */ });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -3380,7 +3433,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "14629dfd-776b-4f42-a39f-25a835917aa4",
+  "id": "e4e729cc-f749-4b9c-890c-d4b3b5cb79d2",
   "name": "Head office directory",
   "url": "ldaps://ldap.example.invalid",
   "startTls": false,
@@ -3414,6 +3467,7 @@ Content-Type: `application/json`.
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `conflict`, `directory_exists` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `DELETE /api/v1/identity/sign-in/directories/{id}`
@@ -3434,14 +3488,14 @@ Removes a directory: its people can no longer sign in with it; their accounts an
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/identity/sign-in/directories/14629dfd-776b-4f42-a39f-25a835917aa4?confirm=Head+office+directory" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/identity/sign-in/directories/e4e729cc-f749-4b9c-890c-d4b3b5cb79d2?confirm=Head+office+directory" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("delete_directory", { params: { id: "14629dfd-776b-4f42-a39f-25a835917aa4" }, query: { confirm: "Head office directory" } });
+await client.request("delete_directory", { params: { id: "e4e729cc-f749-4b9c-890c-d4b3b5cb79d2" }, query: { confirm: "Head office directory" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -3456,6 +3510,7 @@ await client.request("delete_directory", { params: { id: "14629dfd-776b-4f42-a39
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/identity/sign-in/directories/check`
@@ -3544,6 +3599,8 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `PUT /api/v1/identity/sign-in/local-accounts`
 
@@ -3606,6 +3663,7 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `409` | `approval_invalid`, `approval_required`, `would_lock_out` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/identity/sign-in/providers`
@@ -3676,7 +3734,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "50cad329-39c0-4d70-be93-80061a555c09",
+  "id": "b21b16ed-ea92-44c4-98f5-9a6f8fd6f61e",
   "source": "console",
   "name": "Company sign-in",
   "issuer": "https://login.example.invalid/realms/acme",
@@ -3714,6 +3772,7 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `409` | `approval_invalid`, `approval_required`, `conflict`, `provider_exists` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `PUT /api/v1/identity/sign-in/providers/{id}`
@@ -3768,7 +3827,7 @@ Changes a provider saved in the Console. Needs `platform.security.manage`; audit
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/identity/sign-in/providers/50cad329-39c0-4d70-be93-80061a555c09" \
+curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/identity/sign-in/providers/b21b16ed-ea92-44c4-98f5-9a6f8fd6f61e" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \
@@ -3778,7 +3837,7 @@ curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/identity/sign-in/providers
 **TypeScript:**
 
 ```ts
-const result = await client.request("update_identity_provider", { params: { id: "50cad329-39c0-4d70-be93-80061a555c09" }, body /* the request body above */ });
+const result = await client.request("update_identity_provider", { params: { id: "b21b16ed-ea92-44c4-98f5-9a6f8fd6f61e" }, body /* the request body above */ });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -3789,7 +3848,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "50cad329-39c0-4d70-be93-80061a555c09",
+  "id": "b21b16ed-ea92-44c4-98f5-9a6f8fd6f61e",
   "source": "console",
   "name": "Company sign-in",
   "issuer": "https://login.example.invalid/realms/acme",
@@ -3829,6 +3888,7 @@ Content-Type: `application/json`.
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `conflict`, `provider_exists`, `would_lock_out` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `DELETE /api/v1/identity/sign-in/providers/{id}`
@@ -3849,14 +3909,14 @@ Removes a provider saved in the Console: people stop being able to sign in with 
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/identity/sign-in/providers/50cad329-39c0-4d70-be93-80061a555c09?confirm=Company+sign-in" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/identity/sign-in/providers/b21b16ed-ea92-44c4-98f5-9a6f8fd6f61e?confirm=Company+sign-in" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("delete_identity_provider", { params: { id: "50cad329-39c0-4d70-be93-80061a555c09" }, query: { confirm: "Company sign-in" } });
+await client.request("delete_identity_provider", { params: { id: "b21b16ed-ea92-44c4-98f5-9a6f8fd6f61e" }, query: { confirm: "Company sign-in" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -3871,6 +3931,7 @@ await client.request("delete_identity_provider", { params: { id: "50cad329-39c0-
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `would_lock_out` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/identity/sign-ins`
@@ -3896,7 +3957,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/sign-ins" \
 **With options** (`user`):
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/sign-ins?user=fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/sign-ins?user=d8d68d6a-a8e0-4452-8c89-a011427bb0f0" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -3904,7 +3965,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/identity/sign-ins?user=fc9
 **TypeScript:**
 
 ```ts
-const result = await client.request("sign_ins", { query: { user: "fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1" } });
+const result = await client.request("sign_ins", { query: { user: "d8d68d6a-a8e0-4452-8c89-a011427bb0f0" } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -3917,25 +3978,25 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "c9a4ed25-0f28-444d-b4bc-67ac335beefb",
-      "userId": "fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1",
+      "id": "c6bd8b86-9175-4217-843e-de49ff36abb6",
+      "userId": "d8d68d6a-a8e0-4452-8c89-a011427bb0f0",
       "person": "ada",
       "method": "password",
-      "createdAt": "2026-12-10T11:13:16.841175Z",
-      "lastUsedAt": "2026-12-10T11:13:19.1934Z",
-      "expiresAt": "2026-12-10T19:13:16.841175Z",
-      "endsAt": "2026-12-10T12:13:19.1934Z",
+      "createdAt": "2026-12-10T12:25:34.315715Z",
+      "lastUsedAt": "2026-12-10T12:25:41.137106Z",
+      "expiresAt": "2026-12-10T20:25:34.315715Z",
+      "endsAt": "2026-12-10T13:25:41.137106Z",
       "current": false
     },
     {
-      "id": "5fdb6853-c3a2-4360-a827-7a1e1fdc82f7",
-      "userId": "fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1",
+      "id": "63f744b0-fa21-4eca-825f-f13ca5ac0fe2",
+      "userId": "d8d68d6a-a8e0-4452-8c89-a011427bb0f0",
       "person": "ada",
       "method": "password",
-      "createdAt": "2026-12-10T11:13:19.174485Z",
-      "lastUsedAt": "2026-12-10T11:13:19.174485Z",
-      "expiresAt": "2026-12-10T19:13:19.174485Z",
-      "endsAt": "2026-12-10T12:13:19.174485Z",
+      "createdAt": "2026-12-10T12:25:41.057837Z",
+      "lastUsedAt": "2026-12-10T12:25:41.057837Z",
+      "expiresAt": "2026-12-10T20:25:41.057837Z",
+      "endsAt": "2026-12-10T13:25:41.057837Z",
       "current": false
     }
   ],
@@ -3952,6 +4013,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `DELETE /api/v1/identity/sign-ins/{id}`
@@ -3971,14 +4033,14 @@ Ends anyone's session. Needs `user.manage` on the platform.
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/identity/sign-ins/ee213919-d842-4adf-9003-449b78931a08" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/identity/sign-ins/aedf8ee6-4dea-4621-a441-06f61bd95123" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("end_sign_in", { params: { id: "ee213919-d842-4adf-9003-449b78931a08" } });
+await client.request("end_sign_in", { params: { id: "aedf8ee6-4dea-4621-a441-06f61bd95123" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -3991,6 +4053,7 @@ await client.request("end_sign_in", { params: { id: "ee213919-d842-4adf-9003-449
 | `403` | `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/identity/tenancy`
@@ -4025,7 +4088,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:16.028625Z"
+    "observedAt": "2026-12-10T12:25:32.169625Z"
   },
   "adminConfigured": true,
   "baseline": {
@@ -4057,7 +4120,7 @@ Content-Type: `application/json`.
   },
   "organizations": [
     {
-      "id": "6a8cbfef-3542-41bc-a991-3eeccbc50873",
+      "id": "1b1eccec-a645-4ee6-afa7-860712dfcdb0",
       "slug": "acme",
       "name": "Acme Corporation",
       "quota": null,
@@ -4070,7 +4133,7 @@ Content-Type: `application/json`.
       "canSetQuota": true,
       "projects": [
         {
-          "id": "d42a1db0-3a57-4804-82e6-f13ac1e6d805",
+          "id": "6fe918a0-cb42-4e79-994b-2ab0e7f93209",
           "slug": "shop",
           "name": "Online shop",
           "quota": {
@@ -4088,14 +4151,14 @@ Content-Type: `application/json`.
           "canSetQuota": true,
           "environments": [
             {
-              "id": "019b1323-ad3b-4026-b824-32d8d41e6ecc",
+              "id": "38e493a3-53e3-47ae-a9dd-35c2ea07d7e0",
               "slug": "production",
               "name": "Production",
               "kind": "production",
               "incusProject": "shop-prod",
               "incusState": "created",
               "incusDetail": "Incus project shop-prod created by Apelora with the baseline restrictions",
-              "checkedAt": "2026-12-10T11:13:15.949177Z",
+              "checkedAt": "2026-12-10T12:25:31.974282Z",
               "quota": null,
               "effective": {
                 "instances": 20,
@@ -4168,14 +4231,14 @@ Content-Type: `application/json`.
               "canPrepare": true
             },
             {
-              "id": "3db292dd-0af5-4e6c-8174-253a99230545",
+              "id": "61f60042-7629-43f6-82c5-49e2c2610da8",
               "slug": "staging",
               "name": "Staging",
               "kind": "staging",
               "incusProject": "acme-shop-staging",
               "incusState": "created",
               "incusDetail": "Incus project acme-shop-staging created by Apelora with the baseline restrictions",
-              "checkedAt": "2026-12-10T11:13:15.963104Z",
+              "checkedAt": "2026-12-10T12:25:32.017916Z",
               "quota": null,
               "effective": {
                 "instances": 20,
@@ -4340,6 +4403,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/identity/users`
@@ -4374,23 +4438,23 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1",
+      "id": "d8d68d6a-a8e0-4452-8c89-a011427bb0f0",
       "username": "ada",
       "email": "ada@example.org",
       "displayName": "Ada Lovelace",
       "issuer": "apelora:local",
-      "createdAt": "2026-12-10T11:13:16.1169Z",
-      "lastSeenAt": "2026-12-10T11:13:16.841175Z",
+      "createdAt": "2026-12-10T12:25:32.295257Z",
+      "lastSeenAt": "2026-12-10T12:25:34.315715Z",
       "disabled": false
     },
     {
-      "id": "d7f46e46-470f-42f0-940d-8543439f0918",
+      "id": "242443dc-2c92-4be9-9207-850a27dcc4cb",
       "username": "grace",
       "email": "grace@example.org",
       "displayName": "Grace Hopper",
       "issuer": "apelora:local",
-      "createdAt": "2026-12-10T11:13:16.873336Z",
-      "lastSeenAt": "2026-12-10T11:13:17.581061Z",
+      "createdAt": "2026-12-10T12:25:34.431806Z",
+      "lastSeenAt": "2026-12-10T12:25:36.539892Z",
       "disabled": false
     }
   ]
@@ -4404,6 +4468,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/identity/users/{user}/disable`
@@ -4423,14 +4488,14 @@ Disables a person: their tokens and Apelora sessions stop working at once. Needs
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/users/34f31043-38b9-4803-9cae-dff985c203ba/disable" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/users/8328d00a-5d51-4903-a50e-d9bf6e00fd27/disable" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("disable_user", { params: { user: "34f31043-38b9-4803-9cae-dff985c203ba" } });
+await client.request("disable_user", { params: { user: "8328d00a-5d51-4903-a50e-d9bf6e00fd27" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -4444,6 +4509,7 @@ await client.request("disable_user", { params: { user: "34f31043-38b9-4803-9cae-
 | `404` | — |
 | `409` | `last_super_admin`, `self_lockout` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/identity/users/{user}/enable`
@@ -4463,14 +4529,14 @@ Re-enables a person. Needs `user.manage`.
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/users/34f31043-38b9-4803-9cae-dff985c203ba/enable" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/identity/users/8328d00a-5d51-4903-a50e-d9bf6e00fd27/enable" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("enable_user", { params: { user: "34f31043-38b9-4803-9cae-dff985c203ba" } });
+await client.request("enable_user", { params: { user: "8328d00a-5d51-4903-a50e-d9bf6e00fd27" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -4484,6 +4550,7 @@ await client.request("enable_user", { params: { user: "34f31043-38b9-4803-9cae-d
 | `404` | — |
 | `409` | `last_super_admin`, `self_lockout` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/identity/users/lookup`
@@ -4522,13 +4589,13 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1",
+      "id": "d8d68d6a-a8e0-4452-8c89-a011427bb0f0",
       "username": "ada",
       "email": "ada@example.org",
       "displayName": "Ada Lovelace",
       "issuer": "apelora:local",
-      "createdAt": "2026-12-10T11:13:16.1169Z",
-      "lastSeenAt": "2026-12-10T11:13:16.841175Z",
+      "createdAt": "2026-12-10T12:25:32.295257Z",
+      "lastSeenAt": "2026-12-10T12:25:34.315715Z",
       "disabled": false
     }
   ]
@@ -4543,6 +4610,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `PUT /api/v1/me/password`
@@ -4592,6 +4660,7 @@ await client.request("change_password", { body: { current: "<current password>",
 |---|---|
 | `400` | `invalid_request`, `weak_password`, `wrong_password` |
 | `401` | `unauthenticated`, `invalid_token` |
+| `403` | `forbidden`, `mfa_required` |
 | `409` | `account_locked`, `not_a_local_account` |
 | `429` | `rate_limited` |
 | `500` | `internal` |
@@ -4629,25 +4698,25 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "c9a4ed25-0f28-444d-b4bc-67ac335beefb",
-      "userId": "fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1",
+      "id": "c6bd8b86-9175-4217-843e-de49ff36abb6",
+      "userId": "d8d68d6a-a8e0-4452-8c89-a011427bb0f0",
       "person": "ada",
       "method": "password",
-      "createdAt": "2026-12-10T11:13:16.841175Z",
-      "lastUsedAt": "2026-12-10T11:13:19.1934Z",
-      "expiresAt": "2026-12-10T19:13:16.841175Z",
-      "endsAt": "2026-12-10T12:13:19.1934Z",
+      "createdAt": "2026-12-10T12:25:34.315715Z",
+      "lastUsedAt": "2026-12-10T12:25:41.137106Z",
+      "expiresAt": "2026-12-10T20:25:34.315715Z",
+      "endsAt": "2026-12-10T13:25:41.137106Z",
       "current": true
     },
     {
-      "id": "5fdb6853-c3a2-4360-a827-7a1e1fdc82f7",
-      "userId": "fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1",
+      "id": "63f744b0-fa21-4eca-825f-f13ca5ac0fe2",
+      "userId": "d8d68d6a-a8e0-4452-8c89-a011427bb0f0",
       "person": "ada",
       "method": "password",
-      "createdAt": "2026-12-10T11:13:19.174485Z",
-      "lastUsedAt": "2026-12-10T11:13:19.174485Z",
-      "expiresAt": "2026-12-10T19:13:19.174485Z",
-      "endsAt": "2026-12-10T12:13:19.174485Z",
+      "createdAt": "2026-12-10T12:25:41.057837Z",
+      "lastUsedAt": "2026-12-10T12:25:41.057837Z",
+      "expiresAt": "2026-12-10T20:25:41.057837Z",
+      "endsAt": "2026-12-10T13:25:41.057837Z",
       "current": false
     }
   ],
@@ -4664,6 +4733,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `people_only`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `DELETE /api/v1/me/sign-ins/{id}`
@@ -4683,14 +4753,14 @@ Ends one of your sessions (signs that browser out). Another person's answers 404
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/me/sign-ins/5fdb6853-c3a2-4360-a827-7a1e1fdc82f7" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/me/sign-ins/63f744b0-fa21-4eca-825f-f13ca5ac0fe2" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("end_my_sign_in", { params: { id: "5fdb6853-c3a2-4360-a827-7a1e1fdc82f7" } });
+await client.request("end_my_sign_in", { params: { id: "63f744b0-fa21-4eca-825f-f13ca5ac0fe2" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -4703,6 +4773,7 @@ await client.request("end_my_sign_in", { params: { id: "5fdb6853-c3a2-4360-a827-
 | `403` | `people_only`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/me/tokens`
@@ -4737,13 +4808,13 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "a4ab1a91-daf9-4f6d-8c06-19dde1eafb45",
+      "id": "ddd86a6e-05a9-4e57-96f8-39117ad967bc",
       "name": "laptop-cli",
-      "userId": "fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1",
+      "userId": "d8d68d6a-a8e0-4452-8c89-a011427bb0f0",
       "owner": "ada",
       "state": "active",
-      "createdAt": "2026-12-10T11:13:19.299152Z",
-      "expiresAt": "2027-01-09T11:13:19.299152Z",
+      "createdAt": "2026-12-10T12:25:41.602416Z",
+      "expiresAt": "2027-01-09T12:25:41.602416Z",
       "lastUsedAt": null,
       "revokedAt": null,
       "revokedBy": null,
@@ -4763,6 +4834,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `people_only`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/me/tokens`
@@ -4815,13 +4887,13 @@ Content-Type: `application/json`.
 {
   "token": "<token, shown once>",
   "info": {
-    "id": "a4ab1a91-daf9-4f6d-8c06-19dde1eafb45",
+    "id": "ddd86a6e-05a9-4e57-96f8-39117ad967bc",
     "name": "laptop-cli",
-    "userId": "fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1",
+    "userId": "d8d68d6a-a8e0-4452-8c89-a011427bb0f0",
     "owner": "ada",
     "state": "active",
-    "createdAt": "2026-12-10T11:13:19.299152Z",
-    "expiresAt": "2027-01-09T11:13:19.299152Z",
+    "createdAt": "2026-12-10T12:25:41.602416Z",
+    "expiresAt": "2027-01-09T12:25:41.602416Z",
     "lastUsedAt": null,
     "revokedAt": null,
     "revokedBy": null,
@@ -4841,6 +4913,7 @@ Content-Type: `application/json`.
 | `403` | `people_only`, `forbidden`, `mfa_required` |
 | `409` | `too_many_tokens` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `DELETE /api/v1/me/tokens/{id}`
@@ -4860,14 +4933,14 @@ Revokes one of your live tokens; it stops working at once. Another person's toke
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/me/tokens/1563909f-d2c4-45b5-bc65-4a3c6ae69e3e" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/me/tokens/be6d1f48-4ea8-43cc-b374-2783a606d3f2" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("revoke_my_token", { params: { id: "1563909f-d2c4-45b5-bc65-4a3c6ae69e3e" } });
+await client.request("revoke_my_token", { params: { id: "be6d1f48-4ea8-43cc-b374-2783a606d3f2" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -4880,6 +4953,7 @@ await client.request("revoke_my_token", { params: { id: "1563909f-d2c4-45b5-bc65
 | `403` | `people_only`, `forbidden`, `mfa_required` |
 | `404` | — |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `POST /api/v1/me/tokens/{id}/rotate`
@@ -4913,7 +4987,7 @@ Rotates one of your live tokens: a successor with the same name (shown only in t
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/me/tokens/a4ab1a91-daf9-4f6d-8c06-19dde1eafb45/rotate" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/me/tokens/ddd86a6e-05a9-4e57-96f8-39117ad967bc/rotate" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \
@@ -4923,7 +4997,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/me/tokens/a4ab1a91-daf9-4
 **TypeScript:**
 
 ```ts
-const result = await client.request("rotate_my_token", { params: { id: "a4ab1a91-daf9-4f6d-8c06-19dde1eafb45" }, body: { expiresInDays: 30, overlapMinutes: 60 } });
+const result = await client.request("rotate_my_token", { params: { id: "ddd86a6e-05a9-4e57-96f8-39117ad967bc" }, body: { expiresInDays: 30, overlapMinutes: 60 } });
 ```
 
 **Response `201`** — Created; the response describes what was created..
@@ -4936,33 +5010,33 @@ Content-Type: `application/json`.
 {
   "token": "<token, shown once>",
   "info": {
-    "id": "1563909f-d2c4-45b5-bc65-4a3c6ae69e3e",
+    "id": "be6d1f48-4ea8-43cc-b374-2783a606d3f2",
     "name": "laptop-cli",
-    "userId": "fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1",
+    "userId": "d8d68d6a-a8e0-4452-8c89-a011427bb0f0",
     "owner": "ada",
     "state": "active",
-    "createdAt": "2026-12-10T11:13:19.400263Z",
-    "expiresAt": "2027-01-09T11:13:19.400263Z",
+    "createdAt": "2026-12-10T12:25:42.013901Z",
+    "expiresAt": "2027-01-09T12:25:42.013901Z",
     "lastUsedAt": null,
     "revokedAt": null,
     "revokedBy": null,
-    "rotatedFrom": "a4ab1a91-daf9-4f6d-8c06-19dde1eafb45",
+    "rotatedFrom": "ddd86a6e-05a9-4e57-96f8-39117ad967bc",
     "successor": null,
     "current": false
   },
   "previous": {
-    "id": "a4ab1a91-daf9-4f6d-8c06-19dde1eafb45",
+    "id": "ddd86a6e-05a9-4e57-96f8-39117ad967bc",
     "name": "laptop-cli",
-    "userId": "fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1",
+    "userId": "d8d68d6a-a8e0-4452-8c89-a011427bb0f0",
     "owner": "ada",
     "state": "rotating",
-    "createdAt": "2026-12-10T11:13:19.299152Z",
-    "expiresAt": "2026-12-10T12:13:19.400263Z",
+    "createdAt": "2026-12-10T12:25:41.602416Z",
+    "expiresAt": "2026-12-10T13:25:42.013901Z",
     "lastUsedAt": null,
     "revokedAt": null,
     "revokedBy": null,
     "rotatedFrom": null,
-    "successor": "1563909f-d2c4-45b5-bc65-4a3c6ae69e3e",
+    "successor": "be6d1f48-4ea8-43cc-b374-2783a606d3f2",
     "current": false
   }
 }
@@ -4978,5 +5052,6 @@ Content-Type: `application/json`.
 | `404` | — |
 | `409` | `already_rotated`, `too_many_tokens` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 

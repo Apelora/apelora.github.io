@@ -74,30 +74,30 @@ Content-Type: `application/json`.
   "items": [
     {
       "id": 131,
-      "at": "2026-12-10T11:13:39.467248Z",
-      "actor": "user:fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1",
+      "at": "2026-12-10T12:26:13.047739Z",
+      "actor": "user:d8d68d6a-a8e0-4452-8c89-a011427bb0f0",
       "actorType": "user",
       "actorName": "ada",
       "action": "session.request",
       "target": "instance:shop/shop-db-01",
       "outcome": "success",
       "scope": {
-        "application": "2f546d53-df4b-4fdb-aa6c-270705a8787c",
-        "organization": "6a8cbfef-3542-41bc-a991-3eeccbc50873",
-        "project": "d42a1db0-3a57-4804-82e6-f13ac1e6d805"
+        "application": "724a7288-4aa4-4f48-adb0-a4351f0c308c",
+        "organization": "1b1eccec-a645-4ee6-afa7-860712dfcdb0",
+        "project": "6fe918a0-cb42-4e79-994b-2ab0e7f93209"
       },
       "detail": {
-        "approval": "026874af-fdbe-4ab0-9456-092aaee31863",
+        "approval": "7c37092c-a56c-47cd-9950-385523f58608",
         "kind": "terminal",
         "name": "ada",
-        "requestId": "e800d989-7157-4d60-90ab-ff4dd201d953",
-        "session": "9ae225aa-fd50-42a8-8835-560857c536ce"
+        "requestId": "1f44df19-1983-4316-bd1e-0452c53d1306",
+        "session": "beda0333-9d95-4c02-9f58-81ba5987412b"
       }
     },
     {
       "id": 130,
-      "at": "2026-12-10T11:13:39.436234Z",
-      "actor": "user:d7f46e46-470f-42f0-940d-8543439f0918",
+      "at": "2026-12-10T12:26:12.747597Z",
+      "actor": "user:242443dc-2c92-4be9-9207-850a27dcc4cb",
       "actorType": "user",
       "actorName": "grace",
       "action": "approval.grant",
@@ -107,10 +107,10 @@ Content-Type: `application/json`.
       "detail": {
         "action": "instance.console",
         "emergencyAccess": true,
-        "id": "026874af-fdbe-4ab0-9456-092aaee31863",
+        "id": "7c37092c-a56c-47cd-9950-385523f58608",
         "name": "grace",
-        "requestId": "18ed2cfe-3633-46ed-bafe-a6878b2c626a",
-        "requester": "user:fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1"
+        "requestId": "508f86a0-fb3d-45d7-8b6a-4cdfcd60f094",
+        "requester": "user:d8d68d6a-a8e0-4452-8c89-a011427bb0f0"
       }
     }
   ],
@@ -126,6 +126,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/audit/export`
@@ -169,7 +170,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/audit/export?format=jsonl"
 **With options** (`action`, `from`):
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/audit/export?format=csv&action=token.&from=2026-12-09T11%3A13%3A39Z" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/audit/export?format=csv&action=token.&from=2026-12-09T12%3A26%3A13Z" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: text/csv"
 ```
@@ -188,9 +189,9 @@ Content-Type: `text/csv`.
 
 ```text
 id,at,actor,actorName,actorType,action,target,outcome,requestId,scope,detail
-132,2026-12-10T11:13:39.537911Z,token:docs-verifier,docs-verifier,token,audit.exported,audit,success,3c9439cb-547e-4629-b61d-b73b59331468,,"{""filters"":{},""format"":""csv"",""name"":""docs-verifier"",""requestId"":""3c9439cb-547e-4629-b61d-b73b59331468"",""role"":""fabric-admin""}"
-131,2026-12-10T11:13:39.467248Z,user:fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1,ada,user,session.request,instance:shop/shop-db-01,success,e800d989-7157-4d60-90ab-ff4dd201d953,"{""application"":""2f546d53-df4b-4fdb-aa6c-270705a8787c"",""organization"":""6a8cbfef-3542-41bc-a991-3eeccbc50873"",""project"":""d42a1db0-3a57-4804-82e6-f13ac1e6d805""}","{""approval"":""026874af-fdbe-4ab0-9456-092aaee31863"",""kind"":""terminal"",""name"":""ada"",""requestId"":""e800d989-7157-4d60-90ab-ff4dd201d953"",""session"":""9ae225aa-fd50-42a8-8835-560857c536ce""}"
-130,2026-12-10T11:13:39.436234Z,user:d7f46e46-470f-42f0-940d-8543439f0918,grace,user,approval.grant,instance:shop/shop-db-01,success,18ed2cfe-3633-46ed-bafe-a6878b2c626a,,"{""action"":""instance.console"",""emergencyAccess"":true,""id"":""026874af-fdbe-4ab0-9456-092aaee31863"",""name"":""grace"",""requestId"":""18ed2cfe-3633-46ed-bafe-a6878b2c626a"",""requester"":""user:fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1""}"
+132,2026-12-10T12:26:13.316446Z,token:docs-verifier,docs-verifier,token,audit.exported,audit,success,3be3be88-2825-4c05-bc64-6efa046160bc,,"{""filters"":{},""format"":""csv"",""name"":""docs-verifier"",""requestId"":""3be3be88-2825-4c05-bc64-6efa046160bc"",""role"":""fabric-admin""}"
+131,2026-12-10T12:26:13.047739Z,user:d8d68d6a-a8e0-4452-8c89-a011427bb0f0,ada,user,session.request,instance:shop/shop-db-01,success,1f44df19-1983-4316-bd1e-0452c53d1306,"{""application"":""724a7288-4aa4-4f48-adb0-a4351f0c308c"",""organization"":""1b1eccec-a645-4ee6-afa7-860712dfcdb0"",""project"":""6fe918a0-cb42-4e79-994b-2ab0e7f93209""}","{""approval"":""7c37092c-a56c-47cd-9950-385523f58608"",""kind"":""terminal"",""name"":""ada"",""requestId"":""1f44df19-1983-4316-bd1e-0452c53d1306"",""session"":""beda0333-9d95-4c02-9f58-81ba5987412b""}"
+130,2026-12-10T12:26:12.747597Z,user:242443dc-2c92-4be9-9207-850a27dcc4cb,grace,user,approval.grant,instance:shop/shop-db-01,success,508f86a0-fb3d-45d7-8b6a-4cdfcd60f094,,"{""action"":""instance.console"",""emergencyAccess"":true,""id"":""7c37092c-a56c-47cd-9950-385523f58608"",""name"":""grace"",""requestId"":""508f86a0-fb3d-45d7-8b6a-4cdfcd60f094"",""requester"":""user:d8d68d6a-a8e0-4452-8c89-a011427bb0f0""}"
 ```
 
 Content-Type: `application/x-ndjson`.
@@ -198,9 +199,9 @@ Content-Type: `application/x-ndjson`.
 **Example response** from a test installation; your IDs, names and times differ. The first 3 of 133 lines.
 
 ```text
-{"id":133,"at":"2026-12-10T11:13:39.577063Z","actor":"token:docs-verifier","actorType":"token","actorName":"docs-verifier","action":"audit.exported","target":"audit","outcome":"success","scope":null,"detail":{"filters":{},"format":"jsonl","name":"docs-verifier","requestId":"0ea67f9e-b72c-4d5c-9ff1-25a6fa4aa1c7","role":"fabric-admin"}}
-{"id":132,"at":"2026-12-10T11:13:39.537911Z","actor":"token:docs-verifier","actorType":"token","actorName":"docs-verifier","action":"audit.exported","target":"audit","outcome":"success","scope":null,"detail":{"filters":{},"format":"csv","name":"docs-verifier","requestId":"3c9439cb-547e-4629-b61d-b73b59331468","role":"fabric-admin"}}
-{"id":131,"at":"2026-12-10T11:13:39.467248Z","actor":"user:fc9a8a5a-2ccc-44c3-900e-56d7ab1390d1","actorType":"user","actorName":"ada","action":"session.request","target":"instance:shop/shop-db-01","outcome":"success","scope":{"application":"2f546d53-df4b-4fdb-aa6c-270705a8787c","organization":"6a8cbfef-3542-41bc-a991-3eeccbc50873","project":"d42a1db0-3a57-4804-82e6-f13ac1e6d805"},"detail":{"approval":"026874af-fdbe-4ab0-9456-092aaee31863","kind":"terminal","name":"ada","requestId":"e800d989-7157-4d60-90ab-ff4dd201d953","session":"9ae225aa-fd50-42a8-8835-560857c536ce"}}
+{"id":133,"at":"2026-12-10T12:26:13.509493Z","actor":"token:docs-verifier","actorType":"token","actorName":"docs-verifier","action":"audit.exported","target":"audit","outcome":"success","scope":null,"detail":{"filters":{},"format":"jsonl","name":"docs-verifier","requestId":"066edd11-ca82-4c04-8e2f-1489ae4ffb18","role":"fabric-admin"}}
+{"id":132,"at":"2026-12-10T12:26:13.316446Z","actor":"token:docs-verifier","actorType":"token","actorName":"docs-verifier","action":"audit.exported","target":"audit","outcome":"success","scope":null,"detail":{"filters":{},"format":"csv","name":"docs-verifier","requestId":"3be3be88-2825-4c05-bc64-6efa046160bc","role":"fabric-admin"}}
+{"id":131,"at":"2026-12-10T12:26:13.047739Z","actor":"user:d8d68d6a-a8e0-4452-8c89-a011427bb0f0","actorType":"user","actorName":"ada","action":"session.request","target":"instance:shop/shop-db-01","outcome":"success","scope":{"application":"724a7288-4aa4-4f48-adb0-a4351f0c308c","organization":"1b1eccec-a645-4ee6-afa7-860712dfcdb0","project":"6fe918a0-cb42-4e79-994b-2ab0e7f93209"},"detail":{"approval":"7c37092c-a56c-47cd-9950-385523f58608","kind":"terminal","name":"ada","requestId":"1f44df19-1983-4316-bd1e-0452c53d1306","session":"beda0333-9d95-4c02-9f58-81ba5987412b"}}
 ```
 
 **Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
@@ -211,5 +212,6 @@ Content-Type: `application/x-ndjson`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 

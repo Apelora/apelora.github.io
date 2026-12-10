@@ -94,6 +94,8 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/health`
 
@@ -133,7 +135,7 @@ Content-Type: `application/json`.
   "incus": {
     "connected": false
   },
-  "checkedAt": "2026-12-10T11:13:15.5437Z"
+  "checkedAt": "2026-12-10T12:25:31.363906Z"
 }
 ```
 
@@ -173,14 +175,14 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "checkedAt": "2026-12-10T11:13:40.603779Z",
+  "checkedAt": "2026-12-10T12:26:18.811175Z",
   "overall": "degraded",
   "controlPlane": {
     "state": "healthy",
     "version": "0.0.0-dev",
     "apiVersion": "v1",
-    "startedAt": "2026-12-10T11:13:23.277832Z",
-    "uptimeSecs": 17,
+    "startedAt": "2026-12-10T12:25:50.168621Z",
+    "uptimeSecs": 28,
     "auth": "tokens",
     "provider": "mock",
     "reason": null,
@@ -188,7 +190,7 @@ Content-Type: `application/json`.
   },
   "database": {
     "state": "healthy",
-    "roundTripMs": 1.4,
+    "roundTripMs": 3.3,
     "schemaVersion": 37,
     "expectedSchemaVersion": 37,
     "reason": null,
@@ -201,9 +203,9 @@ Content-Type: `application/json`.
         "id": "docs-worker",
         "host": "unknown",
         "version": "0.0.0-dev",
-        "startedAt": "2026-12-10T11:13:23.340536Z",
-        "lastSeen": "2026-12-10T11:13:38.346144Z",
-        "secondsSinceSeen": 2,
+        "startedAt": "2026-12-10T12:25:50.510588Z",
+        "lastSeen": "2026-12-10T12:26:05.575334Z",
+        "secondsSinceSeen": 13,
         "state": "running"
       }
     ],
@@ -271,6 +273,8 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/health/servers`
 
@@ -304,7 +308,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:40.607302Z"
+    "observedAt": "2026-12-10T12:26:18.876381Z"
   },
   "clustered": true,
   "items": [
@@ -422,7 +426,9 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/image-mirrors`
 
@@ -517,6 +523,8 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/monitoring`
 
@@ -584,6 +592,8 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/settings`
 
@@ -680,10 +690,10 @@ Content-Type: `application/json`.
       "id": "docs-worker",
       "host": "unknown",
       "version": "0.0.0-dev",
-      "lastSeen": "2026-12-10T11:13:38.346144Z"
+      "lastSeen": "2026-12-10T12:26:05.575334Z"
     }
   ],
-  "readAt": "2026-12-10T11:13:23.277832Z"
+  "readAt": "2026-12-10T12:25:50.168621Z"
 }
 ```
 
@@ -694,6 +704,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/sign-in`
@@ -787,7 +798,7 @@ Content-Type: `application/json`.
 ```json
 {
   "token": "<token, shown once>",
-  "expiresAt": "2026-12-10T19:13:16.841175Z",
+  "expiresAt": "2026-12-10T20:25:34.315715Z",
   "name": "Ada Lovelace"
 }
 ```
@@ -800,6 +811,7 @@ Content-Type: `application/json`.
 | `401` | `invalid_credentials`, `unauthenticated`, `invalid_token` |
 | `403` | `account_disabled` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | `directory_entry_unreadable`, an `incus_…` code |
 | `503` | `directory_unreachable`, `database_not_configured` |
 
@@ -882,7 +894,9 @@ await client.request("sign_out", {});
 | Status | Codes |
 |---|---|
 | `401` | `unauthenticated`, `invalid_token` |
+| `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/support-bundle`
@@ -921,15 +935,15 @@ tar -tf support-bundle.tar
 **Example contents:**
 
 ```text
-apelora-support-20261210-111340/manifest.json
-apelora-support-20261210-111340/versions.json
-apelora-support-20261210-111340/settings.json
-apelora-support-20261210-111340/health.json
-apelora-support-20261210-111340/preflight.json
-apelora-support-20261210-111340/jobs-failed.json
-apelora-support-20261210-111340/metrics.txt
-apelora-support-20261210-111340/logs/README.txt
-apelora-support-20261210-111340/README.txt
+apelora-support-20261210-122620/manifest.json
+apelora-support-20261210-122620/versions.json
+apelora-support-20261210-122620/settings.json
+apelora-support-20261210-122620/health.json
+apelora-support-20261210-122620/preflight.json
+apelora-support-20261210-122620/jobs-failed.json
+apelora-support-20261210-122620/metrics.txt
+apelora-support-20261210-122620/logs/README.txt
+apelora-support-20261210-122620/README.txt
 ```
 
 **Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
@@ -939,6 +953,7 @@ apelora-support-20261210-111340/README.txt
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `database_not_configured` |
 
 ### `GET /api/v1/system`
@@ -994,6 +1009,8 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/whoami`
 
@@ -1065,6 +1082,8 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /metrics`
 
@@ -1119,4 +1138,6 @@ apelora_http_requests_total{region="default",site="default",sector="default",rou
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
+| `503` | `database_not_configured`, `store_unavailable` |
 

@@ -81,7 +81,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:40.55899Z"
+    "observedAt": "2026-12-10T12:26:18.679441Z"
   },
   "items": [
     {
@@ -104,7 +104,9 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/cluster/join-tokens`
 
@@ -138,12 +140,12 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:22.624845Z"
+    "observedAt": "2026-12-10T12:25:48.658013Z"
   },
   "items": [
     {
       "memberName": "rack2-01",
-      "expiresAt": "2026-12-10T12:13:22.60787Z"
+      "expiresAt": "2026-12-10T13:25:48.512365Z"
     }
   ]
 }
@@ -156,6 +158,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `cluster_admin_not_configured`, `database_not_configured`, `store_unavailable` |
 
@@ -206,7 +209,7 @@ Content-Type: `application/json`.
 ```json
 {
   "memberName": "rack2-01",
-  "expiresAt": "2026-12-10T12:13:22.60787Z",
+  "expiresAt": "2026-12-10T13:25:48.512365Z",
   "token": "<token, shown once>",
   "warnings": []
 }
@@ -221,6 +224,7 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `409` | `approval_invalid`, `approval_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `cluster_admin_not_configured`, `database_not_configured` |
 
@@ -262,6 +266,7 @@ await client.request("revoke_join_token", { params: { member: "rack2-01" } });
 | `403` | `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `cluster_admin_not_configured`, `database_not_configured` |
 
@@ -297,7 +302,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:22.328655Z"
+    "observedAt": "2026-12-10T12:25:47.89635Z"
   },
   "clustered": true,
   "members": [
@@ -483,6 +488,7 @@ Content-Type: `application/json`.
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `evacuation_blocked` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `cluster_admin_not_configured`, `database_not_configured` |
 
@@ -522,7 +528,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:22.358353Z"
+    "observedAt": "2026-12-10T12:25:47.916531Z"
   },
   "plan": {
     "member": "mock-member-03",
@@ -555,7 +561,9 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/cluster/members/{member}/fencing`
 
@@ -671,6 +679,7 @@ Content-Type: `application/json`.
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `member_not_offline` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `database_not_configured` |
 
@@ -710,7 +719,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:22.440989Z"
+    "observedAt": "2026-12-10T12:25:48.166413Z"
   },
   "plan": {
     "member": "mock-member-03",
@@ -741,7 +750,9 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/cluster/members/{member}/remove`
 
@@ -798,6 +809,7 @@ await client.request("remove_member", { params: { member: "mock-member-03" }, bo
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `removal_blocked` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `cluster_admin_not_configured`, `database_not_configured` |
 
@@ -868,6 +880,7 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `404` | — |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `cluster_admin_not_configured`, `database_not_configured` |
 
@@ -903,7 +916,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:22.697689Z"
+    "observedAt": "2026-12-10T12:25:48.892348Z"
   },
   "items": []
 }
@@ -916,7 +929,9 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/cluster/settings`
 
@@ -950,7 +965,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:22.689333Z"
+    "observedAt": "2026-12-10T12:25:48.877757Z"
   },
   "identity": "admin",
   "items": [
@@ -981,6 +996,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `cluster_admin_not_configured`, `database_not_configured`, `store_unavailable` |
 
@@ -1060,6 +1076,7 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `409` | `approval_invalid`, `approval_required`, `nothing_to_change` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `cluster_admin_not_configured`, `database_not_configured` |
 
@@ -1150,6 +1167,7 @@ Content-Type: `application/json`.
 | `404` | `not_found` |
 | `409` | `evacuation_blocked`, `no_upgrade`, `not_upgraded`, `upgrade_blocked`, `upgrade_in_progress`, `upgrade_step` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `cluster_admin_not_configured`, `database_not_configured` |
 
@@ -1185,7 +1203,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:40.79488Z"
+    "observedAt": "2026-12-10T12:26:19.614414Z"
   },
   "items": [
     {
@@ -1204,12 +1222,12 @@ Content-Type: `application/json`.
       "nextStep": "None.",
       "warnings": [],
       "registeredBy": "token:docs-verifier",
-      "registeredAt": "2026-12-10T11:13:22.746531Z",
+      "registeredAt": "2026-12-10T12:25:48.973557Z",
       "approvedBy": null,
       "approvedAt": null,
       "approvalExpiresAt": null,
       "admittedBy": "token:docs-verifier",
-      "admittedAt": "2026-12-10T11:13:22.811179Z"
+      "admittedAt": "2026-12-10T12:25:49.110697Z"
     }
   ]
 }
@@ -1222,6 +1240,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `cluster_admin_not_configured`, `database_not_configured` |
 
@@ -1291,7 +1310,7 @@ Content-Type: `application/json`.
   "nextStep": "Install Incus on the server, then approve it.",
   "warnings": [],
   "registeredBy": "token:docs-verifier",
-  "registeredAt": "2026-12-10T11:13:22.707905Z",
+  "registeredAt": "2026-12-10T12:25:48.913929Z",
   "approvedBy": null,
   "approvedAt": null,
   "approvalExpiresAt": null,
@@ -1309,6 +1328,7 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `409` | — |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | `provisioner_unavailable`, an `incus_…` code |
 | `503` | `cluster_admin_not_configured`, `provisioner_not_configured`, `database_not_configured` |
 
@@ -1351,6 +1371,7 @@ await client.request("remove_machine", { params: { name: "rack2-01" } });
 | `404` | — |
 | `409` | `approval_invalid`, `approval_required`, `still_a_member` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `cluster_admin_not_configured`, `database_not_configured` |
 
@@ -1390,7 +1411,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:22.770494Z"
+    "observedAt": "2026-12-10T12:25:49.089844Z"
   },
   "name": "mock-member-03",
   "admissible": true,
@@ -1421,6 +1442,7 @@ Content-Type: `application/json`.
 | `404` | — |
 | `409` | `not_a_member` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `cluster_admin_not_configured`, `database_not_configured` |
 
@@ -1462,7 +1484,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:22.798375Z"
+    "observedAt": "2026-12-10T12:25:49.108824Z"
   },
   "name": "mock-member-03",
   "admissible": true,
@@ -1493,6 +1515,7 @@ Content-Type: `application/json`.
 | `404` | — |
 | `409` | `admission_blocked`, `not_a_member` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `cluster_admin_not_configured`, `database_not_configured` |
 
@@ -1534,6 +1557,7 @@ await client.request("withdraw_machine_approval", { params: { name: "rack2-01" }
 | `403` | `forbidden`, `mfa_required` |
 | `404` | — |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `cluster_admin_not_configured`, `database_not_configured` |
 
@@ -1574,7 +1598,7 @@ Content-Type: `application/json`.
 ```json
 {
   "name": "rack2-01",
-  "expiresAt": "2026-12-10T12:13:22.843017Z",
+  "expiresAt": "2026-12-10T13:25:49.179278Z",
   "token": "<token, shown once>",
   "enrolCommand": "sudo bash scripts/enrol/enrol-member.sh --name rack2-01 --address <this server's cluster address> --pool-size <size of the local loop pool, such as 20GiB>",
   "warnings": []
@@ -1591,6 +1615,7 @@ Content-Type: `application/json`.
 | `404` | — |
 | `409` | `already_a_member`, `approval_invalid`, `approval_pending`, `approval_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | an `incus_…` code |
 | `503` | `cluster_admin_not_configured`, `database_not_configured` |
 
@@ -1626,7 +1651,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:40.850476Z"
+    "observedAt": "2026-12-10T12:26:19.722881Z"
   },
   "configured": false,
   "items": []
@@ -1640,6 +1665,7 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `502` | `provisioner_unavailable`, an `incus_…` code |
 | `503` | `database_not_configured`, `store_unavailable` |
 
@@ -1962,7 +1988,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T11:13:22.530509Z"
+    "observedAt": "2026-12-10T12:25:48.293018Z"
   },
   "items": [
     {
@@ -1990,7 +2016,7 @@ Content-Type: `application/json`.
         "APELORA_SECTOR_SITE_B_SERVER_CERT"
       ],
       "addedBy": "token:docs-verifier",
-      "addedAt": "2026-12-10 11:13:22.449177 +00:00:00",
+      "addedAt": "2026-12-10 12:25:48.23183 +00:00:00",
       "projects": [
         {
           "name": "shop-prod",
@@ -2012,6 +2038,7 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `invalid_place`, `store_error` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/sectors`
 
@@ -2078,7 +2105,7 @@ Content-Type: `application/json`.
     "APELORA_SECTOR_SITE_B_SERVER_CERT"
   ],
   "addedBy": "token:docs-verifier",
-  "addedAt": "2026-12-10 11:13:22.449177 +00:00:00",
+  "addedAt": "2026-12-10 12:25:48.23183 +00:00:00",
   "projects": []
 }
 ```
@@ -2160,7 +2187,7 @@ Content-Type: `application/json`.
     "APELORA_SECTOR_SITE_B_SERVER_CERT"
   ],
   "addedBy": "token:docs-verifier",
-  "addedAt": "2026-12-10 11:13:22.449177 +00:00:00",
+  "addedAt": "2026-12-10 12:25:48.23183 +00:00:00",
   "projects": [
     {
       "name": "shop-prod",
@@ -2223,5 +2250,6 @@ await client.request("remove_sector", { params: { name: "site-b" }, query: { con
 | `404` | `not_found` |
 | `409` | `sector_in_use` |
 | `429` | `rate_limited` |
+| `500` | `store_error` |
 | `503` | `no_database`, `database_not_configured`, `store_unavailable` |
 
