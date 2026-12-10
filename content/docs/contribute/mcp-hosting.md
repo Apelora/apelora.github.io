@@ -2,7 +2,7 @@
 title: MCP and tooling: what runs where
 section: contribute
 slug: mcp-hosting
-order: 7
+order: 8
 label: 
 source: docs/development/MCP-HOSTING.md
 summary: MCP servers give Claude Code tools. They are developer-workstation helpers, not part of the product and not services the Apelora cluster runs.

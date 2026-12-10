@@ -2,7 +2,7 @@
 title: Implementation phases
 section: contribute
 slug: implementation-phases
-order: 2
+order: 3
 label: 
 source: docs/development/IMPLEMENTATION-PHASES.md
 summary: Order of work for the Incus-first platform (ADR 0001, architecture). One phase at a time; a phase is done only when its acceptance checks have evidence. Every result is labelled MOCK VERIFIED,…

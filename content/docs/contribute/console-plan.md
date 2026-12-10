@@ -2,7 +2,7 @@
 title: Fabric Console: what is missing, and the build plan
 section: contribute
 slug: console-plan
-order: 3
+order: 4
 label: 
 source: docs/development/CONSOLE-PLAN.md
 summary: Statuses: - B — built: API, UI and tests; - A — API only; - U — UI only, or only in the Studio; - IP — in progress; - M — missing.

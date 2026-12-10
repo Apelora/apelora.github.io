@@ -2,7 +2,7 @@
 title: Lessons learned
 section: contribute
 slug: lessons-learned
-order: 4
+order: 5
 label: 
 source: docs/development/LESSONS-LEARNED.md
 summary: What went wrong while building Apelora, why, and the rule we follow now. Every coding agent reads this before starting a task (AGENTS.md says so) and adds an entry when something fails for a reason…

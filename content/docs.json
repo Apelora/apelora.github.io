@@ -144,6 +144,7 @@
     ],
     "contribute": [
       "development/TEST-CLUSTER",
+      "development/PRODUCTION-LIKE-TESTS",
       "development/CI",
       "development/IMPLEMENTATION-PHASES",
       "development/CONSOLE-PLAN",
@@ -362,7 +363,8 @@
     "contribute/implementation-phases": "The build plan, phase by phase, with acceptance checks.",
     "contribute/lessons-learned": "What went wrong while building Apelora, why, and the rule followed now.",
     "contribute/mcp-hosting": "Which developer tools run where, and why none of them touches a cluster.",
-    "contribute/mutation-testing": "Checking that tests would fail if a rule were wrong, for the security-relevant code.",
+    "contribute/production-like-tests": "The plan for testing outside the lab: a hypervisor lab on x86 servers, then two AWS regions as sectors. Not run yet.",
+    "contribute/mutation-testing":"Checking that tests would fail if a rule were wrong, for the security-relevant code.",
     "contribute/test-cluster": "The disposable Incus lab: how it is built, how to use it, and what was learned from it.",
     "contribute/upstream-incus": "How Apelora tracks Incus releases and when it moves to a new one.",
     "decisions/0001-incus-first": "Why Apelora runs modules on Incus and keeps its own control plane to application state.",

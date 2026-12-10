@@ -2,7 +2,7 @@
 title: Mutation testing
 section: contribute
 slug: mutation-testing
-order: 5
+order: 6
 label: 
 source: docs/development/MUTATION-TESTING.md
 summary: Line coverage says a test ran a line. Mutation testing says a test would fail if the line were wrong. A tool changes the code in a small way (turns > into >=, replaces a function body with a…

@@ -2,7 +2,7 @@
 title: Continuous integration
 section: contribute
 slug: ci
-order: 1
+order: 2
 label: 
 source: docs/development/CI.md
 summary: CI has to be fast enough that nobody waits on it and strict enough that main stays releasable. It does that with tiers: a quick gate on every change, the whole browser suite every night, a real Incus…
