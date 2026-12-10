@@ -1,8 +1,8 @@
 {
   "modules": "143",
   "categories": "9",
-  "deployable": "7",
-  "deployableWord": "seven",
+  "deployable": "17",
+  "deployableWord": "17",
   "alertRules": 16,
   "apiOperations": 190,
   "apiOperationsFloor": 190,
