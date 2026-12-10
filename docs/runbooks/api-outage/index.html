@@ -80,24 +80,34 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/runbooks/">Operate</a></nav>
         <h1>The control plane or the worker is down</h1>
         <div class="prose">
-<p>Use this page when the API does not answer, when deployments stay queued, or when PostgreSQL is down.</p>
-<ul><li><strong>Running instances are unaffected.</strong> Incus runs them; Apelora is not in the data path. Service
-addresses keep working (they are OVN load balancers).</li><li><strong>Control plane down:</strong> the Studio and the Fabric Console say the API is not reachable and
-show no invented data. Nothing new can be deployed. Restart it; it needs PostgreSQL
-(<code>DATABASE_URL</code>) and its Incus settings.</li><li><strong>Worker down:</strong> deployments are accepted and queued but not carried out. The replica
-supervisor does not run, so lost replicas are not restored. Restart the worker; it claims queued
-jobs. A job whose 30 s lease expired is taken over, fenced by its generation, and waits for any
-Incus operation an earlier attempt started, so nothing is created twice. A deployment request
-sent twice queues its jobs once.</li><li><strong>PostgreSQL down:</strong> both services fail requests that need the database; Incus keeps running
-everything. Restore the database from backup if needed: job and revision history live there
-(<a href="/docs/runbooks/apelora-database-backup/">apelora-database-backup.md</a>).</li></ul>
+<p>Use this page when the Apelora API does not answer, when deployments stay queued, or when Apelora's PostgreSQL database is down. It says what still works, and how to bring each part back.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>A shell on the host that runs the control plane and the worker, with permission to restart their services.</li><li>For the database: access to the PostgreSQL server, and to Apelora's database backups.</li></ul>
+<h2 id="what-still-works">What still works</h2>
+<p>Running applications are not affected. Incus runs the instances, and Apelora is not in the path of their traffic. Service addresses keep working, because they are load balancers inside the cluster's network (OVN).</p>
+<h2 id="find-which-part-is-down">Find which part is down</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">What you see</th><th scope="col">Which part is down</th></tr></thead><tbody><tr><td>The Studio and the Fabric Console say the API is not reachable</td><td>The control plane</td></tr><tr><td>Deployments are accepted but stay queued, and lost replicas are not replaced</td><td>The worker</td></tr><tr><td>Both services fail requests that need stored data</td><td>PostgreSQL</td></tr></tbody></table></div>
+<p>The Studio and the Fabric Console show the error. They never fill in data they could not read.</p>
+<h2 id="the-control-plane-is-down">The control plane is down</h2>
+<p>While it is down, nothing new can be deployed.</p>
+<ol><li><strong>Restart the control plane.</strong> For example: <code>sudo systemctl restart apelora-control-plane</code>.</li><li><strong>Check its settings if it does not start.</strong> It needs the database address (<code>DATABASE_URL</code>) and its Incus settings. Its log says what is missing (see <a href="/docs/runbooks/troubleshooting/">troubleshooting</a>).</li><li><strong>Check.</strong> The Fabric Console loads, and <strong>Health</strong> shows the control plane.</li></ol>
+<h2 id="the-worker-is-down">The worker is down</h2>
+<p>While it is down, deployments are accepted and queued, but nothing carries them out. The replica supervisor, the part of the worker that replaces lost replicas, does not run either.</p>
+<ol><li><strong>Restart the worker.</strong> For example: <code>sudo systemctl restart apelora-deployment-worker</code>.</li><li><strong>Check.</strong> <strong>Health</strong> shows <strong>Deployment workers</strong> as healthy. <strong>Workloads → Operations</strong> shows the queued jobs starting: the worker picks them up by itself.</li></ol>
+<p>A job that a stopped worker was running is safe. See Details.</p>
+<h2 id="postgresql-is-down">PostgreSQL is down</h2>
+<p>While it is down, both services fail every request that needs the database. Incus keeps running everything.</p>
+<ol><li><strong>Bring PostgreSQL back.</strong> Check the server, its disk space and its log.</li><li><strong>If the database is lost, restore it from a backup.</strong> Job and revision history live there. Follow <a href="/docs/runbooks/apelora-database-backup/">back up and restore Apelora's own database</a>.</li><li><strong>Check.</strong> <strong>Health</strong> shows the database as healthy, and queued jobs complete.</li></ol>
+<h2 id="details">Details</h2>
+<p><strong>What happens to a job when its worker stops.</strong> Each running job has a lease, renewed by its worker. When the lease is not renewed for 30 seconds, another worker takes the job over. The new worker carries a higher generation number, so the old one can no longer write. It waits for any Incus operation the earlier attempt started, so nothing is created twice.</p>
+<p><strong>A request sent twice.</strong> A deployment request sent twice queues its jobs once.</p>
 <h2 id="before-you-rely-on-it">Before you rely on it</h2>
-<ul><li>A worker stopped in the middle of a job has been tried; a longer outage under load has not.</li></ul>
+<ul><li>A worker stopped in the middle of a job has been tried on a test cluster: another worker finished the job without creating anything twice.</li><li>A longer outage under load has not been tried.</li></ul>
         </div>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/runbooks/api-outage.md">docs/runbooks/api-outage.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/runbooks/api-outage.md">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/runbooks/network-incident/"><span>Previous</span>Network incidents (OVN)</a><a class="next" href="/docs/runbooks/health-page/"><span>Next</span>Reading the Health page</a></nav>
       </article>
-      <div class="docs-toc"></div>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#before-you-start">Before you start</a></li><li class="l2"><a href="#what-still-works">What still works</a></li><li class="l2"><a href="#find-which-part-is-down">Find which part is down</a></li><li class="l2"><a href="#the-control-plane-is-down">The control plane is down</a></li><li class="l2"><a href="#the-worker-is-down">The worker is down</a></li><li class="l2"><a href="#postgresql-is-down">PostgreSQL is down</a></li><li class="l2"><a href="#details">Details</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li></ul></nav>
     </div>
   </main>
   <footer class="site-footer">

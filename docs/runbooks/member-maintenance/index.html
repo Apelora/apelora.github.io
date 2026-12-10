@@ -80,24 +80,46 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/runbooks/">Operate</a></nav>
         <h1>Maintenance on a server</h1>
         <div class="prose">
-<p>Evacuate the server, do the work, then restore it. Its instances move to other servers, or stop, until you restore it. A container on local storage typically moves in about ten seconds and keeps its addresses.</p>
+<p>Use this page to take one server out of service for updates, a reboot or hardware work, and then put it back. You evacuate the server, do the work, then restore it. While it is evacuated, its instances run on other servers, or stay stopped until you restore it.</p>
+<p>A container on local storage typically moves in about ten seconds and keeps its addresses.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>You hold the <code>cluster.evacuate</code> permission: the Fabric Administrator role, or an API token with <code>manage-infrastructure</code>.</li><li>At least one other server is Online and has the same architecture as the instances on this one.</li><li>You know which applications have a single instance, or keep data on this server. They are down while they move, or until you restore the server. Plan that downtime.</li></ul>
 <p>The names in the pictures are examples.</p>
-<h2 id="evacuate">Evacuate</h2>
-<p>In Fabric Console, open <strong>Servers → Members</strong> and choose <strong>Evacuate…</strong> on an Online member.</p>
+<h2 id="evacuate-the-server">Evacuate the server</h2>
+<ol><li><p><strong>Open the evacuation dialog.</strong> In the Fabric Console, open <strong>Servers → Members</strong> and choose <strong>Evacuate…</strong> on the server. The server must be Online.</p>
 <p align="center">
   <img width="1440" height="900" src="/assets/docs/img/47-console-evacuate-1440x900.webp" alt="Evacuate node-2 dialog. shop-web-01-r2 moves and the shop service stays up on its other replica. shop-db-01 stops on this server until restore. A warning says the shop replicas will share node-1 until restore, and that shop-db-01 is down during the evacuation. The name node-2 is typed and Evacuate member is available." width="720">
-</p>
-<p>Read the dry run before you type the name.</p>
-<ul><li><strong>What Incus does</strong> comes from the instance's <code>cluster.evacuate</code> mode. <code>auto</code> moves it while it is stopped. A volume that cannot move makes Incus stop the instance on this server until restore.</li><li><strong>Effect.</strong> Replicas elsewhere keep the service up. A single instance, or a stateful module, is down while it moves, or until restore if it only stops.</li><li><strong>Blocked.</strong> No other member is Online, or none has the instance's architecture. Fix that first. Evacuation is refused while anything blocks it.</li><li><strong>Warnings.</strong> Replicas will share the remaining servers until you restore this one.</li></ul>
-<p>The same dry run from the API. <code>API</code> is the control plane, and <code>TOKEN</code> is an API token:</p>
-<pre data-lang="sh" tabindex="0"><code>curl -sS -H &quot;Authorization: Bearer $TOKEN&quot; \
-  &quot;$API/api/v1/cluster/members/node-2/evacuation&quot;</code></pre>
-<p>Type the member's name and choose <strong>Evacuate member</strong>.</p>
-<pre data-lang="sh" tabindex="0"><code>curl -sS -H &quot;Authorization: Bearer $TOKEN&quot; -H &quot;Content-Type: application/json&quot; \
-  -d '{&quot;confirm&quot;:&quot;node-2&quot;}' \
-  -X POST &quot;$API/api/v1/cluster/members/node-2/evacuate&quot;</code></pre>
-<p>Before Incus moves anything, Apelora takes the replicas on this server out of their service addresses, so no request goes to one that is about to stop. A replica whose service has no other replica keeps serving until it stops. This takes a few seconds per application, at most <code>APELORA_DRAIN_WAIT_SECS</code> (30 s by default); the confirmation says what was done, for example <em>Took 2 replicas of 1 application out of their service addresses first</em>. If it does not finish in time, the evacuation goes ahead and says so, and requests to those replicas can fail for up to about ten seconds, until the load balancer's health check takes them out.</p>
-<p>The member shows Evacuating, then Evacuated. A moved replica rejoins its service address once it runs on its new server and has its address (the worker checks every <code>APELORA_SUPERVISE_SECS</code>). The replica supervisor does not start a replacement for an instance on a member that is not Online. A replica that Incus has moved but not started yet is left for Incus to start; the supervisor starts it only if it is still stopped 60 s later.</p>
+</p></li></ol>
+<ol start="2"><li><p><strong>Read the dry run before you type anything.</strong> It lists each instance with <strong>What Incus does</strong> and the <strong>Effect</strong>:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Part of the dry run</th><th scope="col">What it tells you</th></tr></thead><tbody><tr><td><strong>What Incus does</strong></td><td>Whether the instance moves to another server, or stops here until you restore the server</td></tr><tr><td><strong>Effect</strong></td><td>Whether the service stays up. Replicas on other servers keep a service running. A single instance, or a module that keeps data, is down while it moves, or until restore if it only stops</td></tr><tr><td>Blocked</td><td>Nothing can be evacuated: no other server is Online, or none has the instance's architecture</td></tr><tr><td>Warnings</td><td>For example, that replicas will share the remaining servers until you restore this one</td></tr></tbody></table></div>
+<p>If the dry run says the evacuation is blocked, fix that first. Apelora refuses the evacuation while anything blocks it.</p></li></ol>
+<ol start="3"><li><strong>Confirm.</strong> Type the server's name and choose <strong>Evacuate member</strong>. You should see &quot;Taking its replicas out of their service addresses first…&quot;, and then a confirmation such as &quot;Took 2 replicas of 1 application out of their service addresses first&quot;.</li><li><strong>Wait for the server to show Evacuated.</strong> It shows <strong>Evacuating</strong> while Incus moves the instances, then <strong>Evacuated</strong>.</li></ol>
+<h2 id="do-the-work">Do the work</h2>
+<p>Install updates, reboot, or work on the hardware. The instances stay where the evacuation put them.</p>
+<h2 id="restore-the-server">Restore the server</h2>
+<ol><li><p><strong>Open the restore dialog.</strong> On the evacuated server, choose <strong>Restore…</strong>.</p>
+<p align="center">
+  <img width="1440" height="900" src="/assets/docs/img/48-console-restore-1440x900.webp" alt="Restore node-2 dialog. The text says Incus moves the evacuated instances back and starts them, and that new instances may be placed on it again. The name node-2 is typed and Restore member is available." width="720">
+</p></li></ol>
+<ol start="2"><li><strong>Confirm.</strong> Type the server's name and choose <strong>Restore member</strong>. Incus moves the evacuated instances back and starts them. New instances may be placed on the server again.</li><li><strong>Wait for the server to show Online.</strong></li></ol>
+<h2 id="check">Check</h2>
+<ol><li><strong>The server is Online</strong> on <strong>Servers → Members</strong>.</li><li><strong>Each application's instances are on the servers you expect.</strong></li><li><strong>Each application's service addresses answer.</strong></li></ol>
+<h2 id="move-one-module-first">Move one module first</h2>
+<p>You can move a single module before an evacuation, or instead of one.</p>
+<ul><li><strong>A virtual machine with &quot;Keep running when moved&quot;</strong> (Studio, Properties, Availability) moves to another server while it runs. Open its instance in <strong>Workloads → Instances</strong> and choose <strong>Move…</strong>, or let the evacuation move it.</li><li><strong>A container, or a virtual machine whose volumes are on its own server,</strong> stops for the move. Choose <strong>Move…</strong> and tick <strong>Allow a short stop</strong>. Apelora copies the volumes and starts it on the new server.</li></ul>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">What you see</th><th scope="col">Why</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>The evacuation is refused, or the dry run says it is blocked</td><td>No other server is Online, or none has the instance's architecture</td><td>Bring another server online, then try again.</td></tr><tr><td>The confirmation says the replicas were not taken out of their service addresses first</td><td>The wait ran out (see Details), or Apelora could not read the instances</td><td>Expect failed requests to those replicas for up to about ten seconds, until the load balancer's health check removes them.</td></tr><tr><td>A moved replica is still stopped</td><td>Incus moved it but has not started it yet</td><td>Wait. If it is still stopped 60 seconds later, the replica supervisor starts it.</td></tr></tbody></table></div>
+<h2 id="details">Details</h2>
+<p><strong>Taking replicas out of service first.</strong> Before Incus moves anything, Apelora removes this server's replicas from their service addresses, so that no request goes to a replica that is about to stop. A replica whose service has no other replica keeps serving until it stops. This takes a few seconds per application. Restoring does the same for the replicas that will move back. A moved replica rejoins its service address once it runs on its new server and has its address.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Setting or timing</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>APELORA_DRAIN_WAIT_SECS</code></td><td>30 s</td><td>The longest Apelora waits for replicas to leave their service addresses. <code>0</code> skips this step. If time runs out, the evacuation goes ahead and says so</td></tr><tr><td><code>APELORA_SUPERVISE_SECS</code></td><td>30 s</td><td>How often the worker checks whether a moved replica runs and has its address</td></tr><tr><td>Start after a move</td><td>60 s</td><td>How long a moved but stopped replica is left for Incus to start, before the supervisor starts it</td></tr><tr><td>Health check removal</td><td>about 10 s</td><td>How long requests to a stopped replica can fail if it was not taken out first</td></tr></tbody></table></div>
+<p><strong>How Incus decides.</strong> What Incus does with each instance comes from the instance's <code>cluster.evacuate</code> mode. With <code>auto</code>, Incus moves the instance while it is stopped. A volume that cannot move makes Incus stop the instance on this server until restore. The replica supervisor does not start a replacement for an instance on a server that is not Online.</p>
+<p><strong>Through the API.</strong> Set the variables first:</p>
+<pre data-lang="sh" tabindex="0"><code>API=https://apelora.example        # the control plane
+TOKEN=...                          # an API token
+MEMBER=node-2</code></pre>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Action</th><th scope="col">Command</th></tr></thead><tbody><tr><td>Dry run</td><td><code>curl -sS -H &quot;Authorization: Bearer $TOKEN&quot; &quot;$API/api/v1/cluster/members/$MEMBER/evacuation&quot;</code></td></tr><tr><td>Evacuate</td><td><code>curl -sS -H &quot;Authorization: Bearer $TOKEN&quot; -H &quot;Content-Type: application/json&quot; -d &quot;{\&quot;confirm\&quot;:\&quot;$MEMBER\&quot;}&quot; -X POST &quot;$API/api/v1/cluster/members/$MEMBER/evacuate&quot;</code></td></tr><tr><td>Restore</td><td><code>curl -sS -H &quot;Authorization: Bearer $TOKEN&quot; -H &quot;Content-Type: application/json&quot; -d &quot;{\&quot;confirm\&quot;:\&quot;$MEMBER\&quot;}&quot; -X POST &quot;$API/api/v1/cluster/members/$MEMBER/restore&quot;</code></td></tr></tbody></table></div>
+<p><strong>Permissions and audit.</strong> Evacuate and restore both need <code>cluster.evacuate</code>. They are audited as <code>cluster.member.evacuate</code> and <code>cluster.member.restore</code>.</p>
+<p><strong>The whole sequence.</strong></p>
 <figure class="diagram"><a href="/assets/docs/diagrams/runbooks-member-maintenance-0.svg"><img width="1879" height="907" src="/assets/docs/diagrams/runbooks-member-maintenance-0.svg" alt="Diagram. Its text version is under Diagram source." loading="lazy"></a><details><summary>Diagram source</summary><pre tabindex="0"><code>sequenceDiagram
   autonumber
   actor A as Administrator
@@ -119,27 +141,15 @@
   C-&gt;&gt;I: restore node-2
   I-&gt;&gt;I: move the evacuated instances back and start them
   W-&gt;&gt;L: returning replicas rejoin once they run</code></pre></details></figure>
-<h2 id="do-the-work">Do the work</h2>
-<p>Updates, a reboot, or hardware. The instances stay where the evacuation put them.</p>
-<h2 id="restore">Restore</h2>
-<p>On the evacuated member, choose <strong>Restore…</strong>, type its name, and confirm. Apelora first takes the replicas that will move back out of their service addresses, the same way; Incus then moves the evacuated instances back and starts them, and they rejoin their service addresses once they run. New instances may be placed on it again.</p>
-<p align="center">
-  <img width="1440" height="900" src="/assets/docs/img/48-console-restore-1440x900.webp" alt="Restore node-2 dialog. The text says Incus moves the evacuated instances back and starts them, and that new instances may be placed on it again. The name node-2 is typed and Restore member is available." width="720">
-</p>
-<pre data-lang="sh" tabindex="0"><code>curl -sS -H &quot;Authorization: Bearer $TOKEN&quot; -H &quot;Content-Type: application/json&quot; \
-  -d '{&quot;confirm&quot;:&quot;node-2&quot;}' \
-  -X POST &quot;$API/api/v1/cluster/members/node-2/restore&quot;</code></pre>
-<h2 id="check">Check</h2>
-<p>The member is Online. Each application's instances are on the servers you expect. Its service addresses answer.</p>
-<p>Both actions need <code>cluster.evacuate</code> (the Fabric Administrator role; for an API token, <code>manage-infrastructure</code>). They are audited as <code>cluster.member.evacuate</code> and <code>cluster.member.restore</code>.</p>
-<h2 id="move-one-module-first">Move one module first</h2>
-<p>A virtual machine with <strong>Keep running when moved</strong> (Studio, Availability) moves to another server while it runs. In Fabric Console open <strong>Instances → Move…</strong>, or let evacuation move it. A container, or a virtual machine whose volumes are on its own server, stops for the move: <strong>Move…</strong> with <strong>Allow a short stop</strong> copies the volumes and starts it on the new server.</p>
-<p>See <a href="/docs/design/mobility-and-ha/">Moving modules and surviving failures</a>.</p>
+<h2 id="before-you-rely-on-it">Before you rely on it</h2>
+<ul><li>Evacuating and restoring a server has been done on a test cluster of two servers, through the Fabric Console. Containers on local storage moved in about ten seconds and kept their addresses.</li><li>Moving one module first has also been done on a test cluster.</li></ul>
+<h2 id="further-reading">Further reading</h2>
+<ul><li><a href="/docs/design/mobility-and-ha/">Moving modules and surviving failures</a>.</li></ul>
         </div>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/runbooks/member-maintenance.md">docs/runbooks/member-maintenance.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/runbooks/member-maintenance.md">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/runbooks/member-join/"><span>Previous</span>Add a server to the cluster</a><a class="next" href="/docs/runbooks/member-failure/"><span>Next</span>A server fails</a></nav>
       </article>
-      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#evacuate">Evacuate</a></li><li class="l2"><a href="#do-the-work">Do the work</a></li><li class="l2"><a href="#restore">Restore</a></li><li class="l2"><a href="#check">Check</a></li><li class="l2"><a href="#move-one-module-first">Move one module first</a></li></ul></nav>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#before-you-start">Before you start</a></li><li class="l2"><a href="#evacuate-the-server">Evacuate the server</a></li><li class="l2"><a href="#do-the-work">Do the work</a></li><li class="l2"><a href="#restore-the-server">Restore the server</a></li><li class="l2"><a href="#check">Check</a></li><li class="l2"><a href="#move-one-module-first">Move one module first</a></li><li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li class="l2"><a href="#details">Details</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li><li class="l2"><a href="#further-reading">Further reading</a></li></ul></nav>
     </div>
   </main>
   <footer class="site-footer">

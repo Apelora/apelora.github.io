@@ -80,87 +80,91 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/runbooks/">Operate</a></nav>
         <h1>An application's volumes: kept, missing or to be deleted</h1>
         <div class="prose">
-<p>Use this page to delete, grow, snapshot, back up and restore an application's volumes, and to
-deal with volumes that are kept or missing.</p>
-<p>What Apelora does on its own:</p>
-<ol><li>Each volume a module asks for is created for its instance on the member Incus placed the
-instance on (<code>data-local</code> volumes live in that member's pool, <code>APELORA_VOLUME_POOL</code>), attached
-before the instance starts, and recorded.</li><li>Removing the module, or the whole application, deletes the instance and <strong>keeps</strong> the
-volume: Fabric Console → Applications → Show details lists it as <em>Kept, not in use</em>.</li><li>Nothing deletes a volume automatically, and a volume without Apelora's labels is never used
-or changed.</li></ol>
-<p>Delete a kept volume (its data and snapshots are gone for good):</p>
-<ol><li>Make sure nobody needs the data. Back it up first if unsure: on the volume's member,
-<code>incus storage volume export &lt;pool&gt; &lt;volume&gt; &lt;file&gt; --project &lt;project&gt; --target &lt;member&gt;</code>.</li><li>Fabric Console → Applications → Show details → <em>Delete…</em> next to the volume, type its name.
-Or: <code>DELETE /api/v1/applications/&lt;name&gt;/volumes/&lt;volume&gt;?confirm=&lt;volume&gt;</code>.
-It needs <code>application.delete</code> (and an approval where the policy asks for one); it is refused
-while an instance uses the volume, and audited as <code>application.volume.delete</code>.</li></ol>
-<p>Grow a volume that is filling up (it can stay in use):</p>
-<ol><li>Fabric Console → Applications → Show details → <em>Grow…</em>, enter the new size in GiB. Or:
-<code>PATCH /api/v1/applications/&lt;name&gt;/volumes/&lt;volume&gt;</code> with <code>{&quot;sizeMib&quot;: &lt;size&gt;}</code>. Needs
-<code>application.deploy</code>; audited as <code>application.volume.grow</code>.</li><li>Volumes never shrink through Apelora: Incus would accept it and could destroy data. To make
-one smaller, copy the data to a new, smaller volume and delete the old one.</li></ol>
-<p>Snapshots (protection against mistakes, not against losing the server: they live in the same pool):</p>
-<ol><li>Fabric Console → Applications → Show details → <em>Snapshots…</em> → <em>Take snapshot</em>. While the
-module runs, the snapshot is crash-consistent (what a power cut leaves); stop it first when
-that is not good enough. The Incus project must allow snapshots
-(<code>incus project set &lt;project&gt; restricted.snapshots=allow</code>, administrator).</li><li>To go back: stop the module (Instances → Stop), <em>Restore…</em>, type the snapshot's name. Every
-change since the snapshot is lost. Start the module again. Audited as
-<code>application.volume.restore</code>; needs <code>application.operate</code>.</li><li>Delete snapshots you no longer need; they use space in the pool.</li></ol>
+<p>Use this page to look after the volumes (disks for data) that an application's modules use. You can delete a volume that is no longer needed, grow one that is filling up, take and restore snapshots, back a volume up, restore it from a backup, and deal with volumes that are kept or missing.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>You have the Fabric Console open, with the permission each task needs. The tasks name it, and the Details section lists them all.</li><li>For the Incus commands on this page, you have a shell on a cluster member with the <code>incus</code> command. Some of them need Incus administrator rights. The step says so.</li></ul>
+<p>Volumes appear in two places in the Fabric Console:</p>
+<ul><li><strong>Applications</strong> → the application → <strong>Show details</strong> → <strong>Volumes</strong>: each volume with <strong>Snapshots…</strong>, <strong>Grow…</strong> and <strong>Delete…</strong>.</li><li><strong>Storage</strong> → <strong>Application volumes</strong>: each volume with <strong>Backups…</strong> and <strong>Schedules…</strong>.</li></ul>
+<p>A volume's state is one of <strong>In use by …</strong>, <strong>Kept, not in use</strong> or <strong>Not found in Incus</strong>. The Storage page may also show <strong>Not read from Incus</strong> when it could not ask Incus.</p>
+<h2 id="what-apelora-does-on-its-own">What Apelora does on its own</h2>
+<ol><li><strong>It creates each volume a module asks for</strong> on the server Incus placed the module's instance on. A <code>data-local</code> volume lives in that server's pool (<code>APELORA_VOLUME_POOL</code>). Apelora attaches the volume before the instance starts, and records it.</li><li><strong>It keeps the volume when the module goes.</strong> Removing the module, or the whole application, deletes the instance but keeps the volume. The volume then shows <strong>Kept, not in use</strong>.</li><li><strong>It never deletes a volume by itself.</strong> It never uses or changes a volume without Apelora's labels.</li></ol>
+<h2 id="delete-a-kept-volume">Delete a kept volume</h2>
+<p>Use this when nobody needs a kept volume's data any more. It needs <code>application.delete</code>, and an approval where a policy asks for one.</p>
+<ol><li><p><strong>Make sure nobody needs the data.</strong> If you are not sure, back it up first. On a cluster member, set the names and export the volume to a file:</p>
+<pre data-lang="sh" tabindex="0"><code>POOL=local
+VOLUME=shop-db-01-data
+PROJECT=apelora
+MEMBER=node-2
+incus storage volume export &quot;$POOL&quot; &quot;$VOLUME&quot; &quot;$VOLUME.tar.gz&quot; --project &quot;$PROJECT&quot; --target &quot;$MEMBER&quot;</code></pre></li></ol>
+<ol start="2"><li><p><strong>Open the volume.</strong> In the Fabric Console, open <strong>Applications</strong>, choose <strong>Show details</strong> on the application, and find the volume under <strong>Volumes</strong>.</p>
+<blockquote><p><strong>Warning:</strong> the next step deletes the volume's data and its snapshots for good.</p></blockquote></li></ol>
+<ol start="3"><li><strong>Delete it.</strong> Choose <strong>Delete…</strong> next to the volume, type the volume's name, and choose <strong>Delete volume</strong>. The volume disappears from the list.</li></ol>
+<p>Apelora refuses to delete a volume that an instance uses.</p>
+<h2 id="grow-a-volume">Grow a volume</h2>
+<p>Use this when a volume is filling up. The volume can stay in use. It needs <code>application.deploy</code>.</p>
+<ol><li><strong>Open the volume</strong> under <strong>Applications</strong> → <strong>Show details</strong> → <strong>Volumes</strong>.</li><li><strong>Choose Grow…</strong> next to the volume.</li><li><strong>Enter the new size</strong> in <strong>New size in GiB</strong>. It must be larger than the current size.</li><li><strong>Choose Grow volume.</strong> You should see &quot;Volume … is now …&quot;.</li></ol>
+<p>Volumes never shrink through Apelora. Incus would accept a smaller size, and that could destroy data. To make a volume smaller, copy the data to a new, smaller volume and delete the old one.</p>
+<h2 id="snapshots">Snapshots</h2>
+<p>A snapshot is a copy of the volume at one moment, kept in the same pool as the volume. It protects against mistakes, not against losing the server.</p>
+<p>The Incus project must allow snapshots. An Incus administrator sets that once: <code>incus project set &lt;project&gt; restricted.snapshots=allow</code>.</p>
+<h3 id="take-a-snapshot">Take a snapshot</h3>
+<p>It needs <code>application.operate</code>.</p>
+<ol><li><strong>Open the snapshots.</strong> Under <strong>Applications</strong> → <strong>Show details</strong> → <strong>Volumes</strong>, choose <strong>Snapshots…</strong> next to the volume.</li><li><strong>Choose Take snapshot.</strong> The new snapshot appears in the list.</li></ol>
+<p>A snapshot taken while the module runs is crash-consistent: the data is as a power cut would leave it, so a database replays its log when restored. If that is not good enough, stop the module first.</p>
+<h3 id="go-back-to-a-snapshot">Go back to a snapshot</h3>
+<p>It needs <code>application.operate</code>.</p>
+<ol><li><p><strong>Stop the module.</strong> Open <strong>Instances</strong> and choose <strong>Stop</strong> on its instance.</p></li><li><p><strong>Open the snapshots</strong> with <strong>Snapshots…</strong> next to the volume.</p>
+<blockquote><p><strong>Warning:</strong> every change made since the snapshot is lost.</p></blockquote></li></ol>
+<ol start="3"><li><strong>Choose Restore…</strong> on the snapshot, type the snapshot's name, and choose <strong>Restore</strong>. You should see &quot;Volume … is back to …&quot;.</li><li><strong>Start the module again</strong> from <strong>Instances</strong> with <strong>Start</strong>.</li></ol>
+<h3 id="delete-a-snapshot">Delete a snapshot</h3>
+<p>Delete snapshots you no longer need: they use space in the pool. Choose <strong>Delete</strong> on the snapshot in the <strong>Snapshots…</strong> dialog. It needs <code>application.delete</code>.</p>
 <h2 id="back-up-a-volume-and-set-its-schedules">Back up a volume and set its schedules</h2>
-<ol><li>Fabric Console → Storage → <em>Backups…</em> next to the volume → <em>Back up now</em>. A backup is a copy,
-through a short-lived snapshot, into the backup pool (<code>APELORA_BACKUP_POOL</code>, set for the
-control plane and the worker) on another member where there is one. Needs
-<code>application.operate</code>; the job is <code>volume.backup</code>. Backups made this way are kept until
-someone deletes them; scheduled ones are pruned to what the schedule keeps.</li><li><em>Schedules…</em> sets snapshots and backups on a schedule (every 15 minutes to once a week, keep
-1–50). Needs <code>application.deploy</code>. A failed scheduled run shows on the Storage page with its
-reason and is retried within five minutes.</li><li>To delete one copy: <em>Delete…</em> on that row, then type the backup's name. The volume itself
-is unchanged, and the copy cannot be brought back. A copy taken just before a restore is
-the only way back to the data from before that restore; the dialog says so. A copy Incus
-no longer has can still be deleted, which clears Apelora's record of it. Needs
-<code>application.delete</code> (and an approval where a policy asks). Audited as
-<code>application.volume.backup.delete</code>.</li></ol>
+<p>A backup is a copy of the volume, taken through a short-lived snapshot. It goes into the backup pool (<code>APELORA_BACKUP_POOL</code>), on another server where there is one. So, unlike a snapshot, it survives losing the volume's server.</p>
+<h3 id="back-up-now">Back up now</h3>
+<p>It needs <code>application.operate</code>.</p>
+<ol><li><strong>Open the backups.</strong> In the Fabric Console, open <strong>Storage</strong> and choose <strong>Backups…</strong> next to the volume.</li><li><strong>Choose Back up now.</strong> You should see &quot;Backup made.&quot; and the new backup in the list.</li></ol>
+<p>A backup made this way is kept until someone deletes it.</p>
+<h3 id="set-schedules">Set schedules</h3>
+<p>It needs <code>application.deploy</code>.</p>
+<ol><li><strong>Choose Schedules…</strong> next to the volume on the <strong>Storage</strong> page.</li><li><strong>Under Snapshots and Backups, tick On a schedule</strong> for what you want.</li><li><strong>Choose how often</strong> (from every 15 minutes to once a week) and how many to <strong>Keep the newest</strong> (1 to 50).</li><li><strong>Choose Save schedules.</strong></li></ol>
+<p>Scheduled snapshots and backups beyond the number kept are deleted. A failed scheduled run shows on the <strong>Storage</strong> page with its reason, and is retried within five minutes.</p>
+<h3 id="delete-one-backup-copy">Delete one backup copy</h3>
+<p>It needs <code>application.delete</code>, and an approval where a policy asks for one.</p>
+<ol><li><p><strong>Choose Delete…</strong> on the backup's row in the <strong>Backups…</strong> dialog.</p></li><li><p><strong>Read the warning.</strong> A copy labelled <strong>Safety copy before a restore</strong> is the only way back to the data from before that restore. The dialog says so.</p>
+<blockquote><p><strong>Warning:</strong> a deleted backup copy cannot be brought back. The volume itself does not change.</p></blockquote></li></ol>
+<ol start="3"><li><strong>Type the backup's name and choose Delete backup.</strong></li></ol>
+<p>A copy that Incus no longer has can still be deleted. That only clears Apelora's record of it.</p>
 <h2 id="restore-a-volume-from-a-backup">Restore a volume from a backup</h2>
-<ol><li><strong>Stop the module</strong> that uses the volume (Applications or Instances → Stop). Apelora never
-overwrites a volume under a running instance.</li><li>Fabric Console → Storage → <em>Backups…</em> next to the volume → <em>Restore…</em> on the backup to go back
-to. Read what it shows: the time of the backup (everything written since is replaced), the
-volume's snapshots that will be deleted, the steps. If it says it cannot run now, do what it
-says first.</li><li>Leave <em>Take a safety backup of the current data first</em> on unless the current data is
-worthless or the backup pool has no room: it is the only way back from a mistaken restore.</li><li>Type the volume's name and choose <em>Restore volume</em>. The dialog follows the <code>volume.restore</code>
-job; Operations shows it too, with its attempts. Needs <code>application.operate</code> (and an approval
-where a policy asks for one).</li><li>Check the data, then start the module again.</li></ol>
-<p>API: <code>GET /api/v1/applications/&lt;name&gt;/volumes/&lt;volume&gt;/backups/&lt;backup&gt;/restoration</code> (dry run,
-<code>?safetyBackup=false</code> to see it without the safety backup), then <code>POST …/backups/&lt;backup&gt;/restore</code> with
-<code>{&quot;confirm&quot;: &quot;&lt;volume&gt;&quot;, &quot;safetyBackup&quot;: true}</code> and an <code>Idempotency-Key</code>.</p>
-<p>If the job fails:</p>
-<ul><li><em>nothing was changed: stop … first</em> — an instance using the volume runs (or was started while
-the safety backup was taken). Stop it and restore again.</li><li><em>backup … is not in Incus</em> — the backup copy was deleted outside Apelora or its member is
-offline (<code>incus cluster list</code>).</li><li>A failure while copying — the volume may hold part of the backup. Restore again (a new
-request; failed restores are not retried as they are), or restore the safety backup listed
-as <em>Safety copy before a restore</em>.</li><li><em>cancelled … before volume … was changed</em> — the job stopped at its safe point after the safety
-backup; the volume is as it was.</li></ul>
-<p>To undo a restore: restore again from the backup marked <em>Safety copy before a restore</em>.</p>
-<p>A volume whose member is lost cannot be restored in place: the restore needs the volume to exist
-on its member. Restoring onto another member is not built yet; copy the backup by hand with
-<code>incus storage volume copy</code> (administrator) and redeploy.</p>
+<p>Use this to put a volume back to the data of an earlier backup. It needs <code>application.operate</code>, and an approval where a policy asks for one.</p>
+<ol><li><p><strong>Stop the module that uses the volume.</strong> Use <strong>Stop</strong> on the application or on its instance. Apelora never overwrites a volume under a running instance.</p></li><li><p><strong>Open the backups.</strong> On the <strong>Storage</strong> page, choose <strong>Backups…</strong> next to the volume.</p></li><li><p><strong>Choose Restore…</strong> on the backup you want to go back to.</p></li><li><p><strong>Read what the dialog shows.</strong></p>
+<ul><li>The time of the backup. Everything written since then is replaced.</li><li><strong>What happens</strong>: the steps the restore takes.</li><li><strong>Snapshots deleted</strong>: the volume's snapshots that the restore deletes.</li><li>If it shows <strong>It cannot run now</strong>, do what it says first.</li></ul></li><li><p><strong>Leave Take a safety backup of the current data first ticked.</strong> It is the only way back from a mistaken restore. Untick it only if the current data is worthless or the backup pool has no room.</p>
+<blockquote><p><strong>Warning:</strong> the next step replaces the volume's data.</p></blockquote></li></ol>
+<ol start="6"><li><strong>Type the volume's name and choose Restore volume.</strong> The dialog follows the restore job. <strong>Open the job</strong> shows it on the Operations page, with its attempts.</li><li><strong>Check the data, then start the module again.</strong></li></ol>
+<p>To undo a restore, restore again from the backup labelled <strong>Safety copy before a restore</strong>.</p>
+<p>A volume whose server is lost cannot be restored in place, because the restore needs the volume to exist on its server. Restoring onto another server is not built yet. An Incus administrator can copy the backup by hand with <code>incus storage volume copy</code>, and then you deploy again.</p>
+<h3 id="if-the-restore-fails">If the restore fails</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">What you see</th><th scope="col">Why</th><th scope="col">What to do</th></tr></thead><tbody><tr><td><code>nothing was changed: stop … first: a volume is never overwritten under a running instance</code></td><td>An instance that uses the volume is running.</td><td>Stop it and restore again.</td></tr><tr><td><code>nothing was overwritten: stop … first … (the safety backup … is kept)</code></td><td>The instance was started while the safety backup was taken.</td><td>Stop it and restore again.</td></tr><tr><td><code>backup … is not in Incus</code></td><td>The backup copy was deleted outside Apelora, or its server is offline.</td><td>Check the servers with <code>incus cluster list</code>.</td></tr><tr><td><code>volume … is not in Incus</code></td><td>The volume is gone, or its server is offline.</td><td>See <a href="#a-volume-shows-not-found-in-incus">A volume shows Not found in Incus</a>.</td></tr><tr><td>The job failed while copying</td><td>The volume may hold part of the backup.</td><td>Restore again from the <strong>Backups…</strong> dialog. A failed restore cannot be retried from its job page. Or restore the safety backup, labelled <strong>Safety copy before a restore</strong>.</td></tr><tr><td><code>cancelled … before volume … was changed</code></td><td>The job stopped at its safe point after the safety backup.</td><td>Nothing to undo: the volume is as it was.</td></tr></tbody></table></div>
 <h2 id="volumes-no-application-uses">Volumes no application uses</h2>
-<p>Storage → <em>Volumes no application uses</em> lists custom volumes in Apelora's projects that no
-application or backup record refers to (left behind outside Apelora, or created by Apelora for an
-application that no longer records them), with their size. Apelora does not delete them. Check
-the reason shown and the audit history, then delete them in Incus if nobody needs them.</p>
-<p>A volume shows <em>Not found in Incus</em>:</p>
-<ol><li>Its member may be offline: <code>incus cluster list</code>. When the member returns, the volume returns.</li><li>Otherwise it was deleted outside Apelora. Check the audit history and the Incus logs; if the
-data is gone, deleting the record from the console only forgets it.</li></ol>
-<p>A stateful module on a member under maintenance: evacuating the member <strong>stops</strong> the instance
-in place (Incus does not move a member-local volume) and restoring the member starts it again.
-Plan the downtime; see <a href="/docs/runbooks/member-maintenance/">member-maintenance.md</a>.</p>
+<p>The <strong>Storage</strong> page's <strong>Volumes no application uses</strong> lists custom volumes in Apelora's Incus projects that no application and no backup record refers to, with their size and why each is listed. They were left behind outside Apelora, or Apelora created them for an application that no longer records them.</p>
+<p>Apelora does not delete them.</p>
+<ol><li><strong>Read the reason shown</strong> and the audit history for the volume.</li><li><strong>If nobody needs it, delete it in Incus.</strong></li></ol>
+<h2 id="a-volume-shows-not-found-in-incus">A volume shows Not found in Incus</h2>
+<ol><li><strong>Check whether its server is offline</strong> with <code>incus cluster list</code>. If it is, the volume returns when the server returns.</li><li><strong>Otherwise, it was deleted outside Apelora.</strong> Check the audit history and the Incus logs. If the data is gone, deleting the volume in the Console only removes Apelora's record of it.</li></ol>
+<h2 id="a-stateful-module-on-a-server-under-maintenance">A stateful module on a server under maintenance</h2>
+<p>Evacuating a server (moving its instances away for maintenance) <strong>stops</strong> such a module in place, because Incus does not move a volume that lives on one server. Restoring the server starts it again. Plan for the downtime: see <a href="/docs/runbooks/member-maintenance/">maintenance on a server</a>.</p>
+<h2 id="details">Details</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Task</th><th scope="col">Permission</th><th scope="col">API</th><th scope="col">Audit action</th></tr></thead><tbody><tr><td>List volumes</td><td><code>application.view</code></td><td><code>GET /api/v1/applications/&lt;name&gt;/volumes</code></td><td>—</td></tr><tr><td>Delete a kept volume</td><td><code>application.delete</code></td><td><code>DELETE /api/v1/applications/&lt;name&gt;/volumes/&lt;volume&gt;?confirm=&lt;volume&gt;</code></td><td><code>application.volume.delete</code></td></tr><tr><td>Grow a volume</td><td><code>application.deploy</code></td><td><code>PATCH /api/v1/applications/&lt;name&gt;/volumes/&lt;volume&gt;</code> with <code>{&quot;sizeMib&quot;: &lt;size&gt;}</code></td><td><code>application.volume.grow</code></td></tr><tr><td>Take a snapshot</td><td><code>application.operate</code></td><td><code>POST …/volumes/&lt;volume&gt;/snapshots</code></td><td><code>application.volume.snapshot</code></td></tr><tr><td>Restore a snapshot</td><td><code>application.operate</code></td><td><code>POST …/volumes/&lt;volume&gt;/snapshots/&lt;snapshot&gt;/restore</code> with <code>{&quot;confirm&quot;: &quot;&lt;snapshot&gt;&quot;}</code></td><td><code>application.volume.restore</code></td></tr><tr><td>Delete a snapshot</td><td><code>application.delete</code></td><td><code>DELETE …/volumes/&lt;volume&gt;/snapshots/&lt;snapshot&gt;</code></td><td><code>application.volume.snapshot.delete</code></td></tr><tr><td>Back up now</td><td><code>application.operate</code></td><td><code>POST …/volumes/&lt;volume&gt;/backups</code> (job <code>volume.backup</code>)</td><td><code>application.volume.backup.requested</code>; scheduled ones <code>application.volume.backup.scheduled</code></td></tr><tr><td>Set schedules</td><td><code>application.deploy</code></td><td><code>PUT …/volumes/&lt;volume&gt;/schedules</code></td><td><code>application.volume.schedules</code></td></tr><tr><td>Delete a backup copy</td><td><code>application.delete</code></td><td><code>DELETE …/volumes/&lt;volume&gt;/backups/&lt;backup&gt;?confirm=&lt;backup&gt;</code></td><td><code>application.volume.backup.delete</code></td></tr><tr><td>Dry run of a restore</td><td><code>application.operate</code></td><td><code>GET …/volumes/&lt;volume&gt;/backups/&lt;backup&gt;/restoration</code> (add <code>?safetyBackup=false</code> to see it without the safety backup)</td><td>—</td></tr><tr><td>Restore from a backup</td><td><code>application.operate</code></td><td><code>POST …/volumes/&lt;volume&gt;/backups/&lt;backup&gt;/restore</code> with <code>{&quot;confirm&quot;: &quot;&lt;volume&gt;&quot;, &quot;safetyBackup&quot;: true}</code> and an <code>Idempotency-Key</code> header (job <code>volume.restore</code>)</td><td><code>application.volume.restore.requested</code>; when done, <code>application.volume.restored</code></td></tr></tbody></table></div>
+<p><code>…</code> stands for <code>/api/v1/applications/&lt;name&gt;</code>. Where a policy asks for an approval, the delete and restore requests need one too.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>APELORA_VOLUME_POOL</code></td><td>The pool behind the <code>data-local</code> volume class</td></tr><tr><td><code>APELORA_BACKUP_POOL</code></td><td>The pool backups are copied to. Set it for both the control plane and the worker. Without it, backups are off.</td></tr></tbody></table></div>
 <h2 id="before-you-rely-on-it">Before you rely on it</h2>
-<ul><li>A volume shown <em>Missing</em>, and a server outage with a volume on it, have not been tried yet.</li><li>Deleting a backup copy, and the restore's dry run and dialog, have been tested with simulated
-data only; the restore itself has run on a lab cluster. Try a restore on a test volume first.</li></ul>
+<ul><li>Deploying an application with volumes, keeping a volume when its module was removed, and deleting it from the Console have run on a test cluster. So have growing a volume in use, deleting a snapshot, and the restore job itself.</li><li>A volume shown <strong>Not found in Incus</strong>, and a server outage with a volume on it, have not been tried yet.</li><li>Deleting a backup copy, and the restore's dry run and dialog, have been tested with simulated data only. Try a restore on a test volume first.</li></ul>
+<h2 id="further-reading">Further reading</h2>
+<ul><li><a href="/docs/concepts/storage/">Storage</a>: volume classes, pools and backup tiers.</li><li><a href="/docs/runbooks/storage-incident/">A storage problem</a>: a pool filling up or down, or backups that stop.</li></ul>
         </div>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/runbooks/volumes.md">docs/runbooks/volumes.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/runbooks/volumes.md">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/runbooks/replica-unhealthy/"><span>Previous</span>A replica fails its health check</a><a class="next" href="/docs/runbooks/storage-incident/"><span>Next</span>A storage problem: a pool filling up, a pool that is down, or backups that stop</a></nav>
       </article>
-      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#back-up-a-volume-and-set-its-schedules">Back up a volume and set its schedules</a></li><li class="l2"><a href="#restore-a-volume-from-a-backup">Restore a volume from a backup</a></li><li class="l2"><a href="#volumes-no-application-uses">Volumes no application uses</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li></ul></nav>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#before-you-start">Before you start</a></li><li class="l2"><a href="#what-apelora-does-on-its-own">What Apelora does on its own</a></li><li class="l2"><a href="#delete-a-kept-volume">Delete a kept volume</a></li><li class="l2"><a href="#grow-a-volume">Grow a volume</a></li><li class="l2"><a href="#snapshots">Snapshots</a></li><li class="l3"><a href="#take-a-snapshot">Take a snapshot</a></li><li class="l3"><a href="#go-back-to-a-snapshot">Go back to a snapshot</a></li><li class="l3"><a href="#delete-a-snapshot">Delete a snapshot</a></li><li class="l2"><a href="#back-up-a-volume-and-set-its-schedules">Back up a volume and set its schedules</a></li><li class="l3"><a href="#back-up-now">Back up now</a></li><li class="l3"><a href="#set-schedules">Set schedules</a></li><li class="l3"><a href="#delete-one-backup-copy">Delete one backup copy</a></li><li class="l2"><a href="#restore-a-volume-from-a-backup">Restore a volume from a backup</a></li><li class="l3"><a href="#if-the-restore-fails">If the restore fails</a></li><li class="l2"><a href="#volumes-no-application-uses">Volumes no application uses</a></li><li class="l2"><a href="#a-volume-shows-not-found-in-incus">A volume shows Not found in Incus</a></li><li class="l2"><a href="#a-stateful-module-on-a-server-under-maintenance">A stateful module on a server under maintenance</a></li><li class="l2"><a href="#details">Details</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li><li class="l2"><a href="#further-reading">Further reading</a></li></ul></nav>
     </div>
   </main>
   <footer class="site-footer">

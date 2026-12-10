@@ -80,38 +80,55 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/runbooks/">Operate</a></nav>
         <h1>Remove a server from the cluster for good</h1>
         <div class="prose">
-<p>Use this when a server is retired, replaced, or reinstalled, and it can still be reached. Empty it, remove what is left on it, then remove the member.</p>
-<p>A server that is down and will not come back is a different case. Apelora does not remove an unreachable member, because Incus can only force that. See <a href="/docs/runbooks/member-failure/">A server fails</a>.</p>
+<p>Use this page when a server is retired, replaced or reinstalled, and it can still be reached. You empty it, move or delete what is left on it, and then remove it from the cluster.</p>
+<p>A server that is down and will not come back is a different case. Apelora does not remove an unreachable member, because Incus can only force that. See <a href="/docs/runbooks/member-failure/#a-member-that-will-not-return">A server fails</a>.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>You have the <code>cluster.manage</code> permission (the Fabric Administrator role). Evacuating needs <code>cluster.evacuate</code>, which the same role holds.</li><li>The control plane has Apelora's administrator identity for Incus (<code>APELORA_INCUS_ADMIN_CLIENT_CERT</code> and <code>APELORA_INCUS_ADMIN_CLIENT_KEY</code>).</li><li>For copying volumes, you have a root shell on a cluster member.</li><li>The cluster has at least one other member that is Online.</li></ul>
 <p>The names in the picture are examples.</p>
-<h2 id="empty-it">Empty it</h2>
-<p>Evacuate the member first. See <a href="/docs/runbooks/member-maintenance/">Maintenance on a server</a>. Incus moves instances away. An instance whose volumes are on this member stops in place and stays there.</p>
-<h2 id="move-or-delete-what-is-left">Move or delete what is left</h2>
-<p>The removal check lists instances still on the member, and application volumes recorded on it. Copy a volume you need to keep:</p>
-<pre data-lang="sh" tabindex="0"><code>incus storage volume export &lt;pool&gt; &lt;volume&gt; &lt;file&gt;</code></pre>
-<p>Then remove the module from its design and delete the kept volume. See <a href="/docs/runbooks/volumes/">An application's volumes</a>.</p>
-<h2 id="check-and-remove">Check and remove</h2>
-<p>In Fabric Console, open <strong>Servers → Members</strong> and choose <strong>Remove…</strong> on the evacuated member. The check runs again. Removal is refused while anything is left on the member, while the member is not evacuated or not reachable, or when it is the only member.</p>
-<p>Read the warnings. They name a cluster that would keep fewer than three database members, and replicas that would have fewer servers to spread over.</p>
+<h2 id="remove-the-server">Remove the server</h2>
+<ol><li><p><strong>Evacuate the member.</strong> Follow <a href="/docs/runbooks/member-maintenance/">Maintenance on a server</a> up to the end of its evacuation. Incus moves the instances away. An instance whose volumes are on this member stops in place and stays there. You should see the member as <strong>Evacuated</strong> on <strong>Servers → Members</strong>.</p></li><li><p><strong>Open the removal check.</strong> On <strong>Servers → Members</strong>, choose <strong>Remove…</strong> on the evacuated member. The dialog lists the instances still on the member, and the application volumes recorded on it.</p>
+<ul><li>If the dialog lists nothing, go to step 5.</li><li>If it lists instances or volumes, go to step 3.</li></ul></li><li><p><strong>Copy any volume you need to keep.</strong> On a member, set the pool, the volume, its Incus project, the member it is on and the file to write, then export it:</p>
+<pre data-lang="sh" tabindex="0"><code>POOL=local
+VOLUME=shop-db-data
+PROJECT=apelora
+MEMBER=node-4
+FILE=/srv/exports/shop-db-data.tar.gz
+incus storage volume export &quot;$POOL&quot; &quot;$VOLUME&quot; &quot;$FILE&quot; --project &quot;$PROJECT&quot; --target &quot;$MEMBER&quot;</code></pre></li></ol>
+<ol start="4"><li><p><strong>Remove the module from its design, then delete its kept volume.</strong> See <a href="/docs/runbooks/volumes/">An application's volumes</a>. Then choose <strong>Remove…</strong> again. The check runs again.</p></li><li><p><strong>Read the warnings.</strong> They name:</p>
+<ul><li>a cluster that would keep fewer than three database members (&quot;the cluster keeps 2 database members (fewer than three): losing one more member can stop it&quot;);</li><li>replicas that would have fewer servers to spread over;</li><li>that the server must be reinstalled and enrolled to be used again.</li></ul>
+<p>If the cluster would keep fewer than three database members, add a server first (<a href="/docs/runbooks/member-join/">Add a server to the cluster</a>), unless you accept the risk.</p></li></ol>
 <p align="center">
   <img width="1440" height="900" src="/assets/docs/img/49-console-remove-member-1440x900.webp" alt="Remove node-4 from the cluster dialog. Warnings say the cluster would keep 2 database members, 2 members would remain for replicas, and the server must be reinstalled and enrolled to be used again. The name node-4 is typed and Remove member is available." width="720">
 </p>
-<p>Type the member's name and choose <strong>Remove member</strong>.</p>
-<p>The same check and removal from the API. <code>API</code> is the control plane, and <code>TOKEN</code> is an API token:</p>
-<pre data-lang="sh" tabindex="0"><code>curl -sS -H &quot;Authorization: Bearer $TOKEN&quot; \
-  &quot;$API/api/v1/cluster/members/node-4/removal&quot;</code></pre>
-<pre data-lang="sh" tabindex="0"><code>curl -sS -H &quot;Authorization: Bearer $TOKEN&quot; -H &quot;Content-Type: application/json&quot; \
-  -d '{&quot;confirm&quot;:&quot;node-4&quot;}' \
-  -X POST &quot;$API/api/v1/cluster/members/node-4/remove&quot;</code></pre>
-<p>This needs <code>cluster.manage</code> and the admin identity. It is audited as <code>cluster.member.remove</code>.</p>
+<ol start="6"><li><p><strong>Type the member's name and choose Remove member.</strong></p>
+<p><strong>Warning:</strong> the server stops being a cluster member for good. This cannot be undone.</p>
+<p>You should see the member disappear from <strong>Servers → Members</strong>. On <strong>Servers → Machines and join tokens</strong>, its machine shows <strong>Left the cluster</strong>.</p></li></ol>
 <h2 id="afterwards">Afterwards</h2>
-<p>The machine record shows left. Incus resets the removed server to a standalone server. To use it again, approve the machine and enrol it. See <a href="/docs/runbooks/member-join/">Add a server to the cluster</a>. Reinstall it first when the hardware was replaced or repaired.</p>
+<p>Incus resets the removed server to a standalone server. To use it again:</p>
+<ol><li>Reinstall it first if its hardware was replaced or repaired.</li><li>Choose <strong>Approve again</strong> on its machine row, and enrol it. See <a href="/docs/runbooks/member-join/">Add a server to the cluster</a>.</li></ol>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<p>The removal is refused while anything blocks it. The dialog says why.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">What you see</th><th scope="col">Why</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>evacuate it first, so Incus moves its instances away</td><td>The member is still Online, not evacuated.</td><td>Evacuate it (step 1).</td></tr><tr><td>it is Offline: Incus can remove it only by force …</td><td>The member cannot be reached.</td><td>Follow <a href="/docs/runbooks/member-failure/#a-member-that-will-not-return">A server fails</a>.</td></tr><tr><td>… instances are still on it …</td><td>An evacuation leaves instances whose volumes are on the member stopped in place.</td><td>Move or delete them (steps 3 and 4).</td></tr><tr><td>application volumes are on it and would be lost …</td><td>Volumes recorded on the member.</td><td>Copy their data elsewhere and delete them first (steps 3 and 4).</td></tr><tr><td>it is the only member of the cluster</td><td>A cluster cannot remove its last member.</td><td>Nothing to remove.</td></tr><tr><td>no other member is online</td><td>There is nowhere for the cluster to continue.</td><td>Bring another member back first.</td></tr></tbody></table></div>
+<h2 id="details">Details</h2>
+<p><strong>The same check and removal through the API.</strong> Set the control plane's address, an API token and the member's name first:</p>
+<pre data-lang="sh" tabindex="0"><code>API=https://apelora.example
+TOKEN=&lt;an API token&gt;
+MEMBER=node-4</code></pre>
+<p>The check (a dry run, changes nothing):</p>
+<pre data-lang="sh" tabindex="0"><code>curl -sS -H &quot;Authorization: Bearer $TOKEN&quot; \
+  &quot;$API/api/v1/cluster/members/$MEMBER/removal&quot;</code></pre>
+<p><strong>Warning:</strong> the next command removes the member for good.</p>
+<pre data-lang="sh" tabindex="0"><code>curl -sS -H &quot;Authorization: Bearer $TOKEN&quot; -H &quot;Content-Type: application/json&quot; \
+  -d &quot;{\&quot;confirm\&quot;:\&quot;$MEMBER\&quot;}&quot; \
+  -X POST &quot;$API/api/v1/cluster/members/$MEMBER/remove&quot;</code></pre>
+<p><strong>Permissions and audit.</strong> The check needs <code>cluster.view</code>. The removal needs <code>cluster.manage</code> and the administrator identity. It is audited as <code>cluster.member.remove</code>.</p>
 <h2 id="before-you-rely-on-it">Before you rely on it</h2>
-<ul><li>Removing a server that holds a database role (a voter) from the Console has not been tried yet. Check the warnings, and keep at least three database members.</li></ul>
+<ul><li>This procedure has removed a server from a test cluster of four virtual machines. The cluster kept three database members, and the same machine was approved, enrolled and admitted again.</li><li>Removing a server that holds a database role (a voter) from the Console has not been tried yet. Read the warnings, and keep at least three database members.</li></ul>
         </div>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/runbooks/member-removal.md">docs/runbooks/member-removal.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/runbooks/member-removal.md">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/runbooks/member-failure/"><span>Previous</span>A server fails</a><a class="next" href="/docs/runbooks/quorum-loss/"><span>Next</span>The cluster loses quorum</a></nav>
       </article>
-      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#empty-it">Empty it</a></li><li class="l2"><a href="#move-or-delete-what-is-left">Move or delete what is left</a></li><li class="l2"><a href="#check-and-remove">Check and remove</a></li><li class="l2"><a href="#afterwards">Afterwards</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li></ul></nav>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#before-you-start">Before you start</a></li><li class="l2"><a href="#remove-the-server">Remove the server</a></li><li class="l2"><a href="#afterwards">Afterwards</a></li><li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li class="l2"><a href="#details">Details</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li></ul></nav>
     </div>
   </main>
   <footer class="site-footer">

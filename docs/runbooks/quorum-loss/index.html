@@ -80,41 +80,41 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/runbooks/">Operate</a></nav>
         <h1>The cluster loses quorum</h1>
         <div class="prose">
-<p>Use this page when a majority of the cluster's database members is down.</p>
-<p>Incus keeps its cluster state in a replicated database. Members with the <code>database</code> role vote,
-and a majority of them must be reachable. Losing the majority (two of three voters) stops every
-change to the cluster; the instances keep running.</p>
+<p>Use this page when a majority of the cluster's database members is down. It tells you what still works, how to recover when the members come back, and what to do if they never will.</p>
+<p>Incus keeps the cluster's state in a database that is copied across several members. The members that vote on changes to it are the <strong>database voters</strong> (<code>database</code> role). A majority of the voters must be reachable for any change to happen. Losing that majority, for example two of three voters, is called losing <strong>quorum</strong>. Every change to the cluster then stops, but the instances keep running.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>You can open <strong>Servers → Members</strong> in the Fabric Console.</li><li>You have a root shell on the surviving members, and can reach the lost members' consoles or power.</li><li>For a permanent loss, you can stop the Apelora deployment worker.</li></ul>
 <h2 id="what-you-see">What you see</h2>
-<ul><li><strong>Instances keep running</strong> and serving. Service addresses (OVN load balancers) keep forwarding.</li><li><strong>Apelora reports Incus as unavailable instead of guessing:</strong> API calls that read Incus fail
-with HTTP 502 (<code>incus_api_error</code> &quot;context deadline exceeded&quot; after about 5 s, or
-<code>incus_unreachable</code> after about 20 s). The Fabric Console and the Studio show the error, not
-stale data. Queued deployments wait: the worker's jobs fail and are retried with back-off. The
-replica supervisor skips its passes (it never acts on an inventory it cannot read).</li><li><code>incus cluster list</code> on a surviving member hangs.</li></ul>
-<h2 id="temporary-loss-the-members-come-back">Temporary loss (the members come back)</h2>
-<ol><li>Find out why the voters are down (power, network between members, disk) and bring them
-back. Do <strong>not</strong> remove members or force recovery while they may return.</li><li>The database regains quorum as soon as a majority is back. Expect the API to answer again,
-and every member to be Online with the same roles as before, within seconds of the members
-booting.</li><li>Check: Fabric Console → Servers → Members lists every member Online and the cluster database as
-<em>Majority safe</em>; Preflight passes; Operations shows queued jobs completing. The supervisor resumes
-on its next pass.</li></ol>
-<h2 id="permanent-loss-the-members-will-not-come-back">Permanent loss (the members will not come back)</h2>
-<p>Only when a majority of voters is lost for good. This changes the cluster's database
-membership. First take a backup of <code>/var/lib/incus/database</code> on the surviving members.</p>
-<ol><li>Stop the Apelora worker, so nothing is queued against a cluster being repaired.</li><li>On every surviving member, stop the Incus daemon.</li><li>On one surviving voter, run <code>incus admin cluster recover-from-quorum-loss</code> (see the Incus
-documentation for the version in <code>upstream.lock.yaml</code>), then start its daemon, then the others.</li><li>Remove the lost members (<code>incus cluster remove --force &lt;name&gt;</code>); their instances are gone with
-them. The supervisor recreates stateless replicas once the worker runs again. Singleton and
-stateful modules need their data restored.</li><li>Add new members through Apelora's enrolment (<a href="/docs/runbooks/member-join/">member-join.md</a>) to get back
-to three voters.</li></ol>
-<p>Prevention: keep three or more voters in separate failure domains, and keep their clocks and
-network healthy. Losing one voter is survivable; losing two at once is not.</p>
+<ul><li><strong>Instances keep running and serving.</strong> Service addresses (OVN load balancers) keep forwarding requests.</li><li><strong>Apelora reports Incus as unavailable instead of guessing.</strong> API calls that read Incus fail with HTTP 502. The Fabric Console and the Studio show the error, not old data. See Details for the exact errors.</li><li><strong>Queued deployments wait.</strong> The worker's jobs fail and are retried with back-off.</li><li><strong>The replica supervisor skips its passes.</strong> It never acts on an inventory it cannot read.</li><li>On a surviving member, <code>incus cluster list</code> hangs.</li></ul>
+<h2 id="temporary-loss-the-members-come-back">Temporary loss: the members come back</h2>
+<ol><li><p><strong>Find out why the voters are down:</strong> power, the network between members, or a disk.</p></li><li><p><strong>Bring them back.</strong> Do <strong>not</strong> remove members or force a recovery while they may still return.</p></li><li><p><strong>Wait for the database to regain quorum.</strong> It does so as soon as a majority of voters is back. You should see the API answer again within seconds of the members booting, and every member Online with the same roles as before.</p></li><li><p><strong>Check in the Fabric Console:</strong></p>
+<ul><li><strong>Servers → Members</strong> lists every member Online, and the cluster database as <strong>Majority safe</strong>;</li><li><strong>Servers → Preflight</strong> passes;</li><li><strong>Workloads → Operations</strong> shows queued jobs completing.</li></ul>
+<p>The supervisor resumes on its next pass.</p></li></ol>
+<h2 id="permanent-loss-the-members-will-not-come-back">Permanent loss: the members will not come back</h2>
+<p>Do this only when a majority of voters is lost for good. It changes the cluster's database membership.</p>
+<ol><li><p><strong>Back up the cluster database.</strong> On each surviving member, copy <code>/var/lib/incus/database</code> to a safe place.</p></li><li><p><strong>Stop the Apelora deployment worker,</strong> so nothing is queued against a cluster being repaired.</p></li><li><p><strong>Stop the Incus daemon on every surviving member.</strong></p></li><li><p><strong>Recover the database on one surviving voter.</strong> Read the Incus documentation for the release pinned in <code>upstream.lock.yaml</code> first.</p>
+<p><strong>Warning:</strong> this rewrites the cluster's database membership. Run it on one voter only.</p>
+<pre data-lang="sh" tabindex="0"><code>incus admin cluster recover-from-quorum-loss</code></pre></li></ol>
+<ol start="5"><li><p><strong>Start the Incus daemon on that voter, then on the other surviving members.</strong></p></li><li><p><strong>Remove each lost member.</strong> Set its name first:</p>
+<pre data-lang="sh" tabindex="0"><code>MEMBER=node-2</code></pre>
+<p><strong>Warning:</strong> the instances on a lost member are gone with it. This deletes their records.</p>
+<pre data-lang="sh" tabindex="0"><code>incus cluster remove --force &quot;$MEMBER&quot;</code></pre></li></ol>
+<ol start="7"><li><strong>Start the Apelora worker again.</strong> The supervisor recreates stateless replicas. Single-instance and stateful modules need their data restored from backups.</li><li><strong>Add new members until there are three voters again.</strong> Use Apelora's enrolment: <a href="/docs/runbooks/member-join/">Add a server to the cluster</a>.</li></ol>
+<h2 id="prevent-it">Prevent it</h2>
+<ul><li>Keep three or more voters, in separate failure domains (power, rack, network).</li><li>Keep their clocks and their network healthy.</li><li>Losing one voter is survivable. Losing two at once is not.</li></ul>
+<h2 id="details">Details</h2>
+<p><strong>Errors while Incus is unavailable:</strong></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Error</th><th scope="col">After about</th></tr></thead><tbody><tr><td><code>incus_api_error</code> &quot;context deadline exceeded&quot;</td><td>5 s</td></tr><tr><td><code>incus_unreachable</code></td><td>20 s</td></tr></tbody></table></div>
+<p>Both are HTTP 502 answers from the Apelora API.</p>
 <h2 id="before-you-rely-on-it">Before you rely on it</h2>
-<ul><li>A temporary loss has been tried. Recovering from a permanent loss has not: it rewrites the
-cluster's database membership. Read the Incus documentation for your version before you start.</li></ul>
+<ul><li>A temporary loss has been tried on a test cluster: two of three voters were stopped at once and started again. A test instance answered throughout, and the cluster was back within 10 seconds of the members booting.</li><li>Recovering from a permanent loss has not been tried: it rewrites the cluster's database membership. Read the Incus documentation for your release before you start.</li></ul>
+<h2 id="further-reading">Further reading</h2>
+<ul><li>The Incus documentation on recovering a cluster, for the release pinned in <code>upstream.lock.yaml</code>.</li><li><a href="/docs/runbooks/incus-rolling-upgrade/">Reading quorum, and a rolling Incus upgrade</a>: how to read the cluster database's state on <strong>Servers → Members</strong>.</li></ul>
         </div>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/runbooks/quorum-loss.md">docs/runbooks/quorum-loss.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/runbooks/quorum-loss.md">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/runbooks/member-removal/"><span>Previous</span>Remove a server from the cluster for good</a><a class="next" href="/docs/runbooks/incus-rolling-upgrade/"><span>Next</span>Reading quorum, and a rolling Incus upgrade</a></nav>
       </article>
-      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#what-you-see">What you see</a></li><li class="l2"><a href="#temporary-loss-the-members-come-back">Temporary loss (the members come back)</a></li><li class="l2"><a href="#permanent-loss-the-members-will-not-come-back">Permanent loss (the members will not come back)</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li></ul></nav>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#before-you-start">Before you start</a></li><li class="l2"><a href="#what-you-see">What you see</a></li><li class="l2"><a href="#temporary-loss-the-members-come-back">Temporary loss: the members come back</a></li><li class="l2"><a href="#permanent-loss-the-members-will-not-come-back">Permanent loss: the members will not come back</a></li><li class="l2"><a href="#prevent-it">Prevent it</a></li><li class="l2"><a href="#details">Details</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li><li class="l2"><a href="#further-reading">Further reading</a></li></ul></nav>
     </div>
   </main>
   <footer class="site-footer">

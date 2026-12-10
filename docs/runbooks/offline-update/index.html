@@ -80,68 +80,82 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/runbooks/">Operate</a></nav>
         <h1>Update Apelora without internet access</h1>
         <div class="prose">
-<p>Use this page to move an installation without internet access to a new Apelora release, from a
-signed bundle carried in on approved media, with a way back if the check fails.</p>
-<p>Decision: <a href="/docs/decisions/0010-disconnected-installations/">ADR 0010</a>. Checklist:
-<a href="/docs/concepts/disconnected/">running without internet access</a>.</p>
-<h2 id="what-you-need">What you need</h2>
-<ul><li>The release bundle <code>apelora-&lt;version&gt;.tar.gz</code>, built on a connected system with
-<code>scripts/release/bundle.sh</code> and carried in on approved media.</li><li>An <code>allowed_signers</code> file that names the release keys you trust (OpenSSH format, one line per
-key: <code>release@your-organisation namespaces=&quot;apelora-release&quot; ssh-ed25519 AAAA…</code>). Get it through
-a separate channel from the bundle, so one tampered medium cannot change both.</li><li><code>ssh-keygen</code> (OpenSSH 8.2 or later), <code>tar</code>, and <code>sha256sum</code> or <code>shasum</code> on the machine that checks it.</li><li>A way to back up and restore PostgreSQL (<code>pg_dump</code> / <code>pg_restore</code> of the same major version).</li></ul>
-<p>Running instances are not affected by any step here: Incus runs them, and Apelora is not in the
-data path (<a href="/docs/runbooks/api-outage/">api-outage.md</a>).</p>
+<p>Use this page to move an installation that has no internet access to a new Apelora release. You check a signed release bundle that was carried in on approved media, back up the database, replace the programs, and check the result. If the check fails, you can go back to the previous release.</p>
+<p>Running instances are not affected by any step on this page. Incus runs them, and Apelora is not in their data path (see <a href="/docs/runbooks/api-outage/">The control plane or the worker is down</a>).</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li><p>You have a root shell on the host that runs the control plane and the worker.</p></li><li><p>You have the release bundle <code>apelora-&lt;version&gt;.tar.gz</code>. It was built on a connected system with <code>scripts/release/bundle.sh</code> and carried in on approved media.</p></li><li><p>You have an <code>allowed_signers</code> file that names the release keys you trust. It is in OpenSSH's format, one line per key:</p>
+<pre data-lang="text" tabindex="0"><code>release@your-organisation namespaces=&quot;apelora-release&quot; ssh-ed25519 AAAA…</code></pre>
+<p>Get it through a separate channel from the bundle, so that one tampered medium cannot change both.</p></li><li><p>You have the release notes of the new version, carried in with the bundle. They say whether a setting changed.</p></li><li><p>You have a copy of the Apelora repository's <code>scripts/</code> directory on the host, outside the directory you unpack the bundle into. The bundle does not contain the scripts.</p></li><li><p>On the machine that checks the bundle: <code>ssh-keygen</code> (OpenSSH 8.2 or later), <code>tar</code>, and <code>sha256sum</code> or <code>shasum</code>.</p></li><li><p>A way to back up and restore PostgreSQL: <code>pg_dump</code> and <code>pg_restore</code> of the same major version as the server.</p></li></ul>
+<p>In the commands below, set these variables first. The values are examples:</p>
+<pre data-lang="sh" tabindex="0"><code>VERSION=v0.1.0-alpha.12
+BUNDLE=/srv/apelora-releases/apelora-$VERSION          # where you unpack the bundle (absolute path)
+PREFIX=/usr/local/share/apelora                        # where upgrade.sh keeps bin/ and web/
+BACKUP=/srv/apelora-backups/apelora-before-$VERSION.dump
+APELORA_SIGNERS=/etc/apelora/allowed_signers
+set -a; . /etc/apelora/apelora.env; set +a              # DATABASE_URL, as the services use it</code></pre>
 <h2 id="1-check-the-bundle">1. Check the bundle</h2>
-<pre data-lang="sh" tabindex="0"><code>scripts/release/verify.sh apelora-&lt;version&gt;.tar.gz allowed_signers</code></pre>
-<p>Continue only on <code>VERIFIED: … signed by &lt;who you expect&gt;</code>. <code>NOT VERIFIED</code> names what failed; do not
-install that bundle. Unpack it next to the current installation (<code>tar -xzf</code>) and read
-<code>BUILD-INFO</code> (version, commit, build host architecture) and the release notes in <code>docs/</code>.</p>
+<ol><li><p><strong>Run the check:</strong></p>
+<pre data-lang="sh" tabindex="0"><code>scripts/release/verify.sh apelora-$VERSION.tar.gz &quot;$APELORA_SIGNERS&quot;</code></pre>
+<p>You should see <code>VERIFIED: &lt;n&gt; files match SHA256SUMS, signed by &lt;who you expect&gt; (apelora-release)</code>.</p></li><li><p><strong>Stop if it says <code>NOT VERIFIED</code>.</strong> The message names what failed. Do not install that bundle.</p></li><li><p><strong>Unpack the bundle</strong> next to the current installation, outside the repository copy:</p>
+<pre data-lang="sh" tabindex="0"><code>tar -xzf apelora-$VERSION.tar.gz -C /srv/apelora-releases</code></pre></li></ol>
+<ol start="4"><li><strong>Read <code>BUILD-INFO</code></strong> in the unpacked directory: the version, the commit, and the architecture of the build host (<code>host:</code>). It must match the architecture you install on.</li><li><strong>Read the release notes</strong> for anything that changes at first start.</li></ol>
 <h2 id="2-back-up-the-database">2. Back up the database</h2>
-<p>Migrations run when either service starts and cannot be undone, so the backup is the rollback.</p>
-<pre data-lang="sh" tabindex="0"><code>pg_dump --format=custom --file=apelora-before-&lt;version&gt;.dump &quot;$DATABASE_URL&quot;</code></pre>
-<p>Keep the previous bundle's directory as well: it is the other half of the rollback.</p>
-<h2 id="3-stop-the-worker-then-the-api">3. Stop the worker, then the API</h2>
-<p>Stop the deployment worker first, so it takes no new job while the API changes, and wait until it
-has exited. A job it was holding is taken over by the next worker once its lease expires, fenced
-by its generation, and resumes waiting on any Incus operation already started
-(<a href="/docs/runbooks/api-outage/">api-outage.md</a>). Then stop the control plane. Deployments asked for meanwhile are refused with
-&quot;API not reachable&quot;, not lost.</p>
-<h2 id="4-install">4. Install</h2>
-<p>See the order first, without copying anything:</p>
-<pre data-lang="sh" tabindex="0"><code>BUNDLE=/path/to/apelora-&lt;version&gt; PREFIX=/usr/local/share/apelora \
-  BACKUP=/srv/apelora-backups/apelora-db-&lt;ts&gt;.dump scripts/ops/upgrade.sh</code></pre>
-<p><code>APPLY=1</code> with the same variables, plus <code>APELORA_SIGNERS</code> pointing at the allowed signers file,
-runs <code>scripts/release/verify.sh</code> and copies nothing if that fails. When it passes, it copies
-<code>bin/</code> and <code>web/</code> into <code>PREFIX</code> and keeps what was there under <code>PREFIX/previous</code>. It refuses to
-run without a non-empty <code>BACKUP</code>, and it never stops systemd. Then copy those files on to the
-paths the units actually run
-(<code>/usr/local/bin/apelora-control-plane</code>, <code>/usr/local/bin/apelora-deployment-worker</code>, and the
-web roots), with the same owner and permissions as before.</p>
-<ul><li>Keep the configuration (environment, certificates, <code>APELORA_IMAGE_MIRRORS</code>) as it is, unless the
-release notes say a setting changed. Never copy configuration from the bundle; it has none.</li></ul>
-<h2 id="5-start-the-api-then-the-worker">5. Start the API, then the worker</h2>
-<p>Start the control plane first. It applies new migrations (the bundle's <code>migrations/</code> lists them)
-before it serves; if a migration fails it does not start, and the error is in its log. Then start
-the worker.</p>
+<p>Migrations run when either service starts, and they cannot be undone. This backup is your way back.</p>
+<ol><li><p><strong>Take the backup:</strong></p>
+<pre data-lang="sh" tabindex="0"><code>pg_dump --format=custom --file=&quot;$BACKUP&quot; &quot;$DATABASE_URL&quot;</code></pre></li></ol>
+<ol start="2"><li><strong>Keep the previous bundle's directory as well.</strong> It is the other half of the way back.</li></ol>
+<h2 id="3-stop-the-worker-then-the-control-plane">3. Stop the worker, then the control plane</h2>
+<ol><li><p><strong>Stop the deployment worker</strong> first, so that it takes no new job while the API changes:</p>
+<pre data-lang="sh" tabindex="0"><code>systemctl stop apelora-deployment-worker</code></pre></li></ol>
+<ol start="2"><li><p><strong>Wait until it has exited:</strong> <code>systemctl is-active apelora-deployment-worker</code> prints <code>inactive</code>.</p></li><li><p><strong>Stop the control plane:</strong></p>
+<pre data-lang="sh" tabindex="0"><code>systemctl stop apelora-control-plane</code></pre></li></ol>
+<p>While the control plane is down, deployments are refused, not lost: the Studio says the control plane is not reachable. A job the worker was holding is taken over by the next worker once its lease expires (see Details).</p>
+<h2 id="4-install-the-new-files">4. Install the new files</h2>
+<ol><li><p><strong>See the plan first.</strong> This dry run copies nothing:</p>
+<pre data-lang="sh" tabindex="0"><code>BUNDLE=$BUNDLE PREFIX=$PREFIX BACKUP=$BACKUP scripts/ops/upgrade.sh</code></pre>
+<p>It prints the order of the steps and the version in the bundle. It exits with <code>upgrade: refused to apply until BACKUP is a non-empty database dump</code> if the backup from section 2 is missing or empty.</p></li><li><p><strong>Apply it:</strong></p>
+<pre data-lang="sh" tabindex="0"><code>APPLY=1 APELORA_SIGNERS=$APELORA_SIGNERS BUNDLE=$BUNDLE PREFIX=$PREFIX BACKUP=$BACKUP scripts/ops/upgrade.sh</code></pre>
+<p>It checks the bundle again with <code>scripts/release/verify.sh</code> and copies nothing if that check fails. Then it copies the two services from the bundle's <code>bin/</code> and the two web apps from <code>web/</code> into <code>PREFIX</code>, and keeps what was there under <code>PREFIX/previous</code>. You should see <code>upgrade: installed &lt;version&gt; under &lt;PREFIX&gt; …</code>. It never stops or starts systemd.</p></li><li><p><strong>Copy the programs to where the units run them,</strong> with the same owner and permissions as before:</p>
+<pre data-lang="sh" tabindex="0"><code>install -m 0755 &quot;$PREFIX/bin/apelora-control-plane&quot; &quot;$PREFIX/bin/apelora-deployment-worker&quot; /usr/local/bin/</code></pre></li></ol>
+<ol start="4"><li><p><strong>Copy the web apps to their web roots</strong> (the paths from the install guide):</p>
+<pre data-lang="sh" tabindex="0"><code>cp -R &quot;$PREFIX/web/studio/.&quot; /srv/apelora/studio/
+cp -R &quot;$PREFIX/web/console/.&quot; /srv/apelora/console/</code></pre></li></ol>
+<ol start="5"><li><strong>If the host has <code>apelora-dns</code> next to the worker</strong> (or where <code>APELORA_DNS_BINARY</code> points), replace it with the bundle's <code>bin/apelora-dns</code>. The worker copies that program into application resolvers, and <code>upgrade.sh</code> does not copy it.</li><li><strong>Leave the configuration as it is:</strong> the environment, the certificates and <code>APELORA_IMAGE_MIRRORS</code>. Change a setting only if the release notes say it changed. Never copy configuration from the bundle; it has none.</li></ol>
+<h2 id="5-start-the-control-plane-then-the-worker">5. Start the control plane, then the worker</h2>
+<ol><li><p><strong>Start the control plane:</strong></p>
+<pre data-lang="sh" tabindex="0"><code>systemctl start apelora-control-plane</code></pre>
+<p>It applies the new migrations before it serves. The bundle's <code>migrations/</code> directory lists them. If a migration fails, the control plane does not start, and the error is in its log (<code>journalctl -u apelora-control-plane</code>). Then go to section 7.</p></li><li><p><strong>Start the worker:</strong></p>
+<pre data-lang="sh" tabindex="0"><code>systemctl start apelora-deployment-worker</code></pre></li></ol>
 <h2 id="6-check">6. Check</h2>
-<ul><li><code>GET /api/v1/health</code> reports the new version; the Fabric Console's Administration → System shows it.</li><li>Preflight passes as before, including the image-mirror checks; Administration → Image mirrors
-shows every mirror answering.</li><li>A small deployment or a Restart of a test application completes (Operations shows the job done).</li><li>The audit log shows normal activity.</li></ul>
+<ol><li><strong>The version.</strong> <code>GET /api/v1/health</code> reports the new <code>version</code>. The Fabric Console shows it under <strong>Administration → System</strong>.</li><li><strong>Preflight passes as before,</strong> including the image-mirror checks (<strong>Servers → Preflight</strong>). <strong>Administration → Image mirrors</strong> shows every mirror answering.</li><li><strong>A small deployment, or a Restart of a test application, completes.</strong> <strong>Operations</strong> shows the job done.</li><li><strong>The audit log shows normal activity</strong> (<strong>Audit</strong>).</li></ol>
+<p>If every check passes, the update is done. If one fails, roll back.</p>
 <h2 id="7-roll-back-only-if-the-check-fails">7. Roll back (only if the check fails)</h2>
-<ol><li>Stop the worker, then the control plane.</li><li>Restore the database from step 2:
-<code>pg_restore --clean --if-exists --dbname=&quot;$DATABASE_URL&quot; apelora-before-&lt;version&gt;.dump</code>.
-Changes made after the backup (new deployments, audit entries) are lost; record what they were.</li><li>Put back the previous files: <code>APPLY=1 ROLLBACK=1 PREFIX=/usr/local/share/apelora scripts/ops/upgrade.sh</code>,
-then copy them back onto the unit paths.</li><li>Start the control plane, then the worker, and run the checks above.</li></ol>
-<p>An older control plane refuses to start on a database migrated by a newer one, which is why the
-database is restored before the old binaries start.</p>
+<ol><li><p><strong>Stop the worker, then the control plane:</strong></p>
+<pre data-lang="sh" tabindex="0"><code>systemctl stop apelora-deployment-worker
+systemctl stop apelora-control-plane</code></pre></li></ol>
+<ol start="2"><li><p><strong>Restore the database from section 2.</strong></p>
+<blockquote><p><strong>Warning:</strong> this replaces the database. Changes made after the backup, such as new deployments and audit entries, are lost. Record what they were first.</p></blockquote>
+<pre data-lang="sh" tabindex="0"><code>pg_restore --clean --if-exists --dbname=&quot;$DATABASE_URL&quot; &quot;$BACKUP&quot;</code></pre></li></ol>
+<ol start="3"><li><p><strong>Put back the previous files</strong> under <code>PREFIX</code>:</p>
+<pre data-lang="sh" tabindex="0"><code>APPLY=1 ROLLBACK=1 PREFIX=$PREFIX scripts/ops/upgrade.sh</code></pre>
+<p>You should see <code>upgrade: restored bin/ and web/ from &lt;PREFIX&gt;/previous</code>.</p></li><li><p><strong>Copy them onto the unit paths and web roots again,</strong> as in section 4, steps 3 to 5.</p></li><li><p><strong>Start the control plane, then the worker,</strong> and run the checks in section 6.</p></li></ol>
+<p>Restore the database before you start the old programs: an older control plane refuses to start on a database that a newer one has migrated.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">What you see</th><th scope="col">Why</th><th scope="col">What to do</th></tr></thead><tbody><tr><td><code>NOT VERIFIED: SHA256SUMS is signed by a key that is not in …</code></td><td>The bundle was signed by a key you have not allowed</td><td>Do not install it. Check the <code>allowed_signers</code> file and where the bundle came from.</td></tr><tr><td><code>NOT VERIFIED: SHA256SUMS.sig is missing (an unsigned bundle is never accepted)</code></td><td>The bundle is not signed</td><td>Do not install it. Get a signed bundle.</td></tr><tr><td><code>NOT VERIFIED: … does not match its checksum</code>, <code>files not listed in SHA256SUMS: …</code>, <code>the archive holds links or special files</code></td><td>The bundle was changed after it was signed, or is damaged</td><td>Do not install it. Get a new copy.</td></tr><tr><td><code>upgrade: refused to apply until BACKUP is a non-empty database dump</code></td><td>No backup, or an empty file</td><td>Take the backup (section 2).</td></tr><tr><td><code>upgrade: set APELORA_SIGNERS to the allowed_signers file; an unchecked bundle is never installed</code></td><td><code>APPLY=1</code> without the signers file</td><td>Set <code>APELORA_SIGNERS</code>.</td></tr><tr><td><code>upgrade: BUNDLE is inside the repository; unpack the release outside it</code></td><td>The bundle was unpacked inside the repository copy</td><td>Unpack it elsewhere.</td></tr><tr><td><code>upgrade: BUNDLE must be an absolute path</code>, or <code>upgrade: BACKUP must be an absolute path</code></td><td>A relative path</td><td>Use the full path.</td></tr><tr><td><code>upgrade: bundle is missing …</code></td><td>Not an unpacked release directory</td><td>Point <code>BUNDLE</code> at the unpacked <code>apelora-&lt;version&gt;</code> directory.</td></tr><tr><td><code>upgrade: PREFIX/previous has no binaries to put back</code></td><td><code>upgrade.sh</code> has not installed a release under <code>PREFIX</code> before</td><td>Put the previous programs back from the previous bundle's directory.</td></tr><tr><td>The control plane does not start after the update</td><td>A migration failed</td><td>Read its log. Roll back (section 7).</td></tr><tr><td>The old control plane does not start after a rollback</td><td>The database is still the migrated one</td><td>Restore the database (section 7, step 2) before you start it.</td></tr></tbody></table></div>
+<h2 id="details">Details</h2>
+<p><strong>What <code>upgrade.sh</code> does.</strong> It works only under <code>PREFIX</code>. <code>PREFIX</code> is where this installation keeps <code>bin/</code> and <code>web/</code>, not the paths the systemd units run from. It copies <code>bin/apelora-control-plane</code>, <code>bin/apelora-deployment-worker</code>, <code>web/studio</code> and <code>web/console</code>. It writes a short <code>PREFIX/upgrade-record</code> with the version, the time and the backup's file name. The dry run prints the systemd commands for you to run.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Variable</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>BUNDLE</code></td><td>The unpacked release directory (absolute, outside the repository)</td></tr><tr><td><code>PREFIX</code></td><td>Where this installation keeps <code>bin/</code> and <code>web/</code> (absolute, outside the repository)</td></tr><tr><td><code>BACKUP</code></td><td>The database dump taken before the update (absolute, not empty). The script does not restore PostgreSQL.</td></tr><tr><td><code>APPLY=1</code></td><td>Copy the files. Without it, the script only prints the plan.</td></tr><tr><td><code>APELORA_SIGNERS</code></td><td>The <code>allowed_signers</code> file, needed with <code>APPLY=1</code></td></tr><tr><td><code>ROLLBACK=1</code></td><td>With <code>APPLY=1</code>: copy <code>PREFIX/previous</code> back into <code>PREFIX</code></td></tr></tbody></table></div>
+<p><strong>What <code>verify.sh</code> checks.</strong> The signature on <code>SHA256SUMS</code>, against your <code>allowed_signers</code> file, for the <code>apelora-release</code> namespace. Then every file's checksum. Then that the bundle holds no file the checksums do not list, no links, and no unsafe paths. It changes nothing outside a temporary directory.</p>
+<p><strong>A job that was running when the worker stopped.</strong> The next worker takes it over once its lease expires. The new attempt is fenced by its generation, so the old one can no longer write. It waits on any Incus operation the earlier attempt already started, so nothing is created twice.</p>
 <h2 id="before-you-rely-on-it">Before you rely on it</h2>
-<ul><li>Checking the bundle, and copying and rolling back the files, have been tested. Stopping and
-starting the services and restoring PostgreSQL, as in steps 3, 5 and 7, have not yet been carried
-out on an installation. Rehearse the whole update once on a test installation.</li></ul>
+<ul><li>Checking the bundle has been tested, including the refusals for a changed, added or unsigned file.</li><li>Copying the files into <code>PREFIX</code> and putting the previous ones back have been tested.</li><li>Stopping and starting the services and restoring PostgreSQL, as in sections 3, 5 and 7, have not yet been done on an installation. Rehearse the whole update once on a test installation.</li></ul>
+<h2 id="further-reading">Further reading</h2>
+<ul><li><a href="/docs/decisions/0010-disconnected-installations/">ADR 0010</a>: installations without internet access.</li><li><a href="/docs/concepts/disconnected/">Running without internet access</a>: the checklist.</li><li><a href="/docs/runbooks/apelora-database-backup/">Back up and restore Apelora's own database</a>.</li></ul>
         </div>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/runbooks/offline-update.md">docs/runbooks/offline-update.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/runbooks/offline-update.md">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/runbooks/apelora-database-backup/"><span>Previous</span>Back up and restore Apelora's own database</a><a class="next" href="/docs/api/overview/"><span>Next</span>Overview</a></nav>
       </article>
-      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#what-you-need">What you need</a></li><li class="l2"><a href="#1-check-the-bundle">1. Check the bundle</a></li><li class="l2"><a href="#2-back-up-the-database">2. Back up the database</a></li><li class="l2"><a href="#3-stop-the-worker-then-the-api">3. Stop the worker, then the API</a></li><li class="l2"><a href="#4-install">4. Install</a></li><li class="l2"><a href="#5-start-the-api-then-the-worker">5. Start the API, then the worker</a></li><li class="l2"><a href="#6-check">6. Check</a></li><li class="l2"><a href="#7-roll-back-only-if-the-check-fails">7. Roll back (only if the check fails)</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li></ul></nav>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#before-you-start">Before you start</a></li><li class="l2"><a href="#1-check-the-bundle">1. Check the bundle</a></li><li class="l2"><a href="#2-back-up-the-database">2. Back up the database</a></li><li class="l2"><a href="#3-stop-the-worker-then-the-control-plane">3. Stop the worker, then the control plane</a></li><li class="l2"><a href="#4-install-the-new-files">4. Install the new files</a></li><li class="l2"><a href="#5-start-the-control-plane-then-the-worker">5. Start the control plane, then the worker</a></li><li class="l2"><a href="#6-check">6. Check</a></li><li class="l2"><a href="#7-roll-back-only-if-the-check-fails">7. Roll back (only if the check fails)</a></li><li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li class="l2"><a href="#details">Details</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li><li class="l2"><a href="#further-reading">Further reading</a></li></ul></nav>
     </div>
   </main>
   <footer class="site-footer">

@@ -80,57 +80,45 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/runbooks/">Operate</a></nav>
         <h1>Reading quorum, and a rolling Incus upgrade</h1>
         <div class="prose">
-<p>Use this page to read the cluster database's quorum, and to upgrade Incus one server at a time
-without stopping your applications.</p>
-<p>Apelora does not install or upgrade Incus. It shows where the cluster stands, previews each
-evacuation and audits it; the package upgrade happens on each server.</p>
-<h2 id="reading-quorum-servers-members-cluster-database">Reading quorum (Servers → Members → Cluster database)</h2>
-<p>Incus keeps its cluster state in a replicated database. Members with the <code>database</code> role are
-<strong>voters</strong>; <code>database-standby</code> members keep a copy and are promoted when a voter is lost; the rest
-are <strong>spares</strong>. Changes need a majority of voters (two of three, three of five).</p>
+<p>Use this page to read the state of the cluster's database, and to upgrade Incus one server at a time without stopping your applications.</p>
+<p>Apelora does not install or upgrade Incus. It shows where the cluster stands, previews each evacuation and audits it. You upgrade the Incus package on each server yourself.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>You can open <strong>Servers → Members</strong> and <strong>Servers → Upgrades</strong> in the Fabric Console (the <code>cluster.view</code> permission).</li><li>To evacuate and restore members, and to use the upgrade assistant, you need the <code>cluster.evacuate</code> permission (the Fabric Administrator role).</li><li>You have a root shell on each server, to upgrade its Incus package.</li></ul>
+<h2 id="read-quorum">Read quorum</h2>
+<p>Incus keeps the cluster's state in a database that is copied across several members. Each member has one of three database roles:</p>
+<ul><li><strong>Voters</strong> (<code>database</code> role) vote on every change. A majority of them must answer for any change to happen: two of three, or three of five. Having that majority is called <strong>quorum</strong>.</li><li><strong>Stand-bys</strong> (<code>database-standby</code> role) keep a copy without voting. Incus promotes one when a voter is lost.</li><li><strong>Spares</strong> hold no copy.</li></ul>
+<p>Open <strong>Servers → Members</strong>. The <strong>Cluster database</strong> panel shows one of these states:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">State</th><th scope="col">Meaning</th><th scope="col">What to do</th></tr></thead><tbody><tr><td><strong>Majority safe</strong></td><td>At least one voter to spare</td><td>Maintenance on one voter is safe.</td></tr><tr><td><strong>One loss from stopping</strong></td><td>Exactly a majority answers</td><td>Do no maintenance on voters.</td></tr><tr><td><strong>No majority</strong></td><td>The cluster cannot change</td><td>Follow <a href="/docs/runbooks/quorum-loss/">The cluster loses quorum</a>.</td></tr><tr><td><strong>Single server</strong></td><td>The cluster has one member</td><td>Nothing to compare.</td></tr><tr><td><strong>Unknown</strong></td><td>Incus reports no voters</td><td>Check that the control plane can read the cluster.</td></tr></tbody></table></div>
+<p>Warnings below the panel name voters that share one failure domain, a missing leader, or fewer than three voters when the cluster has three or more members. The panel's figures are explained in Details.</p>
+<h2 id="upgrade-incus-one-member-at-a-time">Upgrade Incus one member at a time</h2>
+<h3 id="get-ready">Get ready</h3>
+<ol><li><strong>Open Servers → Upgrades.</strong> It compares every member's Incus release with the pin in <code>upstream.lock.yaml</code>, and lists what must be fixed first.</li><li><strong>Check that nothing blocks the upgrade.</strong> You should see &quot;Nothing blocks upgrading the next member.&quot; Every member must answer, because Incus cannot upgrade a cluster with members offline. If a blocker is listed under <strong>Wait before upgrading</strong>, fix it first.</li><li><strong>Check that Servers → Members shows Majority safe.</strong></li><li><strong>Read the release notes of the target release.</strong></li><li><strong>Update the pin</strong> with <code>scripts/upstream/prepare-update.sh</code>. See <a href="/docs/contribute/upstream-incus/">Upstream Incus</a>.</li><li><strong>Back up Apelora's database.</strong> See <a href="/docs/runbooks/apelora-database-backup/">Back up and restore Apelora's own database</a>.</li></ol>
+<h3 id="upgrade-each-member">Upgrade each member</h3>
+<p>Take the spares and stand-bys first, and the database leader last. For each member:</p>
+<ol><li><strong>Evacuate it.</strong> On <strong>Servers → Members</strong>, choose <strong>Evacuate…</strong> and read the dry run first. See <a href="/docs/runbooks/member-maintenance/">Maintenance on a server</a>. You should see the member as <strong>Evacuated</strong>.</li><li><strong>Upgrade the Incus package</strong> on that server, and restart the Incus daemon.</li><li><strong>Wait until the member is Online again</strong> and <strong>Servers → Upgrades</strong> shows the new release for it.
+<ul><li>If the member shows <strong>Blocked</strong>, the new release changes the cluster database or the API. Blocked members stop answering the API until every member runs the new release. Their instances keep running. Upgrade the remaining members without waiting. Evacuate each one first only while the cluster still accepts changes.</li></ul></li><li><strong>Restore it.</strong> On <strong>Servers → Members</strong>, choose <strong>Restore…</strong>. Check that its instances are back.</li><li><strong>Go back to step 1 for the next member.</strong></li></ol>
+<p>When every member is done, check that:</p>
+<ul><li><strong>Servers → Upgrades</strong> shows <strong>Up to date</strong>;</li><li><strong>Servers → Preflight</strong> passes;</li><li><strong>Workloads → Operations</strong> shows queued jobs completing.</li></ul>
+<h3 id="with-the-upgrade-assistant">With the upgrade assistant</h3>
+<p>The <strong>Upgrade assistant</strong> on <strong>Servers → Upgrades</strong> walks the same steps and remembers where you are.</p>
+<ol><li><strong>Start the run.</strong> Type <code>upgrade</code> and choose <strong>Start the upgrade</strong>. This is offered only when nothing blocks it.</li><li><strong>Follow the members in the order it shows.</strong> For each member it offers one button at a time. Each is confirmed by typing the member's name:
+<ol><li><strong>Evacuate this member</strong>, after the same dry run as on <strong>Members</strong>.</li><li><strong>Record the package upgrade</strong>, after you have upgraded Incus on that server yourself. This is refused while the member still reports the old release or does not answer yet. It is accepted when the member is <strong>Blocked</strong>.</li><li><strong>Restore this member</strong>.</li></ol></li><li><strong>To stop,</strong> choose <strong>Abandon the run</strong>, type <code>upgrade</code> and confirm. The run is forgotten. Members that were evacuated stay evacuated until you restore them from <strong>Members</strong>.</li></ol>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">What you see</th><th scope="col">Why</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>The member does not come back Online</td><td>The upgrade or the restart failed on that server.</td><td>Leave it evacuated. Read its Incus log. Do not start on another voter while <strong>Members</strong> says <strong>One loss from stopping</strong>.</td></tr><tr><td>Two voters are down at once</td><td>The cluster has lost quorum and stops accepting changes.</td><td>Follow <a href="/docs/runbooks/quorum-loss/">The cluster loses quorum</a>.</td></tr><tr><td>A member stays <strong>Blocked</strong> after all are upgraded</td><td>One member still runs the old release.</td><td>Compare the releases on <strong>Upgrades</strong>, and upgrade the member that still runs the old one.</td></tr><tr><td><strong>Record the package upgrade</strong> is refused: &quot;… still runs Incus …&quot;</td><td>The member reports the old release.</td><td>Upgrade Incus on that server and restart it.</td></tr><tr><td><strong>Record the package upgrade</strong> is refused: &quot;… does not report its Incus release yet&quot;</td><td>The member's daemon does not answer yet.</td><td>Wait until it answers.</td></tr></tbody></table></div>
+<h2 id="details">Details</h2>
+<p><strong>The Cluster database panel:</strong></p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Voters answering</td><td>Voters whose daemon answers: Online, Evacuating, Evacuated or Restoring. Offline and Blocked members are not counted, so the figure errs on the cautious side.</td></tr><tr><td>Needed</td><td>The majority: half the voters, rounded down, plus one.</td></tr><tr><td>Voters it can lose</td><td>How many voters can go down at once, now, before every change stops.</td></tr><tr><td>Stand-bys answering</td><td>Stand-bys Incus can promote. A promotion raises the figure above again after a loss.</td></tr><tr><td>Leader</td><td>The member leading the database. Losing it costs a short election, not data.</td></tr></tbody></table></div>
-<p>States: <strong>Majority safe</strong> (at least one voter to spare), <strong>One loss from stopping</strong> (exactly a
-majority answers: do no maintenance on voters), <strong>No majority</strong> (see <a href="/docs/runbooks/quorum-loss/">quorum-loss.md</a>),
-<strong>Single server</strong>, <strong>Unknown</strong> (no voters reported). Warnings name voters that share one failure
-domain, a missing leader, or fewer than three voters with three or more members.</p>
-<h2 id="rolling-upgrade-servers-upgrades">Rolling upgrade (Servers → Upgrades)</h2>
-<p>The Upgrades tab compares every member's release (<code>GET /1.0?target=&lt;member&gt;</code>) with the pin in
-<code>upstream.lock.yaml</code>, and lists what must be fixed first.</p>
-<p>Before you start:</p>
-<ol><li>No blockers on the Upgrades tab: every member answers (Incus cannot upgrade a cluster with
-offline members), and Members shows <em>Majority safe</em>.</li><li>Read the release notes of the target release, and update the pin through
-<code>scripts/upstream/prepare-update.sh</code> (<a href="/docs/contribute/upstream-incus/">UPSTREAM-INCUS.md</a>).</li><li>Back up Apelora's database (<a href="/docs/runbooks/apelora-database-backup/">apelora-database-backup.md</a>).</li></ol>
-<p>For each member, spares and stand-bys first, the database leader last:</p>
-<ol><li><strong>Evacuate</strong> it from Servers → Members after reading the dry run
-(<a href="/docs/runbooks/member-maintenance/">member-maintenance.md</a>).</li><li><strong>Upgrade</strong> the Incus package on that server and restart the Incus daemon.</li><li><strong>Wait</strong> until the member is Online again and Upgrades shows the new release for it.
-<ul><li><strong>Blocked</strong> on the upgraded member (or on the others) means the new release changes the
-cluster database or API. Blocked members stop answering the API until every member runs the
-new release; their instances keep running. Upgrade the remaining members without waiting,
-evacuating each first only while the cluster still accepts changes.</li></ul></li><li><strong>Restore</strong> the member from Servers → Members, and check that its instances are back.</li><li>Take the next member.</li></ol>
-<h3 id="with-the-assistant">With the assistant</h3>
-<p>The <strong>Upgrade assistant</strong> on the same tab walks these steps and remembers where you are. Type
-<code>upgrade</code> to <strong>Start the upgrade</strong> (only when nothing blocks it). For each member in the order it
-shows, it offers one button at a time, each confirmed by typing the member's name:
-<strong>Evacuate this member</strong> (after the same dry run as on Members), <strong>Record the package upgrade</strong>
-(after you upgraded Incus on that server yourself; refused while the member still reports the
-old release or does not answer yet, accepted when it is Blocked) and <strong>Restore this member</strong>.
-<strong>Abandon the run</strong> forgets the run; evacuated members stay evacuated until you restore them.
-Every step is audited (<code>cluster.upgrade.*</code>).</p>
-<p>Afterwards: Upgrades shows <em>Up to date</em>, Preflight passes, and Operations shows queued jobs
-completing.</p>
-<h2 id="when-a-step-fails">When a step fails</h2>
-<ul><li><strong>The member does not come back Online:</strong> leave it evacuated, read its Incus log, and do not
-start on another voter while Members says <em>One loss from stopping</em>.</li><li><strong>Two voters down at once:</strong> the cluster stops accepting changes; follow
-<a href="/docs/runbooks/quorum-loss/">quorum-loss.md</a>.</li><li><strong>A member stays Blocked after all are upgraded:</strong> compare the releases on Upgrades; a member
-that still runs the old release is the one to upgrade.</li></ul>
+<p><strong>API.</strong> The members and their roles: <code>GET /api/v1/cluster/members</code>. Upgrades compares releases by asking each member (<code>GET /1.0?target=&lt;member&gt;</code> on Incus). The assistant's steps go through <code>POST /api/v1/cluster/upgrade</code> and need <code>cluster.evacuate</code>.</p>
+<p><strong>Audit.</strong> Every assistant step is audited as <code>cluster.upgrade.*</code>, for example <code>cluster.upgrade.start</code> and <code>cluster.upgrade.abandon</code>.</p>
 <h2 id="before-you-rely-on-it">Before you rely on it</h2>
-<ul><li>The package upgrade has been run on a cluster with no instances, so evacuating during an
-upgrade has not been tried yet. Try it first on a cluster you can afford to disturb.</li></ul>
+<ul><li>Reading quorum has been checked on a test cluster of four virtual machines: three voters and a stand-by.</li><li>The package upgrade has been run on that cluster with no instances on it. The first upgraded member was Blocked until the other three were upgraded. Then all four were Online. Evacuating during an upgrade has not been tried yet, and the upgrade was not run through the assistant. Try it first on a cluster you can afford to disturb.</li></ul>
+<h2 id="further-reading">Further reading</h2>
+<ul><li><a href="/docs/contribute/upstream-incus/">Upstream Incus</a>: how the pinned release is chosen and updated.</li></ul>
         </div>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/runbooks/incus-rolling-upgrade.md">docs/runbooks/incus-rolling-upgrade.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/runbooks/incus-rolling-upgrade.md">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/runbooks/quorum-loss/"><span>Previous</span>The cluster loses quorum</a><a class="next" href="/docs/runbooks/replica-unhealthy/"><span>Next</span>A replica fails its health check</a></nav>
       </article>
-      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#reading-quorum-servers-members-cluster-database">Reading quorum (Servers → Members → Cluster database)</a></li><li class="l2"><a href="#rolling-upgrade-servers-upgrades">Rolling upgrade (Servers → Upgrades)</a></li><li class="l3"><a href="#with-the-assistant">With the assistant</a></li><li class="l2"><a href="#when-a-step-fails">When a step fails</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li></ul></nav>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#before-you-start">Before you start</a></li><li class="l2"><a href="#read-quorum">Read quorum</a></li><li class="l2"><a href="#upgrade-incus-one-member-at-a-time">Upgrade Incus one member at a time</a></li><li class="l3"><a href="#get-ready">Get ready</a></li><li class="l3"><a href="#upgrade-each-member">Upgrade each member</a></li><li class="l3"><a href="#with-the-upgrade-assistant">With the upgrade assistant</a></li><li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li class="l2"><a href="#details">Details</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li><li class="l2"><a href="#further-reading">Further reading</a></li></ul></nav>
     </div>
   </main>
   <footer class="site-footer">

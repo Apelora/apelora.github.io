@@ -80,23 +80,38 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/runbooks/">Operate</a></nav>
         <h1>The deploy identity cannot see its project</h1>
         <div class="prose">
-<p>Symptoms: Preflight reports <em>Project <code>&lt;name&gt;</code> is not visible to Apelora's Incus identity</em>;
-deployments fail with <em>User does not have permission for project</em>; instance lists come back
-empty although instances exist.</p>
-<p>A common cause: the project was deleted and created again. Incus removes a deleted project from
-every restricted certificate's project list. A running server can keep authorising by project name
-until it rebuilds its identity cache (for example when a member goes offline), and access then
-disappears.</p>
-<ol><li>On a cluster member, show the restricted certificate:
-<code>incus config trust show &lt;fingerprint&gt;</code> — <code>projects:</code> lacks the deploy project.</li><li>Grant it again (keeping its other projects):
-<code>incus query -X PATCH /1.0/certificates/&lt;fingerprint&gt; --data '{&quot;projects&quot;: [&quot;&lt;project&gt;&quot;, …]}'</code>.</li><li>Check: Preflight passes the project check; <code>GET /api/v1/instances</code> lists the project's
-instances again.</li></ol>
-<p>Never make the deploy identity unrestricted to work around this (ADR 0003).</p>
+<p>Use this page when Apelora can no longer use an Incus project it deploys into. You give Apelora's deploy identity access to the project again, without widening what it may do.</p>
+<p>The deploy identity is the client certificate the control plane and the worker use to reach Incus. It is restricted to a list of projects.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>A root shell on a cluster member.</li><li><code>jq</code>, to read the certificate's current project list.</li></ul>
+<h2 id="what-you-see">What you see</h2>
+<p>Any of these:</p>
+<ul><li><strong>Servers → Preflight</strong> reports &quot;project <code>&lt;name&gt;</code> is not visible to Apelora's Incus identity&quot;.</li><li>Deployments fail with &quot;User does not have permission for project&quot;.</li><li>Instance lists are empty, although the instances exist in Incus.</li></ul>
+<h2 id="why-it-happens">Why it happens</h2>
+<p>A common cause is that the project was deleted and created again. When Incus deletes a project, it removes that project from the list of every restricted certificate. A running Incus server can go on allowing access by the project's name for a while. Access disappears when it rebuilds its list of identities, for example when a member goes offline.</p>
+<h2 id="give-the-project-back">Give the project back</h2>
+<ol><li><p><strong>Set the variables.</strong> Use the deploy identity's fingerprint and the project to restore:</p>
+<pre data-lang="sh" tabindex="0"><code>FP=&lt;deploy identity fingerprint&gt;     # incus config trust list shows it, under the name apelora-deploy
+PROJECT=apelora</code></pre></li></ol>
+<ol start="2"><li><p><strong>Look at the certificate's projects.</strong></p>
+<pre data-lang="sh" tabindex="0"><code>incus config trust show &quot;$FP&quot;</code></pre>
+<p>You should see the <code>projects:</code> list. If it already contains <code>$PROJECT</code>, this page does not apply: see <a href="/docs/runbooks/troubleshooting/">troubleshooting</a>.</p></li></ol>
+<ol start="3"><li><p><strong>Add the project back, and keep the others.</strong> This command reads the current list, adds the project and writes the list back:</p>
+<pre data-lang="sh" tabindex="0"><code>PROJECTS=$(incus query &quot;/1.0/certificates/$FP&quot; | jq -c --arg p &quot;$PROJECT&quot; '.projects + [$p] | unique')
+incus query -X PATCH &quot;/1.0/certificates/$FP&quot; --data &quot;{\&quot;projects\&quot;: $PROJECTS}&quot;</code></pre></li></ol>
+<ol start="4"><li><strong>Check.</strong> <strong>Servers → Preflight</strong> passes the project check. <strong>Workloads → Instances</strong> (or <code>GET /api/v1/instances</code>) lists the project's instances again.</li></ol>
+<p>Never make the deploy identity unrestricted to work around this. A restricted certificate cannot see or change anything outside its projects, and the worker, which uses it most, must not hold full control of the cluster.</p>
+<h2 id="if-the-project-is-an-environments-project">If the project is an environment's project</h2>
+<p>For a project that Apelora created for an environment, look at the environment on <strong>Identity &amp; Access → Tenancy &amp; quotas</strong>. If it shows as not prepared, <strong>Prepare Incus project</strong> adds the grant again. See <a href="/docs/runbooks/tenancy-quotas/">tenancy and quotas</a>.</p>
+<h2 id="before-you-rely-on-it">Before you rely on it</h2>
+<ul><li>The fix has been used on a test cluster. The cause was seen there too: a project deleted and created again, and access lost when a member went offline.</li></ul>
+<h2 id="further-reading">Further reading</h2>
+<ul><li><a href="/docs/decisions/0003-incus-identities-and-cluster-join/">ADR 0003</a>: why the deploy identity is restricted.</li></ul>
         </div>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/runbooks/deploy-identity.md">docs/runbooks/deploy-identity.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/runbooks/deploy-identity.md">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/runbooks/certificates/"><span>Previous</span>Rotate Apelora's Incus certificates</a><a class="next" href="/docs/runbooks/access-revocation/"><span>Next</span>Revoke access</a></nav>
       </article>
-      <div class="docs-toc"></div>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#before-you-start">Before you start</a></li><li class="l2"><a href="#what-you-see">What you see</a></li><li class="l2"><a href="#why-it-happens">Why it happens</a></li><li class="l2"><a href="#give-the-project-back">Give the project back</a></li><li class="l2"><a href="#if-the-project-is-an-environments-project">If the project is an environment's project</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li><li class="l2"><a href="#further-reading">Further reading</a></li></ul></nav>
     </div>
   </main>
   <footer class="site-footer">

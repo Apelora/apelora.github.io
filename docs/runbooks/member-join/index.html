@@ -80,42 +80,37 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/runbooks/">Operate</a></nav>
         <h1>Add a server to the cluster</h1>
         <div class="prose">
-<p>Use this page to add a server to a running cluster through Apelora: register it, approve it,
-enrol it, then admit it once its checks pass.</p>
-<p>Before you start:</p>
-<ul><li>The new server runs the same Incus release as the cluster (see <code>upstream.lock.yaml</code>), reaches
-the members' cluster addresses on port 8443, and has not been initialised.</li><li>You have an API token with the <code>fabric-admin</code> role.</li><li>The control plane has the unrestricted admin identity (<code>APELORA_INCUS_ADMIN_CLIENT_CERT/KEY</code>,
-ADR 0003).</li></ul>
-<p>Design: <a href="/docs/design/node-enrolment/">node enrolment</a>.</p>
-<ol><li><strong>Add the machine:</strong> Fabric Console → Servers → <em>Machines and join tokens</em> → name (the member name it will
-have) and an optional note, or <code>POST /api/v1/machines {&quot;name&quot;: &quot;&lt;name&gt;&quot;}</code>. State: <em>Not
-approved</em>.</li><li><strong>Approve it:</strong> <em>Approve</em> (or <code>POST /api/v1/machines/&lt;name&gt;/approve</code>). The join token and the
-command to run are shown once; the token is single-use and expires
-(<code>cluster.join_token_expiry</code>, keep it at 1 hour or less). State: <em>Waiting to join</em>.</li><li><strong>Enrol the server:</strong> copy <code>scripts/enrol/enrol-member.sh</code> to it and run, as root,
-<code>bash enrol-member.sh --name &lt;name&gt; --address &lt;its cluster address&gt; --pool-size &lt;size&gt;</code>.
-<code>--pool-size 20GiB</code> is the sized loop pool named <code>local</code>: it answers <code>size</code> and an empty
-<code>source</code>, so Incus creates the loop file. A pool on a disk uses <code>--member-config &lt;file&gt;</code>
-instead (one YAML item per key; do not pass both). With OVN, add
-<code>--ovn-remote tcp:&lt;ovn-db&gt;:6642 --ovn-encap-ip &lt;its address&gt;</code>. Paste the token when asked
-(it is not echoed; pass it on standard input in automation — never on the command line). The
-script checks Incus ≥ 7.0 and kernel ≥ 6.12, configures the OVN controller, joins, and holds
-the member out of automatic placement (<code>scheduler.instance=manual</code>). State: <em>Joined, not
-admitted</em>.</li><li><strong>Admit it:</strong> <em>Check and admit…</em> runs the admission checks (online, Incus and kernel versions,
-architecture, storage pools and networks created on it; OVN and clock reported as not
-checked). Fix any failed check on the server and <em>Check again</em>; <em>Admit server</em> then lets Incus
-place instances on it. State: <em>In service</em>.</li><li><strong>With OVN</strong>, confirm that an instance on the new member reaches one on another member. For
-example: <code>incus launch … --target &lt;name&gt;</code> on the application network, then <code>ping</code> the other
-instance and resolve <code>&lt;instance&gt;.incus</code>.</li></ol>
-<p>If the server never joins, <em>Withdraw approval</em> (the token stops working) or <em>Remove…</em> the
-machine. Every step is audited (<code>machine.register</code>, <code>machine.approve</code>,
-<code>machine.approval.withdraw</code>, <code>machine.admit</code>, <code>machine.remove</code>); the token itself is never stored,
-logged or audited. A member that joined without being held is flagged <em>joined without being
-held</em>: Incus may already place instances on it, so run the admission checks at once.</p>
+<p>Use this page to add a new server to a running cluster. You register the server in Apelora, approve it, run the enrolment script on it, and then admit it once its checks pass. After that, Incus can place instances on it.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>You are a Fabric Administrator in the Fabric Console, or you have an API token with the <code>fabric-admin</code> role.</li><li>The control plane has Apelora's administrator identity for Incus (<code>APELORA_INCUS_ADMIN_CLIENT_CERT</code> and <code>APELORA_INCUS_ADMIN_CLIENT_KEY</code>).</li><li>You have a root shell on the new server.</li><li>The new server:
+<ul><li>runs the same Incus release as the cluster (the pin is in <code>upstream.lock.yaml</code>);</li><li>has not been initialised (<code>incus admin init</code> has not been run) and has no instances;</li><li>can reach the cluster address of every member on port 8443.</li></ul></li></ul>
+<p>The server's state is shown on <strong>Servers → Machines and join tokens</strong>. It moves through <strong>Not approved</strong>, <strong>Waiting to join</strong>, <strong>Joined, not admitted</strong> and <strong>In service</strong>.</p>
+<h2 id="add-the-server">Add the server</h2>
+<ol><li><p><strong>Register the machine.</strong> In the Fabric Console, open <strong>Servers → Machines and join tokens</strong>. Type the server's name in the cluster, add a note if you like (for example &quot;Rack 2, slot 7&quot;), and choose <strong>Add machine</strong>. You should see the machine listed as <strong>Not approved</strong>.</p></li><li><p><strong>Approve it.</strong> Choose <strong>Approve</strong> on the machine's row. Apelora shows the join token and the command to run, once. Use <strong>Copy token</strong> and keep it ready for step 6. The state is now <strong>Waiting to join</strong>.</p></li><li><p><strong>Check the token's lifetime.</strong> The token works once and expires after the cluster's <code>cluster.join_token_expiry</code>. Keep that setting at 1 hour or less. If the token expires before you use it, the state shows <strong>Token expired</strong>: choose <strong>Approve again</strong> for a new one.</p></li><li><p><strong>Copy the enrolment script to the new server.</strong> The script is <code>scripts/enrol/enrol-member.sh</code> in the Apelora repository.</p></li><li><p><strong>Run the script as root.</strong> On the new server, set the member name and its cluster address, then run the script:</p>
+<pre data-lang="sh" tabindex="0"><code>NAME=node-4
+ADDRESS=10.0.0.14
+sudo bash enrol-member.sh --name &quot;$NAME&quot; --address &quot;$ADDRESS&quot; --pool-size 20GiB</code></pre>
+<ul><li>If the cluster uses OVN networks, add <code>--ovn-remote tcp:&lt;OVN database address&gt;:6642 --ovn-encap-ip &quot;$ADDRESS&quot;</code>.</li><li>If the storage pool is on a disk rather than a file, use <code>--member-config &lt;file&gt;</code> instead of <code>--pool-size</code>. Do not pass both (see Details).</li></ul></li><li><p><strong>Paste the join token when the script asks for it.</strong> The token is not shown as you paste it. You should see <code>enrol: joined the cluster as node-4</code>. In the Fabric Console, the machine is now <strong>Joined, not admitted</strong>. Incus places nothing on it yet.</p></li><li><p><strong>Run the admission checks.</strong> Choose <strong>Check and admit…</strong> on the machine's row. Apelora lists each check as <strong>Passed</strong>, <strong>Warning</strong>, <strong>Failed</strong> or <strong>Not checked</strong>. If a check failed, fix it on the server and choose <strong>Check again</strong>.</p></li><li><p><strong>Admit the server.</strong> When no check has failed, choose <strong>Admit server</strong>. The state is now <strong>In service</strong>, and Incus may place new instances on it.</p></li><li><p><strong>If the cluster uses OVN networks, test a connection between servers.</strong> Start a test instance on the new member, on the application network, with <code>incus launch &lt;image&gt; &lt;test-name&gt; --target &quot;$NAME&quot;</code>. From it, <code>ping</code> an instance on another member, and resolve <code>&lt;instance&gt;.incus</code>. Delete the test instance afterwards.</p></li></ol>
+<h2 id="if-the-server-never-joins">If the server never joins</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>The machine stays <strong>Waiting to join</strong> and you will not enrol it now</td><td>Choose <strong>Withdraw approval</strong>. The token stops working.</td></tr><tr><td>You no longer want the machine at all</td><td>Choose <strong>Remove…</strong> on its row.</td></tr><tr><td>The machine shows the warning &quot;it joined without being held from placement&quot;</td><td>The server joined without being held out of placement, so Incus may already place instances on it. Run the admission checks at once with <code>GET /api/v1/machines/&lt;name&gt;/admission</code>. The Console offers no button for a server that is already in service.</td></tr><tr><td>The script stops with <code>enrol: this server is already a cluster member</code> or <code>enrol: this server already has instances; a joining server must be empty</code></td><td>Use a freshly installed server.</td></tr><tr><td>The script stops with <code>Incus … is too old</code> or <code>kernel … is too old</code></td><td>Upgrade Incus or the kernel (see Details for the minimum versions).</td></tr></tbody></table></div>
+<h2 id="details">Details</h2>
+<p><strong>What the enrolment script does.</strong> It checks that Incus is 7.0 or later and the kernel is 6.12 or later. It points the server's OVN controller at the OVN database (when you pass <code>--ovn-remote</code>). It joins the cluster with the token. Then it holds the new member out of automatic placement (<code>scheduler.instance=manual</code>) until you admit it.</p>
+<p><strong>The join token.</strong> The script reads the token from standard input. At a terminal it asks for it and does not echo it. In automation, pass it on standard input, never on the command line. Apelora never stores, logs or audits the token.</p>
+<p><strong>Storage pool options.</strong></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Option</th><th scope="col">Use it when</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>--pool-size 20GiB</code></td><td>The cluster's <code>local</code> pool is a file on the server's disk (a loop pool)</td><td>Answers Incus's two questions for the <code>local</code> pool: the size, and an empty source, so Incus creates the file</td></tr><tr><td><code>--member-config &lt;file&gt;</code></td><td>The pool is on a disk</td><td>Passes your answers as YAML, one list item per key (for example <code>source: /dev/nvme1n1</code> for the pool <code>local</code>)</td></tr></tbody></table></div>
+<p><strong>Admission checks.</strong> Member online, Incus version, kernel version, architecture, storage pools and networks created on the member. The Incus version is a warning when it is older than the release that fixed the published security advisories. OVN on the member and the clock are shown as <strong>Not checked</strong>: Incus does not report them.</p>
+<p><strong>The same steps through the API.</strong></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Step</th><th scope="col">Request</th></tr></thead><tbody><tr><td>Register</td><td><code>POST /api/v1/machines</code> with <code>{&quot;name&quot;: &quot;&lt;name&gt;&quot;}</code></td></tr><tr><td>Approve</td><td><code>POST /api/v1/machines/&lt;name&gt;/approve</code></td></tr><tr><td>Run the checks</td><td><code>GET /api/v1/machines/&lt;name&gt;/admission</code></td></tr><tr><td>Admit</td><td><code>POST /api/v1/machines/&lt;name&gt;/admit</code></td></tr><tr><td>Withdraw approval</td><td><code>DELETE /api/v1/machines/&lt;name&gt;/approval</code></td></tr><tr><td>Remove the machine</td><td><code>DELETE /api/v1/machines/&lt;name&gt;</code></td></tr></tbody></table></div>
+<p><strong>Audit.</strong> Each step is recorded: <code>machine.register</code>, <code>machine.approve</code>, <code>machine.approval.withdraw</code>, <code>machine.admit</code> and <code>machine.remove</code>.</p>
+<h2 id="before-you-rely-on-it">Before you rely on it</h2>
+<ul><li>This procedure has added a fourth server to a test cluster of virtual machines. Two other servers joined with a bare join token, without the machine record.</li><li>The OVN test in step 9 is the one the test cluster uses.</li></ul>
+<h2 id="further-reading">Further reading</h2>
+<ul><li><a href="/docs/design/node-enrolment/">Node enrolment</a>: the design behind these steps.</li><li><a href="/docs/decisions/0003-incus-identities-and-cluster-join/">ADR 0003</a>: Incus identities and join tokens.</li></ul>
         </div>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/runbooks/member-join.md">docs/runbooks/member-join.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/runbooks/member-join.md">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/runbooks/overview/"><span>Previous</span>Runbooks: start here</a><a class="next" href="/docs/runbooks/member-maintenance/"><span>Next</span>Maintenance on a server</a></nav>
       </article>
-      <div class="docs-toc"></div>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#before-you-start">Before you start</a></li><li class="l2"><a href="#add-the-server">Add the server</a></li><li class="l2"><a href="#if-the-server-never-joins">If the server never joins</a></li><li class="l2"><a href="#details">Details</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li><li class="l2"><a href="#further-reading">Further reading</a></li></ul></nav>
     </div>
   </main>
   <footer class="site-footer">

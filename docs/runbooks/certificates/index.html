@@ -80,27 +80,62 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/runbooks/">Operate</a></nav>
         <h1>Rotate Apelora's Incus certificates</h1>
         <div class="prose">
-<p>Use this page before a certificate expires, and at once if a key may have leaked.</p>
-<p>Apelora talks to Incus with two client certificates (ADR 0003):</p>
-<ul><li>the <strong>deploy identity</strong>, restricted to the deploy projects, used by the control plane and the worker;</li><li>the <strong>admin identity</strong>, unrestricted, used by the control plane only for cluster administration.</li></ul>
-<p>Certificates made as in <a href="/docs/install/install-incus/">install Incus</a> last 90 days. Rotate them well
-before they expire. Fabric Console → Administration → System shows when each expires
-(<code>GET /api/v1/system</code>, <code>certificates</code>) and warns 30 days ahead.</p>
-<p>Rotation never leaves Apelora without access:</p>
-<ol><li>Create a new key and a certificate with the same name (<code>CN</code>), key usage <code>clientAuth</code>,
-X.509 v3. Keep the key outside the repository with owner-only permissions.</li><li>Trust it with the <strong>same restrictions</strong> as the current one: for the deploy identity,
-<code>incus config trust add-certificate &lt;file&gt; --name &lt;name&gt; --restricted --projects &lt;projects&gt;</code>;
-for the admin identity, without <code>--restricted</code>.</li><li>Check the new certificate before removing anything: <code>GET /1.0</code> reports <code>auth: trusted</code>;
-for the deploy identity, <code>GET /1.0/projects/&lt;project&gt;</code> answers 200 for each deploy project.</li><li>Put the new key and certificate where <code>APELORA_INCUS_CLIENT_CERT/KEY</code> (or the admin
-variables) point, then restart the control plane and the worker.</li><li>Remove the old certificate from the trust store: <code>incus config trust remove &lt;fingerprint&gt;</code>.</li><li>Check: Preflight passes; the Fabric Console lists instances; the audit log shows normal
-activity.</li></ol>
-<p>A certificate that may have leaked: rotate as above, at once. The old one stops working the
-moment it leaves the trust store (step 5).</p>
+<p>Use this page to replace the certificates Apelora uses to reach Incus. Do it before a certificate expires, and at once if a key may have leaked. Apelora keeps its access to Incus throughout: the old certificate is removed only after the new one works.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>A root shell on a cluster member, to change the Incus trust store.</li><li>Access to the host that runs the control plane and the worker, and permission to restart both services.</li><li><code>openssl</code>, <code>curl</code> and <code>jq</code> on the machine where you make the new key.</li><li>A directory for keys outside any repository, readable only by its owner (mode <code>0700</code>).</li></ul>
+<p>Apelora uses two client certificates, called identities:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Identity</th><th scope="col">Who uses it</th><th scope="col">What it may do</th><th scope="col">Settings that point at it</th></tr></thead><tbody><tr><td><strong>Deploy identity</strong></td><td>The control plane and the worker</td><td>Only the deploy projects (it is restricted)</td><td><code>APELORA_INCUS_CLIENT_CERT</code>, <code>APELORA_INCUS_CLIENT_KEY</code></td></tr><tr><td><strong>Admin identity</strong></td><td>The control plane only</td><td>Cluster administration (it is unrestricted)</td><td><code>APELORA_INCUS_ADMIN_CLIENT_CERT</code>, <code>APELORA_INCUS_ADMIN_CLIENT_KEY</code></td></tr></tbody></table></div>
+<h2 id="see-when-they-expire">See when they expire</h2>
+<ol><li><strong>Open the certificates list.</strong> In the Fabric Console, open <strong>Servers → Certificates</strong>. Each certificate shows the days left and the date it expires. A certificate within 30 days of expiry shows &quot;rotate it soon&quot;. An expired one shows &quot;Expired … rotate it&quot;.</li></ol>
+<p>Certificates made as the <a href="/docs/install/install-incus/">Incus install guide</a> shows last 90 days. Rotate them well before then.</p>
+<h2 id="rotate-one-certificate">Rotate one certificate</h2>
+<p>Rotate one identity at a time. Repeat these steps for the other.</p>
+<ol><li><p><strong>Set the variables.</strong> Use the name of the identity's trust entry and the paths your settings point at:</p>
+<pre data-lang="sh" tabindex="0"><code>NAME=apelora-deploy                     # or apelora-admin
+DIR=/etc/apelora/incus                  # where the key and certificate live, mode 0700
+STEM=deploy                             # file names: $DIR/deploy.key and $DIR/deploy.crt
+INCUS_URL=https://10.0.0.11:8443        # the value of APELORA_INCUS_URL
+SERVER_CERT=/etc/apelora/incus/cluster.crt   # the value of APELORA_INCUS_SERVER_CERT</code></pre></li></ol>
+<ol start="2"><li><p><strong>Make a new key and certificate.</strong> Keep the same name (the certificate's <code>CN</code>). The certificate is for client authentication only:</p>
+<pre data-lang="sh" tabindex="0"><code>umask 077
+openssl ecparam -name secp384r1 -genkey -noout | openssl pkcs8 -topk8 -nocrypt -out &quot;$DIR/$STEM.key.new&quot;
+openssl req -new -x509 -key &quot;$DIR/$STEM.key.new&quot; -subj &quot;/CN=$NAME&quot; -days 90 -out &quot;$DIR/$STEM.crt.new&quot; \
+  -addext &quot;basicConstraints=critical,CA:FALSE&quot; -addext &quot;keyUsage=critical,digitalSignature&quot; -addext &quot;extendedKeyUsage=clientAuth&quot;</code></pre></li></ol>
+<ol start="3"><li><p><strong>Note the old certificate's fingerprint.</strong> You need it in step 7:</p>
+<pre data-lang="sh" tabindex="0"><code>OLD_FP=$(openssl x509 -in &quot;$DIR/$STEM.crt&quot; -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr 'A-F' 'a-f')
+echo &quot;$OLD_FP&quot;</code></pre></li></ol>
+<ol start="4"><li><p><strong>Trust the new certificate with the same restrictions as the old one.</strong> Copy <code>$STEM.crt.new</code> to a cluster member and run there:</p>
+<ul><li><p>for the deploy identity, restricted to its projects (<code>PROJECTS</code> is a comma-separated list, for example <code>apelora</code>):</p>
+<pre data-lang="sh" tabindex="0"><code>incus config trust add-certificate deploy.crt.new --name apelora-deploy --restricted --projects &quot;$PROJECTS&quot;</code></pre></li></ul>
+<ul><li><p>for the admin identity, without <code>--restricted</code>:</p>
+<pre data-lang="sh" tabindex="0"><code>incus config trust add-certificate admin.crt.new --name apelora-admin</code></pre></li></ul>
+<p>To see the old certificate's projects, run <code>incus config trust show &quot;$OLD_FP&quot;</code>.</p></li></ol>
+<ol start="5"><li><p><strong>Check the new certificate before you remove anything.</strong> Run this from the control plane's host:</p>
+<pre data-lang="sh" tabindex="0"><code>curl -s --cert &quot;$DIR/$STEM.crt.new&quot; --key &quot;$DIR/$STEM.key.new&quot; --cacert &quot;$SERVER_CERT&quot; &quot;$INCUS_URL/1.0&quot; | jq -r .metadata.auth</code></pre>
+<p>You should see <code>trusted</code>. For the deploy identity, also check each deploy project. You should see <code>200</code>:</p>
+<pre data-lang="sh" tabindex="0"><code>curl -s --cert &quot;$DIR/$STEM.crt.new&quot; --key &quot;$DIR/$STEM.key.new&quot; --cacert &quot;$SERVER_CERT&quot; &quot;$INCUS_URL/1.0/projects/apelora&quot; | jq -r .status_code</code></pre>
+<p>If you do not see <code>trusted</code> and <code>200</code>, stop here. The old certificate still works. Go back to step 4.</p></li></ol>
+<ol start="6"><li><p><strong>Put the new files in place and restart.</strong> Move the new key and certificate to the paths the settings point at, then restart the control plane and the worker:</p>
+<pre data-lang="sh" tabindex="0"><code>mv &quot;$DIR/$STEM.crt.new&quot; &quot;$DIR/$STEM.crt&quot;
+mv &quot;$DIR/$STEM.key.new&quot; &quot;$DIR/$STEM.key&quot;
+sudo systemctl restart apelora-control-plane apelora-deployment-worker</code></pre></li></ol>
+<ol start="7"><li><p><strong>Remove the old certificate from the trust store.</strong> On a cluster member:</p>
+<blockquote><p><strong>Warning:</strong> after this command, the old certificate no longer works anywhere.</p></blockquote>
+<pre data-lang="sh" tabindex="0"><code>incus config trust remove &quot;$OLD_FP&quot;</code></pre></li></ol>
+<ol start="8"><li><strong>Check that Apelora works.</strong> <strong>Servers → Preflight</strong> passes. <strong>Workloads → Instances</strong> lists the instances. The audit log shows normal activity. <strong>Servers → Certificates</strong> shows the new expiry date.</li></ol>
+<h2 id="if-a-key-may-have-leaked">If a key may have leaked</h2>
+<p>Rotate that identity at once, following the steps above. The leaked certificate stops working the moment it leaves the trust store (step 7). Then follow <a href="/docs/runbooks/security-incident/">a security incident</a>.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">What you see</th><th scope="col">Why</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>Step 5 does not print <code>trusted</code></td><td>The new certificate is not in the trust store, or you added it on a different cluster</td><td>Repeat step 4 on a member of this cluster.</td></tr><tr><td>Step 5 prints <code>trusted</code> but not <code>200</code> for a project</td><td>The new deploy certificate was trusted without that project</td><td>Remove the new entry, then repeat step 4 with every project in <code>--projects</code>.</td></tr><tr><td><code>curl</code> reports that the certificate does not match the host name</td><td>Apelora reaches Incus under another name (<code>APELORA_INCUS_TLS_SERVER_NAME</code>)</td><td>Use that name in <code>INCUS_URL</code>, and add <code>--resolve &quot;&lt;name&gt;:8443:&lt;address&gt;&quot;</code> to the <code>curl</code> commands.</td></tr><tr><td>After the restart, Preflight says a project is not visible</td><td>The deploy identity lost a project</td><td>See <a href="/docs/runbooks/deploy-identity/">the deploy identity cannot see its project</a>.</td></tr></tbody></table></div>
+<h2 id="before-you-rely-on-it">Before you rely on it</h2>
+<ul><li>Both identities have been rotated this way on a test cluster. The old certificates left the trust store, the deploy identity kept its project restriction, and Apelora worked with the new ones.</li></ul>
+<h2 id="further-reading">Further reading</h2>
+<ul><li><a href="/docs/decisions/0003-incus-identities-and-cluster-join/">ADR 0003</a>: why there are two identities.</li><li><code>scripts/test-cluster/rotate-identity.sh</code>: the same rotation, scripted for the test cluster.</li></ul>
         </div>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/runbooks/certificates.md">docs/runbooks/certificates.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/runbooks/certificates.md">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/runbooks/troubleshooting/"><span>Previous</span>Troubleshooting with logs and the audit trail</a><a class="next" href="/docs/runbooks/deploy-identity/"><span>Next</span>The deploy identity cannot see its project</a></nav>
       </article>
-      <div class="docs-toc"></div>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#before-you-start">Before you start</a></li><li class="l2"><a href="#see-when-they-expire">See when they expire</a></li><li class="l2"><a href="#rotate-one-certificate">Rotate one certificate</a></li><li class="l2"><a href="#if-a-key-may-have-leaked">If a key may have leaked</a></li><li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li><li class="l2"><a href="#further-reading">Further reading</a></li></ul></nav>
     </div>
   </main>
   <footer class="site-footer">

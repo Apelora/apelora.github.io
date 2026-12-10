@@ -80,40 +80,42 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/runbooks/">Operate</a></nav>
         <h1>Network incidents (OVN)</h1>
         <div class="prose">
-<p>Use this page when OVN (Open Virtual Network), a member's OVN controller or the uplink fails.</p>
-<p>Apelora's application networks, access rules (ACLs), address sets and service addresses are OVN
-objects that Incus manages. Each member runs an OVN controller that keeps the flows it has installed.</p>
+<p>Use this page when the application networks misbehave: the OVN central database is down, one server's OVN controller or tunnel is down, or the uplink cannot be reached. It says what keeps working, what stops, and what to do.</p>
+<p><strong>OVN</strong> (Open Virtual Network) is the software network that connects the modules. Apelora's application networks, access rules (ACLs), address sets and service addresses are OVN objects, and Incus manages them. OVN has a <strong>central database</strong> that holds this configuration, and an <strong>OVN controller</strong> on every member. Each controller keeps the network flows it has already installed, which is why running traffic often survives an outage.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>A root shell on the cluster members.</li><li>The Fabric Console, with access to <strong>Operations</strong>. To evacuate a member you need <code>cluster.evacuate</code> (the Fabric Administrator role).</li></ul>
 <h2 id="the-ovn-central-database-is-down">The OVN central database is down</h2>
-<p>What happens:</p>
-<ul><li><strong>Running applications keep working:</strong> requests to service addresses and connections between
-modules keep succeeding, and names keep resolving (<code>&lt;instance&gt;.incus</code>), for the whole outage.</li><li><strong>Changes wait:</strong> a deployment during the outage is accepted, but creating its instances stalls
-(Incus waits on OVN for their network interfaces), and the network sync stays queued. Nothing
-fails for good.</li><li><strong>Recovery is automatic:</strong> once the database is back, the queued jobs finish within seconds, and
-new replicas run and join their service.</li></ul>
+<p>What you can expect while it is down:</p>
+<ul><li><strong>Running applications keep working.</strong> Requests to service addresses and connections between modules keep succeeding for the whole outage. Names keep resolving (<code>&lt;instance&gt;.incus</code>).</li><li><strong>Changes wait.</strong> A deployment is accepted, but creating its instances stalls: Incus waits on OVN for their network interfaces. The network sync stays queued. Nothing fails for good.</li><li><strong>Recovery is automatic.</strong> Once the database is back, the queued jobs finish within seconds, and new replicas start and join their service.</li></ul>
 <p>Steps:</p>
-<ol><li>Restore the database: on the member(s) running it, <code>systemctl status ovn-central</code>, check disk
-space and logs, start it again. On Debian, <code>ovn-central</code> does nothing by itself: check and
-restart <code>ovn-ovsdb-server-nb</code> and <code>ovn-ovsdb-server-sb</code>.</li><li>Watch Fabric Console → Operations: queued instance and network jobs finish by themselves.</li><li>If a job ran out of attempts while OVN was down, deploy the application again (same design):
-the plan only creates what is missing.</li></ol>
-<p>Prevention: in production, run the OVN central database clustered on three members, with TLS
-(<a href="/docs/install/install-incus/">install Incus, step 4</a>).</p>
+<ol><li><p><strong>Check the database service.</strong> On each member that runs the OVN central database:</p>
+<pre data-lang="sh" tabindex="0"><code>systemctl status ovn-central</code></pre>
+<p>On Debian, <code>ovn-central</code> does nothing by itself. Check the two database services instead:</p>
+<pre data-lang="sh" tabindex="0"><code>systemctl status ovn-ovsdb-server-nb ovn-ovsdb-server-sb</code></pre></li></ol>
+<ol start="2"><li><p><strong>Check disk space and the logs</strong> on that member, and fix what stopped the database.</p></li><li><p><strong>Start the database again.</strong> On Debian:</p>
+<pre data-lang="sh" tabindex="0"><code>systemctl restart ovn-ovsdb-server-nb ovn-ovsdb-server-sb</code></pre>
+<p>Elsewhere, <code>systemctl restart ovn-central</code>.</p></li><li><p><strong>Watch the queued jobs finish.</strong> In the Fabric Console, open <strong>Operations</strong>. Queued instance and network jobs should finish by themselves within seconds.</p></li><li><p><strong>If a job ran out of attempts while OVN was down,</strong> deploy the application again with the same design. The plan creates only what is missing.</p></li></ol>
+<p>To prevent this in production, run the OVN central database as a cluster on three members, with TLS. See the OVN networking section of <a href="/docs/install/install-incus/">Install Incus</a>.</p>
 <h2 id="one-members-ovn-controller-or-tunnel-is-down">One member's OVN controller or tunnel is down</h2>
-<p>Its instances lose connectivity to the other members, while the member stays Online in Incus.
-The port checks of its service backends may still pass (they run on the same member), so
-requests to its replicas can fail.</p>
-<ol><li>On the member, check <code>ovs-vsctl show</code> and <code>systemctl status ovn-host</code>.</li><li>Until it is fixed, evacuate the member (<a href="/docs/runbooks/member-maintenance/">member maintenance</a>) so its
-replicas move.</li></ol>
+<p>The member's instances lose their connections to the other members. The member itself stays Online in Incus. The port checks of its service backends may still pass, because they run on the same member, so requests sent to its replicas can fail.</p>
+<ol><li><p><strong>Check Open vSwitch on the member.</strong></p>
+<pre data-lang="sh" tabindex="0"><code>ovs-vsctl show</code></pre></li></ol>
+<ol start="2"><li><p><strong>Check the OVN controller service on the member.</strong></p>
+<pre data-lang="sh" tabindex="0"><code>systemctl status ovn-host</code></pre></li></ol>
+<ol start="3"><li><strong>If you cannot fix it quickly, evacuate the member</strong> so its replicas move to other members. See <a href="/docs/runbooks/member-maintenance/">Maintenance on a server</a>. Restore the member once its controller and tunnel work again.</li></ol>
 <h2 id="the-uplink-is-unreachable">The uplink is unreachable</h2>
-<p>Traffic between modules (inside OVN) continues. Internet access, publishing, and anything
-routed through the uplink stop. Restore the uplink network; no Apelora action is needed.</p>
+<p>The <strong>uplink</strong> is the network that connects the OVN networks to the outside.</p>
+<ul><li>Traffic between modules, inside OVN, continues.</li><li>Internet access, published applications, and anything else routed through the uplink stop.</li></ul>
+<p>Restore the uplink network. Apelora needs no action.</p>
 <h2 id="before-you-rely-on-it">Before you rely on it</h2>
-<ul><li>Only the central database outage has been tried. The controller, tunnel and uplink cases are
-written from how OVN works.</li></ul>
+<ul><li>Only the central database outage has been tried, on a test cluster with one central database. The controller, tunnel and uplink cases are written from how OVN works.</li></ul>
+<h2 id="further-reading">Further reading</h2>
+<ul><li><a href="/docs/install/install-incus/">Install Incus</a>: setting up OVN with a clustered central database and TLS.</li><li><a href="/docs/decisions/0004-service-discovery/">Service discovery</a></li></ul>
         </div>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/runbooks/network-incident.md">docs/runbooks/network-incident.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/runbooks/network-incident.md">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/runbooks/storage-incident/"><span>Previous</span>A storage problem: a pool filling up, a pool that is down, or backups that stop</a><a class="next" href="/docs/runbooks/api-outage/"><span>Next</span>The control plane or the worker is down</a></nav>
       </article>
-      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#the-ovn-central-database-is-down">The OVN central database is down</a></li><li class="l2"><a href="#one-members-ovn-controller-or-tunnel-is-down">One member's OVN controller or tunnel is down</a></li><li class="l2"><a href="#the-uplink-is-unreachable">The uplink is unreachable</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li></ul></nav>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#before-you-start">Before you start</a></li><li class="l2"><a href="#the-ovn-central-database-is-down">The OVN central database is down</a></li><li class="l2"><a href="#one-members-ovn-controller-or-tunnel-is-down">One member's OVN controller or tunnel is down</a></li><li class="l2"><a href="#the-uplink-is-unreachable">The uplink is unreachable</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li><li class="l2"><a href="#further-reading">Further reading</a></li></ul></nav>
     </div>
   </main>
   <footer class="site-footer">
