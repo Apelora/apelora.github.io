@@ -83,7 +83,7 @@ Repository `Apelora/apelora.github.io`, Settings → Pages → Deploy from a bra
 The site makes claims about what Apelora Fabric does and how each result was checked. Change them in the same commit as the product repository's `docs/architecture/current-state.md`:
 
 - the evidence tags (a result is "Real Incus tested" only when it ran on the lab) and the roadmap table in `src/pages/product.html`;
-- the module counts (83 modules in 12 categories, three that deploy; `docs/architecture/CATALOG.md`);
+- the module counts (143 modules in 9 categories, seven that deploy; `docs/architecture/CATALOG.md`);
 - the licence wording, which must match the product repository's `LICENSE`;
 - the proposed service scope and the support coverage in `src/pages/services.html`, which are proposals until approved.
 

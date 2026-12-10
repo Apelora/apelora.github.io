@@ -110,7 +110,7 @@
       <div class="wrap">
         <ul class="facts">
           <li><b>143</b><span>modules to design with, in 9 categories. Seven deploy today.</span></li>
-          <li><b>4</b><span>servers in the lab it has been tested on, running Incus 7.0 LTS.</span></li>
+          <li><b>4</b><span>servers in the lab it has been tested on, running Incus 7.7.</span></li>
           <li><b>16</b><span>built-in alert rules, with signed webhooks.</span></li>
           <li><b>190+</b><span>API operations, from one documented OpenAPI file.</span></li>
           <li><b>AGPL</b><span>open source. No tracking, no cookies on this site.</span></li>
@@ -170,9 +170,9 @@
           <ul class="checks">
             <li><span><b>Stopped first.</b> A failed server is "fenced": proven stopped, so two servers never write the same disk.</span></li>
             <li><span><b>Measured.</b> A container with data ran again 144 to 155 seconds after its server was force-stopped, in three lab drills.</span></li>
-            <li><span><b>Virtual machines</b> are not drilled yet. That is on the roadmap.</span></li>
+            <li><span><b>Virtual machines too.</b> One with its disks on shared storage ran again 141 to 144 seconds after its server was force-stopped, in three lab drills. It starts cold.</span></li>
           </ul>
-          <div class="evidence"><span class="tag">Real Incus tested</span><span class="tag road">Virtual machines: roadmap</span></div>
+          <div class="evidence"><span class="tag">Real Incus tested</span></div>
           <p style="margin-top:20px"><a class="more" href="/product/#recover">More about recovery <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m5 2.5 4.5 4.5L5 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
         </div>
                 <figure class="shot recovery" data-recovery>
@@ -200,7 +200,7 @@
               </ol>
             </div>
           </div>
-          <figcaption>Illustration, not a screenshot and not a measurement: the animation is faster than a real recovery. In the lab, a container with data ran again 144 to 155 seconds after its server was force-stopped. Virtual machines are not drilled yet.</figcaption>
+          <figcaption>Illustration, not a screenshot and not a measurement: the animation is faster than a real recovery. In the lab, a container with data ran again 144 to 155 seconds after its server was force-stopped, and a virtual machine on shared storage 141 to 144 seconds.</figcaption>
         </figure>
 
       </article>
@@ -215,7 +215,7 @@
         </div>
         <ol class="steps reveal">
           <li><h3>Design</h3><p>Connect modules on a canvas in Studio.</p></li>
-          <li><h3>Plan</h3><p>See what would be created, resized or removed, and whether it fits.</p></li>
+          <li><h3>Plan</h3><p>See what would be created, replaced, resized or removed, and whether it fits.</p></li>
           <li><h3>Deploy</h3><p>A worker creates the instances as durable jobs. A crash or a repeated request never makes duplicates.</p></li>
           <li><h3>Operate</h3><p>Health, recovery, backups and the audit log run from the Console.</p></li>
         </ol>

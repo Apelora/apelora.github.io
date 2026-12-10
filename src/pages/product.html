@@ -20,7 +20,7 @@
           <ul class="checks">
             <li><span>A catalog of {{fact:modules}} modules in {{fact:categories}} categories, and modules you define yourself.</span></li>
             <li><span>Import and export designs as files; undo and redo.</span></li>
-            <li><span><b>Deploys today:</b> NGINX (an application container), Debian (a system container) and a Linux virtual machine. The other 80 modules are design-only until their images have run on the lab.</span></li>
+            <li><span><b>Deploys today:</b> NGINX, Valkey, Uptime Kuma and Blackbox exporter (application containers), Debian and a service-name resolver (system containers), and a Linux virtual machine. The other modules are design-only until their images have run on the lab.</span></li>
           </ul>
           <div class="evidence"><span class="tag">Checked in a real browser</span></div>
         </div>
@@ -34,7 +34,7 @@
       <article class="feature reverse" id="deploy">
         <div class="copy">
           <h2>Plan and deploy</h2>
-          <p>Before anything changes, Fabric shows what would be created, resized or removed, and whether it fits your servers.</p>
+          <p>Before anything changes, Fabric shows what would be created, replaced, resized or removed, and whether it fits your servers.</p>
           <ul class="checks">
             <li><span>Containers and virtual machines, one per replica, with CPU and memory limits.</span></li>
             <li><span>Volumes that outlive their instance: grow online, snapshot, back up to another pool, restore.</span></li>
@@ -56,9 +56,9 @@
           <ul class="checks">
             <li><span>Deny by default, with an access rule for each cable.</span></li>
             <li><span>Service addresses with health checks; a gateway connection publishes a module.</span></li>
-            <li><span>Each module is told its providers' addresses. Internet access is optional, per module.</span></li>
+            <li><span>Each module is told its providers' addresses and service names; an optional resolver answers those names inside the application. Internet access is optional, per module.</span></li>
           </ul>
-          <div class="evidence"><span class="tag">Real Incus tested</span><span class="tag road">Service names (DNS): roadmap</span></div>
+          <div class="evidence"><span class="tag">Real Incus tested</span></div>
         </div>
         <figure class="shot paper">
           <a href="/assets/diagrams/design-to-cluster.svg" aria-label="Open the diagram full size"><img src="/assets/diagrams/design-to-cluster.svg" width="1200" height="600" loading="lazy" alt="A design with a gateway, a web module with three replicas and a database with a volume, and the instances it becomes on three servers behind one service address."></a>
@@ -72,10 +72,10 @@
           <p>Failed replicas are restarted or replaced. For a module that keeps data, Fabric fences first, then restarts.</p>
           <ul class="checks">
             <li><span><b>Fenced</b> means proven stopped: its storage lease is dead, its power is confirmed off, or a person confirms it. Two servers never write the same disk.</span></li>
-            <li><span>A container with data ran again 144 to 155 seconds after a forced stop, in three lab drills.</span></li>
+            <li><span>A container with data ran again 144 to 155 seconds after a forced stop, in three lab drills; a virtual machine with its disks on shared storage, 141 to 144 seconds.</span></li>
             <li><span>A server cut off but still running was switched off through its management controller and fenced after 61 seconds in the lab. That does not make the restart faster on this storage.</span></li>
           </ul>
-          <div class="evidence"><span class="tag">Real Incus tested</span><span class="tag plain">Redfish: tested against a test server</span><span class="tag road">Virtual machines: roadmap</span></div>
+          <div class="evidence"><span class="tag">Real Incus tested</span><span class="tag plain">Redfish: tested against a test server</span></div>
         </div>
         {{include:failover}}
       </article>
@@ -147,13 +147,13 @@
             <tbody>
               <tr><th scope="row">Production use</th><td data-label="State">Not yet</td><td data-label="Meaning">Tested on a {{fact:labServersWord}}-server lab of virtual machines; no real servers have run it, and speed and scale are unmeasured.</td></tr>
               <tr><th scope="row">Virtual machines after a server dies</th><td data-label="State">Lab-tested</td><td data-label="Meaning">On the lab, a virtual machine with its disks on shared storage was running again 141–144 seconds after its server was stopped, three times, and the file written beforehand was still there. The restart is a cold start. This was nested virtual machines, not a physical server.</td></tr>
-              <tr><th scope="row">Operating systems through MAAS</th><td data-label="State">Not built</td><td data-label="Meaning">Discovery and registration of MAAS machines is built and tested against a real MAAS; installing an OS through it is not. Servers installed by hand join with a token.</td></tr>
+              <tr><th scope="row">Operating systems through MAAS</th><td data-label="State">Built, not tried on real MAAS</td><td data-label="Meaning">Listing and registering MAAS machines was tried against a real MAAS. Commissioning a machine and installing its operating system through MAAS is built, but was checked only against a stand-in that answers like MAAS, not on real hardware. Servers installed by hand join with a token.</td></tr>
               <tr><th scope="row">Management controllers</th><td data-label="State">Partly built</td><td data-label="Meaning">Redfish and IPMI can switch a failed server off and read that it is off. Both were tried against test controllers only, not a real server's controller.</td></tr>
               <tr><th scope="row">More deployable modules</th><td data-label="State">Ongoing</td><td data-label="Meaning">{{fact:deployableWord|cap}} of {{fact:modules}} modules deploy; each new runtime is added after its images have run on the lab.</td></tr>
-              <tr><th scope="row">Rebalancing and staged upgrades</th><td data-label="State">Not built</td><td data-label="Meaning">Instances are not moved automatically for balance; the rolling Incus upgrade is a written procedure, not an assistant.</td></tr>
-              <tr><th scope="row">Service names (DNS)</th><td data-label="State">Not built</td><td data-label="Meaning">Modules find each other through addresses injected as settings.</td></tr>
-              <tr><th scope="row">Several sites and regions</th><td data-label="State">Designed</td><td data-label="Meaning">A design from three servers to a global fabric is written down; the multi-site parts are not built.</td></tr>
-              <tr><th scope="row">Remote desktop sessions</th><td data-label="State">Not built</td><td data-label="Meaning">Terminal sessions exist; remote desktop does not.</td></tr>
+              <tr><th scope="row">Rebalancing</th><td data-label="State">Built, off by default</td><td data-label="Meaning">When replicas of a stateless module end up on the same server, Apelora can spread them out, one move at a time. Tried on the lab with containers; with virtual machines it is not tried yet. It stays off until you switch it on.</td></tr>
+              <tr><th scope="row">Rolling Incus upgrades</th><td data-label="State">Partly built</td><td data-label="Meaning">The Console's upgrade assistant takes the cluster one server at a time: it empties the server, waits while you upgrade its Incus packages, and brings it back, with the database leader last. Installing the packages stays a step you do on each server, and the assistant has not yet driven a real upgrade.</td></tr>
+              <tr><th scope="row">Several sites and regions</th><td data-label="State">Partly built</td><td data-label="Meaning">Other Incus clusters can be registered and are shown with their state. Applications still deploy only to the home cluster; there is no network between sites and no moving between them yet.</td></tr>
+              <tr><th scope="row">Remote desktop sessions</th><td data-label="State">Built, not tried</td><td data-label="Meaning">Terminal sessions work. Remote desktop to Windows modules is built, but it has not been run against a Windows machine yet, and it stays off until you switch it on.</td></tr>
             </tbody>
           </table>
         </div>

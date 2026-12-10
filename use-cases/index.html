@@ -86,7 +86,7 @@
           <div><dl>
             <div><dt>What you do</dt><dd>Choose "shared pool" for the module's data in Studio. When its server fails, the Console shows why it waits and when it is fenced; the restart follows.</dd></div>
             <div><dt>Verified</dt><dd>Real Incus tested: a container with a volume ran again 144 to 155 seconds after its server was force-stopped, data intact, in three drills. A server cut off but still running was switched off through a lab stand-in for a management controller and fenced after 61 seconds.</dd></div>
-            <div><dt>Not yet</dt><dd>Virtual machines are not drilled. The Redfish controller provider has only met a test server. The shared storage in the lab is a clustered volume group on a virtual SAN, not real storage hardware.</dd></div>
+            <div><dt>Not yet</dt><dd>The Redfish and IPMI controller providers have only met test controllers. The lab's servers and shared storage are virtual machines and a virtual SAN, not real hardware.</dd></div>
           </dl>
           <figure class="shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>Fabric Console · Health</span></div><img src="/assets/img/crop-console-health.webp" width="790" height="610" loading="lazy" alt="Fabric Console, Health, during a failure, with each problem showing its cause and next step."><figcaption>A simulated failure in the Console. Sample data.</figcaption></figure></div>
         </article>
@@ -99,7 +99,7 @@
           <div><dl>
             <div><dt>What you do</dt><dd>Register a server, approve it to get a single-use join token, run the enrolment script, then admit it after its checks pass. Assign roles per organisation, project or application. Evacuate a server before maintenance.</dd></div>
             <div><dt>Verified</dt><dd>Real Incus tested for joining, admitting, evacuating and removing servers. Roles, approvals and the audit log are tested with a real database and checked in a browser against test identity servers.</dd></div>
-            <div><dt>Not yet</dt><dd>Not independently audited. Installing the operating system on a new server is yours to do; the MAAS part of that is on the roadmap.</dd></div>
+            <div><dt>Not yet</dt><dd>Not independently audited. Installing the operating system on a new server is yours to do for now: installing it through MAAS is built but not yet tried on real MAAS and hardware.</dd></div>
           </dl>
           <figure class="shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>Fabric Console · Sign-in</span></div><img src="/assets/img/crop-console-identity.webp" width="1005" height="600" loading="lazy" alt="Fabric Console, Sign-in settings with identity providers, local accounts and API tokens."><figcaption>Identity providers and access settings. Sample data.</figcaption></figure></div>
         </article>
