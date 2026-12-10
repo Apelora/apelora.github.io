@@ -35,7 +35,7 @@ Each part of an application is a **module**: a web server, a database, a gateway
 2. **[Your first application](/docs/start/your-first-application/).** Go from an empty canvas to NGINX running as two copies.
 3. **[Design in the Studio](/docs/start/design-in-the-studio/).** Learn everything the designer does.
 4. **[Deploy and update](/docs/start/deploy-and-update/).** Read the plan, update and roll back, and start, stop or move an application.
-5. **[Manage in the Fabric Console](/docs/start/manage-it/).** Find your way around the administrator's screen.
+5. **[Manage in the Fabric Console](/docs/start/fabric-console/).** Find your way around the administrator's screen.
 6. **[When something goes wrong](/docs/start/when-something-goes-wrong/).** Know where to look first, and which runbook to open.
 
 ## What a real installation needs

@@ -155,6 +155,10 @@
       {
         "src": "guides/deploying-applications",
         "order": 4
+      },
+      {
+        "src": "guides/fabric-console",
+        "order": 5
       }
     ],
     "install": [
@@ -441,6 +445,7 @@
     "/docs/concepts/hypervisor-providers/": "/docs/project/hypervisor-providers/",
     "/docs/concepts/cloud-roadmap/": "/docs/project/cloud-roadmap/",
     "/docs/start/design-your-first-application/": "/docs/start/your-first-application/",
-    "/docs/start/deploy-it/": "/docs/start/deploy-and-update/"
+    "/docs/start/deploy-it/": "/docs/start/deploy-and-update/",
+    "/docs/start/manage-it/": "/docs/start/fabric-console/"
   }
 }
