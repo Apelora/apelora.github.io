@@ -53,13 +53,13 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "6518cd65-ac7f-4277-9758-5d54fb53b353",
+      "id": "0d407717-cde5-4089-bc68-ec8a35fcdd80",
       "name": "docs-verifier",
       "role": "fabric-admin",
-      "createdAt": "2026-12-10T13:12:11.62308Z",
-      "expiresAt": "2026-12-11T13:12:11.580792Z",
+      "createdAt": "2026-12-10T13:18:46.758521Z",
+      "expiresAt": "2026-12-11T13:18:46.715775Z",
       "revokedAt": null,
-      "lastUsedAt": "2026-12-10T13:12:15.758824Z"
+      "lastUsedAt": "2026-12-10T13:18:58.494543Z"
     }
   ]
 }
@@ -143,11 +143,11 @@ Content-Type: `application/json`.
 {
   "token": "<token, shown once>",
   "info": {
-    "id": "d7ef87ca-ca51-429a-a4c9-9e23bea17c31",
+    "id": "a9fd984b-a31b-4177-bf2f-7e2233756137",
     "name": "monitoring",
     "role": "operator",
-    "createdAt": "2026-12-10T13:12:15.765087Z",
-    "expiresAt": "2027-03-10T13:12:15.764843Z",
+    "createdAt": "2026-12-10T13:18:58.582684Z",
+    "expiresAt": "2027-03-10T13:18:58.568108Z",
     "revokedAt": null,
     "lastUsedAt": null
   }
@@ -183,14 +183,14 @@ Revokes an API token; it stops working at once. Needs `manage-tokens`.
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/tokens/d7ef87ca-ca51-429a-a4c9-9e23bea17c31" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/tokens/a9fd984b-a31b-4177-bf2f-7e2233756137" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("revoke_token", { params: { id: "d7ef87ca-ca51-429a-a4c9-9e23bea17c31" } });
+await client.request("revoke_token", { params: { id: "a9fd984b-a31b-4177-bf2f-7e2233756137" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -199,6 +199,7 @@ await client.request("revoke_token", { params: { id: "d7ef87ca-ca51-429a-a4c9-9e
 
 | Status | Codes |
 |---|---|
+| `400` | — |
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `404` | — |

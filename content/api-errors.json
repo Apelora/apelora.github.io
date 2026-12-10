@@ -1,5 +1,5 @@
 {
- "openapiSha256": "b95320d017ae64bb800473dc520fcc1e362e064888f061fdcca9c51806cbe13f",
+ "openapiSha256": "d77b9e0d212044b72b776ea8555172e44508e7cbccc55dee337249662d875ea6",
  "operations": {
   "acknowledge_alert": {
    "400": [
@@ -1907,8 +1907,7 @@
   },
   "remove_sector": {
    "400": [
-    "confirmation_mismatch",
-    "invalid_request"
+    "confirmation_mismatch"
    ],
    "403": [
     "forbidden",
