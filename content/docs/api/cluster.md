@@ -7,7 +7,7 @@ label: Cluster
 source: packages/api-client/openapi.json
 summary: Members, machines, join tokens, settings and recovery.
 ---
-The cluster's servers: members and their maintenance (evacuate, restore, remove, fencing), rolling upgrades, cluster settings and groups, recovery, machines and join tokens, and MAAS provisioning. This page lists 30 operations.
+The cluster's servers: members and their maintenance (evacuate, restore, remove, fencing), rolling upgrades, cluster settings and groups, recovery, machines and join tokens, and MAAS provisioning. This page lists 31 operations.
 
 Set variables in the [API overview](/docs/api/overview/). Download [OpenAPI](/assets/api/openapi.json).
 
@@ -44,6 +44,7 @@ Set variables in the [API overview](/docs/api/overview/). Download [OpenAPI](/as
 | [`POST /api/v1/provisioners/maas/machines/{systemId}/test`](#post-apiv1provisionersmaasmachinessystemidtest) | Starts a hardware test run (burn-in) through MAAS. |
 | [`GET /api/v1/sectors`](#get-apiv1sectors) | The sectors this control plane knows and whether each answers. |
 | [`POST /api/v1/sectors`](#post-apiv1sectors) | Registers another Incus cluster as a sector. |
+| [`PATCH /api/v1/sectors/{name}`](#patch-apiv1sectorsname) | Sets the Incus projects (environments) a registered sector admits: who may deploy there besides holding `application.deploy` on the application. |
 | [`DELETE /api/v1/sectors/{name}`](#delete-apiv1sectorsname) | Forgets a registered sector. |
 
 ## Details
@@ -80,7 +81,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T10:33:24.544151Z"
+    "observedAt": "2026-12-10T11:13:40.55899Z"
   },
   "items": [
     {
@@ -137,12 +138,12 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T10:33:08.435996Z"
+    "observedAt": "2026-12-10T11:13:22.624845Z"
   },
   "items": [
     {
       "memberName": "rack2-01",
-      "expiresAt": "2026-12-10T11:33:08.433926Z"
+      "expiresAt": "2026-12-10T12:13:22.60787Z"
     }
   ]
 }
@@ -205,7 +206,7 @@ Content-Type: `application/json`.
 ```json
 {
   "memberName": "rack2-01",
-  "expiresAt": "2026-12-10T11:33:08.433926Z",
+  "expiresAt": "2026-12-10T12:13:22.60787Z",
   "token": "<token, shown once>",
   "warnings": []
 }
@@ -296,7 +297,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T10:33:08.394672Z"
+    "observedAt": "2026-12-10T11:13:22.328655Z"
   },
   "clustered": true,
   "members": [
@@ -521,7 +522,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T10:33:08.398912Z"
+    "observedAt": "2026-12-10T11:13:22.358353Z"
   },
   "plan": {
     "member": "mock-member-03",
@@ -709,7 +710,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T10:33:08.419922Z"
+    "observedAt": "2026-12-10T11:13:22.440989Z"
   },
   "plan": {
     "member": "mock-member-03",
@@ -902,7 +903,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T10:33:08.444252Z"
+    "observedAt": "2026-12-10T11:13:22.697689Z"
   },
   "items": []
 }
@@ -949,7 +950,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T10:33:08.442754Z"
+    "observedAt": "2026-12-10T11:13:22.689333Z"
   },
   "identity": "admin",
   "items": [
@@ -1184,7 +1185,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T10:33:24.65109Z"
+    "observedAt": "2026-12-10T11:13:40.79488Z"
   },
   "items": [
     {
@@ -1203,12 +1204,12 @@ Content-Type: `application/json`.
       "nextStep": "None.",
       "warnings": [],
       "registeredBy": "token:docs-verifier",
-      "registeredAt": "2026-12-10T10:33:08.449088Z",
+      "registeredAt": "2026-12-10T11:13:22.746531Z",
       "approvedBy": null,
       "approvedAt": null,
       "approvalExpiresAt": null,
       "admittedBy": "token:docs-verifier",
-      "admittedAt": "2026-12-10T10:33:08.45558Z"
+      "admittedAt": "2026-12-10T11:13:22.811179Z"
     }
   ]
 }
@@ -1290,7 +1291,7 @@ Content-Type: `application/json`.
   "nextStep": "Install Incus on the server, then approve it.",
   "warnings": [],
   "registeredBy": "token:docs-verifier",
-  "registeredAt": "2026-12-10T10:33:08.445464Z",
+  "registeredAt": "2026-12-10T11:13:22.707905Z",
   "approvedBy": null,
   "approvedAt": null,
   "approvalExpiresAt": null,
@@ -1389,7 +1390,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T10:33:08.453361Z"
+    "observedAt": "2026-12-10T11:13:22.770494Z"
   },
   "name": "mock-member-03",
   "admissible": true,
@@ -1461,7 +1462,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T10:33:08.455588Z"
+    "observedAt": "2026-12-10T11:13:22.798375Z"
   },
   "name": "mock-member-03",
   "admissible": true,
@@ -1573,7 +1574,7 @@ Content-Type: `application/json`.
 ```json
 {
   "name": "rack2-01",
-  "expiresAt": "2026-12-10T11:33:08.46018Z",
+  "expiresAt": "2026-12-10T12:13:22.843017Z",
   "token": "<token, shown once>",
   "enrolCommand": "sudo bash scripts/enrol/enrol-member.sh --name rack2-01 --address <this server's cluster address> --pool-size <size of the local loop pool, such as 20GiB>",
   "warnings": []
@@ -1625,7 +1626,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T10:33:24.672217Z"
+    "observedAt": "2026-12-10T11:13:40.850476Z"
   },
   "configured": false,
   "items": []
@@ -1961,7 +1962,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T10:33:08.426344Z"
+    "observedAt": "2026-12-10T11:13:22.530509Z"
   },
   "items": [
     {
@@ -1972,7 +1973,8 @@ Content-Type: `application/json`.
       "state": "connected",
       "members": 3,
       "incusVersion": null,
-      "credentialVars": []
+      "credentialVars": [],
+      "projects": []
     },
     {
       "name": "site-b",
@@ -1988,10 +1990,17 @@ Content-Type: `application/json`.
         "APELORA_SECTOR_SITE_B_SERVER_CERT"
       ],
       "addedBy": "token:docs-verifier",
-      "addedAt": "2026-12-10 10:33:08.421364 +00:00:00"
+      "addedAt": "2026-12-10 11:13:22.449177 +00:00:00",
+      "projects": [
+        {
+          "name": "shop-prod",
+          "ready": false,
+          "detail": "sector site-b has no project shop-prod its identity may use: create it there with restricted=true and add it to the identity's project list"
+        }
+      ]
     }
   ],
-  "note": "Applications deploy to the home sector only. Registered sectors are read for their state and count towards the sites a second deployment could use; deploying to them is a later step."
+  "note": "An application can be deployed into a registered sector that admits its project; it then stays there. Networks between sectors, moves between sectors, volumes, quotas and replica supervision in sectors are later steps."
 }
 ```
 
@@ -2017,8 +2026,8 @@ Registers another Incus cluster as a sector. Stores its name, site, address and 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `credentials` | string | yes | Names the variables `APELORA_SECTOR_<credentials>_CLIENT_CERT`, `_CLIENT_KEY` and `_SERVER_CERT` on the control plane. Never a file or a secret. |
-| `name` | string | yes | — |
-| `site` | string | yes | — |
+| `name` | string | yes | The sector's name: lowercase letters, digits and `-`, at most 63 characters. |
+| `site` | string | yes | The site (data centre) it is in, named the same way. |
 | `url` | string | yes | `https://host:port` of its Incus API. |
 
 ```json
@@ -2069,7 +2078,8 @@ Content-Type: `application/json`.
     "APELORA_SECTOR_SITE_B_SERVER_CERT"
   ],
   "addedBy": "token:docs-verifier",
-  "addedAt": "2026-12-10 10:33:08.421364 +00:00:00"
+  "addedAt": "2026-12-10 11:13:22.449177 +00:00:00",
+  "projects": []
 }
 ```
 
@@ -2085,9 +2095,97 @@ Content-Type: `application/json`.
 | `500` | `invalid_place`, `internal` |
 | `503` | `no_database`, `database_not_configured`, `store_unavailable` |
 
+### `PATCH /api/v1/sectors/{name}`
+
+Sets the Incus projects (environments) a registered sector admits: who may deploy there besides holding `application.deploy` on the application. Nothing changes in its Incus. Needs `cluster.manage`.
+
+**Operation ID:** `change_sector`
+
+**Needs:** `cluster.manage`.
+
+| Parameter | In | Type | Required | Default | Meaning |
+|---|---|---|---|---|---|
+| `name` | path | string | yes | — | Sector name |
+
+**Request body** (JSON):
+
+| Field | Type | Required | Meaning |
+|---|---|---|---|
+| `projects` | list of string | yes | Incus project names; an empty list admits none. |
+
+```json
+{
+  "projects": [
+    "shop-prod"
+  ]
+}
+```
+
+**Example request.** Replace sample names, IDs and body values with resources and settings from your installation.
+
+This request can change state. Check permissions, prerequisites and any required approval before running it.
+
+```sh
+curl --fail-with-body -sS -X PATCH "$APELORA_URL/api/v1/sectors/site-b" \
+  -H "Authorization: Bearer $APELORA_TOKEN" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  --data-raw '{"projects":["shop-prod"]}'
+```
+
+**TypeScript:**
+
+```ts
+const result = await client.request("change_sector", { params: { name: "site-b" }, body: { projects: ["shop-prod"] } });
+```
+
+**Response `200`** — Done; the response holds the result..
+
+Content-Type: `application/json`.
+
+**Example response** from a test installation; your IDs, names and times differ.
+
+```json
+{
+  "name": "site-b",
+  "site": "rotterdam",
+  "home": false,
+  "url": "https://incus.site-b.example.invalid:8443",
+  "state": "connected",
+  "members": 3,
+  "incusVersion": null,
+  "credentialVars": [
+    "APELORA_SECTOR_SITE_B_CLIENT_CERT",
+    "APELORA_SECTOR_SITE_B_CLIENT_KEY",
+    "APELORA_SECTOR_SITE_B_SERVER_CERT"
+  ],
+  "addedBy": "token:docs-verifier",
+  "addedAt": "2026-12-10 11:13:22.449177 +00:00:00",
+  "projects": [
+    {
+      "name": "shop-prod",
+      "ready": false,
+      "detail": "sector site-b has no project shop-prod its identity may use: create it there with restricted=true and add it to the identity's project list"
+    }
+  ]
+}
+```
+
+**Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
+
+| Status | Codes |
+|---|---|
+| `400` | `invalid_request`, `invalid_sector` |
+| `401` | `unauthenticated`, `invalid_token` |
+| `403` | `forbidden`, `mfa_required` |
+| `404` | `not_found` |
+| `429` | `rate_limited` |
+| `500` | `invalid_place`, `store_error` |
+| `503` | `no_database`, `database_not_configured`, `store_unavailable` |
+
 ### `DELETE /api/v1/sectors/{name}`
 
-Forgets a registered sector. Nothing changes in its Incus. Needs `cluster.manage`.
+Forgets a registered sector. Nothing changes in its Incus. Refused while an application lives in it. Needs `cluster.manage`.
 
 **Operation ID:** `remove_sector`
 
@@ -2123,6 +2221,7 @@ await client.request("remove_sector", { params: { name: "site-b" }, query: { con
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `404` | `not_found` |
+| `409` | `sector_in_use` |
 | `429` | `rate_limited` |
 | `503` | `no_database`, `database_not_configured`, `store_unavailable` |
 

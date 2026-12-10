@@ -103,11 +103,21 @@ def validate_response(op, status, media_type, raw):
     return parsed
 
 
+def secret_fields(value):
+    """The fields of this object that hold a credential. `current` is the current password in a
+    password change, but the default sector in an application's sector choices (`fixed` beside it)."""
+    keys = set(PLACEHOLDERS)
+    if "fixed" in value and "items" in value:
+        keys.discard("current")
+    return keys
+
+
 def remember_secrets(value):
     """Collect credentials from a response so that a later scrub can never miss one."""
     if isinstance(value, dict):
+        secret = secret_fields(value)
         for key, item in value.items():
-            if key in PLACEHOLDERS and isinstance(item, str) and item:
+            if key in secret and isinstance(item, str) and item:
                 SECRETS.add(item)
             remember_secrets(item)
     elif isinstance(value, list):
@@ -121,7 +131,8 @@ def scrub(value, key=None, by_name=True):
     """Replace credentials by obvious placeholders, by field name and wherever a known one appears.
     A request body written for the page (`shown`) keeps its own placeholders: by_name=False."""
     if isinstance(value, dict):
-        return {k: scrub(v, k, by_name) for k, v in value.items()}
+        secret = secret_fields(value)
+        return {k: scrub(v, k if k in secret or k not in PLACEHOLDERS else None, by_name) for k, v in value.items()}
     if isinstance(value, list):
         return [scrub(v, None, by_name) for v in value]
     if isinstance(value, str):
@@ -569,6 +580,8 @@ def scenario(api, start_worker):
         # A second cluster in another site. Its credentials are not on this machine, so it reads as
         # missing its identity and nothing is contacted (the address is in .invalid as well).
         call("add_sector", body={"name": "site-b", "site": "rotterdam", "url": "https://incus.site-b.example.invalid:8443", "credentials": "SITE_B"}, expect=201)
+        # It admits the shop's project, each project checked through the sector's identity.
+        call("change_sector", params={"name": "site-b"}, body={"projects": ["shop-prod"]}, expect=200)
         call("sectors", expect=200)
         call("remove_sector", params={"name": "site-b"}, query={"confirm": "site-b"}, expect=204)
         # The fixture cluster does not report its members' Incus releases, so an upgrade cannot start.
@@ -631,6 +644,8 @@ def scenario(api, start_worker):
         call("application_events", params={"name": "shop"}, expect=200)
         call("application_status", params={"name": "shop"}, expect=200)
         call("application_status", params={"name": "shop"}, query={"project": "shop-prod"}, variant="options", expect=200)
+        # Deployed already: its sector is fixed, so only that one is offered.
+        call("application_sectors", params={"name": "shop"}, query={"project": "shop-prod"}, expect=200)
         volumes = call("application_volumes", params={"name": "shop"}, expect=200)
         call("storage_volumes", expect=200)
         names = {item["incusName"] for item in (volumes or {}).get("items", [])}

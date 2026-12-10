@@ -80,10 +80,10 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/api/">API</a></nav>
         <h1>Applications API</h1>
         <div class="prose">
-<p>Applications: drafts and published versions, planning and deploying a version, start, shut down, stop, restart and migrate, status and events, networks, and volumes with their snapshots, backups and schedules. This page lists 32 operations.</p>
+<p>Applications: drafts and published versions, planning and deploying a version, start, shut down, stop, restart and migrate, status and events, networks, and volumes with their snapshots, backups and schedules. This page lists 33 operations.</p>
 <p>Set variables in the <a href="/docs/api/overview/">API overview</a>. Download <a href="/assets/api/openapi.json">OpenAPI</a>.</p>
 <h2 id="operations">Operations</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Operation</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><a href="#get-apiv1applications"><code>GET /api/v1/applications</code></a></td><td>Applications the caller may see, each with design status, derived runtime status, replica health, and the actions they may take now.</td></tr><tr><td><a href="#post-apiv1applications"><code>POST /api/v1/applications</code></a></td><td>Creates an application in an environment, optionally with its first draft.</td></tr><tr><td><a href="#get-apiv1applicationsname"><code>GET /api/v1/applications/{name}</code></a></td><td>One application with its modules (desired and observed), versions and recent operations.</td></tr><tr><td><a href="#patch-apiv1applicationsname"><code>PATCH /api/v1/applications/{name}</code></a></td><td>Changes an application's description or icon (its name cannot change).</td></tr><tr><td><a href="#post-apiv1applicationsnamearchive"><code>POST /api/v1/applications/{name}/archive</code></a></td><td>Archives an application that is not running; it leaves the default list and keeps its data.</td></tr><tr><td><a href="#post-apiv1applicationsnamedeployments"><code>POST /api/v1/applications/{name}/deployments</code></a></td><td>Deploys the design: saves it as a new revision and queues the planned changes.</td></tr><tr><td><a href="#get-apiv1applicationsnamedraft"><code>GET /api/v1/applications/{name}/draft</code></a></td><td>The application's working document.</td></tr><tr><td><a href="#put-apiv1applicationsnamedraft"><code>PUT /api/v1/applications/{name}/draft</code></a></td><td>Saves the draft as the next version.</td></tr><tr><td><a href="#get-apiv1applicationsnameevents"><code>GET /api/v1/applications/{name}/events</code></a></td><td>What happened to the application: creation, saves, versions, deployments, operations, refusals.</td></tr><tr><td><a href="#get-apiv1applicationsnamemigration"><code>GET /api/v1/applications/{name}/migration</code></a></td><td>Dry run of migrating the application to another server: for each instance whether it keeps running, what is copied and what blocks it.</td></tr><tr><td><a href="#get-apiv1applicationsnameoperations"><code>GET /api/v1/applications/{name}/operations</code></a></td><td>Recent operations of the application, newest first.</td></tr><tr><td><a href="#post-apiv1applicationsnameoperations"><code>POST /api/v1/applications/{name}/operations</code></a></td><td>Starts, shuts down (graceful), stops (immediate), restarts or migrates the application's instances, in dependency order where that matters, as an asynchronous operation.</td></tr><tr><td><a href="#get-apiv1applicationsnameoperationsid"><code>GET /api/v1/applications/{name}/operations/{id}</code></a></td><td>One operation with the progress of each phase and instance.</td></tr><tr><td><a href="#post-apiv1applicationsnameplan"><code>POST /api/v1/applications/{name}/plan</code></a></td><td>What deploying the design would change, without changing anything.</td></tr><tr><td><a href="#post-apiv1applicationsnamerestore"><code>POST /api/v1/applications/{name}/restore</code></a></td><td>Brings an archived application back.</td></tr><tr><td><a href="#get-apiv1applicationsnamestatus"><code>GET /api/v1/applications/{name}/status</code></a></td><td>The application's instances as Incus reports them, by module.</td></tr><tr><td><a href="#get-apiv1applicationsnameversions"><code>GET /api/v1/applications/{name}/versions</code></a></td><td>Versions of the application, newest first.</td></tr><tr><td><a href="#post-apiv1applicationsnameversions"><code>POST /api/v1/applications/{name}/versions</code></a></td><td>Releases the current draft as the next immutable published version.</td></tr><tr><td><a href="#get-apiv1applicationsnameversionsrevision"><code>GET /api/v1/applications/{name}/versions/{revision}</code></a></td><td>The document of one version.</td></tr><tr><td><a href="#get-apiv1applicationsnamevolumes"><code>GET /api/v1/applications/{name}/volumes</code></a></td><td>The application's volumes, with what Incus says about each now.</td></tr><tr><td><a href="#patch-apiv1applicationsnamevolumesvolume"><code>PATCH /api/v1/applications/{name}/volumes/{volume}</code></a></td><td>Grows one of the application's volumes, also while its instance runs.</td></tr><tr><td><a href="#delete-apiv1applicationsnamevolumesvolume"><code>DELETE /api/v1/applications/{name}/volumes/{volume}</code></a></td><td>Deletes one of the application's volumes and its snapshots, for good.</td></tr><tr><td><a href="#get-apiv1applicationsnamevolumesvolumebackups"><code>GET /api/v1/applications/{name}/volumes/{volume}/backups</code></a></td><td>The volume's backups, oldest first, whether each still exists, and its schedules.</td></tr><tr><td><a href="#post-apiv1applicationsnamevolumesvolumebackups"><code>POST /api/v1/applications/{name}/volumes/{volume}/backups</code></a></td><td>Backs the volume up now: a copy, through a short-lived snapshot, into the backup pool on another member.</td></tr><tr><td><a href="#delete-apiv1applicationsnamevolumesvolumebackupsbackup"><code>DELETE /api/v1/applications/{name}/volumes/{volume}/backups/{backup}</code></a></td><td>Deletes one backup copy.</td></tr><tr><td><a href="#get-apiv1applicationsnamevolumesvolumebackupsbackuprestoration"><code>GET /api/v1/applications/{name}/volumes/{volume}/backups/{backup}/restoration</code></a></td><td>Dry run of restoring the volume from one of its backups: what is replaced (data written since the backup, the volume's snapshots), which instances must be stopped, where the safety backup goes, and the steps.</td></tr><tr><td><a href="#post-apiv1applicationsnamevolumesvolumebackupsbackuprestore"><code>POST /api/v1/applications/{name}/volumes/{volume}/backups/{backup}/restore</code></a></td><td>Restores the volume from one of its backups, after the dry run passes again and the volume's name is typed: a safety backup of the current data first (unless declined), then the backup is copied over the volume.</td></tr><tr><td><a href="#put-apiv1applicationsnamevolumesvolumeschedules"><code>PUT /api/v1/applications/{name}/volumes/{volume}/schedules</code></a></td><td>Sets or turns off the volume's snapshot and backup schedules.</td></tr><tr><td><a href="#get-apiv1applicationsnamevolumesvolumesnapshots"><code>GET /api/v1/applications/{name}/volumes/{volume}/snapshots</code></a></td><td>The volume's snapshots, oldest first.</td></tr><tr><td><a href="#post-apiv1applicationsnamevolumesvolumesnapshots"><code>POST /api/v1/applications/{name}/volumes/{volume}/snapshots</code></a></td><td>Takes a snapshot of the volume, named after the time (<code>snap-YYYYMMDD-HHMMSS</code>).</td></tr><tr><td><a href="#delete-apiv1applicationsnamevolumesvolumesnapshotssnapshot"><code>DELETE /api/v1/applications/{name}/volumes/{volume}/snapshots/{snapshot}</code></a></td><td>Deletes one snapshot of the volume.</td></tr><tr><td><a href="#post-apiv1applicationsnamevolumesvolumesnapshotssnapshotrestore"><code>POST /api/v1/applications/{name}/volumes/{volume}/snapshots/{snapshot}/restore</code></a></td><td>Puts the volume back to a snapshot: everything written since is lost.</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Operation</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><a href="#get-apiv1applications"><code>GET /api/v1/applications</code></a></td><td>Applications the caller may see, each with design status, derived runtime status, replica health, and the actions they may take now.</td></tr><tr><td><a href="#post-apiv1applications"><code>POST /api/v1/applications</code></a></td><td>Creates an application in an environment, optionally with its first draft.</td></tr><tr><td><a href="#get-apiv1applicationsname"><code>GET /api/v1/applications/{name}</code></a></td><td>One application with its modules (desired and observed), versions and recent operations.</td></tr><tr><td><a href="#patch-apiv1applicationsname"><code>PATCH /api/v1/applications/{name}</code></a></td><td>Changes an application's description or icon (its name cannot change).</td></tr><tr><td><a href="#post-apiv1applicationsnamearchive"><code>POST /api/v1/applications/{name}/archive</code></a></td><td>Archives an application that is not running; it leaves the default list and keeps its data.</td></tr><tr><td><a href="#post-apiv1applicationsnamedeployments"><code>POST /api/v1/applications/{name}/deployments</code></a></td><td>Deploys the design: saves it as a new revision and queues the planned changes.</td></tr><tr><td><a href="#get-apiv1applicationsnamedraft"><code>GET /api/v1/applications/{name}/draft</code></a></td><td>The application's working document.</td></tr><tr><td><a href="#put-apiv1applicationsnamedraft"><code>PUT /api/v1/applications/{name}/draft</code></a></td><td>Saves the draft as the next version.</td></tr><tr><td><a href="#get-apiv1applicationsnameevents"><code>GET /api/v1/applications/{name}/events</code></a></td><td>What happened to the application: creation, saves, versions, deployments, operations, refusals.</td></tr><tr><td><a href="#get-apiv1applicationsnamemigration"><code>GET /api/v1/applications/{name}/migration</code></a></td><td>Dry run of migrating the application to another server: for each instance whether it keeps running, what is copied and what blocks it.</td></tr><tr><td><a href="#get-apiv1applicationsnameoperations"><code>GET /api/v1/applications/{name}/operations</code></a></td><td>Recent operations of the application, newest first.</td></tr><tr><td><a href="#post-apiv1applicationsnameoperations"><code>POST /api/v1/applications/{name}/operations</code></a></td><td>Starts, shuts down (graceful), stops (immediate), restarts or migrates the application's instances, in dependency order where that matters, as an asynchronous operation.</td></tr><tr><td><a href="#get-apiv1applicationsnameoperationsid"><code>GET /api/v1/applications/{name}/operations/{id}</code></a></td><td>One operation with the progress of each phase and instance.</td></tr><tr><td><a href="#post-apiv1applicationsnameplan"><code>POST /api/v1/applications/{name}/plan</code></a></td><td>What deploying the design would change, without changing anything.</td></tr><tr><td><a href="#post-apiv1applicationsnamerestore"><code>POST /api/v1/applications/{name}/restore</code></a></td><td>Brings an archived application back.</td></tr><tr><td><a href="#get-apiv1applicationsnamesectors"><code>GET /api/v1/applications/{name}/sectors</code></a></td><td>The sectors this application can be deployed into, for people who may design or deploy it.</td></tr><tr><td><a href="#get-apiv1applicationsnamestatus"><code>GET /api/v1/applications/{name}/status</code></a></td><td>The application's instances as Incus reports them, by module.</td></tr><tr><td><a href="#get-apiv1applicationsnameversions"><code>GET /api/v1/applications/{name}/versions</code></a></td><td>Versions of the application, newest first.</td></tr><tr><td><a href="#post-apiv1applicationsnameversions"><code>POST /api/v1/applications/{name}/versions</code></a></td><td>Releases the current draft as the next immutable published version.</td></tr><tr><td><a href="#get-apiv1applicationsnameversionsrevision"><code>GET /api/v1/applications/{name}/versions/{revision}</code></a></td><td>The document of one version.</td></tr><tr><td><a href="#get-apiv1applicationsnamevolumes"><code>GET /api/v1/applications/{name}/volumes</code></a></td><td>The application's volumes, with what Incus says about each now.</td></tr><tr><td><a href="#patch-apiv1applicationsnamevolumesvolume"><code>PATCH /api/v1/applications/{name}/volumes/{volume}</code></a></td><td>Grows one of the application's volumes, also while its instance runs.</td></tr><tr><td><a href="#delete-apiv1applicationsnamevolumesvolume"><code>DELETE /api/v1/applications/{name}/volumes/{volume}</code></a></td><td>Deletes one of the application's volumes and its snapshots, for good.</td></tr><tr><td><a href="#get-apiv1applicationsnamevolumesvolumebackups"><code>GET /api/v1/applications/{name}/volumes/{volume}/backups</code></a></td><td>The volume's backups, oldest first, whether each still exists, and its schedules.</td></tr><tr><td><a href="#post-apiv1applicationsnamevolumesvolumebackups"><code>POST /api/v1/applications/{name}/volumes/{volume}/backups</code></a></td><td>Backs the volume up now: a copy, through a short-lived snapshot, into the backup pool on another member.</td></tr><tr><td><a href="#delete-apiv1applicationsnamevolumesvolumebackupsbackup"><code>DELETE /api/v1/applications/{name}/volumes/{volume}/backups/{backup}</code></a></td><td>Deletes one backup copy.</td></tr><tr><td><a href="#get-apiv1applicationsnamevolumesvolumebackupsbackuprestoration"><code>GET /api/v1/applications/{name}/volumes/{volume}/backups/{backup}/restoration</code></a></td><td>Dry run of restoring the volume from one of its backups: what is replaced (data written since the backup, the volume's snapshots), which instances must be stopped, where the safety backup goes, and the steps.</td></tr><tr><td><a href="#post-apiv1applicationsnamevolumesvolumebackupsbackuprestore"><code>POST /api/v1/applications/{name}/volumes/{volume}/backups/{backup}/restore</code></a></td><td>Restores the volume from one of its backups, after the dry run passes again and the volume's name is typed: a safety backup of the current data first (unless declined), then the backup is copied over the volume.</td></tr><tr><td><a href="#put-apiv1applicationsnamevolumesvolumeschedules"><code>PUT /api/v1/applications/{name}/volumes/{volume}/schedules</code></a></td><td>Sets or turns off the volume's snapshot and backup schedules.</td></tr><tr><td><a href="#get-apiv1applicationsnamevolumesvolumesnapshots"><code>GET /api/v1/applications/{name}/volumes/{volume}/snapshots</code></a></td><td>The volume's snapshots, oldest first.</td></tr><tr><td><a href="#post-apiv1applicationsnamevolumesvolumesnapshots"><code>POST /api/v1/applications/{name}/volumes/{volume}/snapshots</code></a></td><td>Takes a snapshot of the volume, named after the time (<code>snap-YYYYMMDD-HHMMSS</code>).</td></tr><tr><td><a href="#delete-apiv1applicationsnamevolumesvolumesnapshotssnapshot"><code>DELETE /api/v1/applications/{name}/volumes/{volume}/snapshots/{snapshot}</code></a></td><td>Deletes one snapshot of the volume.</td></tr><tr><td><a href="#post-apiv1applicationsnamevolumesvolumesnapshotssnapshotrestore"><code>POST /api/v1/applications/{name}/volumes/{volume}/snapshots/{snapshot}/restore</code></a></td><td>Puts the volume back to a snapshot: everything written since is lost.</td></tr></tbody></table></div>
 <h2 id="details">Details</h2>
 <h3 id="get-apiv1applications"><code>GET /api/v1/applications</code></h3>
 <p>Applications the caller may see, each with design status, derived runtime status, replica health, and the actions they may take now. Needs <code>application.view</code>.</p>
@@ -108,19 +108,19 @@
     {
       &quot;name&quot;: &quot;blog&quot;,
       &quot;latestRevision&quot;: null,
-      &quot;createdAt&quot;: &quot;2026-12-10T10:33:08.141584Z&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-10T10:33:08.141584Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-10T11:13:21.50053Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-10T11:13:21.50053Z&quot;,
       &quot;description&quot;: &quot;Company blog&quot;,
       &quot;icon&quot;: &quot;box&quot;,
       &quot;project&quot;: {
-        &quot;id&quot;: &quot;b064338b-9390-421e-8a1a-a907117768e8&quot;,
+        &quot;id&quot;: &quot;d42a1db0-3a57-4804-82e6-f13ac1e6d805&quot;,
         &quot;slug&quot;: &quot;shop&quot;,
         &quot;name&quot;: &quot;Online shop&quot;,
-        &quot;organizationId&quot;: &quot;a7fdde17-9760-457b-95b7-1b4993054c49&quot;,
+        &quot;organizationId&quot;: &quot;6a8cbfef-3542-41bc-a991-3eeccbc50873&quot;,
         &quot;organizationSlug&quot;: &quot;acme&quot;
       },
       &quot;environment&quot;: {
-        &quot;id&quot;: &quot;46ce41c2-346a-4ac3-bc27-b8af46e7e788&quot;,
+        &quot;id&quot;: &quot;3db292dd-0af5-4e6c-8174-253a99230545&quot;,
         &quot;slug&quot;: &quot;staging&quot;,
         &quot;name&quot;: &quot;Staging&quot;,
         &quot;kind&quot;: &quot;staging&quot;,
@@ -137,7 +137,7 @@
       },
       &quot;deployment&quot;: {
         &quot;status&quot;: &quot;not-deployed&quot;,
-        &quot;observedAt&quot;: &quot;2026-12-10T10:33:08.231788Z&quot;,
+        &quot;observedAt&quot;: &quot;2026-12-10T11:13:21.828409Z&quot;,
         &quot;stale&quot;: false,
         &quot;source&quot;: &quot;mock&quot;,
         &quot;deployedVersion&quot;: null,
@@ -177,19 +177,19 @@
     {
       &quot;name&quot;: &quot;shop&quot;,
       &quot;latestRevision&quot;: 1,
-      &quot;createdAt&quot;: &quot;2026-12-10T10:33:08.132055Z&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-10T10:33:08.160102Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-10T11:13:21.471046Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-10T11:13:21.55989Z&quot;,
       &quot;description&quot;: &quot;Storefront, API and order database&quot;,
       &quot;icon&quot;: &quot;cart&quot;,
       &quot;project&quot;: {
-        &quot;id&quot;: &quot;b064338b-9390-421e-8a1a-a907117768e8&quot;,
+        &quot;id&quot;: &quot;d42a1db0-3a57-4804-82e6-f13ac1e6d805&quot;,
         &quot;slug&quot;: &quot;shop&quot;,
         &quot;name&quot;: &quot;Online shop&quot;,
-        &quot;organizationId&quot;: &quot;a7fdde17-9760-457b-95b7-1b4993054c49&quot;,
+        &quot;organizationId&quot;: &quot;6a8cbfef-3542-41bc-a991-3eeccbc50873&quot;,
         &quot;organizationSlug&quot;: &quot;acme&quot;
       },
       &quot;environment&quot;: {
-        &quot;id&quot;: &quot;995b96b1-2155-44f8-aab9-298cc7cb8a97&quot;,
+        &quot;id&quot;: &quot;019b1323-ad3b-4026-b824-32d8d41e6ecc&quot;,
         &quot;slug&quot;: &quot;production&quot;,
         &quot;name&quot;: &quot;Production&quot;,
         &quot;kind&quot;: &quot;production&quot;,
@@ -202,11 +202,11 @@
         &quot;validationErrors&quot;: 0,
         &quot;publishedVersion&quot;: 1,
         &quot;hasUnpublishedChanges&quot;: false,
-        &quot;updatedAt&quot;: &quot;2026-12-10T10:33:08.160102Z&quot;
+        &quot;updatedAt&quot;: &quot;2026-12-10T11:13:21.55989Z&quot;
       },
       &quot;deployment&quot;: {
         &quot;status&quot;: &quot;degraded&quot;,
-        &quot;observedAt&quot;: &quot;2026-12-10T10:33:08.231788Z&quot;,
+        &quot;observedAt&quot;: &quot;2026-12-10T11:13:21.828409Z&quot;,
         &quot;stale&quot;: false,
         &quot;source&quot;: &quot;mock&quot;,
         &quot;deployedVersion&quot;: 1,
@@ -217,7 +217,7 @@
           &quot;healthy&quot;: 0,
           &quot;unhealthy&quot;: 0
         },
-        &quot;lastActivityAt&quot;: &quot;2026-12-10T10:33:08.208756Z&quot;,
+        &quot;lastActivityAt&quot;: &quot;2026-12-10T11:13:21.781685Z&quot;,
         &quot;operation&quot;: null
       },
       &quot;actions&quot;: {
@@ -244,11 +244,11 @@
       }
     }
   ],
-  &quot;observedAt&quot;: &quot;2026-12-10T10:33:08.231788Z&quot;,
+  &quot;observedAt&quot;: &quot;2026-12-10T11:13:21.828409Z&quot;,
   &quot;stale&quot;: false
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>503</code></td><td><code>sector_not_configured</code>, <code>database_not_configured</code></td></tr></tbody></table></div>
 <h3 id="post-apiv1applications"><code>POST /api/v1/applications</code></h3>
 <p>Creates an application in an environment, optionally with its first draft. Needs <code>application.create</code> on the environment's project.</p>
 <p><strong>Operation ID:</strong> <code>create_application</code></p>
@@ -257,7 +257,7 @@
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>description</code></td><td>string</td><td>no</td><td>A free-text description, at most 200 characters.</td></tr><tr><td><code>document</code></td><td>object or null</td><td>no</td><td>The first draft (a Studio document), if any.</td></tr><tr><td><code>environmentId</code></td><td>string (uuid)</td><td>yes</td><td>The environment (and so the project) the application lives in.</td></tr><tr><td><code>icon</code></td><td>string or null</td><td>no</td><td>Icon key; <code>box</code> when omitted.</td></tr><tr><td><code>name</code></td><td>string</td><td>yes</td><td>Lowercase letters, digits and hyphens, starting with a letter; at most 40 characters. Fixed for the life of the application (instances are named after it).</td></tr></tbody></table></div>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;name&quot;: &quot;shop&quot;,
-  &quot;environmentId&quot;: &quot;995b96b1-2155-44f8-aab9-298cc7cb8a97&quot;,
+  &quot;environmentId&quot;: &quot;019b1323-ad3b-4026-b824-32d8d41e6ecc&quot;,
   &quot;description&quot;: &quot;Storefront and order database&quot;,
   &quot;icon&quot;: &quot;cart&quot;
 }</code></pre>
@@ -267,7 +267,7 @@
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  --data-raw '{&quot;name&quot;:&quot;shop&quot;,&quot;environmentId&quot;:&quot;995b96b1-2155-44f8-aab9-298cc7cb8a97&quot;,&quot;description&quot;:&quot;Storefront and order database&quot;,&quot;icon&quot;:&quot;cart&quot;}'</code></pre>
+  --data-raw '{&quot;name&quot;:&quot;shop&quot;,&quot;environmentId&quot;:&quot;019b1323-ad3b-4026-b824-32d8d41e6ecc&quot;,&quot;description&quot;:&quot;Storefront and order database&quot;,&quot;icon&quot;:&quot;cart&quot;}'</code></pre>
 <p><strong>TypeScript:</strong></p>
 <pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;create_application&quot;, { body /* the request body above */ });</code></pre>
 <p><strong>Response <code>201</code></strong> — Created; the response describes what was created..</p>
@@ -276,19 +276,19 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;name&quot;: &quot;shop&quot;,
   &quot;latestRevision&quot;: null,
-  &quot;createdAt&quot;: &quot;2026-12-10T10:33:08.132055Z&quot;,
-  &quot;updatedAt&quot;: &quot;2026-12-10T10:33:08.132055Z&quot;,
+  &quot;createdAt&quot;: &quot;2026-12-10T11:13:21.471046Z&quot;,
+  &quot;updatedAt&quot;: &quot;2026-12-10T11:13:21.471046Z&quot;,
   &quot;description&quot;: &quot;Storefront and order database&quot;,
   &quot;icon&quot;: &quot;cart&quot;,
   &quot;project&quot;: {
-    &quot;id&quot;: &quot;b064338b-9390-421e-8a1a-a907117768e8&quot;,
+    &quot;id&quot;: &quot;d42a1db0-3a57-4804-82e6-f13ac1e6d805&quot;,
     &quot;slug&quot;: &quot;shop&quot;,
     &quot;name&quot;: &quot;Online shop&quot;,
-    &quot;organizationId&quot;: &quot;a7fdde17-9760-457b-95b7-1b4993054c49&quot;,
+    &quot;organizationId&quot;: &quot;6a8cbfef-3542-41bc-a991-3eeccbc50873&quot;,
     &quot;organizationSlug&quot;: &quot;acme&quot;
   },
   &quot;environment&quot;: {
-    &quot;id&quot;: &quot;995b96b1-2155-44f8-aab9-298cc7cb8a97&quot;,
+    &quot;id&quot;: &quot;019b1323-ad3b-4026-b824-32d8d41e6ecc&quot;,
     &quot;slug&quot;: &quot;production&quot;,
     &quot;name&quot;: &quot;Production&quot;,
     &quot;kind&quot;: &quot;production&quot;,
@@ -305,7 +305,7 @@
   },
   &quot;deployment&quot;: {
     &quot;status&quot;: &quot;not-deployed&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T10:33:08.13745Z&quot;,
+    &quot;observedAt&quot;: &quot;2026-12-10T11:13:21.485407Z&quot;,
     &quot;stale&quot;: false,
     &quot;source&quot;: &quot;mock&quot;,
     &quot;deployedVersion&quot;: null,
@@ -343,7 +343,7 @@
   }
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>draft_conflict</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code>, <code>unknown_sector</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>draft_conflict</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>503</code></td><td><code>sector_not_configured</code>, <code>database_not_configured</code></td></tr></tbody></table></div>
 <h3 id="get-apiv1applicationsname"><code>GET /api/v1/applications/{name}</code></h3>
 <p>One application with its modules (desired and observed), versions and recent operations. Needs <code>application.view</code>.</p>
 <p><strong>Operation ID:</strong> <code>application</code></p>
@@ -362,19 +362,19 @@
   &quot;application&quot;: {
     &quot;name&quot;: &quot;shop&quot;,
     &quot;latestRevision&quot;: 1,
-    &quot;createdAt&quot;: &quot;2026-12-10T10:33:08.132055Z&quot;,
-    &quot;updatedAt&quot;: &quot;2026-12-10T10:33:08.160102Z&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-10T11:13:21.471046Z&quot;,
+    &quot;updatedAt&quot;: &quot;2026-12-10T11:13:21.55989Z&quot;,
     &quot;description&quot;: &quot;Storefront, API and order database&quot;,
     &quot;icon&quot;: &quot;cart&quot;,
     &quot;project&quot;: {
-      &quot;id&quot;: &quot;b064338b-9390-421e-8a1a-a907117768e8&quot;,
+      &quot;id&quot;: &quot;d42a1db0-3a57-4804-82e6-f13ac1e6d805&quot;,
       &quot;slug&quot;: &quot;shop&quot;,
       &quot;name&quot;: &quot;Online shop&quot;,
-      &quot;organizationId&quot;: &quot;a7fdde17-9760-457b-95b7-1b4993054c49&quot;,
+      &quot;organizationId&quot;: &quot;6a8cbfef-3542-41bc-a991-3eeccbc50873&quot;,
       &quot;organizationSlug&quot;: &quot;acme&quot;
     },
     &quot;environment&quot;: {
-      &quot;id&quot;: &quot;995b96b1-2155-44f8-aab9-298cc7cb8a97&quot;,
+      &quot;id&quot;: &quot;019b1323-ad3b-4026-b824-32d8d41e6ecc&quot;,
       &quot;slug&quot;: &quot;production&quot;,
       &quot;name&quot;: &quot;Production&quot;,
       &quot;kind&quot;: &quot;production&quot;,
@@ -387,11 +387,11 @@
       &quot;validationErrors&quot;: 0,
       &quot;publishedVersion&quot;: 1,
       &quot;hasUnpublishedChanges&quot;: false,
-      &quot;updatedAt&quot;: &quot;2026-12-10T10:33:08.160102Z&quot;
+      &quot;updatedAt&quot;: &quot;2026-12-10T11:13:21.55989Z&quot;
     },
     &quot;deployment&quot;: {
       &quot;status&quot;: &quot;degraded&quot;,
-      &quot;observedAt&quot;: &quot;2026-12-10T10:33:08.255255Z&quot;,
+      &quot;observedAt&quot;: &quot;2026-12-10T11:13:21.88982Z&quot;,
       &quot;stale&quot;: false,
       &quot;source&quot;: &quot;mock&quot;,
       &quot;deployedVersion&quot;: 1,
@@ -402,7 +402,7 @@
         &quot;healthy&quot;: 0,
         &quot;unhealthy&quot;: 0
       },
-      &quot;lastActivityAt&quot;: &quot;2026-12-10T10:33:08.208756Z&quot;,
+      &quot;lastActivityAt&quot;: &quot;2026-12-10T11:13:21.781685Z&quot;,
       &quot;operation&quot;: null
     },
     &quot;actions&quot;: {
@@ -449,13 +449,13 @@
       &quot;label&quot;: &quot;First release&quot;,
       &quot;draftVersion&quot;: 1,
       &quot;createdBy&quot;: &quot;token:docs-verifier&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-10T10:33:08.172019Z&quot;
+      &quot;createdAt&quot;: &quot;2026-12-10T11:13:21.604408Z&quot;
     }
   ],
   &quot;operations&quot;: []
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code>, <code>unknown_sector</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>503</code></td><td><code>sector_not_configured</code>, <code>database_not_configured</code></td></tr></tbody></table></div>
 <h3 id="patch-apiv1applicationsname"><code>PATCH /api/v1/applications/{name}</code></h3>
 <p>Changes an application's description or icon (its name cannot change). Needs <code>application.design</code>.</p>
 <p><strong>Operation ID:</strong> <code>update_application</code></p>
@@ -481,19 +481,19 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;name&quot;: &quot;shop&quot;,
   &quot;latestRevision&quot;: null,
-  &quot;createdAt&quot;: &quot;2026-12-10T10:33:08.132055Z&quot;,
-  &quot;updatedAt&quot;: &quot;2026-12-10T10:33:08.150093Z&quot;,
+  &quot;createdAt&quot;: &quot;2026-12-10T11:13:21.471046Z&quot;,
+  &quot;updatedAt&quot;: &quot;2026-12-10T11:13:21.529047Z&quot;,
   &quot;description&quot;: &quot;Storefront, API and order database&quot;,
   &quot;icon&quot;: &quot;cart&quot;,
   &quot;project&quot;: {
-    &quot;id&quot;: &quot;b064338b-9390-421e-8a1a-a907117768e8&quot;,
+    &quot;id&quot;: &quot;d42a1db0-3a57-4804-82e6-f13ac1e6d805&quot;,
     &quot;slug&quot;: &quot;shop&quot;,
     &quot;name&quot;: &quot;Online shop&quot;,
-    &quot;organizationId&quot;: &quot;a7fdde17-9760-457b-95b7-1b4993054c49&quot;,
+    &quot;organizationId&quot;: &quot;6a8cbfef-3542-41bc-a991-3eeccbc50873&quot;,
     &quot;organizationSlug&quot;: &quot;acme&quot;
   },
   &quot;environment&quot;: {
-    &quot;id&quot;: &quot;995b96b1-2155-44f8-aab9-298cc7cb8a97&quot;,
+    &quot;id&quot;: &quot;019b1323-ad3b-4026-b824-32d8d41e6ecc&quot;,
     &quot;slug&quot;: &quot;production&quot;,
     &quot;name&quot;: &quot;Production&quot;,
     &quot;kind&quot;: &quot;production&quot;,
@@ -510,7 +510,7 @@
   },
   &quot;deployment&quot;: {
     &quot;status&quot;: &quot;not-deployed&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T10:33:08.153378Z&quot;,
+    &quot;observedAt&quot;: &quot;2026-12-10T11:13:21.539907Z&quot;,
     &quot;stale&quot;: false,
     &quot;source&quot;: &quot;mock&quot;,
     &quot;deployedVersion&quot;: null,
@@ -548,7 +548,7 @@
   }
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code>, <code>unknown_sector</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>503</code></td><td><code>sector_not_configured</code>, <code>database_not_configured</code></td></tr></tbody></table></div>
 <h3 id="post-apiv1applicationsnamearchive"><code>POST /api/v1/applications/{name}/archive</code></h3>
 <p>Archives an application that is not running; it leaves the default list and keeps its data. Needs <code>application.delete</code>.</p>
 <p><strong>Operation ID:</strong> <code>archive_application</code></p>
@@ -569,7 +569,7 @@
 <p><strong>Needs:</strong> <code>deploy</code>.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>name</code></td><td>path</td><td>string</td><td>yes</td><td>—</td><td>Application name</td></tr><tr><td><code>Idempotency-Key</code></td><td>header</td><td>string</td><td>no</td><td>—</td><td>Makes the request safe to repeat</td></tr></tbody></table></div>
 <p><strong>Request body</strong> (JSON):</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>confirmDisruption</code></td><td>boolean</td><td>no</td><td>Required when the plan rebuilds a singleton or stateful module (<code>rebuild</code>): it acknowledges that the module is stopped while it is rebuilt. Data on volumes is kept.</td></tr><tr><td><code>connections</code></td><td>list of object or null</td><td>no</td><td>The design's connections; enforced when the control plane has a network uplink.</td></tr><tr><td><code>connections[].from</code></td><td>string</td><td>yes</td><td>The module that opens the connection (the cable's output side).</td></tr><tr><td><code>connections[].port</code></td><td>integer or null</td><td>no</td><td><code>None</code>: any port of the transport (the protocol has no well-known port).</td></tr><tr><td><code>connections[].to</code></td><td>string</td><td>yes</td><td>The module it may reach.</td></tr><tr><td><code>connections[].transport</code></td><td>string</td><td>yes</td><td><code>tcp</code> or <code>udp</code>.</td></tr><tr><td><code>document</code></td><td>object</td><td>yes</td><td>The Studio document, saved as an immutable revision. Ignored when <code>version</code> is given.</td></tr><tr><td><code>modules</code></td><td>list of object</td><td>yes</td><td>The modules to run, each with its instance specification and replicas.</td></tr><tr><td><code>modules[].availability</code></td><td>one of <code>stateless</code>, <code>singleton</code>, <code>stateful</code></td><td>no</td><td><code>stateless</code> (interchangeable replicas, recreated when lost), <code>singleton</code> (exactly one instance; the default) or <code>stateful</code> (holds data, one writer).</td></tr><tr><td><code>modules[].dnsResolver</code></td><td>boolean</td><td>no</td><td>This module answers service names for the application. Absent means it does not: a resolver is never added unless the design asks for one.</td></tr><tr><td><code>modules[].guestOs</code></td><td>one of <code>linux</code>, <code>windows</code></td><td>no</td><td>The operating system inside (from the class): decides which sessions it offers.</td></tr><tr><td><code>modules[].internet</code></td><td>one of <code>none</code>, <code>web</code>, <code>any</code></td><td>no</td><td>What it may reach outside the application (enforced with the connections).</td></tr><tr><td><code>modules[].module</code></td><td>string</td><td>yes</td><td>The module's stable id in the design (e.g. <code>nginx-01</code>).</td></tr><tr><td><code>modules[].readiness</code></td><td>object or null</td><td>no</td><td>—</td></tr><tr><td><code>modules[].replicas</code></td><td>integer</td><td>no</td><td>How many instances (1–9); more than one only for stateless modules.</td></tr><tr><td><code>modules[].spec</code></td><td>object</td><td>yes</td><td>Image, kind and settings; the control plane sets the name, project and owner.</td></tr><tr><td><code>project</code></td><td>string</td><td>yes</td><td>The Incus project to deploy into. It must be on the control plane's allow-list.</td></tr><tr><td><code>published</code></td><td>list of object</td><td>no</td><td>Ports reachable from outside the application (needs connections to be enforced).</td></tr><tr><td><code>published[].module</code></td><td>string</td><td>yes</td><td>The module whose port is published.</td></tr><tr><td><code>published[].port</code></td><td>integer</td><td>yes</td><td>The port number.</td></tr><tr><td><code>published[].transport</code></td><td>string</td><td>yes</td><td><code>tcp</code> or <code>udp</code>.</td></tr><tr><td><code>removeMissing</code></td><td>boolean</td><td>no</td><td>Also delete the application's instances that are no longer in the design.</td></tr><tr><td><code>version</code></td><td>integer or null</td><td>no</td><td>Deploy this published version (its stored document) instead of saving <code>document</code> as a new revision. Drafts can never be deployed.</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>confirmDisruption</code></td><td>boolean</td><td>no</td><td>Required when the plan rebuilds a singleton or stateful module (<code>rebuild</code>): it acknowledges that the module is stopped while it is rebuilt. Data on volumes is kept.</td></tr><tr><td><code>connections</code></td><td>list of object or null</td><td>no</td><td>The design's connections; enforced when the control plane has a network uplink.</td></tr><tr><td><code>connections[].from</code></td><td>string</td><td>yes</td><td>The module that opens the connection (the cable's output side).</td></tr><tr><td><code>connections[].port</code></td><td>integer or null</td><td>no</td><td><code>None</code>: any port of the transport (the protocol has no well-known port).</td></tr><tr><td><code>connections[].to</code></td><td>string</td><td>yes</td><td>The module it may reach.</td></tr><tr><td><code>connections[].transport</code></td><td>string</td><td>yes</td><td><code>tcp</code> or <code>udp</code>.</td></tr><tr><td><code>document</code></td><td>object</td><td>yes</td><td>The Studio document, saved as an immutable revision. Ignored when <code>version</code> is given.</td></tr><tr><td><code>modules</code></td><td>list of object</td><td>yes</td><td>The modules to run, each with its instance specification and replicas.</td></tr><tr><td><code>modules[].availability</code></td><td>one of <code>stateless</code>, <code>singleton</code>, <code>stateful</code></td><td>no</td><td><code>stateless</code> (interchangeable replicas, recreated when lost), <code>singleton</code> (exactly one instance; the default) or <code>stateful</code> (holds data, one writer).</td></tr><tr><td><code>modules[].dnsResolver</code></td><td>boolean</td><td>no</td><td>This module answers service names for the application. Absent means it does not: a resolver is never added unless the design asks for one.</td></tr><tr><td><code>modules[].guestOs</code></td><td>one of <code>linux</code>, <code>windows</code></td><td>no</td><td>The operating system inside (from the class): decides which sessions it offers.</td></tr><tr><td><code>modules[].internet</code></td><td>one of <code>none</code>, <code>web</code>, <code>any</code></td><td>no</td><td>What it may reach outside the application (enforced with the connections).</td></tr><tr><td><code>modules[].module</code></td><td>string</td><td>yes</td><td>The module's stable id in the design (e.g. <code>nginx-01</code>).</td></tr><tr><td><code>modules[].readiness</code></td><td>object or null</td><td>no</td><td>—</td></tr><tr><td><code>modules[].replicas</code></td><td>integer</td><td>no</td><td>How many instances (1–9); more than one only for stateless modules.</td></tr><tr><td><code>modules[].spec</code></td><td>object</td><td>yes</td><td>Image, kind and settings; the control plane sets the name, project and owner.</td></tr><tr><td><code>project</code></td><td>string</td><td>yes</td><td>The Incus project to deploy into. It must be on the control plane's allow-list.</td></tr><tr><td><code>published</code></td><td>list of object</td><td>no</td><td>Ports reachable from outside the application (needs connections to be enforced).</td></tr><tr><td><code>published[].module</code></td><td>string</td><td>yes</td><td>The module whose port is published.</td></tr><tr><td><code>published[].port</code></td><td>integer</td><td>yes</td><td>The port number.</td></tr><tr><td><code>published[].transport</code></td><td>string</td><td>yes</td><td><code>tcp</code> or <code>udp</code>.</td></tr><tr><td><code>removeMissing</code></td><td>boolean</td><td>no</td><td>Also delete the application's instances that are no longer in the design.</td></tr><tr><td><code>sector</code></td><td>string or null</td><td>no</td><td>The sector to deploy into: a registered sector that admits the project, or the home sector, by name. Absent: the application's own sector, or the home sector for one that was never deployed. An application stays in the sector of its first deployment.</td></tr><tr><td><code>version</code></td><td>integer or null</td><td>no</td><td>Deploy this published version (its stored document) instead of saving <code>document</code> as a new revision. Drafts can never be deployed.</td></tr></tbody></table></div>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;project&quot;: &quot;shop-prod&quot;,
   &quot;document&quot;: {
@@ -714,6 +714,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/de
 <pre data-lang="json" tabindex="0"><code>{
   &quot;application&quot;: &quot;shop&quot;,
   &quot;revision&quot;: 1,
+  &quot;sector&quot;: &quot;default&quot;,
   &quot;plan&quot;: {
     &quot;items&quot;: [
       {
@@ -747,7 +748,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/de
       &quot;scopes&quot;: [
         {
           &quot;kind&quot;: &quot;project&quot;,
-          &quot;id&quot;: &quot;b064338b-9390-421e-8a1a-a907117768e8&quot;,
+          &quot;id&quot;: &quot;d42a1db0-3a57-4804-82e6-f13ac1e6d805&quot;,
           &quot;name&quot;: &quot;Online shop&quot;,
           &quot;dimensions&quot;: [
             {
@@ -774,19 +775,19 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/de
       &quot;module&quot;: &quot;web-01&quot;,
       &quot;instance&quot;: &quot;shop-web-01&quot;,
       &quot;action&quot;: &quot;create&quot;,
-      &quot;jobId&quot;: &quot;dd87ead5-9e70-40d2-829c-25d29a1d6249&quot;
+      &quot;jobId&quot;: &quot;0ce08360-41ed-4fd3-9ff3-74d68c4a7326&quot;
     },
     {
       &quot;module&quot;: &quot;db-01&quot;,
       &quot;instance&quot;: &quot;shop-db-01&quot;,
       &quot;action&quot;: &quot;create&quot;,
-      &quot;jobId&quot;: &quot;8993327d-fe1a-40b5-87b9-813f23b76d4f&quot;
+      &quot;jobId&quot;: &quot;2bbadd3e-af8b-405e-a0db-a12beab9661d&quot;
     }
   ],
   &quot;networkJob&quot;: null
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>project_not_allowed</code>, <code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>confirmation_required</code>, <code>incus_project_exists</code>, <code>not_published</code>, <code>operation_in_progress</code>, <code>plan_conflict</code>, <code>project_mismatch</code>, <code>quota_exceeded</code>, <code>service_range_exhausted</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>502</code></td><td>an <code>incus_…</code> code</td></tr><tr><td><code>503</code></td><td><code>incus_project_not_ready</code>, <code>quota_unverifiable</code>, <code>database_not_configured</code></td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code>, <code>sector_unsupported</code>, <code>unknown_sector</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>project_not_allowed</code>, <code>sector_not_admitted</code>, <code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>confirmation_required</code>, <code>incus_project_exists</code>, <code>not_published</code>, <code>operation_in_progress</code>, <code>plan_conflict</code>, <code>project_mismatch</code>, <code>quota_exceeded</code>, <code>sector_mismatch</code>, <code>sector_not_ready</code>, <code>sector_quota_unsupported</code>, <code>service_range_exhausted</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>502</code></td><td><code>incus_unreachable</code></td></tr><tr><td><code>503</code></td><td><code>incus_project_not_ready</code>, <code>quota_unverifiable</code>, <code>sector_not_configured</code>, <code>database_not_configured</code></td></tr></tbody></table></div>
 <h3 id="get-apiv1applicationsnamedraft"><code>GET /api/v1/applications/{name}/draft</code></h3>
 <p>The application's working document. 404 when it has none yet. Needs <code>application.view</code>.</p>
 <p><strong>Operation ID:</strong> <code>application_draft</code></p>
@@ -817,7 +818,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/de
   },
   &quot;validationErrors&quot;: [],
   &quot;updatedBy&quot;: &quot;token:docs-verifier&quot;,
-  &quot;updatedAt&quot;: &quot;2026-12-10T10:33:08.160102Z&quot;
+  &quot;updatedAt&quot;: &quot;2026-12-10T11:13:21.55989Z&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>no_draft</code>, <code>not_found</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -870,7 +871,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/de
   },
   &quot;validationErrors&quot;: [],
   &quot;updatedBy&quot;: &quot;token:docs-verifier&quot;,
-  &quot;updatedAt&quot;: &quot;2026-12-10T10:33:08.160102Z&quot;
+  &quot;updatedAt&quot;: &quot;2026-12-10T11:13:21.55989Z&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td>—</td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -892,7 +893,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/de
   &quot;items&quot;: [
     {
       &quot;id&quot;: 77,
-      &quot;at&quot;: &quot;2026-12-10T10:33:08.208756Z&quot;,
+      &quot;at&quot;: &quot;2026-12-10T11:13:21.781685Z&quot;,
       &quot;actor&quot;: &quot;token:docs-verifier&quot;,
       &quot;actorType&quot;: &quot;token&quot;,
       &quot;actorName&quot;: &quot;docs-verifier&quot;,
@@ -900,9 +901,9 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/de
       &quot;target&quot;: &quot;shop-prod/shop&quot;,
       &quot;outcome&quot;: &quot;success&quot;,
       &quot;scope&quot;: {
-        &quot;application&quot;: &quot;94c04805-76eb-4954-afc7-40a1f8f30f98&quot;,
-        &quot;organization&quot;: &quot;a7fdde17-9760-457b-95b7-1b4993054c49&quot;,
-        &quot;project&quot;: &quot;b064338b-9390-421e-8a1a-a907117768e8&quot;
+        &quot;application&quot;: &quot;2f546d53-df4b-4fdb-aa6c-270705a8787c&quot;,
+        &quot;organization&quot;: &quot;6a8cbfef-3542-41bc-a991-3eeccbc50873&quot;,
+        &quot;project&quot;: &quot;d42a1db0-3a57-4804-82e6-f13ac1e6d805&quot;
       },
       &quot;detail&quot;: {
         &quot;confirmedDisruption&quot;: false,
@@ -913,15 +914,16 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/de
         &quot;rebuild&quot;: 0,
         &quot;remove&quot;: 0,
         &quot;replace&quot;: 0,
-        &quot;requestId&quot;: &quot;b66aff10-b9bb-4e1a-88c4-db105c1aa737&quot;,
+        &quot;requestId&quot;: &quot;d2564955-1f70-4b17-83b0-3b0047137bee&quot;,
         &quot;resize&quot;: 0,
         &quot;revision&quot;: 1,
-        &quot;role&quot;: &quot;fabric-admin&quot;
+        &quot;role&quot;: &quot;fabric-admin&quot;,
+        &quot;sector&quot;: &quot;default&quot;
       }
     },
     {
       &quot;id&quot;: 76,
-      &quot;at&quot;: &quot;2026-12-10T10:33:08.172019Z&quot;,
+      &quot;at&quot;: &quot;2026-12-10T11:13:21.604408Z&quot;,
       &quot;actor&quot;: &quot;token:docs-verifier&quot;,
       &quot;actorType&quot;: &quot;token&quot;,
       &quot;actorName&quot;: &quot;docs-verifier&quot;,
@@ -929,14 +931,14 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/de
       &quot;target&quot;: &quot;shop&quot;,
       &quot;outcome&quot;: &quot;success&quot;,
       &quot;scope&quot;: {
-        &quot;application&quot;: &quot;94c04805-76eb-4954-afc7-40a1f8f30f98&quot;,
-        &quot;organization&quot;: &quot;a7fdde17-9760-457b-95b7-1b4993054c49&quot;,
-        &quot;project&quot;: &quot;b064338b-9390-421e-8a1a-a907117768e8&quot;
+        &quot;application&quot;: &quot;2f546d53-df4b-4fdb-aa6c-270705a8787c&quot;,
+        &quot;organization&quot;: &quot;6a8cbfef-3542-41bc-a991-3eeccbc50873&quot;,
+        &quot;project&quot;: &quot;d42a1db0-3a57-4804-82e6-f13ac1e6d805&quot;
       },
       &quot;detail&quot;: {
         &quot;draftVersion&quot;: 1,
         &quot;name&quot;: &quot;docs-verifier&quot;,
-        &quot;requestId&quot;: &quot;92fcb526-cf8c-43e4-b09d-66b7611ca890&quot;,
+        &quot;requestId&quot;: &quot;639336fe-5ddb-45dc-b6e0-7d41f6b77a96&quot;,
         &quot;revision&quot;: 1,
         &quot;role&quot;: &quot;fabric-admin&quot;
       }
@@ -963,7 +965,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/de
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T10:33:09.268841Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-10T11:13:24.270188Z&quot;
   },
   &quot;target&quot;: &quot;mock-member-02&quot;,
   &quot;items&quot;: [
@@ -1004,7 +1006,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/de
   ]
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>project_not_allowed</code>, <code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>not_deployed</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>502</code></td><td>an <code>incus_…</code> code</td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>project_not_allowed</code>, <code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>not_deployed</code>, <code>sector_operation_unsupported</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>502</code></td><td>an <code>incus_…</code> code</td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
 <h3 id="get-apiv1applicationsnameoperations"><code>GET /api/v1/applications/{name}/operations</code></h3>
 <p>Recent operations of the application, newest first. Needs <code>application.view</code>.</p>
 <p><strong>Operation ID:</strong> <code>application_operations</code></p>
@@ -1052,11 +1054,11 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/op
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;operation&quot;: {
-    &quot;id&quot;: &quot;5fe1d7ac-7492-4b64-a5fc-3bf7098da33f&quot;,
+    &quot;id&quot;: &quot;946d7145-2e00-4edd-bc36-4459706f7b7e&quot;,
     &quot;kind&quot;: &quot;stop&quot;,
     &quot;state&quot;: &quot;pending&quot;,
     &quot;requestedBy&quot;: &quot;token:docs-verifier&quot;,
-    &quot;createdAt&quot;: &quot;2026-12-10T10:33:10.529824Z&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-10T11:13:25.767512Z&quot;,
     &quot;startedAt&quot;: null,
     &quot;finishedAt&quot;: null,
     &quot;error&quot;: null,
@@ -1098,29 +1100,29 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/op
   &quot;created&quot;: true
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>project_not_allowed</code>, <code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>action_not_available</code>, <code>already_running</code>, <code>already_stopped</code>, <code>confirmation_required</code>, <code>member_unreachable</code>, <code>migration_blocked</code>, <code>not_deployed</code>, <code>nothing_deployed</code>, <code>nothing_to_do</code>, <code>operation_in_progress</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>502</code></td><td><code>incus_unreachable</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code>, <code>unknown_sector</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>project_not_allowed</code>, <code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>action_not_available</code>, <code>already_running</code>, <code>already_stopped</code>, <code>confirmation_required</code>, <code>member_unreachable</code>, <code>migration_blocked</code>, <code>not_deployed</code>, <code>nothing_deployed</code>, <code>nothing_to_do</code>, <code>operation_in_progress</code>, <code>sector_operation_unsupported</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>502</code></td><td><code>incus_unreachable</code></td></tr><tr><td><code>503</code></td><td><code>sector_not_configured</code>, <code>database_not_configured</code></td></tr></tbody></table></div>
 <h3 id="get-apiv1applicationsnameoperationsid"><code>GET /api/v1/applications/{name}/operations/{id}</code></h3>
 <p>One operation with the progress of each phase and instance. Needs <code>application.view</code>.</p>
 <p><strong>Operation ID:</strong> <code>application_operation</code></p>
 <p><strong>Needs:</strong> <code>application.view</code>.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>name</code></td><td>path</td><td>string</td><td>yes</td><td>—</td><td>Application name</td></tr><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Operation id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/applications/shop/operations/5fe1d7ac-7492-4b64-a5fc-3bf7098da33f&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/applications/shop/operations/946d7145-2e00-4edd-bc36-4459706f7b7e&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;application_operation&quot;, { params: { name: &quot;shop&quot;, id: &quot;5fe1d7ac-7492-4b64-a5fc-3bf7098da33f&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;application_operation&quot;, { params: { name: &quot;shop&quot;, id: &quot;946d7145-2e00-4edd-bc36-4459706f7b7e&quot; } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;id&quot;: &quot;5fe1d7ac-7492-4b64-a5fc-3bf7098da33f&quot;,
+  &quot;id&quot;: &quot;946d7145-2e00-4edd-bc36-4459706f7b7e&quot;,
   &quot;kind&quot;: &quot;stop&quot;,
   &quot;state&quot;: &quot;succeeded&quot;,
   &quot;requestedBy&quot;: &quot;token:docs-verifier&quot;,
-  &quot;createdAt&quot;: &quot;2026-12-10T10:33:10.529824Z&quot;,
-  &quot;startedAt&quot;: &quot;2026-12-10T10:33:10.545299Z&quot;,
-  &quot;finishedAt&quot;: &quot;2026-12-10T10:33:16.609736Z&quot;,
+  &quot;createdAt&quot;: &quot;2026-12-10T11:13:25.767512Z&quot;,
+  &quot;startedAt&quot;: &quot;2026-12-10T11:13:25.796753Z&quot;,
+  &quot;finishedAt&quot;: &quot;2026-12-10T11:13:31.88869Z&quot;,
   &quot;error&quot;: null,
   &quot;phases&quot;: [
     {
@@ -1165,7 +1167,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/op
 <p><strong>Needs:</strong> <code>deploy</code>.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>name</code></td><td>path</td><td>string</td><td>yes</td><td>—</td><td>Application name</td></tr></tbody></table></div>
 <p><strong>Request body</strong> (JSON):</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>connections</code></td><td>list of object or null</td><td>no</td><td>The design's connections; enforced when the control plane has a network uplink.</td></tr><tr><td><code>connections[].from</code></td><td>string</td><td>yes</td><td>The module that opens the connection (the cable's output side).</td></tr><tr><td><code>connections[].port</code></td><td>integer or null</td><td>no</td><td><code>None</code>: any port of the transport (the protocol has no well-known port).</td></tr><tr><td><code>connections[].to</code></td><td>string</td><td>yes</td><td>The module it may reach.</td></tr><tr><td><code>connections[].transport</code></td><td>string</td><td>yes</td><td><code>tcp</code> or <code>udp</code>.</td></tr><tr><td><code>modules</code></td><td>list of object</td><td>yes</td><td>The modules to run, each with its instance specification and replicas.</td></tr><tr><td><code>modules[].availability</code></td><td>one of <code>stateless</code>, <code>singleton</code>, <code>stateful</code></td><td>no</td><td><code>stateless</code> (interchangeable replicas, recreated when lost), <code>singleton</code> (exactly one instance; the default) or <code>stateful</code> (holds data, one writer).</td></tr><tr><td><code>modules[].dnsResolver</code></td><td>boolean</td><td>no</td><td>This module answers service names for the application. Absent means it does not: a resolver is never added unless the design asks for one.</td></tr><tr><td><code>modules[].guestOs</code></td><td>one of <code>linux</code>, <code>windows</code></td><td>no</td><td>The operating system inside (from the class): decides which sessions it offers.</td></tr><tr><td><code>modules[].internet</code></td><td>one of <code>none</code>, <code>web</code>, <code>any</code></td><td>no</td><td>What it may reach outside the application (enforced with the connections).</td></tr><tr><td><code>modules[].module</code></td><td>string</td><td>yes</td><td>The module's stable id in the design (e.g. <code>nginx-01</code>).</td></tr><tr><td><code>modules[].readiness</code></td><td>object or null</td><td>no</td><td>—</td></tr><tr><td><code>modules[].replicas</code></td><td>integer</td><td>no</td><td>How many instances (1–9); more than one only for stateless modules.</td></tr><tr><td><code>modules[].spec</code></td><td>object</td><td>yes</td><td>Image, kind and settings; the control plane sets the name, project and owner.</td></tr><tr><td><code>project</code></td><td>string</td><td>yes</td><td>The Incus project to deploy into. It must be on the control plane's allow-list.</td></tr><tr><td><code>published</code></td><td>list of object</td><td>no</td><td>Ports reachable from outside the application (needs connections to be enforced).</td></tr><tr><td><code>published[].module</code></td><td>string</td><td>yes</td><td>The module whose port is published.</td></tr><tr><td><code>published[].port</code></td><td>integer</td><td>yes</td><td>The port number.</td></tr><tr><td><code>published[].transport</code></td><td>string</td><td>yes</td><td><code>tcp</code> or <code>udp</code>.</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>connections</code></td><td>list of object or null</td><td>no</td><td>The design's connections; enforced when the control plane has a network uplink.</td></tr><tr><td><code>connections[].from</code></td><td>string</td><td>yes</td><td>The module that opens the connection (the cable's output side).</td></tr><tr><td><code>connections[].port</code></td><td>integer or null</td><td>no</td><td><code>None</code>: any port of the transport (the protocol has no well-known port).</td></tr><tr><td><code>connections[].to</code></td><td>string</td><td>yes</td><td>The module it may reach.</td></tr><tr><td><code>connections[].transport</code></td><td>string</td><td>yes</td><td><code>tcp</code> or <code>udp</code>.</td></tr><tr><td><code>modules</code></td><td>list of object</td><td>yes</td><td>The modules to run, each with its instance specification and replicas.</td></tr><tr><td><code>modules[].availability</code></td><td>one of <code>stateless</code>, <code>singleton</code>, <code>stateful</code></td><td>no</td><td><code>stateless</code> (interchangeable replicas, recreated when lost), <code>singleton</code> (exactly one instance; the default) or <code>stateful</code> (holds data, one writer).</td></tr><tr><td><code>modules[].dnsResolver</code></td><td>boolean</td><td>no</td><td>This module answers service names for the application. Absent means it does not: a resolver is never added unless the design asks for one.</td></tr><tr><td><code>modules[].guestOs</code></td><td>one of <code>linux</code>, <code>windows</code></td><td>no</td><td>The operating system inside (from the class): decides which sessions it offers.</td></tr><tr><td><code>modules[].internet</code></td><td>one of <code>none</code>, <code>web</code>, <code>any</code></td><td>no</td><td>What it may reach outside the application (enforced with the connections).</td></tr><tr><td><code>modules[].module</code></td><td>string</td><td>yes</td><td>The module's stable id in the design (e.g. <code>nginx-01</code>).</td></tr><tr><td><code>modules[].readiness</code></td><td>object or null</td><td>no</td><td>—</td></tr><tr><td><code>modules[].replicas</code></td><td>integer</td><td>no</td><td>How many instances (1–9); more than one only for stateless modules.</td></tr><tr><td><code>modules[].spec</code></td><td>object</td><td>yes</td><td>Image, kind and settings; the control plane sets the name, project and owner.</td></tr><tr><td><code>project</code></td><td>string</td><td>yes</td><td>The Incus project to deploy into. It must be on the control plane's allow-list.</td></tr><tr><td><code>published</code></td><td>list of object</td><td>no</td><td>Ports reachable from outside the application (needs connections to be enforced).</td></tr><tr><td><code>published[].module</code></td><td>string</td><td>yes</td><td>The module whose port is published.</td></tr><tr><td><code>published[].port</code></td><td>integer</td><td>yes</td><td>The port number.</td></tr><tr><td><code>published[].transport</code></td><td>string</td><td>yes</td><td><code>tcp</code> or <code>udp</code>.</td></tr><tr><td><code>sector</code></td><td>string or null</td><td>no</td><td>The sector to deploy into: a registered sector that admits the project, or the home sector, by name. Absent: the application's own sector, or the home sector for one that was never deployed. An application stays in the sector of its first deployment.</td></tr></tbody></table></div>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;project&quot;: &quot;shop-prod&quot;,
   &quot;modules&quot;: [
@@ -1323,7 +1325,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/op
     &quot;scopes&quot;: [
       {
         &quot;kind&quot;: &quot;project&quot;,
-        &quot;id&quot;: &quot;b064338b-9390-421e-8a1a-a907117768e8&quot;,
+        &quot;id&quot;: &quot;d42a1db0-3a57-4804-82e6-f13ac1e6d805&quot;,
         &quot;name&quot;: &quot;Online shop&quot;,
         &quot;dimensions&quot;: [
           {
@@ -1346,7 +1348,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/op
   }
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>project_not_allowed</code>, <code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>409</code></td><td><code>project_mismatch</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>502</code></td><td>an <code>incus_…</code> code</td></tr><tr><td><code>503</code></td><td><code>quota_unverifiable</code>, <code>database_not_configured</code>, <code>store_unavailable</code></td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code>, <code>sector_unsupported</code>, <code>unknown_sector</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>project_not_allowed</code>, <code>sector_not_admitted</code>, <code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>409</code></td><td><code>project_mismatch</code>, <code>sector_mismatch</code>, <code>sector_not_ready</code>, <code>sector_quota_unsupported</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>502</code></td><td><code>incus_unreachable</code></td></tr><tr><td><code>503</code></td><td><code>quota_unverifiable</code>, <code>sector_not_configured</code>, <code>database_not_configured</code>, <code>store_unavailable</code></td></tr></tbody></table></div>
 <h3 id="post-apiv1applicationsnamerestore"><code>POST /api/v1/applications/{name}/restore</code></h3>
 <p>Brings an archived application back. Needs <code>application.delete</code>.</p>
 <p><strong>Operation ID:</strong> <code>restore_application</code></p>
@@ -1361,6 +1363,33 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/op
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>still_running</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
+<h3 id="get-apiv1applicationsnamesectors"><code>GET /api/v1/applications/{name}/sectors</code></h3>
+<p>The sectors this application can be deployed into, for people who may design or deploy it. Needs <code>application.design</code> or <code>application.deploy</code> on the application, or on the environment that owns the project for a new one.</p>
+<p><strong>Operation ID:</strong> <code>application_sectors</code></p>
+<p><strong>Needs:</strong> <code>application.design</code> or <code>application.deploy</code> on the application, or on the environment that owns the project for a new one.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>name</code></td><td>path</td><td>string</td><td>yes</td><td>—</td><td>Application name</td></tr><tr><td><code>project</code></td><td>query</td><td>string</td><td>yes</td><td>—</td><td>The Incus project of the application's environment.</td></tr></tbody></table></div>
+<p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/applications/shop/sectors?project=shop-prod&quot; \
+  -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
+  -H &quot;Accept: application/json&quot;</code></pre>
+<p><strong>TypeScript:</strong></p>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;application_sectors&quot;, { params: { name: &quot;shop&quot; }, query: { project: &quot;shop-prod&quot; } });</code></pre>
+<p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
+<p>Content-Type: <code>application/json</code>.</p>
+<p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
+<pre data-lang="json" tabindex="0"><code>{
+  &quot;current&quot;: &quot;default&quot;,
+  &quot;fixed&quot;: true,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;default&quot;,
+      &quot;site&quot;: &quot;default&quot;,
+      &quot;home&quot;: true
+    }
+  ]
+}</code></pre>
+<p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>409</code></td><td><code>project_mismatch</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>invalid_place</code>, <code>store_error</code></td></tr></tbody></table></div>
 <h3 id="get-apiv1applicationsnamestatus"><code>GET /api/v1/applications/{name}/status</code></h3>
 <p>The application's instances as Incus reports them, by module. Needs <code>read-inventory</code>.</p>
 <p><strong>Operation ID:</strong> <code>application_status</code></p>
@@ -1382,7 +1411,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/op
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T10:33:09.282479Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-10T11:13:24.321127Z&quot;
   },
   &quot;items&quot;: [
     {
@@ -1403,7 +1432,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/op
   &quot;services&quot;: []
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>502</code></td><td>an <code>incus_…</code> code</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code>, <code>unknown_sector</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>502</code></td><td>an <code>incus_…</code> code</td></tr><tr><td><code>503</code></td><td><code>sector_not_configured</code>, <code>database_not_configured</code>, <code>store_unavailable</code></td></tr></tbody></table></div>
 <h3 id="get-apiv1applicationsnameversions"><code>GET /api/v1/applications/{name}/versions</code></h3>
 <p>Versions of the application, newest first. Needs <code>application.view</code>.</p>
 <p><strong>Operation ID:</strong> <code>application_versions</code></p>
@@ -1426,7 +1455,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/op
       &quot;label&quot;: &quot;First release&quot;,
       &quot;draftVersion&quot;: 1,
       &quot;createdBy&quot;: &quot;token:docs-verifier&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-10T10:33:08.172019Z&quot;
+      &quot;createdAt&quot;: &quot;2026-12-10T11:13:21.604408Z&quot;
     }
   ]
 }</code></pre>
@@ -1460,7 +1489,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/op
   &quot;label&quot;: &quot;First release&quot;,
   &quot;draftVersion&quot;: 1,
   &quot;createdBy&quot;: &quot;token:docs-verifier&quot;,
-  &quot;createdAt&quot;: &quot;2026-12-10T10:33:08.172019Z&quot;
+  &quot;createdAt&quot;: &quot;2026-12-10T11:13:21.604408Z&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>no_draft</code>, <code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>already_published</code></td></tr><tr><td><code>422</code></td><td><code>draft_invalid</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -1512,7 +1541,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/op
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T10:33:09.302688Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-10T11:13:24.375211Z&quot;
   },
   &quot;items&quot;: [
     {
@@ -1529,7 +1558,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/op
       &quot;usedBy&quot;: [
         &quot;shop-cache-01&quot;
       ],
-      &quot;createdAt&quot;: &quot;2026-12-10T10:33:08.684814Z&quot;
+      &quot;createdAt&quot;: &quot;2026-12-10T11:13:23.529988Z&quot;
     },
     {
       &quot;module&quot;: &quot;db-01&quot;,
@@ -1545,7 +1574,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/op
       &quot;usedBy&quot;: [
         &quot;shop-db-01&quot;
       ],
-      &quot;createdAt&quot;: &quot;2026-12-10T10:33:08.669546Z&quot;
+      &quot;createdAt&quot;: &quot;2026-12-10T11:13:23.422748Z&quot;
     }
   ]
 }</code></pre>
@@ -1603,7 +1632,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/op
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T10:33:10.496042Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-10T11:13:25.657198Z&quot;
   },
   &quot;backupPool&quot;: &quot;mock-local&quot;,
   &quot;schedules&quot;: {
@@ -1622,21 +1651,21 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/op
   },
   &quot;items&quot;: [
     {
-      &quot;name&quot;: &quot;shop-db-01-data-bk-20261210103309&quot;,
+      &quot;name&quot;: &quot;shop-db-01-data-bk-20261210111324&quot;,
       &quot;pool&quot;: &quot;mock-local&quot;,
       &quot;member&quot;: &quot;mock-member-02&quot;,
       &quot;sizeMib&quot;: 20480,
-      &quot;takenAt&quot;: &quot;2026-12-10T10:33:09.363193Z&quot;,
+      &quot;takenAt&quot;: &quot;2026-12-10T11:13:24.49778Z&quot;,
       &quot;scheduled&quot;: false,
       &quot;beforeRestore&quot;: null,
       &quot;present&quot;: true
     },
     {
-      &quot;name&quot;: &quot;shop-db-01-data-bk-20261210103310&quot;,
+      &quot;name&quot;: &quot;shop-db-01-data-bk-20261210111325&quot;,
       &quot;pool&quot;: &quot;mock-local&quot;,
       &quot;member&quot;: &quot;mock-member-02&quot;,
       &quot;sizeMib&quot;: 20480,
-      &quot;takenAt&quot;: &quot;2026-12-10T10:33:10.478399Z&quot;,
+      &quot;takenAt&quot;: &quot;2026-12-10T11:13:25.620997Z&quot;,
       &quot;scheduled&quot;: false,
       &quot;beforeRestore&quot;: null,
       &quot;present&quot;: true
@@ -1664,7 +1693,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/vo
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;jobId&quot;: &quot;eade7842-2445-4417-859a-4e6417a71ca3&quot;,
+  &quot;jobId&quot;: &quot;7e1baea5-6f30-4487-9352-7bbdccb136f2&quot;,
   &quot;created&quot;: true
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
@@ -1676,10 +1705,10 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/vo
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>name</code></td><td>path</td><td>string</td><td>yes</td><td>—</td><td>Application name.</td></tr><tr><td><code>volume</code></td><td>path</td><td>string</td><td>yes</td><td>—</td><td>The volume's Incus name.</td></tr><tr><td><code>backup</code></td><td>path</td><td>string</td><td>yes</td><td>—</td><td>The backup's Incus name.</td></tr><tr><td><code>confirm</code></td><td>query</td><td>string</td><td>yes</td><td>—</td><td>The backup's Incus name again, typed by the person deleting it.</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261210103310?confirm=shop-db-01-data-bk-20261210103310&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261210111325?confirm=shop-db-01-data-bk-20261210111325&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;delete_volume_backup&quot;, { params: { name: &quot;shop&quot;, volume: &quot;shop-db-01-data&quot;, backup: &quot;shop-db-01-data-bk-20261210103310&quot; }, query: { confirm: &quot;shop-db-01-data-bk-20261210103310&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;delete_volume_backup&quot;, { params: { name: &quot;shop&quot;, volume: &quot;shop-db-01-data&quot;, backup: &quot;shop-db-01-data-bk-20261210111325&quot; }, query: { confirm: &quot;shop-db-01-data-bk-20261210111325&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>confirmation_mismatch</code>, <code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>approval_invalid</code>, <code>approval_required</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>502</code></td><td>an <code>incus_…</code> code</td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -1689,34 +1718,34 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/vo
 <p><strong>Needs:</strong> <code>application.operate</code>.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>name</code></td><td>path</td><td>string</td><td>yes</td><td>—</td><td>Application name.</td></tr><tr><td><code>volume</code></td><td>path</td><td>string</td><td>yes</td><td>—</td><td>The volume's Incus name.</td></tr><tr><td><code>backup</code></td><td>path</td><td>string</td><td>yes</td><td>—</td><td>The backup's Incus name.</td></tr><tr><td><code>safetyBackup</code></td><td>query</td><td>boolean</td><td>no</td><td><code>true</code></td><td>Take a safety backup of the current data first (default true).</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261210103309/restoration&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261210111324/restoration&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>With options</strong> (<code>safetyBackup</code>):</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261210103309/restoration?safetyBackup=false&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261210111324/restoration?safetyBackup=false&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;preview_volume_restore&quot;, { params: { name: &quot;shop&quot;, volume: &quot;shop-db-01-data&quot;, backup: &quot;shop-db-01-data-bk-20261210103309&quot; }, query: { safetyBackup: false } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;preview_volume_restore&quot;, { params: { name: &quot;shop&quot;, volume: &quot;shop-db-01-data&quot;, backup: &quot;shop-db-01-data-bk-20261210111324&quot; }, query: { safetyBackup: false } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T10:33:10.503801Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-10T11:13:25.671288Z&quot;
   },
   &quot;plan&quot;: {
     &quot;volume&quot;: &quot;shop-db-01-data&quot;,
     &quot;pool&quot;: &quot;mock-local&quot;,
     &quot;member&quot;: &quot;mock-member-01&quot;,
     &quot;sizeMib&quot;: 20480,
-    &quot;backup&quot;: &quot;shop-db-01-data-bk-20261210103309&quot;,
+    &quot;backup&quot;: &quot;shop-db-01-data-bk-20261210111324&quot;,
     &quot;backupPool&quot;: &quot;mock-local&quot;,
     &quot;backupMember&quot;: &quot;mock-member-02&quot;,
-    &quot;backupTakenAt&quot;: &quot;2026-12-10T10:33:09.363193Z&quot;,
+    &quot;backupTakenAt&quot;: &quot;2026-12-10T11:13:24.49778Z&quot;,
     &quot;snapshotsDeleted&quot;: [
-      &quot;snap-20261210-103309&quot;
+      &quot;snap-20261210-111324&quot;
     ],
     &quot;usedBy&quot;: [
       &quot;shop-db-01&quot;
@@ -1730,7 +1759,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/vo
     ],
     &quot;steps&quot;: [
       &quot;Copy the volume as it is now into pool mock-local (a safety backup, listed with the others)&quot;,
-      &quot;Copy backup shop-db-01-data-bk-20261210103309 over volume shop-db-01-data on mock-member-01&quot;,
+      &quot;Copy backup shop-db-01-data-bk-20261210111324 over volume shop-db-01-data on mock-member-01&quot;,
       &quot;Incus deletes the volume's 1 snapshot while copying&quot;,
       &quot;Leave shop-db-01 stopped: start it again once the data is checked&quot;
     ]
@@ -1753,19 +1782,19 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/vo
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
 <pre data-lang="sh" tabindex="0"><code># Generate once per distinct change; keep this value when retrying.
 IDEMPOTENCY_KEY=$(uuidgen)
-curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261210103309/restore&quot; \
+curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261210111324/restore&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot; \
   -H &quot;Idempotency-Key: $IDEMPOTENCY_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
   --data-raw '{&quot;confirm&quot;:&quot;shop-db-01-data&quot;,&quot;safetyBackup&quot;:true}'</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;restore_volume_backup&quot;, { params: { name: &quot;shop&quot;, volume: &quot;shop-db-01-data&quot;, backup: &quot;shop-db-01-data-bk-20261210103309&quot; }, body: { confirm: &quot;shop-db-01-data&quot;, safetyBackup: true }, idempotencyKey: newIdempotencyKey() });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;restore_volume_backup&quot;, { params: { name: &quot;shop&quot;, volume: &quot;shop-db-01-data&quot;, backup: &quot;shop-db-01-data-bk-20261210111324&quot; }, body: { confirm: &quot;shop-db-01-data&quot;, safetyBackup: true }, idempotencyKey: newIdempotencyKey() });</code></pre>
 <p><strong>Response <code>202</code></strong> — Accepted: the work is queued; the response says how to follow it..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;jobId&quot;: &quot;44e737d5-46ab-4dcc-8c3c-75d940e76256&quot;,
+  &quot;jobId&quot;: &quot;87a2af02-f8a8-4827-b718-16914912f57d&quot;,
   &quot;created&quot;: true
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
@@ -1815,7 +1844,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/vo
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-10T10:33:09.318329Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-10T11:13:24.422487Z&quot;
   },
   &quot;items&quot;: []
 }</code></pre>
@@ -1837,7 +1866,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/vo
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;name&quot;: &quot;snap-20261210-103309&quot;,
+  &quot;name&quot;: &quot;snap-20261210-111324&quot;,
   &quot;consistency&quot;: &quot;crash-consistent&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
@@ -1849,10 +1878,10 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/vo
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>name</code></td><td>path</td><td>string</td><td>yes</td><td>—</td><td>Application name.</td></tr><tr><td><code>volume</code></td><td>path</td><td>string</td><td>yes</td><td>—</td><td>The volume's Incus name.</td></tr><tr><td><code>snapshot</code></td><td>path</td><td>string</td><td>yes</td><td>—</td><td>Snapshot name.</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/snapshots/snap-20261210-103309&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/snapshots/snap-20261210-111324&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;delete_volume_snapshot&quot;, { params: { name: &quot;shop&quot;, volume: &quot;shop-db-01-data&quot;, snapshot: &quot;snap-20261210-103309&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;delete_volume_snapshot&quot;, { params: { name: &quot;shop&quot;, volume: &quot;shop-db-01-data&quot;, snapshot: &quot;snap-20261210-111324&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>502</code></td><td>an <code>incus_…</code> code</td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -1864,16 +1893,16 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/vo
 <p><strong>Request body</strong> (JSON):</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>confirm</code></td><td>string</td><td>yes</td><td>The snapshot's name again, typed by the person restoring it.</td></tr></tbody></table></div>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;confirm&quot;: &quot;snap-20261210-103309&quot;
+  &quot;confirm&quot;: &quot;snap-20261210-111324&quot;
 }</code></pre>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/snapshots/snap-20261210-103309/restore&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/snapshots/snap-20261210-111324/restore&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  --data-raw '{&quot;confirm&quot;:&quot;snap-20261210-103309&quot;}'</code></pre>
+  --data-raw '{&quot;confirm&quot;:&quot;snap-20261210-111324&quot;}'</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;restore_volume_snapshot&quot;, { params: { name: &quot;shop&quot;, volume: &quot;shop-db-01-data&quot;, snapshot: &quot;snap-20261210-103309&quot; }, body: { confirm: &quot;snap-20261210-103309&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;restore_volume_snapshot&quot;, { params: { name: &quot;shop&quot;, volume: &quot;shop-db-01-data&quot;, snapshot: &quot;snap-20261210-111324&quot; }, body: { confirm: &quot;snap-20261210-111324&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>confirmation_mismatch</code>, <code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>approval_invalid</code>, <code>approval_required</code>, <code>volume_in_use</code>, <code>volume_missing</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>502</code></td><td>an <code>incus_…</code> code</td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -1881,7 +1910,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/vo
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/packages/api-client/openapi.json">packages/api-client/openapi.json</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/packages/api-client/openapi.json">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/api/deployment/"><span>Previous</span>Deployment</a><a class="next" href="/docs/api/cluster/"><span>Next</span>Cluster</a></nav>
       </article>
-      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#operations">Operations</a></li><li class="l2"><a href="#details">Details</a></li><li class="l3"><a href="#get-apiv1applications">GET /api/v1/applications</a></li><li class="l3"><a href="#post-apiv1applications">POST /api/v1/applications</a></li><li class="l3"><a href="#get-apiv1applicationsname">GET /api/v1/applications/{name}</a></li><li class="l3"><a href="#patch-apiv1applicationsname">PATCH /api/v1/applications/{name}</a></li><li class="l3"><a href="#post-apiv1applicationsnamearchive">POST /api/v1/applications/{name}/archive</a></li><li class="l3"><a href="#post-apiv1applicationsnamedeployments">POST /api/v1/applications/{name}/deployments</a></li><li class="l3"><a href="#get-apiv1applicationsnamedraft">GET /api/v1/applications/{name}/draft</a></li><li class="l3"><a href="#put-apiv1applicationsnamedraft">PUT /api/v1/applications/{name}/draft</a></li><li class="l3"><a href="#get-apiv1applicationsnameevents">GET /api/v1/applications/{name}/events</a></li><li class="l3"><a href="#get-apiv1applicationsnamemigration">GET /api/v1/applications/{name}/migration</a></li><li class="l3"><a href="#get-apiv1applicationsnameoperations">GET /api/v1/applications/{name}/operations</a></li><li class="l3"><a href="#post-apiv1applicationsnameoperations">POST /api/v1/applications/{name}/operations</a></li><li class="l3"><a href="#get-apiv1applicationsnameoperationsid">GET /api/v1/applications/{name}/operations/{id}</a></li><li class="l3"><a href="#post-apiv1applicationsnameplan">POST /api/v1/applications/{name}/plan</a></li><li class="l3"><a href="#post-apiv1applicationsnamerestore">POST /api/v1/applications/{name}/restore</a></li><li class="l3"><a href="#get-apiv1applicationsnamestatus">GET /api/v1/applications/{name}/status</a></li><li class="l3"><a href="#get-apiv1applicationsnameversions">GET /api/v1/applications/{name}/versions</a></li><li class="l3"><a href="#post-apiv1applicationsnameversions">POST /api/v1/applications/{name}/versions</a></li><li class="l3"><a href="#get-apiv1applicationsnameversionsrevision">GET /api/v1/applications/{name}/versions/{revision}</a></li><li class="l3"><a href="#get-apiv1applicationsnamevolumes">GET /api/v1/applications/{name}/volumes</a></li><li class="l3"><a href="#patch-apiv1applicationsnamevolumesvolume">PATCH /api/v1/applications/{name}/volumes/{volume}</a></li><li class="l3"><a href="#delete-apiv1applicationsnamevolumesvolume">DELETE /api/v1/applications/{name}/volumes/{volume}</a></li><li class="l3"><a href="#get-apiv1applicationsnamevolumesvolumebackups">GET /api/v1/applications/{name}/volumes/{volume}/backups</a></li><li class="l3"><a href="#post-apiv1applicationsnamevolumesvolumebackups">POST /api/v1/applications/{name}/volumes/{volume}/backups</a></li><li class="l3"><a href="#delete-apiv1applicationsnamevolumesvolumebackupsbackup">DELETE /api/v1/applications/{name}/volumes/{volume}/backups/{backup}</a></li><li class="l3"><a href="#get-apiv1applicationsnamevolumesvolumebackupsbackuprestoration">GET /api/v1/applications/{name}/volumes/{volume}/backups/{backup}/restoration</a></li><li class="l3"><a href="#post-apiv1applicationsnamevolumesvolumebackupsbackuprestore">POST /api/v1/applications/{name}/volumes/{volume}/backups/{backup}/restore</a></li><li class="l3"><a href="#put-apiv1applicationsnamevolumesvolumeschedules">PUT /api/v1/applications/{name}/volumes/{volume}/schedules</a></li><li class="l3"><a href="#get-apiv1applicationsnamevolumesvolumesnapshots">GET /api/v1/applications/{name}/volumes/{volume}/snapshots</a></li><li class="l3"><a href="#post-apiv1applicationsnamevolumesvolumesnapshots">POST /api/v1/applications/{name}/volumes/{volume}/snapshots</a></li><li class="l3"><a href="#delete-apiv1applicationsnamevolumesvolumesnapshotssnapshot">DELETE /api/v1/applications/{name}/volumes/{volume}/snapshots/{snapshot}</a></li><li class="l3"><a href="#post-apiv1applicationsnamevolumesvolumesnapshotssnapshotrestore">POST /api/v1/applications/{name}/volumes/{volume}/snapshots/{snapshot}/restore</a></li></ul></nav>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#operations">Operations</a></li><li class="l2"><a href="#details">Details</a></li><li class="l3"><a href="#get-apiv1applications">GET /api/v1/applications</a></li><li class="l3"><a href="#post-apiv1applications">POST /api/v1/applications</a></li><li class="l3"><a href="#get-apiv1applicationsname">GET /api/v1/applications/{name}</a></li><li class="l3"><a href="#patch-apiv1applicationsname">PATCH /api/v1/applications/{name}</a></li><li class="l3"><a href="#post-apiv1applicationsnamearchive">POST /api/v1/applications/{name}/archive</a></li><li class="l3"><a href="#post-apiv1applicationsnamedeployments">POST /api/v1/applications/{name}/deployments</a></li><li class="l3"><a href="#get-apiv1applicationsnamedraft">GET /api/v1/applications/{name}/draft</a></li><li class="l3"><a href="#put-apiv1applicationsnamedraft">PUT /api/v1/applications/{name}/draft</a></li><li class="l3"><a href="#get-apiv1applicationsnameevents">GET /api/v1/applications/{name}/events</a></li><li class="l3"><a href="#get-apiv1applicationsnamemigration">GET /api/v1/applications/{name}/migration</a></li><li class="l3"><a href="#get-apiv1applicationsnameoperations">GET /api/v1/applications/{name}/operations</a></li><li class="l3"><a href="#post-apiv1applicationsnameoperations">POST /api/v1/applications/{name}/operations</a></li><li class="l3"><a href="#get-apiv1applicationsnameoperationsid">GET /api/v1/applications/{name}/operations/{id}</a></li><li class="l3"><a href="#post-apiv1applicationsnameplan">POST /api/v1/applications/{name}/plan</a></li><li class="l3"><a href="#post-apiv1applicationsnamerestore">POST /api/v1/applications/{name}/restore</a></li><li class="l3"><a href="#get-apiv1applicationsnamesectors">GET /api/v1/applications/{name}/sectors</a></li><li class="l3"><a href="#get-apiv1applicationsnamestatus">GET /api/v1/applications/{name}/status</a></li><li class="l3"><a href="#get-apiv1applicationsnameversions">GET /api/v1/applications/{name}/versions</a></li><li class="l3"><a href="#post-apiv1applicationsnameversions">POST /api/v1/applications/{name}/versions</a></li><li class="l3"><a href="#get-apiv1applicationsnameversionsrevision">GET /api/v1/applications/{name}/versions/{revision}</a></li><li class="l3"><a href="#get-apiv1applicationsnamevolumes">GET /api/v1/applications/{name}/volumes</a></li><li class="l3"><a href="#patch-apiv1applicationsnamevolumesvolume">PATCH /api/v1/applications/{name}/volumes/{volume}</a></li><li class="l3"><a href="#delete-apiv1applicationsnamevolumesvolume">DELETE /api/v1/applications/{name}/volumes/{volume}</a></li><li class="l3"><a href="#get-apiv1applicationsnamevolumesvolumebackups">GET /api/v1/applications/{name}/volumes/{volume}/backups</a></li><li class="l3"><a href="#post-apiv1applicationsnamevolumesvolumebackups">POST /api/v1/applications/{name}/volumes/{volume}/backups</a></li><li class="l3"><a href="#delete-apiv1applicationsnamevolumesvolumebackupsbackup">DELETE /api/v1/applications/{name}/volumes/{volume}/backups/{backup}</a></li><li class="l3"><a href="#get-apiv1applicationsnamevolumesvolumebackupsbackuprestoration">GET /api/v1/applications/{name}/volumes/{volume}/backups/{backup}/restoration</a></li><li class="l3"><a href="#post-apiv1applicationsnamevolumesvolumebackupsbackuprestore">POST /api/v1/applications/{name}/volumes/{volume}/backups/{backup}/restore</a></li><li class="l3"><a href="#put-apiv1applicationsnamevolumesvolumeschedules">PUT /api/v1/applications/{name}/volumes/{volume}/schedules</a></li><li class="l3"><a href="#get-apiv1applicationsnamevolumesvolumesnapshots">GET /api/v1/applications/{name}/volumes/{volume}/snapshots</a></li><li class="l3"><a href="#post-apiv1applicationsnamevolumesvolumesnapshots">POST /api/v1/applications/{name}/volumes/{volume}/snapshots</a></li><li class="l3"><a href="#delete-apiv1applicationsnamevolumesvolumesnapshotssnapshot">DELETE /api/v1/applications/{name}/volumes/{volume}/snapshots/{snapshot}</a></li><li class="l3"><a href="#post-apiv1applicationsnamevolumesvolumesnapshotssnapshotrestore">POST /api/v1/applications/{name}/volumes/{volume}/snapshots/{snapshot}/restore</a></li></ul></nav>
     </div>
   </main>
   <footer class="site-footer">

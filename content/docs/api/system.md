@@ -126,14 +126,14 @@ Content-Type: `application/json`.
 {
   "status": "ok",
   "service": "control-plane",
-  "version": "0.0.0",
+  "version": "0.0.0-dev",
   "apiVersion": "v1",
   "provider": "mock",
   "auth": "tokens",
   "incus": {
     "connected": false
   },
-  "checkedAt": "2026-12-10T10:33:05.216112Z"
+  "checkedAt": "2026-12-10T11:13:15.5437Z"
 }
 ```
 
@@ -173,14 +173,14 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "checkedAt": "2026-12-10T10:33:24.568115Z",
+  "checkedAt": "2026-12-10T11:13:40.603779Z",
   "overall": "degraded",
   "controlPlane": {
     "state": "healthy",
-    "version": "0.0.0",
+    "version": "0.0.0-dev",
     "apiVersion": "v1",
-    "startedAt": "2026-12-10T10:33:08.554089Z",
-    "uptimeSecs": 16,
+    "startedAt": "2026-12-10T11:13:23.277832Z",
+    "uptimeSecs": 17,
     "auth": "tokens",
     "provider": "mock",
     "reason": null,
@@ -188,9 +188,9 @@ Content-Type: `application/json`.
   },
   "database": {
     "state": "healthy",
-    "roundTripMs": 1.2,
-    "schemaVersion": 36,
-    "expectedSchemaVersion": 36,
+    "roundTripMs": 1.4,
+    "schemaVersion": 37,
+    "expectedSchemaVersion": 37,
     "reason": null,
     "nextStep": null
   },
@@ -200,10 +200,10 @@ Content-Type: `application/json`.
       {
         "id": "docs-worker",
         "host": "unknown",
-        "version": "0.0.0",
-        "startedAt": "2026-12-10T10:33:08.647026Z",
-        "lastSeen": "2026-12-10T10:33:23.650189Z",
-        "secondsSinceSeen": 0,
+        "version": "0.0.0-dev",
+        "startedAt": "2026-12-10T11:13:23.340536Z",
+        "lastSeen": "2026-12-10T11:13:38.346144Z",
+        "secondsSinceSeen": 2,
         "state": "running"
       }
     ],
@@ -304,7 +304,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T10:33:24.570055Z"
+    "observedAt": "2026-12-10T11:13:40.607302Z"
   },
   "clustered": true,
   "items": [
@@ -627,7 +627,7 @@ Content-Type: `application/json`.
       "readBy": [
         "worker"
       ],
-      "description": "How often built-in alert rules are evaluated (0: off)",
+      "description": "How often the built-in alert rules are evaluated. One worker evaluates at a time.",
       "known": true
     },
     {
@@ -641,7 +641,7 @@ Content-Type: `application/json`.
       "readBy": [
         "control-plane"
       ],
-      "description": "Browser origins besides the API's own host",
+      "description": "Web addresses, besides the API's own, that the Studio or the Console may open sessions from. It applies only to session connections: the API has no other cross-origin access.",
       "known": true
     }
   ],
@@ -679,11 +679,11 @@ Content-Type: `application/json`.
     {
       "id": "docs-worker",
       "host": "unknown",
-      "version": "0.0.0",
-      "lastSeen": "2026-12-10T10:33:23.650189Z"
+      "version": "0.0.0-dev",
+      "lastSeen": "2026-12-10T11:13:38.346144Z"
     }
   ],
-  "readAt": "2026-12-10T10:33:08.554089Z"
+  "readAt": "2026-12-10T11:13:23.277832Z"
 }
 ```
 
@@ -787,7 +787,7 @@ Content-Type: `application/json`.
 ```json
 {
   "token": "<token, shown once>",
-  "expiresAt": "2026-12-10T18:33:05.913455Z",
+  "expiresAt": "2026-12-10T19:13:16.841175Z",
   "name": "Ada Lovelace"
 }
 ```
@@ -921,15 +921,15 @@ tar -tf support-bundle.tar
 **Example contents:**
 
 ```text
-apelora-support-20261210-103324/manifest.json
-apelora-support-20261210-103324/versions.json
-apelora-support-20261210-103324/settings.json
-apelora-support-20261210-103324/health.json
-apelora-support-20261210-103324/preflight.json
-apelora-support-20261210-103324/jobs-failed.json
-apelora-support-20261210-103324/metrics.txt
-apelora-support-20261210-103324/logs/README.txt
-apelora-support-20261210-103324/README.txt
+apelora-support-20261210-111340/manifest.json
+apelora-support-20261210-111340/versions.json
+apelora-support-20261210-111340/settings.json
+apelora-support-20261210-111340/health.json
+apelora-support-20261210-111340/preflight.json
+apelora-support-20261210-111340/jobs-failed.json
+apelora-support-20261210-111340/metrics.txt
+apelora-support-20261210-111340/logs/README.txt
+apelora-support-20261210-111340/README.txt
 ```
 
 **Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
@@ -971,7 +971,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "version": "0.0.0",
+  "version": "0.0.0-dev",
   "apiVersion": "v1",
   "incusPinned": "v7.7.0",
   "incusSeries": "7",
@@ -1092,12 +1092,12 @@ const result = await client.request("metrics", {});
 
 Content-Type: `text/plain`.
 
-**Example response** from a test installation; your IDs, names and times differ. The first 15 of 1812 lines.
+**Example response** from a test installation; your IDs, names and times differ. The first 15 of 1827 lines.
 
 ```text
 # HELP apelora_build_info Always 1: which component, version and commit is running.
 # TYPE apelora_build_info gauge
-apelora_build_info{region="default",site="default",sector="default",component="control-plane",version="0.0.0",commit="unknown"} 1
+apelora_build_info{region="default",site="default",sector="default",component="control-plane",version="0.0.0-dev",commit="unknown"} 1
 # HELP apelora_provider_info Always 1: whether this process talks to Incus or to the mock (mode).
 # TYPE apelora_provider_info gauge
 apelora_provider_info{region="default",site="default",sector="default",mode="mock"} 1

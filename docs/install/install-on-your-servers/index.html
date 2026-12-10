@@ -142,18 +142,19 @@ EOF</code></pre>
 ARCH=$(uname -m)
 echo &quot;$TAG $ARCH&quot;</code></pre>
 <p>Good, at the time of writing: <code>v0.1.0-alpha.12 aarch64</code> (or <code>x86_64</code>). With the GitHub CLI, <code>gh release list --repo Apelora/apelora-fabric --limit 3</code> shows the same. All releases, with their notes: <a href="https://github.com/Apelora/apelora-fabric/releases" rel="noopener">https://github.com/Apelora/apelora-fabric/releases</a>.</p></li></ol>
-<ol start="2"><li><p><strong>Download</strong> the two services for your processor, the two screens, and the checksum files:</p>
+<ol start="2"><li><p><strong>Download</strong> the two services for your processor, the two screens, the install files, and the checksum files:</p>
 <pre data-lang="sh" tabindex="0"><code>mkdir -p /root/apelora-$TAG &amp;&amp; cd /root/apelora-$TAG
 BASE=https://github.com/Apelora/apelora-fabric/releases/download/$TAG
 for f in apelora-control-plane-$TAG-linux-$ARCH.tar.gz apelora-deployment-worker-$TAG-linux-$ARCH.tar.gz \
-         apelora-studio-$TAG.tar.gz apelora-fabric-console-$TAG.tar.gz \
+         apelora-studio-$TAG.tar.gz apelora-fabric-console-$TAG.tar.gz apelora-install-files-$TAG.tar.gz \
          SHA256SUMS-services-$ARCH SHA256SUMS-apps; do
   curl -fLO &quot;$BASE/$f&quot;
 done</code></pre>
-<p>Or, with the GitHub CLI: <code>gh release download &quot;$TAG&quot; --repo Apelora/apelora-fabric --pattern &quot;*-linux-$ARCH.tar.gz&quot; --pattern &quot;SHA256SUMS-services-$ARCH&quot; --pattern 'apelora-studio-*' --pattern 'apelora-fabric-console-*' --pattern SHA256SUMS-apps</code>.</p></li></ol>
+<p>Or, with the GitHub CLI: <code>gh release download &quot;$TAG&quot; --repo Apelora/apelora-fabric --pattern &quot;*-linux-$ARCH.tar.gz&quot; --pattern &quot;SHA256SUMS-services-$ARCH&quot; --pattern 'apelora-studio-*' --pattern 'apelora-fabric-console-*' --pattern 'apelora-install-files-*' --pattern SHA256SUMS-apps</code>.</p>
+<p>Releases up to <code>v0.1.0-alpha.12</code> have no <code>apelora-install-files</code> archive: <code>curl</code> prints <code>curl: (22) The requested URL returned error: 404</code> for that file and downloads the others. For those releases, use the fallback in step 6.</p></li></ol>
 <ol start="3"><li><p><strong>Check the checksums:</strong></p>
 <pre data-lang="sh" tabindex="0"><code>sha256sum --check --ignore-missing SHA256SUMS-services-$ARCH SHA256SUMS-apps</code></pre>
-<p>Good: <code>OK</code> after each of the four archives. Stop if any line says <code>FAILED</code>.</p></li></ol>
+<p>Good: <code>OK</code> after each of the five archives (four for releases up to <code>v0.1.0-alpha.12</code>). Stop if any line says <code>FAILED</code>.</p></li></ol>
 <ol start="4"><li><p><strong>Check where they were built.</strong> Each archive has a signed build-provenance attestation that ties it to Apelora's release workflow. With the GitHub CLI 2.49 or later (<code>gh --version</code>):</p>
 <pre data-lang="sh" tabindex="0"><code>for f in *.tar.gz; do gh attestation verify &quot;$f&quot; --repo Apelora/apelora-fabric; done</code></pre>
 <p>Good: <code>Verification succeeded!</code> for each. An older <code>gh</code> prints its list of commands instead: install a current one from GitHub's own package repository, or run this check on a workstation that has it. Without <code>gh</code>, the checksums prove only that the files match the checksum files published next to them, not who built them; say so in your records.</p></li></ol>
@@ -163,15 +164,26 @@ tar -xzf apelora-deployment-worker-$TAG-linux-$ARCH.tar.gz
 install -m 0755 apelora-control-plane-$TAG-linux-$ARCH/apelora-control-plane /usr/local/bin/
 install -m 0755 apelora-deployment-worker-$TAG-linux-$ARCH/apelora-deployment-worker /usr/local/bin/
 install -m 0755 apelora-deployment-worker-$TAG-linux-$ARCH/apelora-dns /usr/local/bin/
-ls -l /usr/local/bin/apelora-*</code></pre></li></ol>
-<ol start="6"><li><p><strong>Get the service units and web server files.</strong> They are not in the archives; take them from the same tag in the source repository:</p>
+ls -l /usr/local/bin/apelora-*
+/usr/local/bin/apelora-control-plane --version
+/usr/local/bin/apelora-deployment-worker --version</code></pre>
+<p>Good: three programs, and each program's name followed by the release without its <code>v</code>, for example <code>apelora-control-plane 0.1.0-alpha.13</code>. Releases up to <code>v0.1.0-alpha.12</code> do not know <code>--version</code> and print <code>unknown arguments: --version</code> instead; the <code>ls</code> line is the check for them.</p></li></ol>
+<ol start="6"><li><p><strong>Install the service units and web server files.</strong> They are in <code>apelora-install-files-$TAG.tar.gz</code>, at the same paths as in the source repository. The checksums and the attestations of steps 3 and 4 cover this archive too.</p>
+<pre data-lang="sh" tabindex="0"><code>tar -xzf apelora-install-files-$TAG.tar.gz
+SRC=/root/apelora-$TAG/apelora-install-files-$TAG
+install -m 0644 &quot;$SRC&quot;/infra/systemd/apelora-control-plane.service &quot;$SRC&quot;/infra/systemd/apelora-deployment-worker.service /etc/systemd/system/
+install -m 0644 &quot;$SRC&quot;/infra/serve/apelora.conf &quot;$SRC&quot;/infra/serve/api-proxy.conf &quot;$SRC&quot;/infra/serve/web-security-headers.conf /etc/apelora/serve/
+install -m 0644 &quot;$SRC&quot;/docs/guides/installing-apelora.md /usr/local/share/doc/apelora/
+ls -l /etc/systemd/system/apelora-*.service /etc/apelora/serve/</code></pre>
+<p>Good: the two units and the three <code>.conf</code> files, each <code>-rw-r--r--</code>. The same archive also holds the database backup units and scripts that <a href="#backups">Backups</a> uses (<code>infra/systemd/apelora-db-*</code>, <code>scripts/ops/</code>).</p>
+<p><strong>Releases up to <code>v0.1.0-alpha.12</code></strong> have no install-files archive. For them, take the same files from the tag in the source repository. The checksums and attestations do not cover these files, so read them before you use them; they are short.</p>
 <pre data-lang="sh" tabindex="0"><code>RAW=https://raw.githubusercontent.com/Apelora/apelora-fabric/$TAG
 curl -fsSLo /etc/systemd/system/apelora-control-plane.service     &quot;$RAW/infra/systemd/apelora-control-plane.service&quot;
 curl -fsSLo /etc/systemd/system/apelora-deployment-worker.service &quot;$RAW/infra/systemd/apelora-deployment-worker.service&quot;
 for f in apelora.conf api-proxy.conf web-security-headers.conf; do curl -fsSLo &quot;/etc/apelora/serve/$f&quot; &quot;$RAW/infra/serve/$f&quot;; done
 curl -fsSLo /usr/local/share/doc/apelora/installing-apelora.md &quot;$RAW/docs/guides/installing-apelora.md&quot;
 chmod 0644 /etc/systemd/system/apelora-*.service /etc/apelora/serve/*.conf</code></pre>
-<p>Or clone the repository at the tag and copy the same files from <code>infra/</code>: <code>git clone --branch &quot;$TAG&quot; --depth 1 https://github.com/Apelora/apelora-fabric</code>. The checksums and attestations above cover the archives, not these files; read them before you use them, they are short.</p></li></ol>
+<p>Or clone the repository at the tag, <code>git clone --branch &quot;$TAG&quot; --depth 1 https://github.com/Apelora/apelora-fabric</code>, set <code>SRC</code> to the clone's directory and run the <code>install</code> lines above.</p></li></ol>
 <h2 id="4-put-the-incus-credentials-on-the-host">4. Put the Incus credentials on the host</h2>
 <p>Copy the files from <a href="/docs/install/apelora-project/#5-collect-what-apelora-needs">the project and identities</a> to <code>/etc/apelora/</code>. If you made them on this host, copy them from <code>/root/apelora-incus/</code>; otherwise, from your workstation with <code>scp</code> to <code>/root/apelora-incus/</code> first.</p>
 <pre data-lang="sh" tabindex="0"><code>cd /root/apelora-incus
@@ -287,6 +299,7 @@ curl -fsS -H &quot;Authorization: Bearer $TOKEN&quot; &quot;https://$CONSOLE_HOS
 <ol><li>In the Console, open <strong>Servers → Machines and join tokens</strong>. Register the machine and approve it. The Console shows a single-use join token.</li><li>On the new server, after <a href="/docs/install/install-incus/">install Incus</a> and the OVN packages, run <code>scripts/enrol/enrol-member.sh</code> with that token. It joins the cluster and keeps the server out of placement.</li><li>Admit the server in the Console after its checks pass.</li></ol>
 <p>The full procedure: <a href="/docs/runbooks/member-join/">add a server to the cluster</a>.</p>
 <h2 id="upgrading-apelora">Upgrading Apelora</h2>
+<p>You upgrade by hand from the release archives, with the steps below. This is the route that works with a published release. <code>scripts/ops/upgrade.sh</code> takes only a signed bundle, and releases do not publish one yet (see the end of this section).</p>
 <p>Every release's notes say what changed and whether a setting changed. Apelora's database is upgraded by the control plane when it starts, and that cannot be undone: the backup you take first is the way back.</p>
 <ol><li><p><strong>Back up the database</strong> (<a href="/docs/runbooks/apelora-database-backup/">back up and restore</a>), and keep the previous release's archives.</p></li><li><p><strong>Download and check</strong> the new release: steps 3.1 to 3.4 with the new <code>TAG</code>.</p></li><li><p><strong>Stop the worker, then the control plane:</strong></p>
 <pre data-lang="sh" tabindex="0"><code>systemctl stop apelora-deployment-worker
@@ -294,10 +307,18 @@ systemctl stop apelora-control-plane</code></pre>
 <p>Running instances are not affected.</p></li><li><p><strong>Install</strong> the new programs and screens (step 3.5, then replace the screens' files):</p>
 <pre data-lang="sh" tabindex="0"><code>find /srv/apelora/studio /srv/apelora/console -mindepth 1 -delete
 tar -xzf apelora-studio-$TAG.tar.gz -C /srv/apelora/studio
-tar -xzf apelora-fabric-console-$TAG.tar.gz -C /srv/apelora/console</code></pre>
-<p>Fetch the units and web server files of the new tag too (step 3.6), and compare them with yours before replacing them.</p></li><li><p><strong>Start the control plane, then the worker</strong>, and check them (step 6). Reload the browser tabs.</p></li></ol>
+tar -xzf apelora-fabric-console-$TAG.tar.gz -C /srv/apelora/console</code></pre></li></ol>
+<ol start="5"><li><p><strong>Compare the units and web server files</strong> of the new release with yours:</p>
+<pre data-lang="sh" tabindex="0"><code>tar -xzf apelora-install-files-$TAG.tar.gz
+SRC=/root/apelora-$TAG/apelora-install-files-$TAG
+for f in apelora-control-plane.service apelora-deployment-worker.service; do diff -u &quot;/etc/systemd/system/$f&quot; &quot;$SRC/infra/systemd/$f&quot;; done
+for f in apelora.conf api-proxy.conf web-security-headers.conf; do diff -u &quot;/etc/apelora/serve/$f&quot; &quot;$SRC/infra/serve/$f&quot;; done</code></pre>
+<p>No output means nothing changed. <code>apelora.conf</code> always differs by the host names you set in step 7.3. Where a file changed, install the new one as in step 3.6, and for <code>apelora.conf</code> set your host names again (step 7.3). After a unit changed, run <code>systemctl daemon-reload</code>. For releases up to <code>v0.1.0-alpha.12</code>, take the files from the raw URLs in step 3.6 into a directory of your own and compare against that.</p></li><li><p><strong>Start the control plane, then the worker</strong>, and check them (step 6). Reload the browser tabs.</p></li><li><p><strong>Check the version</strong> the control plane reports:</p>
+<pre data-lang="sh" tabindex="0"><code>curl -fsS http://127.0.0.1:8080/api/v1/health | jq -r .version
+echo &quot;${TAG#v}&quot;</code></pre>
+<p>Good: the same line twice, for example <code>0.1.0-alpha.13</code>. The Console shows the same version under <strong>Administration → System</strong>, on the <strong>Apelora control plane</strong> row. A release up to <code>v0.1.0-alpha.12</code> always reports <code>0.0.0</code>; for those, the <code>TAG</code> you installed is the record of the version.</p></li></ol>
 <p>To go back: stop both, put back the previous programs and screens, restore the database from step 1's backup, and start them.</p>
-<p>Without internet access, a <strong>signed bundle</strong> carries the same files, checked against keys you trust; <code>scripts/ops/upgrade.sh</code> stages it and can put the previous files back: <a href="/docs/runbooks/offline-update/">update without internet access</a>. Published releases do not include such a bundle yet; it is built with <code>scripts/release/bundle.sh</code>.</p>
+<p><strong>Signed bundles.</strong> Without internet access, a signed bundle carries the same files, checked against keys you trust; <code>scripts/ops/upgrade.sh</code> stages it and can put the previous files back: <a href="/docs/runbooks/offline-update/">update without internet access</a>. Published releases do not include such a bundle yet, and <code>upgrade.sh</code> cannot take the release archives. A bundle is built with <code>scripts/release/bundle.sh</code> by whoever holds a signing key.</p>
 <h2 id="backups">Backups</h2>
 <p>Back up Apelora's own database from the first day: a daily <code>pg_dump</code> with the provided scripts and systemd timers, a monthly restore drill, and optional continuous archiving. The runbook has every step: <a href="/docs/runbooks/apelora-database-backup/">back up and restore Apelora's own database</a>. Your applications' volumes are backed up by Apelora itself into <code>APELORA_BACKUP_POOL</code> (<a href="/docs/runbooks/volumes/">volumes</a>).</p>
 <h2 id="uninstalling">Uninstalling</h2>
@@ -322,7 +343,7 @@ incus config trust remove &lt;fingerprint of apelora-admin&gt;</code></pre>
 <h2 id="keep-it-healthy">Keep it healthy</h2>
 <ul><li><a href="/docs/runbooks/certificates/">Rotate Apelora's Incus certificates</a> before they expire (90 days, as made in <a href="/docs/install/apelora-project/">the project and identities</a>).</li><li>Upgrade Incus one server at a time: <a href="/docs/runbooks/incus-rolling-upgrade/">rolling upgrade</a>.</li><li>Keep the <a href="/docs/runbooks/overview/">runbooks</a> at hand.</li><li>Without internet access: <a href="/docs/concepts/disconnected/">running without internet access</a>.</li></ul>
 <h2 id="before-you-rely-on-it">Before you rely on it</h2>
-<ul><li><strong>What has run:</strong> the control plane and worker against the four-server lab. These units, this environment file layout (<code>root:apelora</code>, <code>0640</code>) and the NGINX example were started on one lab member from the October draft release with Debian 13's PostgreSQL 17 (<code>scripts/test-cluster/install-units.sh</code>): both units active under <code>apelora</code>, health connected to Incus, the Studio and Console answering over TLS through the proxy. CI also parses the units (<code>systemd-analyze verify</code>) and the NGINX files (<code>nginx -t</code>). Steps 8 to 10 match what the lab's screen test does through the Studio and the Console.</li><li><strong>What has not:</strong> a published release on a production host (issue #17), x86-64, a PostgreSQL server on another host, the worker's drop-in, the downloads of steps 3.6 run as written, uninstalling, and the upgrade steps run end to end (the staged file upgrade and its rollback are tested; stopping the units and restoring the database are not).</li><li><code>&quot;version&quot;</code> in the health answer is <code>0.0.0</code> in every build so far; the release you run is the <code>TAG</code> you installed.</li><li>Releases so far are early previews (alpha versions). Treat your first installation as an evaluation and report what you find.</li></ul>
+<ul><li><strong>What has run:</strong> the control plane and worker against the four-server lab. These units, this environment file layout (<code>root:apelora</code>, <code>0640</code>) and the NGINX example were started on one lab member from the October draft release with Debian 13's PostgreSQL 17 (<code>scripts/test-cluster/install-units.sh</code>): both units active under <code>apelora</code>, health connected to Incus, the Studio and Console answering over TLS through the proxy. CI also parses the units (<code>systemd-analyze verify</code>) and the NGINX files (<code>nginx -t</code>). Steps 8 to 10 match what the lab's screen test does through the Studio and the Console.</li><li><strong>What has not:</strong> a published release on a production host (issue #17), x86-64, a PostgreSQL server on another host, the worker's drop-in, step 3.6 run as written with a published install-files archive (the archive has been packed and listed by the release script on a workstation, not downloaded from a release), uninstalling, and the upgrade steps run end to end (the staged file upgrade and its rollback are tested; stopping the units and restoring the database are not).</li><li><code>&quot;version&quot;</code> in the health answer, and <code>--version</code>, give the release without its <code>v</code> from the first release after <code>v0.1.0-alpha.12</code>. Earlier releases report <code>0.0.0</code>; the release you run is then the <code>TAG</code> you installed. A build from source that is not a release reports <code>0.0.0-dev</code>.</li><li>Releases so far are early previews (alpha versions). Treat your first installation as an evaluation and report what you find.</li></ul>
 <p>What has been tested, release by release: <a href="/docs/project/current-state/">what works today</a>.</p>
         </div>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/guides/installing-apelora.md">docs/guides/installing-apelora.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/guides/installing-apelora.md">Suggest a change</a>.</p>

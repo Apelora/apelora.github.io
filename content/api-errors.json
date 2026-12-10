@@ -1,5 +1,5 @@
 {
- "openapiSha256": "55c1b3f766561e9123a7928b4c3a7821f1169bb9bc2bd5444a3b79d14422783d",
+ "openapiSha256": "f9a4fd2cf3b7ea3b2094c9b1846139a4a0389685063bbce44ad32efbaccd7d48",
  "operations": {
   "acknowledge_alert": {
    "400": [
@@ -115,7 +115,8 @@
   },
   "application": {
    "400": [
-    "invalid_request"
+    "invalid_request",
+    "unknown_sector"
    ],
    "403": [
     "forbidden",
@@ -125,7 +126,8 @@
     "not_found"
    ],
    "503": [
-    "database_not_configured"
+    "database_not_configured",
+    "sector_not_configured"
    ]
   },
   "application_access": {
@@ -213,7 +215,7 @@
     "database_not_configured"
    ]
   },
-  "application_status": {
+  "application_sectors": {
    "400": [
     "invalid_request"
    ],
@@ -221,8 +223,30 @@
     "forbidden",
     "mfa_required"
    ],
+   "409": [
+    "project_mismatch"
+   ],
+   "500": [
+    "invalid_place"
+   ]
+  },
+  "application_status": {
+   "400": [
+    "invalid_request",
+    "unknown_sector"
+   ],
+   "403": [
+    "forbidden",
+    "mfa_required"
+   ],
    "404": [
     "not_found"
+   ],
+   "500": [
+    "invalid_place"
+   ],
+   "503": [
+    "sector_not_configured"
    ]
   },
   "application_version": {
@@ -271,12 +295,16 @@
    ]
   },
   "applications": {
+   "400": [
+    "unknown_sector"
+   ],
    "403": [
     "forbidden",
     "mfa_required"
    ],
    "503": [
-    "database_not_configured"
+    "database_not_configured",
+    "sector_not_configured"
    ]
   },
   "approvals": {
@@ -452,6 +480,25 @@
     "database_not_configured"
    ]
   },
+  "change_sector": {
+   "400": [
+    "invalid_request",
+    "invalid_sector"
+   ],
+   "403": [
+    "forbidden",
+    "mfa_required"
+   ],
+   "404": [
+    "not_found"
+   ],
+   "500": [
+    "invalid_place"
+   ],
+   "503": [
+    "no_database"
+   ]
+  },
   "change_state": {
    "400": [
     "invalid_request"
@@ -568,7 +615,8 @@
   },
   "create_application": {
    "400": [
-    "invalid_request"
+    "invalid_request",
+    "unknown_sector"
    ],
    "403": [
     "forbidden",
@@ -581,7 +629,8 @@
     "draft_conflict"
    ],
    "503": [
-    "database_not_configured"
+    "database_not_configured",
+    "sector_not_configured"
    ]
   },
   "create_assignment": {
@@ -958,12 +1007,15 @@
   },
   "deploy_application": {
    "400": [
-    "invalid_request"
+    "invalid_request",
+    "sector_unsupported",
+    "unknown_sector"
    ],
    "403": [
     "forbidden",
     "mfa_required",
-    "project_not_allowed"
+    "project_not_allowed",
+    "sector_not_admitted"
    ],
    "404": [
     "not_found"
@@ -976,12 +1028,22 @@
     "plan_conflict",
     "project_mismatch",
     "quota_exceeded",
+    "sector_mismatch",
+    "sector_not_ready",
+    "sector_quota_unsupported",
     "service_range_exhausted"
+   ],
+   "500": [
+    "invalid_place"
+   ],
+   "502": [
+    "incus_unreachable"
    ],
    "503": [
     "database_not_configured",
     "incus_project_not_ready",
-    "quota_unverifiable"
+    "quota_unverifiable",
+    "sector_not_configured"
    ]
   },
   "directories": {
@@ -1502,7 +1564,8 @@
   },
   "operate_application": {
    "400": [
-    "invalid_request"
+    "invalid_request",
+    "unknown_sector"
    ],
    "403": [
     "forbidden",
@@ -1522,13 +1585,15 @@
     "not_deployed",
     "nothing_deployed",
     "nothing_to_do",
-    "operation_in_progress"
+    "operation_in_progress",
+    "sector_operation_unsupported"
    ],
    "502": [
     "incus_unreachable"
    ],
    "503": [
-    "database_not_configured"
+    "database_not_configured",
+    "sector_not_configured"
    ]
   },
   "organizations": {
@@ -1557,18 +1622,31 @@
   },
   "plan_application": {
    "400": [
-    "invalid_request"
+    "invalid_request",
+    "sector_unsupported",
+    "unknown_sector"
    ],
    "403": [
     "forbidden",
     "mfa_required",
-    "project_not_allowed"
+    "project_not_allowed",
+    "sector_not_admitted"
    ],
    "409": [
-    "project_mismatch"
+    "project_mismatch",
+    "sector_mismatch",
+    "sector_not_ready",
+    "sector_quota_unsupported"
+   ],
+   "500": [
+    "invalid_place"
+   ],
+   "502": [
+    "incus_unreachable"
    ],
    "503": [
-    "quota_unverifiable"
+    "quota_unverifiable",
+    "sector_not_configured"
    ]
   },
   "policies": {
@@ -1610,7 +1688,8 @@
     "not_found"
    ],
    "409": [
-    "not_deployed"
+    "not_deployed",
+    "sector_operation_unsupported"
    ],
    "503": [
     "database_not_configured"
@@ -1837,6 +1916,9 @@
    ],
    "404": [
     "not_found"
+   ],
+   "409": [
+    "sector_in_use"
    ],
    "503": [
     "no_database"
@@ -2336,7 +2418,8 @@
   },
   "update_application": {
    "400": [
-    "invalid_request"
+    "invalid_request",
+    "unknown_sector"
    ],
    "403": [
     "forbidden",
@@ -2346,7 +2429,8 @@
     "not_found"
    ],
    "503": [
-    "database_not_configured"
+    "database_not_configured",
+    "sector_not_configured"
    ]
   },
   "update_directory": {
