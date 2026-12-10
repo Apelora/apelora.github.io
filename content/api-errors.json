@@ -1,5 +1,5 @@
 {
- "openapiSha256": "39fc37c5130f436cbd8c44370bf13e2d659d741e7ded202fddd84dc8a3e59c48",
+ "openapiSha256": "c9792c408d4241a5bde81c05b2efa2bb4dcbae38dcdaf78f977d263fce443fd3",
  "operations": {
   "acknowledge_alert": {
    "400": [
@@ -737,6 +737,7 @@
     "not_found"
    ],
    "409": [
+    "image_architecture_mismatch",
     "incus_project_exists",
     "quota_exceeded"
    ],

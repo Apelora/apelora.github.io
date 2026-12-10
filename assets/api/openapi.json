@@ -13280,7 +13280,7 @@
         "tags": [
           "identity"
         ],
-        "summary": "Connects with TLS, binds as a test person and reads their entry and groups, without saving\nanything. Reports what it found or the precise reason it failed. Needs\n`platform.security.manage`.",
+        "summary": "Connects with TLS, binds as a test person and reads their entry and groups, without saving\nanything. Reports what it found or the precise reason it failed. Needs\n`platform.security.manage`. A credential test, so it is audited\n(`identity.directory.checked`, with the username and the outcome, never the password) before\nthe answer is sent.",
         "operationId": "check_directory",
         "requestBody": {
           "content": {
@@ -15036,7 +15036,7 @@
             }
           },
           "409": {
-            "description": "Conflicts with the current state; the error code says how. `error.code`: `incus_project_exists`, `quota_exceeded`.",
+            "description": "Conflicts with the current state; the error code says how. `error.code`: `image_architecture_mismatch`, `incus_project_exists`, `quota_exceeded`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -23793,6 +23793,13 @@
             "$ref": "#/components/schemas/Source",
             "description": "Where the answer comes from (`incus`, or `mock` in development) and when it was read."
           },
+          "unavailable": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Sections that could not be read this time (`powerOffs`, `rebalance`, `upgrade`): an empty\nor absent section named here is unknown, not empty. The server log has the reason."
+          },
           "upgrade": {
             "oneOf": [
               {
@@ -27413,7 +27420,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Architectures the image is known to run on, as Incus names them (`x86_64`, `aarch64`, …);\nempty allows any.\nChecked against the cluster before creating and against the instance Incus created."
+            "description": "Architectures the image is known to run on, as Incus names them (`x86_64`, `aarch64`, …);\nempty allows any.\nChecked against the cluster before creating and against the instance Incus created. With a\nfingerprint, the image's own architecture must be one of them, or the request is refused\nwith `image_architecture_mismatch`; empty, the image's own is used."
           },
           "config": {
             "type": "object",

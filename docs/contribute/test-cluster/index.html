@@ -99,6 +99,8 @@ DATABASE_URL=… cargo test -p apelora-deployment-worker --test real_incus -- --
 <pre data-lang="sh" tabindex="0"><code>limactl shell apelora-incus sudo incus launch images:debian/13 not-apeloras --project apelora
 APELORA_TEST_UNOWNED_INSTANCE=not-apeloras cargo test … unowned -- --ignored
 limactl shell apelora-incus sudo incus delete --force not-apeloras --project apelora</code></pre>
+<p><code>a_pin_declared_for_another_architecture_is_refused_before_creating</code> needs the fingerprint of one build of <code>debian/13</code>. The test reads the build's architecture, names the other one, and expects the create to be refused with nothing created. Run it once with a build Incus already has (<code>incus image list --project apelora</code>) and once with a build of the other architecture, which only the image server knows:</p>
+<pre data-lang="sh" tabindex="0"><code>APELORA_TEST_PINNED_IMAGE=&lt;fingerprint&gt; cargo test -p apelora-deployment-worker --test real_incus -- --ignored a_pin_declared</code></pre>
 <p>Every catalog runtime (requests generated from the catalog itself):</p>
 <pre data-lang="sh" tabindex="0"><code>npm run -s runtime-requests -w @apelora/module-catalog &gt; /tmp/requests.json
 APELORA_TEST_CATALOG_REQUESTS=/tmp/requests.json cargo test -p apelora-deployment-worker --test real_incus -- --ignored catalog_runtimes</code></pre>

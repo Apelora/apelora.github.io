@@ -135,7 +135,7 @@ Content-Type: `application/json`.
   "incus": {
     "connected": false
   },
-  "checkedAt": "2026-12-10T13:28:06.558566Z"
+  "checkedAt": "2026-12-10T22:05:20.161134Z"
 }
 ```
 
@@ -175,14 +175,14 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "checkedAt": "2026-12-10T13:28:38.092473Z",
+  "checkedAt": "2026-12-10T22:05:40.746692Z",
   "overall": "degraded",
   "controlPlane": {
     "state": "healthy",
     "version": "0.0.0-dev",
     "apiVersion": "v1",
-    "startedAt": "2026-12-10T13:28:15.415418Z",
-    "uptimeSecs": 22,
+    "startedAt": "2026-12-10T22:05:24.455725Z",
+    "uptimeSecs": 16,
     "auth": "tokens",
     "provider": "mock",
     "reason": null,
@@ -190,7 +190,7 @@ Content-Type: `application/json`.
   },
   "database": {
     "state": "healthy",
-    "roundTripMs": 7.4,
+    "roundTripMs": 1,
     "schemaVersion": 38,
     "expectedSchemaVersion": 38,
     "reason": null,
@@ -203,9 +203,9 @@ Content-Type: `application/json`.
         "id": "docs-worker",
         "host": "unknown",
         "version": "0.0.0-dev",
-        "startedAt": "2026-12-10T13:28:15.518267Z",
-        "lastSeen": "2026-12-10T13:28:30.535853Z",
-        "secondsSinceSeen": 7,
+        "startedAt": "2026-12-10T22:05:24.56283Z",
+        "lastSeen": "2026-12-10T22:05:39.568178Z",
+        "secondsSinceSeen": 1,
         "state": "running"
       }
     ],
@@ -308,7 +308,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T13:28:38.098449Z"
+    "observedAt": "2026-12-10T22:05:40.748919Z"
   },
   "clustered": true,
   "items": [
@@ -690,10 +690,10 @@ Content-Type: `application/json`.
       "id": "docs-worker",
       "host": "unknown",
       "version": "0.0.0-dev",
-      "lastSeen": "2026-12-10T13:28:30.535853Z"
+      "lastSeen": "2026-12-10T22:05:39.568178Z"
     }
   ],
-  "readAt": "2026-12-10T13:28:15.415418Z"
+  "readAt": "2026-12-10T22:05:24.455725Z"
 }
 ```
 
@@ -798,7 +798,7 @@ Content-Type: `application/json`.
 ```json
 {
   "token": "<token, shown once>",
-  "expiresAt": "2026-12-10T21:28:08.077902Z",
+  "expiresAt": "2026-12-11T06:05:21.019424Z",
   "name": "Ada Lovelace"
 }
 ```
@@ -935,15 +935,15 @@ tar -tf support-bundle.tar
 **Example contents:**
 
 ```text
-apelora-support-20261210-132838/manifest.json
-apelora-support-20261210-132838/versions.json
-apelora-support-20261210-132838/settings.json
-apelora-support-20261210-132838/health.json
-apelora-support-20261210-132838/preflight.json
-apelora-support-20261210-132838/jobs-failed.json
-apelora-support-20261210-132838/metrics.txt
-apelora-support-20261210-132838/logs/README.txt
-apelora-support-20261210-132838/README.txt
+apelora-support-20261210-220540/manifest.json
+apelora-support-20261210-220540/versions.json
+apelora-support-20261210-220540/settings.json
+apelora-support-20261210-220540/health.json
+apelora-support-20261210-220540/preflight.json
+apelora-support-20261210-220540/jobs-failed.json
+apelora-support-20261210-220540/metrics.txt
+apelora-support-20261210-220540/logs/README.txt
+apelora-support-20261210-220540/README.txt
 ```
 
 **Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
@@ -1111,7 +1111,7 @@ const result = await client.request("metrics", {});
 
 Content-Type: `text/plain`.
 
-**Example response** from a test installation; your IDs, names and times differ. The first 15 of 1827 lines.
+**Example response** from a test installation; your IDs, names and times differ. The first 15 of 1829 lines.
 
 ```text
 # HELP apelora_build_info Always 1: which component, version and commit is running.
