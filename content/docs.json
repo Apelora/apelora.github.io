@@ -126,7 +126,9 @@
       "adr/0012-tenancy-on-incus-projects",
       "adr/0013-fencing-before-restart",
       "adr/0014-bmc-power-off-fencing",
-      "adr/0015-application-lifecycle-verbs"
+      "adr/0015-application-lifecycle-verbs",
+      "adr/0016-group-mappings-name-their-source",
+      "adr/0017-follow-the-newest-incus-release"
     ],
     "contribute": [
       "development/TEST-CLUSTER",
@@ -279,7 +281,7 @@
     "contribute/mcp-hosting": "Which developer tools run where, and why none of them touches a cluster.",
     "contribute/mutation-testing": "Checking that tests would fail if a rule were wrong, for the security-relevant code.",
     "contribute/test-cluster": "The disposable Incus lab: how it is built, how to use it, and what was learned from it.",
-    "contribute/upstream-incus": "How Apelora tracks Incus releases and when it moves to a new LTS series.",
+    "contribute/upstream-incus": "How Apelora tracks Incus releases and when it moves to a new one.",
     "decisions/0001-incus-first": "Why Apelora runs modules on Incus and keeps its own control plane to application state.",
     "decisions/0002-bare-metal-provisioning-maas": "Why new servers are discovered and installed through MAAS.",
     "decisions/0003-incus-identities-and-cluster-join": "Why Apelora uses two Incus identities and single-use join tokens.",
@@ -337,6 +339,8 @@
     "runbooks/troubleshooting": "Using logs and the audit trail, and retrying or cancelling jobs.",
     "runbooks/volumes": "An application's volumes: kept, missing, or to be deleted.",
     "decisions/0015-application-lifecycle-verbs": "Why an application has Shut down, Stop and Migrate beside Start and Restart, and what each does.",
+    "decisions/0016-group-mappings-name-their-source": "Why a group mapped from an identity provider or directory names the source it trusts, not only a group name.",
+    "decisions/0017-follow-the-newest-incus-release": "Why Apelora follows the newest Incus release instead of staying on the long-term series.",
     "start/servers-and-network": "Hardware, how many network cards, and which IP addresses Incus and Apelora use.",
     "start/install-incus": "Where to get Incus, how to install it on each server, form the cluster, set up OVN and create the project and identities Apelora needs.",
     "start/install-on-your-servers": "PostgreSQL, the programs, their settings, the two screens, the first administrator.",

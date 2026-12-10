@@ -133,7 +133,7 @@ Content-Type: `application/json`.
   "incus": {
     "connected": false
   },
-  "checkedAt": "2026-10-28T23:26:42.551017Z"
+  "checkedAt": "2026-12-10T09:16:15.174379Z"
 }
 ```
 
@@ -173,14 +173,14 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "checkedAt": "2026-10-28T23:27:11.361271Z",
+  "checkedAt": "2026-12-10T09:16:33.552303Z",
   "overall": "degraded",
   "controlPlane": {
     "state": "healthy",
     "version": "0.0.0",
     "apiVersion": "v1",
-    "startedAt": "2026-10-28T23:26:51.454402Z",
-    "uptimeSecs": 19,
+    "startedAt": "2026-12-10T09:16:18.072851Z",
+    "uptimeSecs": 15,
     "auth": "tokens",
     "provider": "mock",
     "reason": null,
@@ -188,7 +188,7 @@ Content-Type: `application/json`.
   },
   "database": {
     "state": "healthy",
-    "roundTripMs": 4,
+    "roundTripMs": 1.3,
     "schemaVersion": 36,
     "expectedSchemaVersion": 36,
     "reason": null,
@@ -201,9 +201,9 @@ Content-Type: `application/json`.
         "id": "docs-worker",
         "host": "unknown",
         "version": "0.0.0",
-        "startedAt": "2026-10-28T23:26:51.593029Z",
-        "lastSeen": "2026-10-28T23:27:06.615889Z",
-        "secondsSinceSeen": 4,
+        "startedAt": "2026-12-10T09:16:18.159046Z",
+        "lastSeen": "2026-12-10T09:16:33.163088Z",
+        "secondsSinceSeen": 0,
         "state": "running"
       }
     ],
@@ -304,7 +304,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-10-28T23:27:11.366642Z"
+    "observedAt": "2026-12-10T09:16:33.555037Z"
   },
   "clustered": true,
   "items": [
@@ -473,7 +473,7 @@ Content-Type: `application/json`.
           "class": "nginx",
           "displayName": "NGINX",
           "setting": "channel = mainline",
-          "alias": "library/nginx@sha256:bc4cad49969aaf95eb4eecec5572846f86e59f1e8332aba36ed64b91aff8b724"
+          "alias": "library/nginx@sha256:c4d1df1ca40ef8cf932f19853f00eb0f81ffe5becda1256365bbf0a057060ffb"
         }
       ]
     },
@@ -680,10 +680,10 @@ Content-Type: `application/json`.
       "id": "docs-worker",
       "host": "unknown",
       "version": "0.0.0",
-      "lastSeen": "2026-10-28T23:27:06.615889Z"
+      "lastSeen": "2026-12-10T09:16:33.163088Z"
     }
   ],
-  "readAt": "2026-10-28T23:26:51.454402Z"
+  "readAt": "2026-12-10T09:16:18.072851Z"
 }
 ```
 
@@ -787,7 +787,7 @@ Content-Type: `application/json`.
 ```json
 {
   "token": "<token, shown once>",
-  "expiresAt": "2026-10-29T07:26:44.052991Z",
+  "expiresAt": "2026-12-10T17:16:15.735983Z",
   "name": "Ada Lovelace"
 }
 ```
@@ -921,15 +921,15 @@ tar -tf support-bundle.tar
 **Example contents:**
 
 ```text
-apelora-support-20261028-232711/manifest.json
-apelora-support-20261028-232711/versions.json
-apelora-support-20261028-232711/settings.json
-apelora-support-20261028-232711/health.json
-apelora-support-20261028-232711/preflight.json
-apelora-support-20261028-232711/jobs-failed.json
-apelora-support-20261028-232711/metrics.txt
-apelora-support-20261028-232711/logs/README.txt
-apelora-support-20261028-232711/README.txt
+apelora-support-20261210-091633/manifest.json
+apelora-support-20261210-091633/versions.json
+apelora-support-20261210-091633/settings.json
+apelora-support-20261210-091633/health.json
+apelora-support-20261210-091633/preflight.json
+apelora-support-20261210-091633/jobs-failed.json
+apelora-support-20261210-091633/metrics.txt
+apelora-support-20261210-091633/logs/README.txt
+apelora-support-20261210-091633/README.txt
 ```
 
 **Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
@@ -973,9 +973,10 @@ Content-Type: `application/json`.
 {
   "version": "0.0.0",
   "apiVersion": "v1",
-  "incusPinned": "v7.0.2",
-  "incusSeries": "7.0",
-  "incusTestedRelease": "7.0.2",
+  "incusPinned": "v7.7.0",
+  "incusSeries": "7",
+  "incusChannel": "stable",
+  "incusTestedRelease": "7.7",
   "certificates": [],
   "incus": {
     "connected": false,

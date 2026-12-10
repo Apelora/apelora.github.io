@@ -80,7 +80,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-10-28T23:27:11.273398Z"
+    "observedAt": "2026-12-10T09:16:33.526039Z"
   },
   "items": [
     {
@@ -137,12 +137,12 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-10-28T23:26:50.883635Z"
+    "observedAt": "2026-12-10T09:16:17.945095Z"
   },
   "items": [
     {
       "memberName": "rack2-01",
-      "expiresAt": "2026-10-29T00:26:50.872189Z"
+      "expiresAt": "2026-12-10T10:16:17.941754Z"
     }
   ]
 }
@@ -205,7 +205,7 @@ Content-Type: `application/json`.
 ```json
 {
   "memberName": "rack2-01",
-  "expiresAt": "2026-10-29T00:26:50.872189Z",
+  "expiresAt": "2026-12-10T10:16:17.941754Z",
   "token": "<token, shown once>",
   "warnings": []
 }
@@ -296,7 +296,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-10-28T23:26:50.708546Z"
+    "observedAt": "2026-12-10T09:16:17.913004Z"
   },
   "clustered": true,
   "members": [
@@ -361,7 +361,7 @@ Content-Type: `application/json`.
     "warnings": []
   },
   "versions": {
-    "pinned": "7.0.2",
+    "pinned": "7.7.0",
     "groups": [
       {
         "version": null,
@@ -521,7 +521,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-10-28T23:26:50.730239Z"
+    "observedAt": "2026-12-10T09:16:17.917088Z"
   },
   "plan": {
     "member": "mock-member-03",
@@ -709,7 +709,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-10-28T23:26:50.783442Z"
+    "observedAt": "2026-12-10T09:16:17.92649Z"
   },
   "plan": {
     "member": "mock-member-03",
@@ -902,7 +902,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-10-28T23:26:50.936724Z"
+    "observedAt": "2026-12-10T09:16:17.958034Z"
   },
   "items": []
 }
@@ -949,7 +949,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-10-28T23:26:50.928806Z"
+    "observedAt": "2026-12-10T09:16:17.95634Z"
   },
   "identity": "admin",
   "items": [
@@ -1184,7 +1184,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-10-28T23:27:11.703874Z"
+    "observedAt": "2026-12-10T09:16:33.657857Z"
   },
   "items": [
     {
@@ -1203,12 +1203,12 @@ Content-Type: `application/json`.
       "nextStep": "None.",
       "warnings": [],
       "registeredBy": "token:docs-verifier",
-      "registeredAt": "2026-10-28T23:26:50.972023Z",
+      "registeredAt": "2026-12-10T09:16:17.964124Z",
       "approvedBy": null,
       "approvedAt": null,
       "approvalExpiresAt": null,
       "admittedBy": "token:docs-verifier",
-      "admittedAt": "2026-10-28T23:26:51.011888Z"
+      "admittedAt": "2026-12-10T09:16:17.970251Z"
     }
   ]
 }
@@ -1290,7 +1290,7 @@ Content-Type: `application/json`.
   "nextStep": "Install Incus on the server, then approve it.",
   "warnings": [],
   "registeredBy": "token:docs-verifier",
-  "registeredAt": "2026-10-28T23:26:50.946071Z",
+  "registeredAt": "2026-12-10T09:16:17.959555Z",
   "approvedBy": null,
   "approvedAt": null,
   "approvalExpiresAt": null,
@@ -1389,7 +1389,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-10-28T23:26:50.997249Z"
+    "observedAt": "2026-12-10T09:16:17.968154Z"
   },
   "name": "mock-member-03",
   "admissible": true,
@@ -1461,7 +1461,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-10-28T23:26:51.009919Z"
+    "observedAt": "2026-12-10T09:16:17.970165Z"
   },
   "name": "mock-member-03",
   "admissible": true,
@@ -1573,7 +1573,7 @@ Content-Type: `application/json`.
 ```json
 {
   "name": "rack2-01",
-  "expiresAt": "2026-10-29T00:26:51.035352Z",
+  "expiresAt": "2026-12-10T10:16:17.97492Z",
   "token": "<token, shown once>",
   "enrolCommand": "sudo bash scripts/enrol/enrol-member.sh --name rack2-01 --address <this server's cluster address> --pool-size <size of the local loop pool, such as 20GiB>",
   "warnings": []
@@ -1625,7 +1625,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-10-28T23:27:11.806574Z"
+    "observedAt": "2026-12-10T09:16:33.681969Z"
   },
   "configured": false,
   "items": []
@@ -1961,7 +1961,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-10-28T23:26:50.825176Z"
+    "observedAt": "2026-12-10T09:16:17.933008Z"
   },
   "items": [
     {
@@ -1988,7 +1988,7 @@ Content-Type: `application/json`.
         "APELORA_SECTOR_SITE_B_SERVER_CERT"
       ],
       "addedBy": "token:docs-verifier",
-      "addedAt": "2026-10-28 23:26:50.792824 +00:00:00"
+      "addedAt": "2026-12-10 9:16:17.92818 +00:00:00"
     }
   ],
   "note": "Applications deploy to the home sector only. Registered sectors are read for their state and count towards the sites a second deployment could use; deploying to them is a later step."
@@ -2069,7 +2069,7 @@ Content-Type: `application/json`.
     "APELORA_SECTOR_SITE_B_SERVER_CERT"
   ],
   "addedBy": "token:docs-verifier",
-  "addedAt": "2026-10-28 23:26:50.792824 +00:00:00"
+  "addedAt": "2026-12-10 9:16:17.92818 +00:00:00"
 }
 ```
 
