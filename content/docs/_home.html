@@ -18,17 +18,21 @@
           <li><a href="/docs/install/servers-and-network/"><span class="n">1</span><b>Servers and network</b><small>How many servers and network cards, and which IP addresses to plan.</small></a></li>
           <li><a href="/docs/install/install-incus/"><span class="n">2</span><b>Install Incus</b><small>Install it on each server and form the cluster.</small></a></li>
           <li><a href="/docs/install/install-on-your-servers/"><span class="n">3</span><b>Install Apelora</b><small>PostgreSQL, the control plane, the worker, the two screens and the first administrator.</small></a></li>
-          <li><a href="/docs/install/sign-in/"><span class="n">4</span><b>Sign in</b><small>A token to begin with, then your identity provider for people.</small></a></li>
-          <li><a href="/docs/start/fabric-console/"><span class="n">5</span><b>Manage in the Fabric Console</b><small>Every page of the administrator's screen, and who sees it.</small></a></li>
-          <li><a href="/docs/runbooks/overview/"><span class="n">6</span><b>Runbooks</b><small>Step-by-step procedures for maintenance and for failures.</small></a></li>
+          <li><a href="/docs/install/sign-in/"><span class="n">4</span><b>Sign in</b><small>The first token, roles, then your identity provider, local accounts or a directory.</small></a></li>
+          <li><a href="/docs/install/access-and-tokens/"><span class="n">5</span><b>Access, roles and tokens</b><small>Give people and scripts what they need: roles, groups, approvals, policies and quotas.</small></a></li>
+          <li><a href="/docs/install/certificates-and-names/"><span class="n">6</span><b>Certificates and names</b><small>HTTPS with your own certificates, trusting your certificate authority, and service names.</small></a></li>
+          <li><a href="/docs/start/fabric-console/"><span class="n">7</span><b>Manage in the Fabric Console</b><small>Every page of the administrator's screen, and who sees it.</small></a></li>
+          <li><a href="/docs/runbooks/backups-and-upgrades/"><span class="n">8</span><b>Backups and upgrades</b><small>Back up Apelora's database, and upgrade Apelora and Incus one step at a time.</small></a></li>
+          <li><a href="/docs/runbooks/overview/"><span class="n">9</span><b>Runbooks</b><small>Step-by-step procedures for maintenance and for failures.</small></a></li>
         </ol>
 
         <h2 id="automate">Automate through the API</h2>
         <p>For advanced users who drive Apelora from scripts or CI. You need a running installation and a token.</p>
         <ol class="journey">
-          <li><a href="/docs/api/overview/"><span class="n">1</span><b>API overview</b><small>The address, tokens, errors, safe retries and the TypeScript client.</small></a></li>
-          <li><a href="/docs/api/applications/"><span class="n">2</span><b>Applications API</b><small>Drafts, versions, plans, deployments and Start or Stop, with a request for every operation.</small></a></li>
-          <li><a href="/docs/api/identity/"><span class="n">3</span><b>Identity and access API</b><small>Service identities and their tokens, for automation with only the rights it needs.</small></a></li>
+          <li><a href="/docs/api/automating-with-the-api/"><span class="n">1</span><b>Automating with the API</b><small>Tokens, paging, safe retries, waiting for work, a complete deployment in curl and TypeScript.</small></a></li>
+          <li><a href="/docs/api/overview/"><span class="n">2</span><b>API reference</b><small>How the reference reads, the error codes, and the OpenAPI document.</small></a></li>
+          <li><a href="/docs/api/applications/"><span class="n">3</span><b>Applications API</b><small>Drafts, versions, plans, deployments and Start or Stop, with a request for every operation.</small></a></li>
+          <li><a href="/docs/api/identity/"><span class="n">4</span><b>Identity and access API</b><small>Service identities and their tokens, for automation with only the rights it needs.</small></a></li>
         </ol>
 
         <div class="home-shots">
@@ -44,15 +48,19 @@
             <tr><th scope="row">See which modules exist, and which deploy</th><td><a href="/docs/reference/module-catalog/">Module catalog</a></td></tr>
             <tr><th scope="row">Update a running application, or roll it back</th><td><a href="/docs/start/deploy-and-update/">Deploy and update</a></td></tr>
             <tr><th scope="row">Look up a setting</th><td><a href="/docs/install/settings/">Settings reference</a></td></tr>
-            <tr><th scope="row">Set up sign-in with your identity provider</th><td><a href="/docs/install/signing-in/">Identity providers</a></td></tr>
+            <tr><th scope="row">Set up sign-in with your identity provider</th><td><a href="/docs/install/sign-in/">Sign in</a></td></tr>
+            <tr><th scope="row">Give someone a role, or a script a token</th><td><a href="/docs/install/access-and-tokens/">Access, roles and tokens</a></td></tr>
+            <tr><th scope="row">Use certificates from your own certificate authority</th><td><a href="/docs/install/certificates-and-names/">Certificates and names</a></td></tr>
             <tr><th scope="row">Open a terminal into a module</th><td><a href="/docs/install/terminal-sessions/">Terminal access</a></td></tr>
             <tr><th scope="row">Add a server to the cluster</th><td><a href="/docs/runbooks/member-join/">Add a server</a></td></tr>
             <tr><th scope="row">Take a server out for maintenance</th><td><a href="/docs/runbooks/member-maintenance/">Maintenance on a server</a></td></tr>
             <tr><th scope="row">Know what happens when a server fails</th><td><a href="/docs/runbooks/member-failure/">A server fails</a></td></tr>
             <tr><th scope="row">Find out why something failed</th><td><a href="/docs/start/when-something-goes-wrong/">When something goes wrong</a></td></tr>
             <tr><th scope="row">Back up Apelora's database</th><td><a href="/docs/runbooks/apelora-database-backup/">Back up and restore</a></td></tr>
+            <tr><th scope="row">Upgrade Apelora or Incus</th><td><a href="/docs/runbooks/backups-and-upgrades/">Backups and upgrades</a></td></tr>
             <tr><th scope="row">Run without internet access</th><td><a href="/docs/concepts/disconnected/">Without internet access</a></td></tr>
             <tr><th scope="row">Understand who can do what</th><td><a href="/docs/concepts/access-and-roles/">Access, roles and security</a></td></tr>
+            <tr><th scope="row">Look up a word</th><td><a href="/docs/reference/glossary/">Glossary</a></td></tr>
             <tr><th scope="row">Understand how the pieces fit</th><td><a href="/docs/concepts/platform-architecture/">Platform architecture</a></td></tr>
           </tbody>
         </table></div>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-riitXBKGtl5y5ccA7GF6ccqJuwEVP5tm8j0ff/fbw9U='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Backups and upgrades · Operate · Apelora</title>
+  <meta name="description" content="Back up Apelora's own database, upgrade Apelora to a new release, and upgrade Incus one server at a time with the upgrade assistant.">
+  <link rel="canonical" href="https://apelora.github.io/docs/runbooks/backups-and-upgrades/">
+  <meta name="theme-color" content="#ffffff">
+  
+  
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Apelora">
+  <meta property="og:title" content="Backups and upgrades · Operate · Apelora">
+  <meta property="og:description" content="Back up Apelora's own database, upgrade Apelora to a new release, and upgrade Incus one server at a time with the upgrade assistant.">
+  <meta property="og:url" content="https://apelora.github.io/docs/runbooks/backups-and-upgrades/">
+  <meta property="og:image" content="https://apelora.github.io/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>document.documentElement.className += " js";</script>
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Apelora, home">
+        <img src="/assets/img/logo.svg" alt="" width="32" height="32">
+        <span>Apelora</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.25 6 8l4-3.75" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/product/">Product</a>
+        <a href="/services/">Services</a>
+        <a href="/training/">Training</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/docs/" aria-current="page">Documentation</a>
+        <a class="nav-gh" href="https://github.com/Apelora/apelora-fabric" aria-label="Apelora Fabric on GitHub" title="Apelora Fabric on GitHub">
+          <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span class="nav-gh-text">GitHub</span>
+        </a>
+        <a class="btn btn-primary btn-sm nav-cta" href="/contact/?type=demo">Request a demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="docs">
+    <div class="wrap docs-wrap">
+      <button class="docs-menu-btn" type="button" aria-expanded="false" aria-controls="docs-nav" hidden>Documentation menu<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+      <div class="docs-search" role="search">
+        <label for="docs-q" class="sr-only">Search the documentation</label>
+        <input id="docs-q" type="search" role="combobox" aria-autocomplete="list" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="docs-results" aria-expanded="false" hidden>
+        <ul id="docs-results" class="docs-results" role="listbox" aria-label="Search results" hidden></ul>
+      </div>
+      <a class="dn-home" href="/docs/">Documentation home</a>
+      <details class="dn-group"><summary>Get started<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/start/what-you-need/">Before you start</a></li><li><a href="/docs/start/try-it-on-your-workstation/">Try it on your workstation</a></li><li><a href="/docs/start/your-first-application/">Your first application</a></li><li><a href="/docs/start/design-in-the-studio/">Design in the Studio</a></li><li><a href="/docs/start/deploy-and-update/">Deploy and update</a></li><li><a href="/docs/start/fabric-console/">Manage in the Fabric Console</a></li><li><a href="/docs/start/when-something-goes-wrong/">When something goes wrong</a></li></ul></details>
+      <details class="dn-group"><summary>Install and configure<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/install/servers-and-network/">Servers and network</a></li><li><a href="/docs/install/install-incus/">Install Incus</a></li><li><a href="/docs/install/install-on-your-servers/">Install Apelora</a></li><li><a href="/docs/install/sign-in/">Sign in</a></li><li><a href="/docs/install/access-and-tokens/">Access, roles and tokens</a></li><li><a href="/docs/install/certificates-and-names/">Certificates and names</a></li><li><a href="/docs/install/terminal-sessions/">Terminal access</a></li><li><a href="/docs/install/settings/">Settings reference</a></li></ul></details>
+      <details class="dn-group" open><summary>Operate<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/runbooks/overview/">Runbooks: start here</a></li><li><a href="/docs/runbooks/backups-and-upgrades/" aria-current="page">Backups and upgrades</a></li><li><a href="/docs/runbooks/member-join/">Add a server to the cluster</a></li><li><a href="/docs/runbooks/member-maintenance/">Maintenance on a server</a></li><li><a href="/docs/runbooks/member-failure/">A server fails</a></li><li><a href="/docs/runbooks/member-removal/">Remove a server from the cluster for good</a></li><li><a href="/docs/runbooks/quorum-loss/">The cluster loses quorum</a></li><li><a href="/docs/runbooks/incus-rolling-upgrade/">Reading quorum, and a rolling Incus upgrade</a></li><li><a href="/docs/runbooks/replica-unhealthy/">A replica fails its health check</a></li><li><a href="/docs/runbooks/volumes/">An application's volumes: kept, missing or to be deleted</a></li><li><a href="/docs/runbooks/storage-incident/">A storage problem: a pool filling up, a pool that is down, or backups that stop</a></li><li><a href="/docs/runbooks/network-incident/">Network incidents (OVN)</a></li><li><a href="/docs/runbooks/api-outage/">The control plane or the worker is down</a></li><li><a href="/docs/runbooks/health-page/">Reading the Health page</a></li><li><a href="/docs/runbooks/alerts/">Alerts</a></li><li><a href="/docs/runbooks/troubleshooting/">Troubleshooting with logs and the audit trail</a></li><li><a href="/docs/runbooks/certificates/">Rotate Apelora's Incus certificates</a></li><li><a href="/docs/runbooks/deploy-identity/">The deploy identity cannot see its project</a></li><li><a href="/docs/runbooks/access-revocation/">Revoke access</a></li><li><a href="/docs/runbooks/security-incident/">A security incident: a stolen credential, a misused account or a session you did not expect</a></li><li><a href="/docs/runbooks/tenancy-quotas/">Tenancy: environments' Incus projects and quotas</a></li><li><a href="/docs/runbooks/apelora-database-backup/">Back up and restore Apelora's own database</a></li><li><a href="/docs/runbooks/offline-update/">Update Apelora without internet access</a></li></ul></details>
+      <details class="dn-group"><summary>API<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/api/overview/">Overview</a></li><li><a href="/docs/api/automating-with-the-api/">Automating with the API</a></li><li><a href="/docs/api/system/">System</a></li><li><a href="/docs/api/inventory/">Inventory</a></li><li><a href="/docs/api/deployment/">Deployment</a></li><li><a href="/docs/api/applications/">Applications</a></li><li><a href="/docs/api/cluster/">Cluster</a></li><li><a href="/docs/api/administration/">Administration</a></li><li><a href="/docs/api/audit/">Audit</a></li><li><a href="/docs/api/identity/">Identity and access</a></li><li><a href="/docs/api/sessions/">Sessions</a></li><li><a href="/docs/api/alerts/">Alerts</a></li></ul></details>
+      <details class="dn-group"><summary>Reference<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/reference/module-catalog/">Module catalog</a></li><li><a href="/docs/reference/module-ports/">Module ports</a></li><li><a href="/docs/reference/glossary/">Glossary</a></li></ul></details>
+      <details class="dn-group"><summary>Concepts<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/concepts/platform-architecture/">Platform architecture</a></li><li><a href="/docs/concepts/component-model/">Component model</a></li><li><a href="/docs/concepts/connections-and-scale/">Connections and scale</a></li><li><a href="/docs/concepts/every-size/">One design at every size</a></li><li><a href="/docs/concepts/storage/">Storage</a></li><li><a href="/docs/concepts/access-and-roles/">Access, roles and security</a></li><li><a href="/docs/concepts/identity-and-authorization/">Identity and authorization</a></li><li><a href="/docs/concepts/monitoring/">Monitoring</a></li><li><a href="/docs/concepts/disconnected/">Without internet access</a></li></ul></details>
+      <p class="dn-heading">Project and engineering</p>
+      <details class="dn-group"><summary>Project status and roadmap<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/project/current-state/">What works today</a></li><li><a href="/docs/project/testing-without-hardware/">Testing without hardware</a></li><li><a href="/docs/project/global-fabric/">The global fabric</a></li><li><a href="/docs/project/hypervisor-providers/">Runtime providers</a></li><li><a href="/docs/project/cloud-roadmap/">Roadmap to a full cloud</a></li></ul></details>
+      <details class="dn-group"><summary>Design notes<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/design/application-deployment/">Deploying an application from the Studio</a></li><li><a href="/docs/design/applications-view/">Applications view: create an application, open its canvas</a></li><li><a href="/docs/design/application-readiness/">Application-level readiness</a></li><li><a href="/docs/design/health-and-capacity/">Health and capacity</a></li><li><a href="/docs/design/alerts/">Alerts</a></li><li><a href="/docs/design/mobility-and-ha/">Moving modules and surviving failures</a></li><li><a href="/docs/design/vm-recovery-on-shared-storage/">Restarting a virtual machine</a></li><li><a href="/docs/design/node-enrolment/">Enrolling a server</a></li><li><a href="/docs/design/provisioner-maas/">Installing a server with MAAS</a></li><li><a href="/docs/design/sign-in-methods/">Sign-in methods: local accounts and a directory</a></li><li><a href="/docs/design/tenancy-isolation/">Tenancy isolation and quotas</a></li><li><a href="/docs/design/capacity-global-fabric/">Capacity: a global fabric</a></li><li><a href="/docs/design/studio-architecture/">Studio architecture</a></li><li><a href="/docs/design/studio-interface/">Studio interface</a></li><li><a href="/docs/design/certificates-and-names/">Certificates and names</a></li></ul></details>
+      <details class="dn-group"><summary>Decisions<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/decisions/0001-incus-first/">0001 · Incus-first runtime and control-plane boundaries</a></li><li><a href="/docs/decisions/0002-bare-metal-provisioning-maas/">0002 · Bare-metal provisioning through MAAS</a></li><li><a href="/docs/decisions/0003-incus-identities-and-cluster-join/">0003 · Two Incus identities; members join with single-use tokens</a></li><li><a href="/docs/decisions/0004-service-discovery/">0004 · Service discovery: stable addresses, delivered as environment; DNS optional later</a></li><li><a href="/docs/decisions/0005-access-model/">0005 · Access model: roles bound to scopes, applications owned by projects</a></li><li><a href="/docs/decisions/0006-modules/">0006 · The parts of an application are called modules</a></li><li><a href="/docs/decisions/0007-sign-in-methods/">0007 · Sign-in methods: identity providers, local accounts and a directory</a></li><li><a href="/docs/decisions/0008-sectors/">0008 · Sectors: linking Incus clusters into one fabric</a></li><li><a href="/docs/decisions/0009-global-fabric/">0009 · A global fabric: regions, sites and sectors, with a control plane per region</a></li><li><a href="/docs/decisions/0010-disconnected-installations/">0010 · Installations without internet access (air-gapped and disconnected)</a></li><li><a href="/docs/decisions/0011-one-design-every-size/">0011 · One design at every size: same mechanisms from three servers to the global fabric</a></li><li><a href="/docs/decisions/0012-tenancy-on-incus-projects/">0012 · Environments own restricted Incus projects that Apelora prepares; quotas are Apelora's, mirrored as Incus limits</a></li><li><a href="/docs/decisions/0013-fencing-before-restart/">0013 · Fencing before a module restarts on another server</a></li><li><a href="/docs/decisions/0014-bmc-power-off-fencing/">0014 · Fencing by switching a server off through its BMC</a></li><li><a href="/docs/decisions/0015-application-lifecycle-verbs/">0015 · Application lifecycle verbs: Shut down, Stop, and Migrate</a></li><li><a href="/docs/decisions/0016-group-mappings-name-their-source/">0016 · A group mapped from outside Apelora names its source</a></li><li><a href="/docs/decisions/0017-follow-the-newest-incus-release/">0017 · Apelora follows the newest Incus release</a></li><li><a href="/docs/decisions/0019-certificates-and-tls/">0019 · Certificates and TLS: issuers, an encrypted store, an edge per application, one trust bundle</a></li><li><a href="/docs/decisions/0020-names-for-published-applications/">0020 · Names for published applications: granted domains, fed to the organisation's DNS</a></li></ul></details>
+      <details class="dn-group"><summary>Contribute<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/contribute/test-cluster/">Disposable Incus test cluster</a></li><li><a href="/docs/contribute/ci/">Continuous integration</a></li><li><a href="/docs/contribute/implementation-phases/">Implementation phases</a></li><li><a href="/docs/contribute/console-plan/">Fabric Console: what is missing, and the build plan</a></li><li><a href="/docs/contribute/lessons-learned/">Lessons learned</a></li><li><a href="/docs/contribute/mutation-testing/">Mutation testing</a></li><li><a href="/docs/contribute/upstream-incus/">Staying in sync with upstream Incus</a></li><li><a href="/docs/contribute/mcp-hosting/">MCP and tooling: what runs where</a></li></ul></details>
+    </nav>
+      <article class="docs-body">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/runbooks/">Operate</a></nav>
+        <h1>Backups and upgrades</h1>
+        <div class="prose">
+<p>For administrators: keep Apelora's own database backed up, prove a backup restores, and upgrade Apelora and Incus without stopping your applications. You need shell access to the servers.</p>
+<p>This page is the overview and the order of work. Each part links to the runbook with every command and option.</p>
+<h2 id="what-needs-protecting">What needs protecting</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">What</th><th scope="col">Where it lives</th><th scope="col">How to protect it</th></tr></thead><tbody><tr><td>Apelora's records: designs, versions, applications, jobs, people, roles, tokens (as hashes), the audit trail</td><td>PostgreSQL</td><td>A daily backup and a weekly restore drill (below)</td></tr><tr><td>The control plane's and worker's settings</td><td><code>/etc/apelora/apelora.env</code> on their host</td><td>Keep a copy without the secret values in your configuration management</td></tr><tr><td>Secrets: the database password, the Incus client certificates and keys, the pinned Incus certificate, the API's TLS key</td><td>Your secret store</td><td>Never in a backup. Check during each drill that you can still fetch them</td></tr><tr><td>Your applications' data</td><td>Volumes in Incus storage pools</td><td>Volume snapshots and backups (<a href="/docs/runbooks/volumes/">volumes</a>)</td></tr><tr><td>Incus's own state: members, instances, pools</td><td>Incus</td><td>Incus keeps it on its members</td></tr></tbody></table></div>
+<p>Your applications keep running while Apelora's control plane, worker or database is down. Incus runs them, and Apelora is not in the path of their traffic.</p>
+<h2 id="back-up-apeloras-database">Back up Apelora's database</h2>
+<p>Do this once, when you install. Full commands: <a href="/docs/runbooks/apelora-database-backup/">back up and restore Apelora's own database</a>.</p>
+<ol><li>Choose a backup directory that does not depend on the cluster Apelora manages. A member's disk, an Incus pool or the cluster's shared storage will not do. Mount it on the host that runs the backup and create the directory with mode <code>0700</code>.</li><li>Create a PostgreSQL role that may read everything, for backups only.</li><li>Copy the scripts from <code>scripts/ops/</code> to the host, and write <code>/etc/apelora/db-backup.env</code> with the connection and the backup directory. Make the file readable by root only.</li><li>Run one backup by hand. You see three new files: the dump, its checksum and a manifest with the row count of every table.</li><li>Optionally, encrypt the backups. The backup host needs only a public key. Keep the private key in your secret store.</li><li>Install the example timers from <code>infra/systemd/</code>: a backup every night and a restore drill every Sunday.</li><li>Set <code>APELORA_DB_BACKUP_DIR</code> on the control plane to the backup directory, and restart it. <strong>Administration → Apelora's database backups</strong> in the Console now shows the newest backup and the last verified restore.</li></ol>
+<p>A backup that is never restored proves nothing. The restore drill restores the newest backup into a scratch database, checks it, and deletes the scratch database. The Console warns when no backup was made for 26 hours or no restore was verified for 35 days.</p>
+<p>For production, also turn on PostgreSQL's continuous archiving, so you lose minutes rather than a day. The runbook shows how.</p>
+<h2 id="restore-apelora">Restore Apelora</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Situation</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>A bad upgrade</td><td>Restore the backup you took before it, then put the previous programs back (<a href="/docs/runbooks/offline-update/#7-roll-back-only-if-the-check-fails">offline update, step 7</a>)</td></tr><tr><td>The control plane's host is lost</td><td>Restore onto a new Linux host (<a href="/docs/runbooks/apelora-database-backup/#8-restore-the-plane-onto-a-new-linux-host">section 8 of the backup runbook</a>)</td></tr><tr><td>The database is damaged</td><td>Restore the newest backup, then replay the archive if you keep one</td></tr></tbody></table></div>
+<p>Changes made after the backup are lost: new deployments, role changes and audit entries. The runbook lists what to check afterwards.</p>
+<h2 id="upgrade-apelora">Upgrade Apelora</h2>
+<p>A new release replaces the control plane, the worker and the two screens. The database is upgraded when the new control plane starts. That step cannot be undone, so the backup is your way back.</p>
+<ol><li><strong>Get the release and check it.</strong> Download the archives and checksums for your architecture, as in <a href="/docs/install/install-on-your-servers/#2-get-the-programs">install Apelora, step 2</a>. Every file must report <code>OK</code>. Without internet access, carry in the signed bundle and check its signature (<a href="/docs/runbooks/offline-update/">offline update</a>).</li><li><strong>Read the release notes.</strong> They say whether a setting changed.</li><li><strong>Back up the database.</strong> Run the backup by hand and keep the file name.</li><li><strong>Stop the worker, then the control plane.</strong> The worker goes first, so it takes no new job. Running applications are not affected. A request made now is refused, not lost.</li><li><strong>Install the new files.</strong> Replace the two programs and the screens' files, keeping the same owner and permissions. Keep your settings and certificates as they are. With a bundle, <code>scripts/ops/upgrade.sh</code> stages the files and keeps the previous copies for a rollback.</li><li><strong>Start the control plane, then the worker.</strong> The control plane upgrades the database before it serves. If that fails, it does not start, and its log says why.</li><li><strong>Check.</strong> The Console's <strong>Administration → System</strong> shows the new version. <strong>Servers → Preflight</strong> passes as before. A restart of a test application completes in <strong>Operations</strong>.</li></ol>
+<p>If the check fails, roll back: stop both services, restore the database from step 3, put the previous programs back, and start them again. Restore the database first. An older control plane refuses a database that a newer one has upgraded.</p>
+<h2 id="upgrade-incus">Upgrade Incus</h2>
+<p>Apelora does not install Incus. You upgrade the package on each server. Apelora moves the instances off and back, one server at a time. Full procedure: <a href="/docs/runbooks/incus-rolling-upgrade/">a rolling Incus upgrade</a>.</p>
+<p>Apelora follows the newest Incus release. <strong>Servers → Upgrades</strong> compares each server's release with the release this version of Apelora was tested with. Preflight warns when a server runs a release with known security fixes missing.</p>
+<h3 id="before-you-start">Before you start</h3>
+<ol><li>Open <strong>Servers → Upgrades</strong>. It must show <em>Nothing blocks upgrading the next member</em>. Every server must answer.</li><li>Open <strong>Servers → Members</strong>. The cluster database must show <em>Majority safe</em>, with a voter to spare.</li><li>Read the Incus release notes for the target release.</li><li>Back up Apelora's database.</li></ol>
+<h3 id="with-the-upgrade-assistant">With the Upgrade assistant</h3>
+<p>The <strong>Upgrade assistant</strong> on <strong>Servers → Upgrades</strong> remembers where you are. It takes spare and stand-by servers first and the database leader last. Each step asks you to type a word to confirm it.</p>
+<ol><li>Choose <strong>Start the upgrade</strong> and type <code>upgrade</code>. The assistant lists the servers in order and marks <em>this member</em>.</li><li>Choose <strong>Evacuate this member</strong> and type the server's name. Its instances move to other servers after the same dry run as on Members.</li><li>On that server, upgrade the Incus package and restart Incus. Apelora does not do this step.</li><li>Choose <strong>Record the package upgrade</strong> and type the server's name. It is accepted only when the server answers with the new release, or reports <em>Blocked</em>.</li><li>Choose <strong>Restore this member</strong> and type the server's name. Its instances move back.</li><li>Repeat for the next server the assistant marks. At the end, <strong>Servers → Upgrades</strong> shows <em>Up to date</em>.</li></ol>
+<p><strong>Abandon the run</strong> forgets the run. Servers that were evacuated stay evacuated until you restore them from <strong>Servers → Members</strong>.</p>
+<p><em>Blocked</em> on a server means the new release changes the cluster's database. Blocked servers stop answering until every server runs the new release, but their instances keep running. Upgrade the remaining servers without waiting.</p>
+<p align="center">
+  <img width="1440" height="900" src="/assets/docs/img/32-console-servers-upgrades-1440x900.webp" alt="Fabric Console, Servers, Upgrades: two Incus releases among four members compared with the pinned release, a Wait before upgrading notice because one member is offline, and the rolling upgrade procedure one member at a time." width="720">
+</p>
+<p><em>Servers → Upgrades while one server is offline: nothing may be upgraded yet. Sample data.</em></p>
+<h2 id="if-it-goes-wrong">If it goes wrong</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">What you see</th><th scope="col">Why</th><th scope="col">What to do</th></tr></thead><tbody><tr><td><strong>Administration → Apelora's database backups</strong> shows no backup</td><td><code>APELORA_DB_BACKUP_DIR</code> is not set, or the timer is not running</td><td>Set it and restart the control plane. Check <code>systemctl list-timers</code></td></tr><tr><td>The backup script stops with a message about the directory</td><td>The backup storage is not mounted, or the path is inside a source checkout</td><td>Mount the storage. Use an absolute path outside the checkout</td></tr><tr><td>The restore drill failed</td><td>The backup cannot be restored, or a decryption key is missing</td><td>Read the drill's result file. Fix it before you need the backup</td></tr><tr><td>The control plane does not start after an upgrade</td><td>A database upgrade step failed</td><td>Read its log. Roll back as above if you cannot fix it</td></tr><tr><td><em>Wait before upgrading</em> on <strong>Servers → Upgrades</strong></td><td>A server does not answer, or the cluster has no majority to spare</td><td>Bring the server back first (<a href="/docs/runbooks/member-failure/">a server fails</a>)</td></tr><tr><td>A server does not come back Online after the package upgrade</td><td>Incus did not start with the new release</td><td>Leave it evacuated and read its Incus log (<a href="/docs/runbooks/incus-rolling-upgrade/#if-something-goes-wrong">rolling upgrade</a>)</td></tr><tr><td>Two database servers are down at once</td><td>The cluster lost its majority</td><td><a href="/docs/runbooks/quorum-loss/">The cluster loses quorum</a></td></tr></tbody></table></div>
+<h2 id="before-you-rely-on-it">Before you rely on it</h2>
+<ul><li>Backups, the restore drill, encryption and continuous archiving have been tested against a real PostgreSQL. The Console's backup section has only read test records, not a scheduled run.</li><li>Copying the new files and putting the old ones back has been tested. Stopping and starting the services, and restoring the database after a failed upgrade, have not yet been carried out on an installation. Rehearse an upgrade on a test installation first.</li><li>Upgrading Incus with the package has been done on the test cluster while it held no instances. The Upgrade assistant has been tested only against a simulated cluster.</li></ul>
+        </div>
+        <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/guides/looking-after-apelora.md">docs/guides/looking-after-apelora.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/guides/looking-after-apelora.md">Suggest a change</a>.</p>
+        <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/runbooks/overview/"><span>Previous</span>Runbooks: start here</a><a class="next" href="/docs/runbooks/member-join/"><span>Next</span>Add a server to the cluster</a></nav>
+      </article>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#what-needs-protecting">What needs protecting</a></li><li class="l2"><a href="#back-up-apeloras-database">Back up Apelora's database</a></li><li class="l2"><a href="#restore-apelora">Restore Apelora</a></li><li class="l2"><a href="#upgrade-apelora">Upgrade Apelora</a></li><li class="l2"><a href="#upgrade-incus">Upgrade Incus</a></li><li class="l3"><a href="#before-you-start">Before you start</a></li><li class="l3"><a href="#with-the-upgrade-assistant">With the Upgrade assistant</a></li><li class="l2"><a href="#if-it-goes-wrong">If it goes wrong</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li></ul></nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot">
+        <div class="foot-brand">
+          <a class="brand" href="/" aria-label="Apelora, home"><img src="/assets/img/logo.svg" alt="" width="32" height="32"><span>Apelora</span></a>
+          <p>Design applications, control infrastructure. Open source, on your own Linux servers.</p>
+        </div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/product/">Product</a></li>
+            <li><a href="/use-cases/">Use cases</a></li>
+            <li><a href="/compare/">Compare</a></li>
+            <li><a href="/services/">Services</a></li>
+            <li><a href="/training/">Training</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/docs/">Documentation</a></li>
+            <li><a href="https://github.com/Apelora/apelora-fabric">Source code</a></li>
+            <li><a href="/docs/project/current-state/">What works today</a></li>
+            <li><a href="https://github.com/Apelora/apelora-fabric/issues">Report a problem</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Talk to us</h2>
+          <ul>
+            <li><a href="/contact/?type=demo">Request a demo</a></li>
+            <li><a href="/contact/?type=support">Ask about support</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="/legal/#licence">Licence: AGPL-3.0</a></li>
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/terms/">Terms of use</a></li>
+            <li><a href="/refunds/">Refunds and cancellation</a></li>
+            <li><a href="/cookies/">Cookie policy</a></li>
+            <li><a href="/legal/#names">Names and logos</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legalese">Apelora is an independent open-source project. Incus is a project of the Linux Containers community. Product names and logos in screenshots belong to their owners and appear only to show the modules the catalog offers; they imply no endorsement.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

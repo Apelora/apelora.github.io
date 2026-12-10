@@ -23,7 +23,7 @@
     {
       "id": "reference",
       "title": "Reference",
-      "blurb": "The module catalog and the ports modules connect through."
+      "blurb": "The module catalog, the ports modules connect through, and a glossary."
     },
     {
       "id": "concepts",
@@ -89,11 +89,19 @@
       "runbooks/security-incident",
       "runbooks/tenancy-quotas",
       "runbooks/apelora-database-backup",
-      "runbooks/offline-update"
+      "runbooks/offline-update",
+      {
+        "src": "guides/looking-after-apelora",
+        "order": 0.5
+      }
     ],
     "reference": [
       "architecture/CATALOG",
-      "architecture/MODULE-PORTS"
+      "architecture/MODULE-PORTS",
+      {
+        "src": "guides/glossary",
+        "order": 3
+      }
     ],
     "design": [
       "design/application-deployment",
@@ -175,16 +183,24 @@
         "order": 3
       },
       {
-        "src": "guides/signing-in",
-        "order": 5
-      },
-      {
         "src": "guides/terminal-sessions",
         "order": 6
       },
       {
         "src": "architecture/SETTINGS",
         "order": 7
+      },
+      {
+        "src": "guides/signing-in",
+        "order": 4
+      },
+      {
+        "src": "guides/access-and-tokens",
+        "order": 5
+      },
+      {
+        "src": "guides/certificates-and-names",
+        "order": 5.5
       }
     ],
     "project": [
@@ -208,6 +224,12 @@
         "src": "architecture/CLOUD-ROADMAP",
         "order": 4
       }
+    ],
+    "api": [
+      {
+        "src": "guides/api",
+        "order": 0.5
+      }
     ]
   },
   "slugs": {
@@ -221,7 +243,10 @@
     "architecture/SETTINGS": "settings",
     "guides/first-application": "your-first-application",
     "guides/studio": "design-in-the-studio",
-    "guides/deploying-applications": "deploy-and-update"
+    "guides/deploying-applications": "deploy-and-update",
+    "guides/signing-in": "sign-in",
+    "guides/looking-after-apelora": "backups-and-upgrades",
+    "guides/api": "automating-with-the-api"
   },
   "labels": {
     "runbooks/README": "Runbooks: start here",
@@ -230,7 +255,7 @@
     "architecture/MODULE-PORTS": "Module ports",
     "architecture/STUDIO-MVP": "Studio architecture",
     "architecture/STUDIO-UI-SPEC": "Studio interface",
-    "guides/signing-in": "Identity providers",
+    "guides/signing-in": "Sign in",
     "guides/terminal-sessions": "Terminal access",
     "guides/testing-without-hardware": "Testing without hardware",
     "architecture/PLATFORM-ARCHITECTURE": "Platform architecture",
@@ -256,7 +281,12 @@
     "guides/first-application": "Your first application",
     "guides/studio": "Design in the Studio",
     "guides/deploying-applications": "Deploy and update",
-    "guides/fabric-console": "Manage in the Fabric Console"
+    "guides/fabric-console": "Manage in the Fabric Console",
+    "guides/access-and-tokens": "Access, roles and tokens",
+    "guides/certificates-and-names": "Certificates and names",
+    "guides/looking-after-apelora": "Backups and upgrades",
+    "guides/api": "Automating with the API",
+    "guides/glossary": "Glossary"
   },
   "extraImages": [
     "01-commerce-stack-1440x900",
@@ -337,7 +367,6 @@
     "design/studio-interface": "The Studio interface specification: layout, interactions, forms, motion and accessibility.",
     "design/tenancy-isolation": "Environments' Incus projects and quotas: design and evidence.",
     "design/vm-recovery-on-shared-storage": "A virtual machine on shared storage starts again on another server after its server is fenced.",
-    "guides/signing-in": "Signing in to the Console and the Studio, setting up an identity provider, and what the messages mean.",
     "guides/terminal-sessions": "Opening a terminal into a running module, production approval, and how administrators see sessions.",
     "guides/testing-without-hardware": "Build, run and test everything on one workstation, and what only real servers can prove.",
     "reference/current-state": "What exists and works, how each result was checked, and the known limitations.",
@@ -375,7 +404,13 @@
     "reference/settings": "Every environment variable the control plane and the worker read, with its default. Generated from the code.",
     "design/certificates-and-names": "Proposed: TLS certificates for published applications and for Apelora itself, including the organisation's own CA, and DNS names for published applications. Not built yet.",
     "decisions/0019-certificates-and-tls": "Proposed: how certificates are issued, stored, renewed and used, for applications and for Apelora.",
-    "decisions/0020-names-for-published-applications": "Proposed: DNS names for published applications, under domains administrators grant."
+    "decisions/0020-names-for-published-applications": "Proposed: DNS names for published applications, under domains administrators grant.",
+    "install/sign-in": "The first API token, what each role may do, signing in to the Console and the Studio, identity providers, local accounts, directories, and every message.",
+    "install/access-and-tokens": "Give people and scripts the access they need: roles and scopes, groups, custom roles, automation identities, personal tokens, approvals, policies, emergency access and quotas.",
+    "install/certificates-and-names": "Apelora's own HTTPS, trusting your own certificate authority for each connection, the pinned Incus certificate, service names, and what is not built yet.",
+    "runbooks/backups-and-upgrades": "Back up Apelora's own database, upgrade Apelora to a new release, and upgrade Incus one server at a time with the upgrade assistant.",
+    "api/automating-with-the-api": "Tokens for scripts, following jobs and operations, safe retries, a complete deployment in curl and TypeScript, and recipes for CI and audit exports.",
+    "reference/glossary": "The words Apelora uses, in plain English, each with the page that explains it."
   },
   "apiTags": {
     "system": {
@@ -436,7 +471,7 @@
     "/docs/start/install-on-your-servers/": "/docs/install/install-on-your-servers/",
     "/docs/start/sign-in/": "/docs/install/sign-in/",
     "/docs/guides/": "/docs/install/",
-    "/docs/guides/signing-in/": "/docs/install/signing-in/",
+    "/docs/guides/signing-in/": "/docs/install/sign-in/",
     "/docs/guides/terminal-sessions/": "/docs/install/terminal-sessions/",
     "/docs/guides/testing-without-hardware/": "/docs/project/testing-without-hardware/",
     "/docs/reference/settings/": "/docs/install/settings/",
@@ -446,6 +481,7 @@
     "/docs/concepts/cloud-roadmap/": "/docs/project/cloud-roadmap/",
     "/docs/start/design-your-first-application/": "/docs/start/your-first-application/",
     "/docs/start/deploy-it/": "/docs/start/deploy-and-update/",
-    "/docs/start/manage-it/": "/docs/start/fabric-console/"
+    "/docs/start/manage-it/": "/docs/start/fabric-console/",
+    "/docs/install/signing-in/": "/docs/install/sign-in/"
   }
 }
