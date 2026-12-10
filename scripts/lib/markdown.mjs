@@ -7,9 +7,11 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 
 /** GitHub-style heading id: lower case, punctuation removed, spaces to hyphens. */
 export function slugify(text) {
+  // Callers pass a heading's plain text (tags already removed, entities decoded), so angle
+  // brackets here are text, as in `APELORA_BMC_SECRET_<NAME>`: drop the brackets and keep the
+  // letters, as GitHub does, so links written against GitHub's anchors work here too.
   return text
     .toLowerCase()
-    .replace(/<[^>]+>/g, "")
     .replace(/[^\p{L}\p{N}\s_-]/gu, "")
     .trim()
     .replace(/\s+/g, "-");

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { inline, render } from "./lib/markdown.mjs";
+import { inline, render, slugify } from "./lib/markdown.mjs";
 
 test("code-formatted operation links keep their label and target", () => {
   assert.equal(inline("[`GET /api/v1/health`](#get-apiv1health)"), '<a href="#get-apiv1health"><code>GET /api/v1/health</code></a>');
@@ -17,4 +17,11 @@ test("heading IDs preserve literal underscores inside code spans", () => {
   const { html, headings } = render("### `POST /machines/{system_id}/test`");
   assert.match(html, /id="post-machinessystem_idtest"/);
   assert.equal(headings[0].text, "POST /machines/{system_id}/test");
+});
+
+test("angle brackets in a code span keep their letters in the anchor, as on GitHub", () => {
+  assert.equal(slugify("`APELORA_BMC_SECRET_<NAME>`"), "apelora_bmc_secret_name");
+  assert.equal(slugify("`APELORA_SECTOR_<CREDENTIALS>_CLIENT_CERT`"), "apelora_sector_credentials_client_cert");
+  const { html } = render("### `APELORA_BMC_SECRET_<NAME>`");
+  assert.match(html, /id="apelora_bmc_secret_name"/);
 });
