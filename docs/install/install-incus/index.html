@@ -175,7 +175,7 @@ iface eno1 inet static
 <pre data-lang="sh" tabindex="0"><code>ip -br addr show &quot;$MGMT_IF&quot;
 ip route show default</code></pre>
 <p>Good: <code>eno1 UP 10.0.10.11/24</code>, and <code>default via 10.0.10.1 dev eno1</code>. Then <code>ping -c 2</code> every other server's address.</p>
-<p>If you will use a <strong>bridge as the uplink</strong> on the same card or on a second card, set it up now; <a href="/docs/install/ovn-networking/#8-the-uplink-network">OVN, step 8</a> shows the netplan for it.</p>
+<p>If the server has <strong>one card</strong>, the uplink needs a bridge on it that carries this address: follow <a href="/docs/install/servers-and-network/#a-bridge-on-the-single-card">a bridge on the single card</a> instead of the file above. With a <strong>second card</strong> for the uplink, prepare it now too (<a href="/docs/install/servers-and-network/#the-uplink-card">the uplink card</a>).</p>
 <h3 id="33-time">3.3 Time</h3>
 <p>Clocks must agree: clock drift can make a member look offline, stop it joining, and make certificates look invalid. Debian 13 runs <code>systemd-timesyncd</code>, which is what the lab uses. To use your own time servers:</p>
 <pre data-lang="sh" tabindex="0"><code>mkdir -p /etc/systemd/timesyncd.conf.d
