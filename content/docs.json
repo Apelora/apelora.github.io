@@ -118,7 +118,8 @@
       "design/capacity-global-fabric",
       "architecture/STUDIO-MVP",
       "architecture/STUDIO-UI-SPEC",
-      "design/certificates-and-names"
+      "design/certificates-and-names",
+      "design/enterprise-readiness"
     ],
     "decisions": [
       "adr/0001-incus-first",
@@ -427,7 +428,8 @@
     "start/deploy-and-update": "Publish a version, read the plan, deploy, update and roll back, and start, shut down, stop or migrate an application.",
     "start/fabric-console": "Every page of the administrator's screen: what it is for, who sees it, its main actions, and which runbook to open.",
     "reference/settings": "Every environment variable the control plane and the worker read, with its default. Generated from the code.",
-    "design/certificates-and-names": "Proposed: TLS certificates for published applications and for Apelora itself, including the organisation's own CA, and DNS names for published applications. Not built yet.",
+    "design/certificates-and-names": "Accepted: TLS certificates for published applications and for Apelora itself, including the organisation's own CA, and DNS names for published applications. Being built in slices.",
+    "design/enterprise-readiness": "Apelora against what organisations expect from their application platform: the gaps, and a roadmap to enterprise use.",
     "decisions/0019-certificates-and-tls": "Proposed: how certificates are issued, stored, renewed and used, for applications and for Apelora.",
     "decisions/0020-names-for-published-applications": "Proposed: DNS names for published applications, under domains administrators grant.",
     "install/sign-in": "The first API token, what each role may do, signing in to the Console and the Studio, identity providers, local accounts, directories, and every message.",
