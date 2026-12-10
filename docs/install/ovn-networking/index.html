@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-riitXBKGtl5y5ccA7GF6ccqJuwEVP5tm8j0ff/fbw9U='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Application networks with OVN · Install and configure · Apelora</title>
+  <meta name="description" content="Step 4 of 5: OVN with three databases and TLS, the certificates, the uplink network and its routes, and a throwaway instance to prove it works.">
+  <link rel="canonical" href="https://apelora.github.io/docs/install/ovn-networking/">
+  <meta name="theme-color" content="#ffffff">
+  
+  
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Apelora">
+  <meta property="og:title" content="Application networks with OVN · Install and configure · Apelora">
+  <meta property="og:description" content="Step 4 of 5: OVN with three databases and TLS, the certificates, the uplink network and its routes, and a throwaway instance to prove it works.">
+  <meta property="og:url" content="https://apelora.github.io/docs/install/ovn-networking/">
+  <meta property="og:image" content="https://apelora.github.io/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>document.documentElement.className += " js";</script>
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Apelora, home">
+        <img src="/assets/img/logo.svg" alt="" width="32" height="32">
+        <span>Apelora</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.25 6 8l4-3.75" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/product/">Product</a>
+        <a href="/services/">Services</a>
+        <a href="/training/">Training</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/docs/" aria-current="page">Documentation</a>
+        <a class="nav-gh" href="https://github.com/Apelora/apelora-fabric" aria-label="Apelora Fabric on GitHub" title="Apelora Fabric on GitHub">
+          <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span class="nav-gh-text">GitHub</span>
+        </a>
+        <a class="btn btn-primary btn-sm nav-cta" href="/contact/?type=demo">Request a demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="docs">
+    <div class="wrap docs-wrap">
+      <button class="docs-menu-btn" type="button" aria-expanded="false" aria-controls="docs-nav" hidden>Documentation menu<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+      <div class="docs-search" role="search">
+        <label for="docs-q" class="sr-only">Search the documentation</label>
+        <input id="docs-q" type="search" role="combobox" aria-autocomplete="list" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="docs-results" aria-expanded="false" hidden>
+        <ul id="docs-results" class="docs-results" role="listbox" aria-label="Search results" hidden></ul>
+      </div>
+      <a class="dn-home" href="/docs/">Documentation home</a>
+      <details class="dn-group"><summary>Get started<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/start/what-you-need/">Before you start</a></li><li><a href="/docs/start/try-it-on-your-workstation/">Try it on your workstation</a></li><li><a href="/docs/start/your-first-application/">Your first application</a></li><li><a href="/docs/start/design-in-the-studio/">Design in the Studio</a></li><li><a href="/docs/start/deploy-and-update/">Deploy and update</a></li><li><a href="/docs/start/fabric-console/">Manage in the Fabric Console</a></li><li><a href="/docs/start/when-something-goes-wrong/">When something goes wrong</a></li></ul></details>
+      <details class="dn-group" open><summary>Install and configure<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/install/servers-and-network/">Servers and network</a></li><li><a href="/docs/install/install-incus/">Install Incus</a></li><li><a href="/docs/install/form-the-cluster/">Form the cluster</a></li><li><a href="/docs/install/incus-storage/">Storage pools</a></li><li><a href="/docs/install/ovn-networking/" aria-current="page">OVN networking</a></li><li><a href="/docs/install/apelora-project/">Project and identities</a></li><li><a href="/docs/install/incus-troubleshooting/">Incus upgrades and troubleshooting</a></li><li><a href="/docs/install/install-on-your-servers/">Install Apelora</a></li><li><a href="/docs/install/sign-in/">Sign in</a></li><li><a href="/docs/install/access-and-tokens/">Access, roles and tokens</a></li><li><a href="/docs/install/certificates-and-names/">Certificates and names</a></li><li><a href="/docs/install/terminal-sessions/">Terminal access</a></li><li><a href="/docs/install/settings/">Settings reference</a></li></ul></details>
+      <details class="dn-group"><summary>Operate<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/runbooks/overview/">Runbooks: start here</a></li><li><a href="/docs/runbooks/backups-and-upgrades/">Backups and upgrades</a></li><li><a href="/docs/runbooks/member-join/">Add a server to the cluster</a></li><li><a href="/docs/runbooks/member-maintenance/">Maintenance on a server</a></li><li><a href="/docs/runbooks/member-failure/">A server fails</a></li><li><a href="/docs/runbooks/member-removal/">Remove a server from the cluster for good</a></li><li><a href="/docs/runbooks/quorum-loss/">The cluster loses quorum</a></li><li><a href="/docs/runbooks/incus-rolling-upgrade/">Reading quorum, and a rolling Incus upgrade</a></li><li><a href="/docs/runbooks/replica-unhealthy/">A replica fails its health check</a></li><li><a href="/docs/runbooks/volumes/">An application's volumes: kept, missing or to be deleted</a></li><li><a href="/docs/runbooks/storage-incident/">A storage problem: a pool filling up, a pool that is down, or backups that stop</a></li><li><a href="/docs/runbooks/network-incident/">Network incidents (OVN)</a></li><li><a href="/docs/runbooks/api-outage/">The control plane or the worker is down</a></li><li><a href="/docs/runbooks/health-page/">Reading the Health page</a></li><li><a href="/docs/runbooks/alerts/">Alerts</a></li><li><a href="/docs/runbooks/troubleshooting/">Troubleshooting with logs and the audit trail</a></li><li><a href="/docs/runbooks/certificates/">Rotate Apelora's Incus certificates</a></li><li><a href="/docs/runbooks/deploy-identity/">The deploy identity cannot see its project</a></li><li><a href="/docs/runbooks/access-revocation/">Revoke access</a></li><li><a href="/docs/runbooks/security-incident/">A security incident: a stolen credential, a misused account or a session you did not expect</a></li><li><a href="/docs/runbooks/tenancy-quotas/">Tenancy: environments' Incus projects and quotas</a></li><li><a href="/docs/runbooks/apelora-database-backup/">Back up and restore Apelora's own database</a></li><li><a href="/docs/runbooks/offline-update/">Update Apelora without internet access</a></li></ul></details>
+      <details class="dn-group"><summary>API<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/api/overview/">Overview</a></li><li><a href="/docs/api/automating-with-the-api/">Automating with the API</a></li><li><a href="/docs/api/system/">System</a></li><li><a href="/docs/api/inventory/">Inventory</a></li><li><a href="/docs/api/deployment/">Deployment</a></li><li><a href="/docs/api/applications/">Applications</a></li><li><a href="/docs/api/cluster/">Cluster</a></li><li><a href="/docs/api/administration/">Administration</a></li><li><a href="/docs/api/audit/">Audit</a></li><li><a href="/docs/api/identity/">Identity and access</a></li><li><a href="/docs/api/sessions/">Sessions</a></li><li><a href="/docs/api/alerts/">Alerts</a></li></ul></details>
+      <details class="dn-group"><summary>Reference<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/reference/module-catalog/">Module catalog</a></li><li><a href="/docs/reference/module-ports/">Module ports</a></li><li><a href="/docs/reference/glossary/">Glossary</a></li></ul></details>
+      <details class="dn-group"><summary>Concepts<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/concepts/platform-architecture/">Platform architecture</a></li><li><a href="/docs/concepts/component-model/">Component model</a></li><li><a href="/docs/concepts/connections-and-scale/">Connections and scale</a></li><li><a href="/docs/concepts/every-size/">One design at every size</a></li><li><a href="/docs/concepts/storage/">Storage</a></li><li><a href="/docs/concepts/access-and-roles/">Access, roles and security</a></li><li><a href="/docs/concepts/identity-and-authorization/">Identity and authorization</a></li><li><a href="/docs/concepts/monitoring/">Monitoring</a></li><li><a href="/docs/concepts/disconnected/">Without internet access</a></li></ul></details>
+      <p class="dn-heading">Project and engineering</p>
+      <details class="dn-group"><summary>Project status and roadmap<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/project/current-state/">What works today</a></li><li><a href="/docs/project/testing-without-hardware/">Testing without hardware</a></li><li><a href="/docs/project/global-fabric/">The global fabric</a></li><li><a href="/docs/project/hypervisor-providers/">Runtime providers</a></li><li><a href="/docs/project/cloud-roadmap/">Roadmap to a full cloud</a></li></ul></details>
+      <details class="dn-group"><summary>Design notes<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/design/application-deployment/">Deploying an application from the Studio</a></li><li><a href="/docs/design/applications-view/">Applications view: create an application, open its canvas</a></li><li><a href="/docs/design/application-readiness/">Application-level readiness</a></li><li><a href="/docs/design/health-and-capacity/">Health and capacity</a></li><li><a href="/docs/design/alerts/">Alerts</a></li><li><a href="/docs/design/mobility-and-ha/">Moving modules and surviving failures</a></li><li><a href="/docs/design/vm-recovery-on-shared-storage/">Restarting a virtual machine</a></li><li><a href="/docs/design/node-enrolment/">Enrolling a server</a></li><li><a href="/docs/design/provisioner-maas/">Installing a server with MAAS</a></li><li><a href="/docs/design/sign-in-methods/">Sign-in methods: local accounts and a directory</a></li><li><a href="/docs/design/tenancy-isolation/">Tenancy isolation and quotas</a></li><li><a href="/docs/design/capacity-global-fabric/">Capacity: a global fabric</a></li><li><a href="/docs/design/studio-architecture/">Studio architecture</a></li><li><a href="/docs/design/studio-interface/">Studio interface</a></li><li><a href="/docs/design/certificates-and-names/">Certificates and names</a></li></ul></details>
+      <details class="dn-group"><summary>Decisions<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/decisions/0001-incus-first/">0001 · Incus-first runtime and control-plane boundaries</a></li><li><a href="/docs/decisions/0002-bare-metal-provisioning-maas/">0002 · Bare-metal provisioning through MAAS</a></li><li><a href="/docs/decisions/0003-incus-identities-and-cluster-join/">0003 · Two Incus identities; members join with single-use tokens</a></li><li><a href="/docs/decisions/0004-service-discovery/">0004 · Service discovery: stable addresses, delivered as environment; DNS optional later</a></li><li><a href="/docs/decisions/0005-access-model/">0005 · Access model: roles bound to scopes, applications owned by projects</a></li><li><a href="/docs/decisions/0006-modules/">0006 · The parts of an application are called modules</a></li><li><a href="/docs/decisions/0007-sign-in-methods/">0007 · Sign-in methods: identity providers, local accounts and a directory</a></li><li><a href="/docs/decisions/0008-sectors/">0008 · Sectors: linking Incus clusters into one fabric</a></li><li><a href="/docs/decisions/0009-global-fabric/">0009 · A global fabric: regions, sites and sectors, with a control plane per region</a></li><li><a href="/docs/decisions/0010-disconnected-installations/">0010 · Installations without internet access (air-gapped and disconnected)</a></li><li><a href="/docs/decisions/0011-one-design-every-size/">0011 · One design at every size: same mechanisms from three servers to the global fabric</a></li><li><a href="/docs/decisions/0012-tenancy-on-incus-projects/">0012 · Environments own restricted Incus projects that Apelora prepares; quotas are Apelora's, mirrored as Incus limits</a></li><li><a href="/docs/decisions/0013-fencing-before-restart/">0013 · Fencing before a module restarts on another server</a></li><li><a href="/docs/decisions/0014-bmc-power-off-fencing/">0014 · Fencing by switching a server off through its BMC</a></li><li><a href="/docs/decisions/0015-application-lifecycle-verbs/">0015 · Application lifecycle verbs: Shut down, Stop, and Migrate</a></li><li><a href="/docs/decisions/0016-group-mappings-name-their-source/">0016 · A group mapped from outside Apelora names its source</a></li><li><a href="/docs/decisions/0017-follow-the-newest-incus-release/">0017 · Apelora follows the newest Incus release</a></li><li><a href="/docs/decisions/0019-certificates-and-tls/">0019 · Certificates and TLS: issuers, an encrypted store, an edge per application, one trust bundle</a></li><li><a href="/docs/decisions/0020-names-for-published-applications/">0020 · Names for published applications: granted domains, fed to the organisation's DNS</a></li></ul></details>
+      <details class="dn-group"><summary>Contribute<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/contribute/test-cluster/">Disposable Incus test cluster</a></li><li><a href="/docs/contribute/ci/">Continuous integration</a></li><li><a href="/docs/contribute/implementation-phases/">Implementation phases</a></li><li><a href="/docs/contribute/console-plan/">Fabric Console: what is missing, and the build plan</a></li><li><a href="/docs/contribute/lessons-learned/">Lessons learned</a></li><li><a href="/docs/contribute/mutation-testing/">Mutation testing</a></li><li><a href="/docs/contribute/upstream-incus/">Staying in sync with upstream Incus</a></li><li><a href="/docs/contribute/mcp-hosting/">MCP and tooling: what runs where</a></li></ul></details>
+    </nav>
+      <article class="docs-body">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/install/">Install and configure</a></nav>
+        <h1>Application networks with OVN</h1>
+        <div class="prose">
+<p>Step 4 of 5. Apelora gives every application its own private network and turns the connections you draw in the Studio into access rules on it. Incus builds those networks with <strong>OVN</strong> (Open Virtual Network), which spans all cluster members. This page installs OVN, puts its databases on three servers with TLS, connects Incus to them, and creates the <strong>uplink</strong>: the network that each application network's router attaches to, and through which applications reach the outside.</p>
+<p>Without OVN, Apelora still deploys, but it cannot enforce the connections you draw, and the deploy dialog says so. You can skip this page to try deployment first, and come back before you rely on the connections.</p>
+<h2 id="how-the-parts-fit">How the parts fit</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Part</th><th scope="col">Package</th><th scope="col">Runs on</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>Northbound and southbound databases, <code>northd</code></td><td><code>ovn-central</code></td><td>three servers (<code>DB1</code>–<code>DB3</code>), clustered</td><td>Hold the virtual networks Incus describes, and translate them into flows.</td></tr><tr><td>OVN controller and Open vSwitch</td><td><code>ovn-host</code></td><td>every member</td><td>Program each server's switch, and carry traffic between servers in Geneve tunnels (UDP 6081).</td></tr><tr><td>Incus</td><td></td><td>every member</td><td>Writes networks, routers, access rules and load balancers into the northbound database, as a client with its own certificate.</td></tr></tbody></table></div>
+<p>Ports: 6641 (northbound) and 6642 (southbound) for clients, 6643 and 6644 for the databases' own cluster traffic, all over TLS; 6081 UDP for tunnels, which are <strong>not encrypted</strong>: keep them on a private network.</p>
+<p>Set the values once on each server (<a href="/docs/install/install-incus/#values-used-on-these-pages">values used on these pages</a>):</p>
+<pre data-lang="sh" tabindex="0"><code>SERVER_IP=10.0.10.11                  # this server
+DB1=10.0.10.11 DB2=10.0.10.12 DB3=10.0.10.13
+OVN_NB=ssl:$DB1:6641,ssl:$DB2:6641,ssl:$DB3:6641
+OVN_SB=ssl:$DB1:6642,ssl:$DB2:6642,ssl:$DB3:6642</code></pre>
+<h2 id="1-install-the-packages">1. Install the packages</h2>
+<p>On the three database servers:</p>
+<pre data-lang="sh" tabindex="0"><code>apt-get install -y ovn-central ovn-host</code></pre>
+<p>On every other member:</p>
+<pre data-lang="sh" tabindex="0"><code>apt-get install -y ovn-host</code></pre>
+<p>These are Debian's own packages (on the lab, OVN 25.03 and Open vSwitch 3.5). Installing <code>ovn-central</code> starts an empty database on its own; the next steps turn the three into one cluster.</p>
+<h2 id="2-make-the-certificates">2. Make the certificates</h2>
+<p>OVN's components authenticate each other with certificates from a certificate authority (CA) of your own. Each server gets <strong>one</strong> certificate and key, used for every OVN role it has (northbound and southbound database, <code>northd</code>, and the controller), valid as both server and client. Incus gets a client certificate of its own.</p>
+<p>Make them on your workstation, in a directory only you can read. The CA key never leaves it.</p>
+<pre data-lang="sh" tabindex="0"><code>PKI=$HOME/apelora-ovn-pki
+install -d -m 0700 &quot;$PKI&quot; &amp;&amp; cd &quot;$PKI&quot;
+
+# The CA (ECDSA P-384, 90 days, as on the lab)
+openssl ecparam -name secp384r1 -genkey -noout | openssl pkcs8 -topk8 -nocrypt -out ca.key
+openssl req -new -x509 -key ca.key -subj &quot;/CN=Apelora OVN CA&quot; -days 90 -out ca.crt \
+  -config &lt;(printf '[req]\ndistinguished_name=dn\nx509_extensions=v3\n[dn]\n[v3]\nbasicConstraints=critical,CA:TRUE\nkeyUsage=critical,keyCertSign,cRLSign\n')
+
+# issue &lt;file name&gt; &lt;common name&gt; &lt;subject alternative names&gt;
+issue() {
+  openssl ecparam -name secp384r1 -genkey -noout | openssl pkcs8 -topk8 -nocrypt -out &quot;$1.key&quot;
+  openssl req -new -key &quot;$1.key&quot; -subj &quot;/CN=$2&quot; -out &quot;$1.csr&quot;
+  openssl x509 -req -sha256 -in &quot;$1.csr&quot; -CA ca.crt -CAkey ca.key -CAcreateserial -days 90 -out &quot;$1.crt&quot; \
+    -extfile &lt;(printf 'basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth,clientAuth\nsubjectAltName=%s\n' &quot;$3&quot;)
+  rm -f &quot;$1.csr&quot;
+}
+issue srv1 srv1 IP:10.0.10.11,DNS:srv1
+issue srv2 srv2 IP:10.0.10.12,DNS:srv2
+issue srv3 srv3 IP:10.0.10.13,DNS:srv3
+issue srv4 srv4 IP:10.0.10.14,DNS:srv4      # one line per member, database server or not
+issue incus incus-ovn DNS:incus              # Incus's client certificate
+ls</code></pre>
+<p>Good: <code>ca.crt</code>, <code>ca.key</code>, and a <code>.crt</code> and <code>.key</code> per server and for <code>incus</code>. Keep <code>-sha256</code>: some <code>openssl</code> builds (macOS's) sign with SHA-1 otherwise, and Debian's OpenSSL refuses such a certificate, so OVN never starts TLS. Check with <code>openssl x509 -in srv1.crt -noout -text | grep 'Signature Algorithm'</code>, which should say <code>ecdsa-with-SHA256</code>.</p>
+<p>These certificates expire after 90 days, the same as the lab's. Choose a longer life if you prefer, and plan to replace them before they expire. <em>Replacing OVN certificates on a running cluster has not been tried.</em></p>
+<p>Copy each server's files to it, then install them on the server:</p>
+<pre data-lang="sh" tabindex="0"><code>scp ca.crt srv1.crt srv1.key root@10.0.10.11:/root/       # from the workstation; same for each server</code></pre>
+<pre data-lang="sh" tabindex="0"><code># on that server (srv1 here)
+install -d -m 0755 /etc/ovn/apelora
+install -m 0644 /root/ca.crt  /etc/ovn/apelora/ca.crt
+install -m 0644 /root/srv1.crt /etc/ovn/apelora/cert.crt
+install -m 0600 /root/srv1.key /etc/ovn/apelora/key.key
+rm -f /root/ca.crt /root/srv1.crt /root/srv1.key
+ls -l /etc/ovn/apelora</code></pre>
+<p>Good: three files, the key readable by root only.</p>
+<h2 id="3-configure-the-ovn-controller-on-every-member">3. Configure the OVN controller on every member</h2>
+<p>On <strong>every</strong> member, tell the controller's start script which certificate to use:</p>
+<pre data-lang="sh" tabindex="0"><code>cat &gt;/etc/default/ovn-host &lt;&lt;'EOF'
+OVN_CTL_OPTS=&quot; \
+     --ovn-controller-ssl-key=/etc/ovn/apelora/key.key \
+     --ovn-controller-ssl-cert=/etc/ovn/apelora/cert.crt \
+     --ovn-controller-ssl-ca-cert=/etc/ovn/apelora/ca.crt&quot;
+EOF</code></pre>
+<h2 id="4-configure-the-three-databases">4. Configure the three databases</h2>
+<p>Each database server gets <code>/etc/default/ovn-central</code>. The first one starts the cluster; the second and third join it.</p>
+<p><strong>On <code>DB1</code></strong> (the first):</p>
+<pre data-lang="sh" tabindex="0"><code>LOCAL=$DB1
+cat &gt;/etc/default/ovn-central &lt;&lt;EOF
+OVN_CTL_OPTS=&quot; \\
+     --db-nb-addr=$LOCAL \\
+     --db-nb-create-insecure-remote=no \\
+     --db-sb-addr=$LOCAL \\
+     --db-sb-create-insecure-remote=no \\
+     --db-nb-cluster-local-addr=$LOCAL \\
+     --db-sb-cluster-local-addr=$LOCAL \\
+     --db-nb-cluster-local-proto=ssl --db-sb-cluster-local-proto=ssl \\
+     --ovn-northd-nb-db=$OVN_NB \\
+     --ovn-northd-sb-db=$OVN_SB \\
+     --ovn-nb-db-ssl-key=/etc/ovn/apelora/key.key \\
+     --ovn-nb-db-ssl-cert=/etc/ovn/apelora/cert.crt \\
+     --ovn-nb-db-ssl-ca-cert=/etc/ovn/apelora/ca.crt \\
+     --ovn-sb-db-ssl-key=/etc/ovn/apelora/key.key \\
+     --ovn-sb-db-ssl-cert=/etc/ovn/apelora/cert.crt \\
+     --ovn-sb-db-ssl-ca-cert=/etc/ovn/apelora/ca.crt \\
+     --ovn-northd-ssl-key=/etc/ovn/apelora/key.key \\
+     --ovn-northd-ssl-cert=/etc/ovn/apelora/cert.crt \\
+     --ovn-northd-ssl-ca-cert=/etc/ovn/apelora/ca.crt&quot;
+EOF</code></pre>
+<p><strong>On <code>DB2</code> and <code>DB3</code></strong>, the same file with their own address in <code>LOCAL</code> and two more lines that name the first server to join:</p>
+<pre data-lang="sh" tabindex="0"><code>LOCAL=$DB2        # on DB3: LOCAL=$DB3
+cat &gt;/etc/default/ovn-central &lt;&lt;EOF
+OVN_CTL_OPTS=&quot; \\
+     --db-nb-addr=$LOCAL \\
+     --db-nb-create-insecure-remote=no \\
+     --db-sb-addr=$LOCAL \\
+     --db-sb-create-insecure-remote=no \\
+     --db-nb-cluster-local-addr=$LOCAL \\
+     --db-sb-cluster-local-addr=$LOCAL \\
+     --db-nb-cluster-local-proto=ssl --db-sb-cluster-local-proto=ssl \\
+     --db-nb-cluster-remote-addr=$DB1 --db-nb-cluster-remote-proto=ssl \\
+     --db-sb-cluster-remote-addr=$DB1 --db-sb-cluster-remote-proto=ssl \\
+     --ovn-northd-nb-db=$OVN_NB \\
+     --ovn-northd-sb-db=$OVN_SB \\
+     --ovn-nb-db-ssl-key=/etc/ovn/apelora/key.key \\
+     --ovn-nb-db-ssl-cert=/etc/ovn/apelora/cert.crt \\
+     --ovn-nb-db-ssl-ca-cert=/etc/ovn/apelora/ca.crt \\
+     --ovn-sb-db-ssl-key=/etc/ovn/apelora/key.key \\
+     --ovn-sb-db-ssl-cert=/etc/ovn/apelora/cert.crt \\
+     --ovn-sb-db-ssl-ca-cert=/etc/ovn/apelora/ca.crt \\
+     --ovn-northd-ssl-key=/etc/ovn/apelora/key.key \\
+     --ovn-northd-ssl-cert=/etc/ovn/apelora/cert.crt \\
+     --ovn-northd-ssl-ca-cert=/etc/ovn/apelora/ca.crt&quot;
+EOF</code></pre>
+<p><code>cat /etc/default/ovn-central</code> should show the addresses filled in, with no <code>$</code> left.</p>
+<h2 id="5-start-the-databases-as-a-cluster">5. Start the databases as a cluster</h2>
+<p><strong>On Debian, <code>ovn-central.service</code> does nothing by itself</strong> (it runs <code>/bin/true</code>). The databases are <code>ovn-ovsdb-server-nb</code> and <code>ovn-ovsdb-server-sb</code>, and the translator is <code>ovn-northd</code>: stop and start those.</p>
+<ol><li><p><strong>On <code>DB1</code></strong>, restart them with the new options:</p>
+<pre data-lang="sh" tabindex="0"><code>systemctl stop ovn-northd ovn-ovsdb-server-nb ovn-ovsdb-server-sb
+systemctl start ovn-ovsdb-server-nb ovn-ovsdb-server-sb ovn-northd
+systemctl enable ovn-central ovn-ovsdb-server-nb ovn-ovsdb-server-sb ovn-northd</code></pre></li></ol>
+<ol start="2"><li><p><strong>On <code>DB2</code>, then on <code>DB3</code></strong>, do the same, but delete the empty databases the package created first. A server joins a cluster only when it starts without database files:</p>
+<pre data-lang="sh" tabindex="0"><code>systemctl stop ovn-northd ovn-ovsdb-server-nb ovn-ovsdb-server-sb
+rm -f /var/lib/ovn/ovnnb_db.db /var/lib/ovn/ovnsb_db.db
+systemctl start ovn-ovsdb-server-nb ovn-ovsdb-server-sb ovn-northd
+systemctl enable ovn-central ovn-ovsdb-server-nb ovn-ovsdb-server-sb ovn-northd</code></pre>
+<p>Never delete the database files on a server that already holds your networks.</p></li></ol>
+<ol start="3"><li><p><strong>On <code>DB1</code></strong>, open the client ports over TLS on every database server. <code>pssl:</code> without an address makes each one listen on all its addresses:</p>
+<pre data-lang="sh" tabindex="0"><code>ovn-nbctl set-connection pssl:6641
+ovn-sbctl set-connection pssl:6642</code></pre>
+<p>If either says the server is not the leader, run it on the server that <code>cluster/status</code> (below) names as leader.</p></li></ol>
+<p><strong>Check</strong> on any database server:</p>
+<pre data-lang="sh" tabindex="0"><code>ovn-appctl -t /var/run/ovn/ovnnb_db.ctl cluster/status OVN_Northbound
+ovn-appctl -t /var/run/ovn/ovnsb_db.ctl cluster/status OVN_Southbound
+ovn-nbctl --no-leader-only get-connection</code></pre>
+<p>Good: <code>Status: cluster member</code>, a <code>Role</code> (one server is <code>leader</code>, the others <code>follower</code>), and three entries under <code>Servers:</code>, each <code>at ssl:…:6643</code> (northbound) or <code>:6644</code> (southbound). The lab's northbound, on its leader:</p>
+<pre data-lang="text" tabindex="0"><code>Name: OVN_Northbound
+Address: ssl:192.168.104.1:6643
+Status: cluster member
+Role: leader
+Servers:
+    407f (407f at ssl:192.168.104.3:6643) next_index=15749 match_index=15748 last msg 291 ms ago
+    4969 (4969 at ssl:192.168.104.4:6643) next_index=15749 match_index=15748 last msg 291 ms ago
+    73e2 (73e2 at ssl:192.168.104.1:6643) (self) next_index=14795 match_index=15748</code></pre>
+<p>and <code>get-connection</code> prints <code>pssl:6641</code>.</p>
+<h2 id="6-connect-every-members-controller">6. Connect every member's controller</h2>
+<p>On <strong>every</strong> member, point the controller at the three southbound databases and give it this server's tunnel address, then restart it:</p>
+<pre data-lang="sh" tabindex="0"><code>ovs-vsctl set open_vswitch . \
+  external_ids:ovn-remote=&quot;$OVN_SB&quot; \
+  external_ids:ovn-encap-type=geneve \
+  external_ids:ovn-encap-ip=&quot;$SERVER_IP&quot;
+systemctl restart ovn-host</code></pre>
+<p><strong>Check</strong> on a database server:</p>
+<pre data-lang="sh" tabindex="0"><code>ovn-sbctl --no-leader-only show</code></pre>
+<p>Good: one <code>Chassis</code> per member, each with <code>Encap geneve</code> and its <code>ip:</code>. On the lab:</p>
+<pre data-lang="text" tabindex="0"><code>Chassis &quot;3c4c1c83-b685-47f2-bdb6-613c43fc2f16&quot;
+    hostname: lima-apelora-incus-2
+    Encap geneve
+        ip: &quot;192.168.104.3&quot;
+        options: {csum=&quot;true&quot;}</code></pre>
+<p>A member missing here cannot carry application traffic: check its <code>ovs-vsctl get open_vswitch . external_ids</code> and <code>journalctl -u ovn-controller</code>.</p>
+<h2 id="7-connect-incus-to-the-northbound-databases">7. Connect Incus to the northbound databases</h2>
+<p>Incus uses one client certificate on every member (it is cluster-wide configuration). Copy <code>ca.crt</code>, <code>incus.crt</code> and <code>incus.key</code> from the workstation to <strong>one</strong> member, set them, and delete the copies:</p>
+<pre data-lang="sh" tabindex="0"><code>scp &quot;$PKI/ca.crt&quot; &quot;$PKI/incus.crt&quot; &quot;$PKI/incus.key&quot; root@10.0.10.11:/root/     # from the workstation</code></pre>
+<pre data-lang="sh" tabindex="0"><code># on that member
+incus config set network.ovn.northbound_connection=&quot;$OVN_NB&quot; \
+  network.ovn.ca_cert=&quot;$(cat /root/ca.crt)&quot; \
+  network.ovn.client_cert=&quot;$(cat /root/incus.crt)&quot; \
+  network.ovn.client_key=&quot;$(cat /root/incus.key)&quot;
+rm -f /root/ca.crt /root/incus.crt /root/incus.key
+incus config get network.ovn.northbound_connection</code></pre>
+<p>Good: <code>ssl:10.0.10.11:6641,ssl:10.0.10.12:6641,ssl:10.0.10.13:6641</code>.</p>
+<h3 id="the-single-database-shortcut-trials-only">The single-database shortcut (trials only)</h3>
+<p>The lab first ran OVN with <strong>one</strong> database on the first member and <strong>no TLS</strong>, so that application-network tests could start; Apelora's <code>scripts/test-cluster/ovn.sh</code> does it. It is not highly available, and anyone on the network can change it. Do not use it for anything you depend on. In short: install <code>ovn-central</code> on <code>srv1</code> only and <code>ovn-host</code> everywhere, then</p>
+<pre data-lang="sh" tabindex="0"><code>ovn-nbctl set-connection ptcp:6641:$DB1          # on srv1
+ovn-sbctl set-connection ptcp:6642:$DB1          # on srv1
+ovs-vsctl set open_vswitch . external_ids:ovn-remote=tcp:$DB1:6642 \
+  external_ids:ovn-encap-type=geneve external_ids:ovn-encap-ip=$SERVER_IP    # on every member
+incus config set network.ovn.northbound_connection=tcp:$DB1:6641             # once</code></pre>
+<p>and skip steps 2 to 7.</p>
+<h2 id="8-the-uplink-network">8. The uplink network</h2>
+<p>Each application network has an OVN router. The router takes one address on the <strong>uplink</strong>, and traffic between the application and the outside passes through it. Four values describe the uplink:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Variable</th><th scope="col">Example</th><th scope="col">How to choose it</th></tr></thead><tbody><tr><td><code>UPLINK_GATEWAY</code></td><td><code>10.0.20.1/24</code></td><td>The router of the network the uplink cards are on, with its prefix length. On a server attached to it, <code>ip -4 route show default</code> shows the router.</td></tr><tr><td><code>ROUTER_RANGE</code></td><td><code>10.0.20.100-10.0.20.149</code></td><td>Free addresses <strong>inside</strong> that subnet, used by nothing else (keep them out of your DHCP server's range). Each application's router takes one: plan one per application, plus spares.</td></tr><tr><td><code>SERVICE_RANGE</code></td><td><code>10.0.30.0/28</code></td><td>A separate range for <strong>service addresses</strong>: one per module that others connect to, on an OVN load balancer. IPv4 from /16 to /30 (a /28 gives 14 addresses). It must not overlap the uplink subnet or anything else you use.</td></tr><tr><td><code>UPLINK_DNS</code></td><td><code>10.0.10.53</code></td><td>The resolver instances use for names outside their application. <code>resolvectl status</code> on a server shows its own.</td></tr></tbody></table></div>
+<p>Inside the cluster, consumers reach service addresses through OVN: nothing to route. To reach a service address <strong>from outside</strong> (publishing), your router must send it to the uplink address of the application network's router: the OVN router does not answer address resolution (ARP) for it. That address is the application network's <code>volatile.network.ipv4.address</code>, which <code>incus network get &lt;network&gt; volatile.network.ipv4.address --project apelora</code> shows. One route per published address, for example <code>ip route add 10.0.30.5/32 via 10.0.20.101</code>, is what the lab did by hand. Incus can also announce these addresses with BGP; <em>not tried with Apelora</em>.</p>
+<h3 id="8a-a-physical-uplink-real-servers">8a. A physical uplink (real servers)</h3>
+<p>The uplink's parent on each member must be <strong>an unmanaged bridge, or a card nothing else uses</strong>, on one layer-2 network shared by all members, so that an application's router can move between members. A bridge is the easier choice. With a second card <code>eno2</code> on the uplink network, add a bridge with netplan on each member:</p>
+<pre data-lang="sh" tabindex="0"><code>cat &gt;/etc/netplan/61-apelora-uplink.yaml &lt;&lt;'EOF'
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    eno2:
+      dhcp4: false
+  bridges:
+    br-uplink:
+      interfaces: [eno2]
+      dhcp4: false
+EOF
+chmod 0600 /etc/netplan/61-apelora-uplink.yaml
+netplan try
+ip -br link show br-uplink</code></pre>
+<p>Good: <code>br-uplink</code> is <code>UP</code>. The bridge has no address: the servers do not need one on the uplink. With a <strong>single card</strong>, the bridge must carry the server's own address instead: move <code>addresses</code>, <code>routes</code> and <code>nameservers</code> from the card to the bridge in the netplan file of <a href="/docs/install/install-incus/#32-a-static-address">install Incus, step 3.2</a>, and test it from the console, not over SSH.</p>
+<p>Then, on any member, create the uplink on every member with its parent, and once for the cluster with the values above:</p>
+<pre data-lang="sh" tabindex="0"><code>UPLINK=uplink
+UPLINK_PARENT=br-uplink
+UPLINK_GATEWAY=10.0.20.1/24
+ROUTER_RANGE=10.0.20.100-10.0.20.149
+SERVICE_RANGE=10.0.30.0/28
+UPLINK_DNS=10.0.10.53
+
+for m in $(incus cluster list -f csv -c n); do
+  incus network create &quot;$UPLINK&quot; --type=physical parent=&quot;$UPLINK_PARENT&quot; --target=&quot;$m&quot;
+done
+incus network create &quot;$UPLINK&quot; --type=physical \
+  ipv4.gateway=&quot;$UPLINK_GATEWAY&quot; \
+  ipv4.ovn.ranges=&quot;$ROUTER_RANGE&quot; \
+  ipv4.routes=&quot;$SERVICE_RANGE&quot; \
+  dns.nameservers=&quot;$UPLINK_DNS&quot;
+incus network list -c ntmsu</code></pre>
+<p>Each <code>--target</code> line prints <code>Network uplink pending on member srv1</code>; the last <code>Network uplink created</code>. Good: <code>uplink</code>, type <code>physical</code>, state <code>CREATED</code>.</p>
+<p><em>A physical uplink has not been tried with Apelora: the lab uses the bridge below.</em></p>
+<h3 id="8b-the-labs-bridge-uplink-trials-only">8b. The lab's bridge uplink (trials only)</h3>
+<p>The lab has one card per server, so it uses a <strong>managed</strong> bridge, <code>incusbr0</code>, as the uplink: Incus creates a NAT bridge on each member, and part of its subnet goes to routers. Each member has its own <code>incusbr0</code>, so a published address is reachable only from the member that hosts the application's active router. Use it to try Apelora, not in production.</p>
+<p>If the cluster has no <code>incusbr0</code> yet, create it on every member, then once for the cluster (the lab created it in its first member's preseed instead):</p>
+<pre data-lang="sh" tabindex="0"><code>for m in $(incus cluster list -f csv -c n); do incus network create incusbr0 --type=bridge --target=&quot;$m&quot;; done
+incus network create incusbr0 --type=bridge ipv4.address=auto ipv6.address=none</code></pre>
+<p>Then split its subnet between DHCP and routers, and add the service range, as the lab does:</p>
+<pre data-lang="sh" tabindex="0"><code>UPLINK=incusbr0
+SERVICE_RANGE=198.18.100.0/28       # the lab's: from the range reserved for network tests
+subnet=$(incus network get incusbr0 ipv4.address)      # for example 10.8.171.1/24
+UPLINK_GATEWAY=$subnet                                  # the bridge itself is the gateway
+prefix=${subnet%.*}
+incus network set incusbr0 ipv4.dhcp.ranges=$prefix.2-$prefix.99 ipv4.ovn.ranges=$prefix.100-$prefix.199
+incus network set incusbr0 ipv4.routes=&quot;$SERVICE_RANGE&quot;</code></pre>
+<p>Keep <code>ipv6.address=none</code> on this bridge: giving the lab's live bridge an IPv6 address made new OVN networks hang (<a href="/docs/install/incus-troubleshooting/#if-something-goes-wrong">troubleshooting</a>).</p>
+<h3 id="ipv6-service-addresses-optional">IPv6 service addresses (optional)</h3>
+<p>Service addresses may also be IPv6: a range from /112 to /126 (an IPv6 /64 is too large to hand out one by one). Add it to the uplink, and later to the project:</p>
+<pre data-lang="sh" tabindex="0"><code>incus network set &quot;$UPLINK&quot; ipv6.routes=fd42:198:100::/112</code></pre>
+<p>Application networks get IPv6 inside them in any case.</p>
+<h2 id="9-check-that-it-works">9. Check that it works</h2>
+<p>Create a throwaway OVN network on the uplink, start a container on it on another member, and check that it gets an address and reaches its router and the uplink's gateway. Then delete both.</p>
+<pre data-lang="sh" tabindex="0"><code>incus network create ovn-check --type=ovn network=&quot;$UPLINK&quot;
+incus launch images:debian/13 ovn-check-1 --network ovn-check --profile default --target srv2
+sleep 20
+incus list ovn-check-1 -f csv -c ns4L
+incus network get ovn-check ipv4.address                  # the router inside the network
+incus network get ovn-check volatile.network.ipv4.address # the router's address on the uplink
+incus exec ovn-check-1 -- ping -c 3 &quot;$(incus network get ovn-check ipv4.address | cut -d/ -f1)&quot;
+incus exec ovn-check-1 -- ping -c 3 &quot;${UPLINK_GATEWAY%/*}&quot;
+incus delete --force ovn-check-1
+incus network delete ovn-check</code></pre>
+<p>Good, as on the lab (through the lab's bridge uplink, whose gateway is <code>10.8.171.1</code>; the ping lines abridged):</p>
+<pre data-lang="text" tabindex="0"><code>Network ovn-check created
+ovn-check-1,RUNNING,10.139.250.2 (eth0),apelora-test-3
+10.139.250.1/24
+10.8.171.101
+3 packets transmitted, 3 received, 0% packet loss
+3 packets transmitted, 3 received, 0% packet loss
+Network ovn-check deleted</code></pre>
+<p>The container has an address from the OVN network, the router's uplink address is in <code>ROUTER_RANGE</code>, and both pings answer. If the container has no address after a minute, check that every member is a chassis (step 6) and that UDP 6081 passes between members.</p>
+<p>Next: <a href="/docs/install/apelora-project/">the project and identities for Apelora</a>.</p>
+<h2 id="before-you-rely-on-it">Before you rely on it</h2>
+<ul><li>The three-database OVN cluster with TLS (steps 2 to 7) is what the lab runs, with OVN 25.03: stopping the leader's databases elected another server, existing access rules were unchanged, and an instance kept reaching its router. The lab built it by converting the single-database layout (<code>scripts/test-cluster/ovn-ha.sh</code>); following these steps on freshly installed packages has not been run as such. Step 9 was run on the lab as written.</li><li>Not tried: a physical uplink (8a), a bridge on a single physical card, BGP, replacing OVN's certificates, and IPv6 for the servers' own addresses. The lab's uplink is the managed bridge of 8b.</li></ul>
+        </div>
+        <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/guides/ovn-networking.md">docs/guides/ovn-networking.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/guides/ovn-networking.md">Suggest a change</a>.</p>
+        <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/install/incus-storage/"><span>Previous</span>Storage pools</a><a class="next" href="/docs/install/apelora-project/"><span>Next</span>Project and identities</a></nav>
+      </article>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#how-the-parts-fit">How the parts fit</a></li><li class="l2"><a href="#1-install-the-packages">1. Install the packages</a></li><li class="l2"><a href="#2-make-the-certificates">2. Make the certificates</a></li><li class="l2"><a href="#3-configure-the-ovn-controller-on-every-member">3. Configure the OVN controller on every member</a></li><li class="l2"><a href="#4-configure-the-three-databases">4. Configure the three databases</a></li><li class="l2"><a href="#5-start-the-databases-as-a-cluster">5. Start the databases as a cluster</a></li><li class="l2"><a href="#6-connect-every-members-controller">6. Connect every member's controller</a></li><li class="l2"><a href="#7-connect-incus-to-the-northbound-databases">7. Connect Incus to the northbound databases</a></li><li class="l3"><a href="#the-single-database-shortcut-trials-only">The single-database shortcut (trials only)</a></li><li class="l2"><a href="#8-the-uplink-network">8. The uplink network</a></li><li class="l3"><a href="#8a-a-physical-uplink-real-servers">8a. A physical uplink (real servers)</a></li><li class="l3"><a href="#8b-the-labs-bridge-uplink-trials-only">8b. The lab's bridge uplink (trials only)</a></li><li class="l3"><a href="#ipv6-service-addresses-optional">IPv6 service addresses (optional)</a></li><li class="l2"><a href="#9-check-that-it-works">9. Check that it works</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li></ul></nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot">
+        <div class="foot-brand">
+          <a class="brand" href="/" aria-label="Apelora, home"><img src="/assets/img/logo.svg" alt="" width="32" height="32"><span>Apelora</span></a>
+          <p>Design applications, control infrastructure. Open source, on your own Linux servers.</p>
+        </div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/product/">Product</a></li>
+            <li><a href="/use-cases/">Use cases</a></li>
+            <li><a href="/compare/">Compare</a></li>
+            <li><a href="/services/">Services</a></li>
+            <li><a href="/training/">Training</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/docs/">Documentation</a></li>
+            <li><a href="https://github.com/Apelora/apelora-fabric">Source code</a></li>
+            <li><a href="/docs/project/current-state/">What works today</a></li>
+            <li><a href="https://github.com/Apelora/apelora-fabric/issues">Report a problem</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Talk to us</h2>
+          <ul>
+            <li><a href="/contact/?type=demo">Request a demo</a></li>
+            <li><a href="/contact/?type=support">Ask about support</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="/legal/#licence">Licence: AGPL-3.0</a></li>
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/terms/">Terms of use</a></li>
+            <li><a href="/refunds/">Refunds and cancellation</a></li>
+            <li><a href="/cookies/">Cookie policy</a></li>
+            <li><a href="/legal/#names">Names and logos</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legalese">Apelora is an independent open-source project. Incus is a project of the Linux Containers community. Product names and logos in screenshots belong to their owners and appear only to show the modules the catalog offers; they imply no endorsement.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

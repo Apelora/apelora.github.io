@@ -2,7 +2,7 @@
 title: Access, roles and tokens
 section: install
 slug: access-and-tokens
-order: 5
+order: 10
 label: Access, roles and tokens
 source: docs/guides/access-and-tokens.md
 summary: For administrators: give people and scripts the access they need and no more, set up approvals and multi-factor rules, and take access away. You need a signed-in account with access-management roles.

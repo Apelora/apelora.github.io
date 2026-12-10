@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-riitXBKGtl5y5ccA7GF6ccqJuwEVP5tm8j0ff/fbw9U='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; manifest-src 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Install Incus and form the cluster · Install and configure · Apelora</title>
-  <meta name="description" content="Apelora Fabric runs your modules on Incus, the open-source system that runs containers and virtual machines on a cluster of Linux servers. Apelora does not install or upgrade Incus for you. This page…">
+  <title>Install Incus on each server · Install and configure · Apelora</title>
+  <meta name="description" content="Step 1 of 5: choose the operating system, check the hardware, prepare each server (address, time, firewall, disk) and install Incus with its signing key checked.">
   <link rel="canonical" href="https://apelora.github.io/docs/install/install-incus/">
   <meta name="theme-color" content="#ffffff">
   
@@ -16,8 +16,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Apelora">
-  <meta property="og:title" content="Install Incus and form the cluster · Install and configure · Apelora">
-  <meta property="og:description" content="Apelora Fabric runs your modules on Incus, the open-source system that runs containers and virtual machines on a cluster of Linux servers. Apelora does not install or upgrade Incus for you. This page…">
+  <meta property="og:title" content="Install Incus on each server · Install and configure · Apelora">
+  <meta property="og:description" content="Step 1 of 5: choose the operating system, check the hardware, prepare each server (address, time, firewall, disk) and install Incus with its signing key checked.">
   <meta property="og:url" content="https://apelora.github.io/docs/install/install-incus/">
   <meta property="og:image" content="https://apelora.github.io/assets/img/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -65,7 +65,7 @@
       </div>
       <a class="dn-home" href="/docs/">Documentation home</a>
       <details class="dn-group"><summary>Get started<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/start/what-you-need/">Before you start</a></li><li><a href="/docs/start/try-it-on-your-workstation/">Try it on your workstation</a></li><li><a href="/docs/start/your-first-application/">Your first application</a></li><li><a href="/docs/start/design-in-the-studio/">Design in the Studio</a></li><li><a href="/docs/start/deploy-and-update/">Deploy and update</a></li><li><a href="/docs/start/fabric-console/">Manage in the Fabric Console</a></li><li><a href="/docs/start/when-something-goes-wrong/">When something goes wrong</a></li></ul></details>
-      <details class="dn-group" open><summary>Install and configure<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/install/servers-and-network/">Servers and network</a></li><li><a href="/docs/install/install-incus/" aria-current="page">Install Incus</a></li><li><a href="/docs/install/install-on-your-servers/">Install Apelora</a></li><li><a href="/docs/install/sign-in/">Sign in</a></li><li><a href="/docs/install/access-and-tokens/">Access, roles and tokens</a></li><li><a href="/docs/install/certificates-and-names/">Certificates and names</a></li><li><a href="/docs/install/terminal-sessions/">Terminal access</a></li><li><a href="/docs/install/settings/">Settings reference</a></li></ul></details>
+      <details class="dn-group" open><summary>Install and configure<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/install/servers-and-network/">Servers and network</a></li><li><a href="/docs/install/install-incus/" aria-current="page">Install Incus</a></li><li><a href="/docs/install/form-the-cluster/">Form the cluster</a></li><li><a href="/docs/install/incus-storage/">Storage pools</a></li><li><a href="/docs/install/ovn-networking/">OVN networking</a></li><li><a href="/docs/install/apelora-project/">Project and identities</a></li><li><a href="/docs/install/incus-troubleshooting/">Incus upgrades and troubleshooting</a></li><li><a href="/docs/install/install-on-your-servers/">Install Apelora</a></li><li><a href="/docs/install/sign-in/">Sign in</a></li><li><a href="/docs/install/access-and-tokens/">Access, roles and tokens</a></li><li><a href="/docs/install/certificates-and-names/">Certificates and names</a></li><li><a href="/docs/install/terminal-sessions/">Terminal access</a></li><li><a href="/docs/install/settings/">Settings reference</a></li></ul></details>
       <details class="dn-group"><summary>Operate<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/runbooks/overview/">Runbooks: start here</a></li><li><a href="/docs/runbooks/backups-and-upgrades/">Backups and upgrades</a></li><li><a href="/docs/runbooks/member-join/">Add a server to the cluster</a></li><li><a href="/docs/runbooks/member-maintenance/">Maintenance on a server</a></li><li><a href="/docs/runbooks/member-failure/">A server fails</a></li><li><a href="/docs/runbooks/member-removal/">Remove a server from the cluster for good</a></li><li><a href="/docs/runbooks/quorum-loss/">The cluster loses quorum</a></li><li><a href="/docs/runbooks/incus-rolling-upgrade/">Reading quorum, and a rolling Incus upgrade</a></li><li><a href="/docs/runbooks/replica-unhealthy/">A replica fails its health check</a></li><li><a href="/docs/runbooks/volumes/">An application's volumes: kept, missing or to be deleted</a></li><li><a href="/docs/runbooks/storage-incident/">A storage problem: a pool filling up, a pool that is down, or backups that stop</a></li><li><a href="/docs/runbooks/network-incident/">Network incidents (OVN)</a></li><li><a href="/docs/runbooks/api-outage/">The control plane or the worker is down</a></li><li><a href="/docs/runbooks/health-page/">Reading the Health page</a></li><li><a href="/docs/runbooks/alerts/">Alerts</a></li><li><a href="/docs/runbooks/troubleshooting/">Troubleshooting with logs and the audit trail</a></li><li><a href="/docs/runbooks/certificates/">Rotate Apelora's Incus certificates</a></li><li><a href="/docs/runbooks/deploy-identity/">The deploy identity cannot see its project</a></li><li><a href="/docs/runbooks/access-revocation/">Revoke access</a></li><li><a href="/docs/runbooks/security-incident/">A security incident: a stolen credential, a misused account or a session you did not expect</a></li><li><a href="/docs/runbooks/tenancy-quotas/">Tenancy: environments' Incus projects and quotas</a></li><li><a href="/docs/runbooks/apelora-database-backup/">Back up and restore Apelora's own database</a></li><li><a href="/docs/runbooks/offline-update/">Update Apelora without internet access</a></li></ul></details>
       <details class="dn-group"><summary>API<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/api/overview/">Overview</a></li><li><a href="/docs/api/automating-with-the-api/">Automating with the API</a></li><li><a href="/docs/api/system/">System</a></li><li><a href="/docs/api/inventory/">Inventory</a></li><li><a href="/docs/api/deployment/">Deployment</a></li><li><a href="/docs/api/applications/">Applications</a></li><li><a href="/docs/api/cluster/">Cluster</a></li><li><a href="/docs/api/administration/">Administration</a></li><li><a href="/docs/api/audit/">Audit</a></li><li><a href="/docs/api/identity/">Identity and access</a></li><li><a href="/docs/api/sessions/">Sessions</a></li><li><a href="/docs/api/alerts/">Alerts</a></li></ul></details>
       <details class="dn-group"><summary>Reference<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/reference/module-catalog/">Module catalog</a></li><li><a href="/docs/reference/module-ports/">Module ports</a></li><li><a href="/docs/reference/glossary/">Glossary</a></li></ul></details>
@@ -78,27 +78,160 @@
     </nav>
       <article class="docs-body">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/install/">Install and configure</a></nav>
-        <h1>Install Incus and form the cluster</h1>
+        <h1>Install Incus on each server</h1>
         <div class="prose">
-<p>Apelora Fabric runs your modules on <a href="https://linuxcontainers.org/incus/" rel="noopener">Incus</a>, the open-source system that runs containers and virtual machines on a cluster of Linux servers. Apelora does not install or upgrade Incus for you. This page shows how to install Incus on each server, form the cluster, and give Apelora a project to deploy into and the certificates to reach it. Read <a href="/docs/install/servers-and-network/">servers and network</a> first.</p>
-<p>Run the commands as root (or with <code>sudo</code>) on the server named in each step. Values you choose are written as variables, for example <code>$SERVER_IP</code>; set them in your shell first.</p>
-<h2 id="where-to-get-incus">Where to get Incus</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">What</th><th scope="col">Where</th></tr></thead><tbody><tr><td><strong>Incus installation guide</strong> (every supported distribution)</td><td><a href="https://linuxcontainers.org/incus/docs/main/installing/" rel="noopener">https://linuxcontainers.org/incus/docs/main/installing/</a></td></tr><tr><td><strong>Release downloads and notes</strong></td><td><a href="https://github.com/lxc/incus/releases" rel="noopener">https://github.com/lxc/incus/releases</a></td></tr><tr><td><strong>Packages for Debian and Ubuntu</strong> (the project's own repository: <code>stable</code> carries the newest release, <code>lts-7.0</code> the 7.0 long-term series)</td><td><a href="https://github.com/zabbly/incus" rel="noopener">https://github.com/zabbly/incus</a>, repository at <a href="https://pkgs.zabbly.com/incus/" rel="noopener">https://pkgs.zabbly.com/incus/</a></td></tr><tr><td><strong>Forming a cluster</strong></td><td><a href="https://linuxcontainers.org/incus/docs/main/howto/cluster_form/" rel="noopener">https://linuxcontainers.org/incus/docs/main/howto/cluster_form/</a></td></tr><tr><td><strong>Setting up OVN</strong></td><td><a href="https://linuxcontainers.org/incus/docs/main/howto/network_ovn_setup/" rel="noopener">https://linuxcontainers.org/incus/docs/main/howto/network_ovn_setup/</a></td></tr><tr><td><strong>The release Apelora is tested with</strong></td><td><code>channel</code>, <code>series</code> and <code>pinned_tag</code> in <a href="https://github.com/Apelora/apelora-fabric/blob/main/upstream.lock.yaml" rel="noopener"><code>upstream.lock.yaml</code></a></td></tr></tbody></table></div>
-<p>Install the release that <code>upstream.lock.yaml</code> pins, and the same release on every server. Apelora is tested on the newest Incus release; a weekly check opens a pull request when upstream publishes another, and the pin moves after it has been tested. The <code>stable</code> channel offers only its newest release, so a server installed a few days after upstream publishes may be one release ahead of the pin: that works, and the Servers page says it is newer than the tested one. Once installed, hold the packages (step 1) so that an unattended <code>apt upgrade</code> never moves a server alone; upgrade all servers together with the <a href="/docs/runbooks/incus-rolling-upgrade/">upgrade assistant</a>. Staying on the 7.0 long-term series (channel <code>lts-7.0</code>) also works, because Apelora needs only the API extensions its preflight checks; that series was last tested on 7.0.2 (28 October 2026) and later Apelora versions are tested on the pinned release only. The reasoning is in <a href="/docs/contribute/upstream-incus/">upstream Incus</a>.</p>
-<p>Held packages also hold back security fixes. Incus 7.7.0 (27 November 2026) fixes 30 published security advisories that affect every earlier release, the 7.0 long-term series included, ten of them critical, several of them reachable by the restricted project and identity Apelora deploys with. Preflight and the checks for a joining server warn on any release before 7.7: upgrade all servers together with the <a href="/docs/runbooks/incus-rolling-upgrade/">upgrade assistant</a>.</p>
-<h2 id="1-install-incus-on-every-server">1. Install Incus on every server</h2>
-<p>There are two ways. Both end with <code>incus --version</code> printing the pinned release or a newer one.</p>
-<h3 id="from-the-projects-package-repository">From the project's package repository</h3>
-<p>This route gives the pinned release on Debian and Ubuntu.</p>
-<ol><li>Set the channel from <code>upstream.lock.yaml</code>.</li><li>Fetch the repository's signing key, and <strong>compare its fingerprint with the one the publisher shows</strong>. Stop if they differ.</li><li>Add the repository and install.</li></ol>
-<pre data-lang="sh" tabindex="0"><code>CHANNEL=stable    # `channel` in upstream.lock.yaml (lts-7.0 for the long-term series)
-
-apt-get update &amp;&amp; apt-get install -y curl gpg
+<p>This is the first of five pages that take you from bare Linux servers to an Incus cluster that Apelora Fabric can deploy to. Apelora runs your modules on Incus, the open-source system that runs containers and virtual machines on a cluster of servers. Apelora does not install or upgrade Incus for you: you do it once, with these pages, and then Apelora manages what runs on it.</p>
+<h2 id="who-this-is-for">Who this is for</h2>
+<p>An administrator who can log in to Linux servers as root, edit files and run commands, and who has read <a href="/docs/install/servers-and-network/">servers and network</a>. You do not need to know Incus or OVN beforehand. Every command on these pages can be copied once the variables in it are set.</p>
+<h2 id="what-you-will-have-at-the-end">What you will have at the end</h2>
+<p>After the five pages:</p>
+<ul><li>three or more servers running the same Incus release, joined in one <strong>cluster</strong>, with three of them holding the cluster database;</li><li>a <strong>storage pool</strong> on every server, and optionally a shared pool on a SAN;</li><li><strong>OVN</strong> (Open Virtual Network) on every server, with its databases on three servers over TLS, and an <strong>uplink</strong> network that application networks attach to;</li><li>a <strong>restricted Incus project</strong> for Apelora and two <strong>client certificates</strong> that Apelora uses to reach Incus.</li></ul>
+<p>Then <a href="/docs/install/install-on-your-servers/">install Apelora Fabric</a> on top.</p>
+<h2 id="the-path">The path</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Step</th><th scope="col">Page</th><th scope="col">What it does</th><th scope="col">Time</th></tr></thead><tbody><tr><td>1</td><td><strong>Install Incus on each server</strong> (this page)</td><td>Operating system, hardware checks, server preparation, Incus packages</td><td>about 30 minutes per server</td></tr><tr><td>2</td><td><a href="/docs/install/form-the-cluster/">Form the cluster</a></td><td>The first member, join tokens, the other members, database roles</td><td>about 20 minutes</td></tr><tr><td>3</td><td><a href="/docs/install/incus-storage/">Storage pools</a></td><td>The local pool on each server; optionally a shared pool on a SAN</td><td>10 minutes, or an hour with a SAN</td></tr><tr><td>4</td><td><a href="/docs/install/ovn-networking/">Application networks with OVN</a></td><td>OVN, its databases with TLS, Incus connected to them, the uplink</td><td>about an hour</td></tr><tr><td>5</td><td><a href="/docs/install/apelora-project/">The project and identities for Apelora</a></td><td>The restricted project, the deploy and admin certificates</td><td>15 minutes</td></tr><tr><td></td><td><a href="/docs/install/incus-troubleshooting/">Upgrades and troubleshooting</a></td><td>Upgrading Incus later, and the failures we have met</td><td>when you need it</td></tr></tbody></table></div>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>The servers, network cards and address plan from <a href="/docs/install/servers-and-network/">servers and network</a>: at least three servers, each with a static address on one management network.</li><li>Root access to every server (console or SSH).</li><li>A workstation with <code>openssl</code> for making certificates (any Linux or macOS machine).</li><li>Internet access from the servers to <code>pkgs.zabbly.com</code> and to the Debian mirrors, or a local mirror of both.</li></ul>
+<h2 id="values-used-on-these-pages">Values used on these pages</h2>
+<p>Each page starts with the variables it uses, set to the example values below. Replace them with yours. They are explained here, once.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Variable</th><th scope="col">Example</th><th scope="col">What it is, and where the value comes from</th></tr></thead><tbody><tr><td><code>MEMBER</code></td><td><code>srv1</code></td><td>This server's name in the cluster. Lowercase letters, digits and hyphens. Use its host name.</td></tr><tr><td><code>SERVER_IP</code></td><td><code>10.0.10.11</code></td><td>This server's static address on the management network, from your address plan.</td></tr><tr><td><code>MGMT_IF</code></td><td><code>eno1</code></td><td>The network interface that carries <code>SERVER_IP</code>. <code>ip -br link</code> lists the interfaces.</td></tr><tr><td><code>MGMT_PREFIX</code></td><td><code>24</code></td><td>The management network's prefix length (<code>10.0.10.0/24</code> has 24).</td></tr><tr><td><code>MGMT_GATEWAY</code></td><td><code>10.0.10.1</code></td><td>The management network's router.</td></tr><tr><td><code>DNS_SERVER</code></td><td><code>10.0.10.53</code></td><td>Your DNS resolver. <code>resolvectl status</code> shows the one a server uses now.</td></tr><tr><td><code>SERVERS_NET</code></td><td><code>10.0.10.0/24</code></td><td>The management network, used in firewall rules.</td></tr><tr><td><code>APELORA_HOST</code></td><td><code>10.0.10.5</code></td><td>The machine that will run Apelora's control plane and worker.</td></tr><tr><td><code>POOL_DISK</code></td><td><code>/dev/disk/by-id/nvme-SAMSUNG_MZ7L3960_S6ABC123</code></td><td>The empty disk for this server's storage pool. Step 3.5 shows how to find it.</td></tr><tr><td><code>CHANNEL</code></td><td><code>stable</code></td><td>The Incus package channel: <code>channel</code> in <a href="https://github.com/Apelora/apelora-fabric/blob/main/upstream.lock.yaml" rel="noopener"><code>upstream.lock.yaml</code></a>.</td></tr><tr><td><code>FIRST_IP</code></td><td><code>10.0.10.11</code></td><td>The address of the first cluster member (<a href="/docs/install/form-the-cluster/">form the cluster</a>).</td></tr><tr><td><code>DB1</code>, <code>DB2</code>, <code>DB3</code></td><td><code>10.0.10.11</code>, <code>10.0.10.12</code>, <code>10.0.10.13</code></td><td>The three servers that hold OVN's databases (<a href="/docs/install/ovn-networking/">OVN</a>).</td></tr><tr><td><code>UPLINK</code></td><td><code>uplink</code></td><td>The name of the Incus network that application routers attach to.</td></tr><tr><td><code>UPLINK_PARENT</code></td><td><code>br-uplink</code></td><td>On each server, the bridge or unused card that carries the uplink.</td></tr><tr><td><code>UPLINK_GATEWAY</code></td><td><code>10.0.20.1/24</code></td><td>The uplink network's router, with its prefix length.</td></tr><tr><td><code>ROUTER_RANGE</code></td><td><code>10.0.20.100-10.0.20.149</code></td><td>Free addresses inside the uplink subnet, one per application.</td></tr><tr><td><code>SERVICE_RANGE</code></td><td><code>10.0.30.0/28</code></td><td>A range your router sends to the uplink, for service addresses.</td></tr><tr><td><code>PROJECT</code></td><td><code>apelora</code></td><td>The Incus project Apelora deploys into.</td></tr></tbody></table></div>
+<p>The examples use private addresses: <code>10.0.10.0/24</code> for management, <code>10.0.20.0/24</code> for the uplink, and <code>10.0.30.0/28</code> for service addresses. <a href="/docs/install/servers-and-network/#ip-addresses">Servers and network</a> explains how to choose each range.</p>
+<h2 id="1-choose-the-operating-system">1. Choose the operating system</h2>
+<p><strong>Use Debian 13 (&quot;trixie&quot;).</strong> It is what Apelora's lab runs, and the only system Apelora has been tested on as a cluster.</p>
+<p>The lab: four servers (virtual machines standing in for physical servers), arm64 (aarch64), with these packages at the time of writing:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Part</th><th scope="col">Version on the lab</th></tr></thead><tbody><tr><td>Debian</td><td>13 (trixie), kernel <code>6.12.115+deb13.1-cloud-arm64</code></td></tr><tr><td>Incus</td><td><code>1:7.7-debian13-202612061700</code> (Incus 7.7), from the package repository's <code>stable</code> channel</td></tr><tr><td>LXC and QEMU, as <code>incus info</code> reports them</td><td>LXC 7.0.0, QEMU 11.1.4 (they come with the Incus packages)</td></tr><tr><td>OVN and Open vSwitch</td><td><code>ovn-host</code> and <code>ovn-central</code> 25.03.0-1, <code>openvswitch-switch</code> 3.5.0-1+b1 (Debian's own)</td></tr><tr><td>Storage tools</td><td><code>btrfs-progs</code> 6.14-1, <code>lvm2</code> and <code>lvm2-lockd</code> 2.03.31-2, <code>sanlock</code> 3.9.5-1, <code>open-iscsi</code> 2.1.11-1+deb13u2</td></tr><tr><td>Firewall and time</td><td><code>nftables</code> 1.1.3-1, <code>systemd-timesyncd</code> 257.13</td></tr></tbody></table></div>
+<p>Apelora needs <strong>Linux 6.12 or later</strong> and <strong>Incus 7 or later</strong>. Preflight and the check for a joining server refuse anything older, and they warn on any Incus before 7.7, whose release fixed 30 published security advisories.</p>
+<h3 id="where-incus-comes-from">Where Incus comes from</h3>
+<ul><li><p><strong>The Incus package repository</strong> (<code>pkgs.zabbly.com</code>, run by the Incus maintainers) is how the lab installs Incus. At the time of writing it publishes packages for Debian 12 and 13 and for Ubuntu 22.04, 24.04 and 26.04, on amd64 and arm64. Its channels are <code>stable</code> (the newest release), <code>lts-7.0</code> and <code>lts-6.0</code> (long-term series) and <code>daily</code> (untested builds).</p></li><li><p><strong>Your distribution's own package</strong> is often older. Debian 13's own <code>incus</code> is 6.0.4, which Apelora refuses; <code>trixie-backports</code> offers 7.0.2, which works but gets the security warning. Use a distribution's package only if it is Incus 7.7 or later.</p></li><li><p><strong>IncusOS</strong> is a different way to run Incus: an operating system image made only for Incus. It is immutable (its system partitions are read-only and signed, and updates switch between two copies, so a bad update can be undone), it needs UEFI Secure Boot and a TPM 2.0 chip, it encrypts its disks with keys held in the TPM, and it has no shell: you manage it, and Incus on it, only through its API. You download an image (an ISO for a virtual CD drive, or a USB image written directly to a stick), with an installation &quot;seed&quot; that names the client certificate to trust, and boot the server from it. Its stated minimums are a recent x86-64 (<code>x86_64_v3</code>) or arm64 system, 4 GiB of memory for itself and 50 GiB of storage. It offers clustering, clustered LVM over iSCSI, Fibre Channel or NVMe over TCP, and an OVN service for the server's side of OVN.</p>
+<p><strong>Apelora has not been tried on IncusOS.</strong> It is a reasonable choice if you want servers that are identical, locked down and updated as a unit, and your hardware has Secure Boot and a TPM. It is a poor fit, for now, if you need to follow these pages: steps that run commands on a server (the OVN databases, the shared-storage lock manager, the firewall, the enrolment script and the fence probe that reads sanlock over SSH) do not apply as written, because there is no shell. Treat it as an evaluation.</p></li></ul>
+<h3 id="recommendation">Recommendation</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Operating system</th><th scope="col">How Incus is installed</th><th scope="col">Tested with Apelora</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><strong>Debian 13, arm64</strong></td><td>Package repository, <code>stable</code> channel</td><td><strong>Yes</strong>: the four-server lab (virtual machines)</td><td>Recommended. Every step on these pages was run here unless it says otherwise.</td></tr><tr><td>Debian 13, amd64</td><td>Package repository, <code>stable</code> channel</td><td>No</td><td>The same packages built for amd64; expected to behave the same, not tried.</td></tr><tr><td>Ubuntu 24.04</td><td>Package repository, <code>stable</code> channel</td><td>Partly: Apelora's automated tests run against a one-server Incus on Ubuntu 24.04 (no cluster, no OVN)</td><td>Its original kernel (6.8) is below 6.12. Check <code>uname -r</code>; a newer kernel series may meet it.</td></tr><tr><td>Ubuntu 26.04</td><td>Package repository, <code>stable</code> channel</td><td>No</td><td>Check <code>uname -r</code> is 6.12 or later.</td></tr><tr><td>Debian 12, Ubuntu 22.04</td><td>Package repository</td><td>No</td><td>Kernels 6.1 and 5.15 are below 6.12: preflight fails. Do not use.</td></tr><tr><td>Other distributions</td><td>Their own packages</td><td>No</td><td>Only if they offer Incus 7.7 or later and Linux 6.12 or later.</td></tr><tr><td>IncusOS</td><td>Image from an ISO or USB stick, managed through its API</td><td><strong>No</strong></td><td>Needs Secure Boot and TPM 2.0. No shell, so several steps here do not apply.</td></tr></tbody></table></div>
+<p>The rest of these pages assume Debian 13.</p>
+<h2 id="2-check-the-hardware">2. Check the hardware</h2>
+<p>Run these on each server after installing Debian 13.</p>
+<ol><li><p><strong>Processor and virtualisation.</strong> Containers need nothing special. Virtual machines need hardware virtualisation, turned on in the firmware (Intel VT-x or AMD-V on x86-64).</p>
+<pre data-lang="sh" tabindex="0"><code>uname -m                              # x86_64 or aarch64
+grep -cE 'vmx|svm' /proc/cpuinfo      # x86-64 only: more than 0 when virtualisation is on
+ls -l /dev/kvm                        # both: the device exists</code></pre>
+<p>Good: <code>/dev/kvm</code> is listed, for example <code>crw-rw---- 1 root kvm 10, 232 … /dev/kvm</code>. On arm64 the <code>grep</code> prints <code>0</code>; only <code>/dev/kvm</code> counts. If it is missing on x86-64, turn virtualisation on in the firmware setup and boot again.</p></li></ol>
+<ol start="2"><li><p><strong>Kernel.</strong></p>
+<pre data-lang="sh" tabindex="0"><code>uname -r</code></pre>
+<p>Good: 6.12 or later (Debian 13: <code>6.12.…</code>).</p></li></ol>
+<ol start="3"><li><p><strong>Memory and disks.</strong></p>
+<pre data-lang="sh" tabindex="0"><code>free -h
+lsblk -o NAME,SIZE,TYPE,MODEL,SERIAL,MOUNTPOINTS</code></pre>
+<p>You need one disk (or partition) for the storage pool that nothing else uses. <a href="/docs/install/servers-and-network/#the-servers">Servers and network</a> explains sizing.</p></li></ol>
+<ol start="4"><li><p><strong>Network cards.</strong></p>
+<pre data-lang="sh" tabindex="0"><code>ip -br link
+ip -br addr</code></pre>
+<p>Note the interface for management (<code>MGMT_IF</code>) and, if you have one, the card for the uplink.</p></li></ol>
+<h2 id="3-prepare-each-server">3. Prepare each server</h2>
+<p>Do every step on every server, with that server's values.</p>
+<pre data-lang="sh" tabindex="0"><code>MEMBER=srv1
+SERVER_IP=10.0.10.11
+MGMT_IF=eno1
+MGMT_PREFIX=24
+MGMT_GATEWAY=10.0.10.1
+DNS_SERVER=10.0.10.53
+SERVERS_NET=10.0.10.0/24
+APELORA_HOST=10.0.10.5</code></pre>
+<h3 id="31-host-name">3.1 Host name</h3>
+<pre data-lang="sh" tabindex="0"><code>hostnamectl set-hostname &quot;$MEMBER&quot;
+hostnamectl --static</code></pre>
+<p>Good: it prints the name. Set it before Incus is installed. The certificate Incus creates names the host it was created on, and Apelora checks that name later.</p>
+<h3 id="32-a-static-address">3.2 A static address</h3>
+<p>Cluster members find each other by address, and an address that changes after a restart stops the cluster (see <a href="/docs/install/incus-troubleshooting/#if-something-goes-wrong">troubleshooting</a>). Give each server a static address.</p>
+<p>Debian 13 cloud images, which the lab uses, configure the network with <strong>netplan</strong> and <strong>systemd-networkd</strong>. A server installed from the Debian installer may use <code>/etc/network/interfaces</code> instead. Check which one you have:</p>
+<pre data-lang="sh" tabindex="0"><code>ls /etc/netplan/ /etc/network/interfaces 2&gt;/dev/null
+systemctl is-active systemd-networkd</code></pre>
+<p>With netplan (files in <code>/etc/netplan/</code>, <code>systemd-networkd</code> active), write the address in one file, mode 0600:</p>
+<pre data-lang="sh" tabindex="0"><code>cat &gt;/etc/netplan/60-apelora-static.yaml &lt;&lt;EOF
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    $MGMT_IF:
+      dhcp4: false
+      addresses: [$SERVER_IP/$MGMT_PREFIX]
+      routes:
+        - to: default
+          via: $MGMT_GATEWAY
+      nameservers:
+        addresses: [$DNS_SERVER]
+EOF
+chmod 0600 /etc/netplan/60-apelora-static.yaml
+netplan try        # applies it, and reverts after 120 seconds unless you press Enter</code></pre>
+<p>If the server came from a cloud image, also stop cloud-init from writing its own network file at boot, and move its file away:</p>
+<pre data-lang="sh" tabindex="0"><code>echo 'network: {config: disabled}' &gt;/etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
+mv /etc/netplan/50-cloud-init.yaml /root/50-cloud-init.yaml.orig
+netplan apply</code></pre>
+<p>With <code>/etc/network/interfaces</code>, the same address is:</p>
+<pre data-lang="text" tabindex="0"><code>auto eno1
+iface eno1 inet static
+    address 10.0.10.11/24
+    gateway 10.0.10.1
+    dns-nameservers 10.0.10.53</code></pre>
+<p>Then <code>systemctl restart networking</code>.</p>
+<p>Check:</p>
+<pre data-lang="sh" tabindex="0"><code>ip -br addr show &quot;$MGMT_IF&quot;
+ip route show default</code></pre>
+<p>Good: <code>eno1 UP 10.0.10.11/24</code>, and <code>default via 10.0.10.1 dev eno1</code>. Then <code>ping -c 2</code> every other server's address.</p>
+<p>If you will use a <strong>bridge as the uplink</strong> on the same card or on a second card, set it up now; <a href="/docs/install/ovn-networking/#8-the-uplink-network">OVN, step 8</a> shows the netplan for it.</p>
+<h3 id="33-time">3.3 Time</h3>
+<p>Clocks must agree: clock drift can make a member look offline, stop it joining, and make certificates look invalid. Debian 13 runs <code>systemd-timesyncd</code>, which is what the lab uses. To use your own time servers:</p>
+<pre data-lang="sh" tabindex="0"><code>mkdir -p /etc/systemd/timesyncd.conf.d
+printf '[Time]\nNTP=ntp1.example.internal ntp2.example.internal\n' &gt;/etc/systemd/timesyncd.conf.d/local.conf
+systemctl restart systemd-timesyncd
+timedatectl</code></pre>
+<p>Good: <code>System clock synchronized: yes</code> and <code>NTP service: active</code>. If you prefer <code>chrony</code>, install it (<code>apt-get install -y chrony</code>); it replaces <code>systemd-timesyncd</code>, and <code>timedatectl</code> reports it the same way.</p>
+<h3 id="34-firewall">3.4 Firewall</h3>
+<p>The lab has <strong>no host firewall</strong> of its own: only the nftables tables Incus manages for its networks (<code>inet incus</code>, <code>ip nat</code>). If your servers need one, the rules below allow what Incus, OVN and Apelora use on the management interface and drop everything else that arrives there. They leave other interfaces (bridges, the uplink, instance traffic) alone, so they do not interfere with Incus's own rules. <em>These rules have not been tried on our lab.</em> Add a rule for anything else you run (monitoring agents, backups).</p>
+<pre data-lang="sh" tabindex="0"><code>apt-get install -y nftables
+cat &gt;/etc/nftables.conf &lt;&lt;EOF
+#!/usr/sbin/nft -f
+table inet apelora_host
+delete table inet apelora_host
+table inet apelora_host {
+  chain input {
+    type filter hook input priority filter; policy accept;
+    iifname != &quot;$MGMT_IF&quot; accept
+    ct state established,related accept
+    ct state invalid drop
+    meta l4proto { icmp, ipv6-icmp } accept
+    tcp dport 22 accept                                           # SSH; narrow it to your admin network
+    ip saddr $SERVERS_NET tcp dport 8443 accept                   # Incus API and cluster
+    ip saddr $APELORA_HOST tcp dport 8443 accept                  # Apelora to Incus
+    ip saddr $SERVERS_NET udp dport 6081 accept                   # OVN tunnels (Geneve)
+    ip saddr $SERVERS_NET tcp dport { 6641, 6642, 6643, 6644 } accept   # OVN databases and their cluster
+    drop
+  }
+}
+EOF
+nft -c -f /etc/nftables.conf &amp;&amp; systemctl enable --now nftables &amp;&amp; nft list table inet apelora_host</code></pre>
+<p>Good: <code>nft -c</code> prints nothing, and the last command prints the table. The file replaces Debian's default <code>/etc/nftables.conf</code> on purpose: the default starts with <code>flush ruleset</code>, which would also delete the rules Incus creates for its networks whenever the <code>nftables</code> service starts. Test from another server and from the Apelora host that <code>nc -zv $SERVER_IP 8443</code> connects once Incus runs. The full list of ports, including optional ones (iSCSI, the fence probe, metrics), is in <a href="/docs/install/servers-and-network/#network-layouts">servers and network</a>.</p>
+<h3 id="35-the-disk-for-the-storage-pool">3.5 The disk for the storage pool</h3>
+<p>Pick the disk by a name that does not change between boots:</p>
+<pre data-lang="sh" tabindex="0"><code>ls -l /dev/disk/by-id/ | grep -v -- -part
+lsblk -o NAME,SIZE,TYPE,MODEL,SERIAL,MOUNTPOINTS</code></pre>
+<p>Choose the entry whose model and serial match the empty disk, for example <code>/dev/disk/by-id/nvme-SAMSUNG_MZ7L3960_S6ABC123</code>. Check it is not mounted and holds nothing you need, then clear old signatures:</p>
+<pre data-lang="sh" tabindex="0"><code>POOL_DISK=/dev/disk/by-id/nvme-SAMSUNG_MZ7L3960_S6ABC123
+lsblk &quot;$POOL_DISK&quot;                   # no MOUNTPOINTS, no partitions you want
+wipefs --all &quot;$POOL_DISK&quot;            # erases partition tables and file system signatures</code></pre>
+<p><strong><code>wipefs</code> destroys what is on the disk.</strong> Check the name twice. <a href="/docs/install/incus-storage/">Storage pools</a> explains which driver to use; the pool itself is created when the cluster is formed. <em>The lab uses a file-backed pool instead of a disk, so this step has not been run on it.</em></p>
+<h2 id="4-install-incus">4. Install Incus</h2>
+<p>Do this on every server. It takes about two minutes.</p>
+<ol><li><p>Read the channel Apelora is tested with:</p>
+<pre data-lang="sh" tabindex="0"><code>curl -fsS https://raw.githubusercontent.com/Apelora/apelora-fabric/main/upstream.lock.yaml | grep -E '^ *(channel|pinned_tag|tested_release):'</code></pre>
+<p>At the time of writing this prints <code>channel: stable</code>, <code>pinned_tag: v7.7.0</code> and <code>tested_release: &quot;7.7&quot;</code>.</p></li></ol>
+<ol start="2"><li><p>Install the tools, fetch the repository's signing key and <strong>check its fingerprint</strong>. The command stops and deletes the key if the fingerprint is not the published one, <code>4EFC 5906 96CB 15B8 7C73 A3AD 82CC 8797 C838 DCFD</code>:</p>
+<pre data-lang="sh" tabindex="0"><code>CHANNEL=stable
+apt-get update &amp;&amp; apt-get install -y curl gpg btrfs-progs
 install -d -m 0755 /etc/apt/keyrings
 curl -fsSL https://pkgs.zabbly.com/key.asc -o /etc/apt/keyrings/zabbly.asc
-gpg --show-keys --with-colons /etc/apt/keyrings/zabbly.asc | awk -F: '/^fpr/ {print $10; exit}'   # compare with the publisher's page
-
-cat &gt;/etc/apt/sources.list.d/zabbly-incus-$CHANNEL.sources &lt;&lt;EOF
+got=$(gpg --show-keys --with-colons /etc/apt/keyrings/zabbly.asc | awk -F: '/^fpr/ {print $10; exit}')
+[ &quot;$got&quot; = 4EFC590696CB15B87C73A3AD82CC8797C838DCFD ] &amp;&amp; echo &quot;key OK&quot; || { echo &quot;unexpected key $got&quot;; rm -f /etc/apt/keyrings/zabbly.asc; }</code></pre>
+<p>Good: <code>key OK</code>. Anything else: stop, and do not continue with this key.</p></li></ol>
+<ol start="3"><li><p>Add the repository and install:</p>
+<pre data-lang="sh" tabindex="0"><code>cat &gt;/etc/apt/sources.list.d/zabbly-incus-$CHANNEL.sources &lt;&lt;EOF
 Enabled: yes
 Types: deb
 URIs: https://pkgs.zabbly.com/incus/$CHANNEL
@@ -107,153 +240,32 @@ Components: main
 Architectures: $(dpkg --print-architecture)
 Signed-By: /etc/apt/keyrings/zabbly.asc
 EOF
-
-apt-get update &amp;&amp; apt-get install -y incus
-apt-mark hold incus incus-base incus-client   # upgrade on purpose, all servers together
-incus --version                               # compare with `pinned_tag`</code></pre>
-<p>The <code>incus</code> package includes virtual machine support. If you will run virtual machines, check that <code>ls /dev/kvm</code> finds the device.</p>
-<h3 id="from-your-distribution">From your distribution</h3>
-<p>Some distributions package Incus themselves. Use that package only if <code>apt policy incus</code> (or your package manager's equivalent) offers the pinned release or a newer one: distributions often carry an older one. The <a href="https://linuxcontainers.org/incus/docs/main/installing/" rel="noopener">installation guide</a> lists the commands for each distribution.</p>
-<p>You can install only the client on a workstation to look around. The Incus daemon runs only on Linux.</p>
-<h2 id="2-prepare-each-server">2. Prepare each server</h2>
-<ul><li><strong>Address and clock:</strong> a static IP address and a host name. Clocks must be synchronised: <code>timedatectl</code> should say the clock is synchronised.</li><li><strong>Firewall:</strong> between the servers, allow TCP 8443 (Incus), UDP 6081 (OVN tunnels) and, if OVN's databases are on them, TCP 6641 and 6642. From the machine that will run Apelora, allow TCP 8443 to the servers. <a href="/docs/install/servers-and-network/#network-layouts">Servers and network</a> has the full list.</li><li><strong>Storage:</strong> a disk or partition for the storage pool. A file-backed pool also works, for a trial only.</li></ul>
-<h2 id="3-form-the-cluster">3. Form the cluster</h2>
-<p>Set up the first server, then add the others. Give the cluster a <strong>specific</strong> address: a cluster does not accept the wildcard address as its own.</p>
-<h3 id="the-first-server">The first server</h3>
-<p>Write a preseed file with your values, then apply it:</p>
-<pre data-lang="sh" tabindex="0"><code>SERVER_IP=...           # this server's address, reachable by the other servers
-MEMBER=...              # the name this server has in the cluster
-POOL_SOURCE=...         # a disk such as /dev/sdb; for a trial, delete the `source:` line below to get a file-backed pool
-
-cat &gt;preseed.yaml &lt;&lt;EOF
-config:
-  core.https_address: &quot;$SERVER_IP:8443&quot;
-  cluster.https_address: &quot;$SERVER_IP:8443&quot;
-cluster:
-  server_name: $MEMBER
-  enabled: true
-storage_pools:
-  - name: local
-    driver: btrfs
-    config:
-      source: $POOL_SOURCE
-EOF
-incus admin init --preseed &lt;preseed.yaml
-incus cluster list</code></pre>
-<p><code>incus cluster list</code> shows this one server, online.</p>
-<p><code>local</code> is the pool name that the examples and Apelora's settings use. Choose the storage driver your servers should have. Incus supports several; Apelora asks Incus to create and grow volumes in the pools it is told to use, and does not manage the driver (<a href="/docs/concepts/storage/">storage</a>).</p>
-<p>You can also run this step interactively with <code>incus admin init</code>: answer yes to clustering, give the address, and say you are not joining an existing cluster.</p>
-<p>Then shorten how long join tokens live (the default is three hours):</p>
-<pre data-lang="sh" tabindex="0"><code>incus config set cluster.join_token_expiry=30M</code></pre>
-<h3 id="every-other-server">Every other server</h3>
-<p>On a <strong>member already in the cluster</strong>, create a single-use token for each new server:</p>
-<pre data-lang="sh" tabindex="0"><code>NEW_MEMBER=...          # the name the new server will have
-incus cluster add &quot;$NEW_MEMBER&quot;      # prints the token</code></pre>
-<p>On the <strong>new server</strong>, install Incus first. It must be a fresh installation, because joining deletes what is on it. Then join with the token:</p>
-<pre data-lang="sh" tabindex="0"><code>NEW_MEMBER=...          # the same name the token was created for
-SERVER_IP=...           # the new server's own address
-LEADER=...              # a member that is already in the cluster
-TOKEN=...               # from the step above; paste it, never keep it in a file or script
-
-cat &gt;join.yaml &lt;&lt;EOF
-cluster:
-  enabled: true
-  server_name: $NEW_MEMBER
-  server_address: $SERVER_IP:8443
-  cluster_address: $LEADER:8443
-  cluster_token: $TOKEN
-  member_config:
-  - entity: storage-pool
-    name: local
-    key: size
-    value: 20GiB
-  - entity: storage-pool
-    name: local
-    key: source
-    value: &quot;&quot;
-EOF
-incus admin init --preseed &lt;join.yaml
-rm -f join.yaml</code></pre>
-<p>A sized loop pool asks the new member for <code>size</code> and <code>source</code>. An empty <code>source</code> tells Incus to create the loop file. A pool on a real disk sets <code>source</code> to that device and does not set <code>size</code>. Delete <code>join.yaml</code> after the join: it held the token.</p>
-<p>The same loop-pool answers from the enrolment script, which also holds the member out of placement. The token stays on standard input:</p>
-<pre data-lang="sh" tabindex="0"><code>printf '%s\n' &quot;$TOKEN&quot; | sudo bash enrol-member.sh --name &quot;$NEW_MEMBER&quot; --address &quot;$SERVER_IP&quot; --pool-size 20GiB</code></pre>
-<p><code>incus cluster list</code> on any member now shows every server online, and three of them with the database role.</p>
-<p>Servers you add <strong>later</strong> are better enrolled through Apelora. It registers and approves a new server, and holds it until it passes its checks: <a href="/docs/runbooks/member-join/">add a server to the cluster</a>.</p>
-<h2 id="4-networking-for-applications-ovn">4. Networking for applications (OVN)</h2>
-<p>OVN (Open Virtual Network) is the virtual network layer Incus uses. Apelora gives every application its own OVN network, and turns the cables you draw into access rules on it. This needs OVN on the servers and an <strong>uplink</strong>: the network that application routers attach to.</p>
-<p>Without them, Apelora still deploys, but it cannot enforce the connections you draw, and the deploy dialog says so. You can skip this step to try deployment first. Add it before you rely on the connections.</p>
-<p>Follow Incus's own guide for OVN: <a href="https://linuxcontainers.org/incus/docs/main/howto/network_ovn_setup/" rel="noopener">setting up OVN</a>. It covers a highly available set of OVN databases on three servers, which is what a real installation should use. Also put <strong>TLS on the database connections</strong>: Incus's outline uses plaintext <code>tcp:</code> listeners (<code>--db-nb-create-insecure-remote=yes</code>), and a real installation should not. In outline:</p>
-<pre data-lang="sh" tabindex="0"><code># every server
-apt-get install -y ovn-host
-# the servers that hold the OVN databases (three, an odd number)
-apt-get install -y ovn-central
-
-# /etc/default/ovn-central on each database server: cluster local address, join the first
-# member on the other two, ssl: remotes, create-insecure-remote=no, and the PEM files for
-# the northbound and southbound databases and for northd. ovn-host gets the controller's
-# matching files. Ports 6641/6642 are the client remotes; 6643/6644 are the raft ports.
-
-# every server: point the local OVN controller at every database, and set the tunnel address
-OVN_DB=ssl:$DB1:6642,ssl:$DB2:6642,ssl:$DB3:6642
-ovs-vsctl set open_vswitch . \
-  external_ids:ovn-remote=$OVN_DB \
-  external_ids:ovn-encap-type=geneve \
-  external_ids:ovn-encap-ip=$SERVER_IP
-
-# once, on any member: Incus talks to the northbound cluster with its own client certificate
-incus config set network.ovn.northbound_connection=ssl:$DB1:6641,ssl:$DB2:6641,ssl:$DB3:6641 \
-  network.ovn.ca_cert=&quot;$(cat ca.crt)&quot; \
-  network.ovn.client_cert=&quot;$(cat incus.crt)&quot; \
-  network.ovn.client_key=&quot;$(cat incus.key)&quot;</code></pre>
-<p>On Debian, <code>ovn-central.service</code> does nothing by itself. To stop or restart the databases, use <code>ovn-ovsdb-server-nb</code> and <code>ovn-ovsdb-server-sb</code>.</p>
-<p>Then create the <strong>uplink</strong> network that application routers attach to. With a physical network, create it once per member with <code>--target</code>, then once for the cluster, as Incus's guide shows. These are the settings that matter to Apelora:</p>
-<pre data-lang="sh" tabindex="0"><code>UPLINK=...                       # the uplink's name
-GATEWAY=...                      # the uplink network's gateway
-ROUTER_RANGE=...                 # free addresses inside the uplink's subnet, for application routers
-SERVICE_RANGE=...                # a range your network routes to the uplink, for service addresses
-
-incus network set &quot;$UPLINK&quot; ipv4.ovn.ranges=&quot;$ROUTER_RANGE&quot;
-incus network set &quot;$UPLINK&quot; ipv4.routes=&quot;$SERVICE_RANGE&quot;
-# Optional: an IPv6 service range (/112 to /126) also needs ipv6.routes on the uplink
-# and the same range in the project's restricted.networks.subnets.</code></pre>
-<p><a href="/docs/install/servers-and-network/#ip-addresses">Servers and network</a> explains what each range is and how to choose it.</p>
-<h2 id="5-a-project-for-apelora-and-two-identities">5. A project for Apelora, and two identities</h2>
-<p>Apelora deploys into a <strong>restricted Incus project</strong>, so that the identity it uses can see and change that project and nothing else (<a href="/docs/design/tenancy-isolation/">tenancy</a>).</p>
-<pre data-lang="sh" tabindex="0"><code>PROJECT=apelora                  # the project name; `APELORA_DEPLOY_PROJECTS` lists the ones Apelora may use
-
-incus project create &quot;$PROJECT&quot; \
-  -c restricted=true -c features.images=false -c features.profiles=true \
-  -c features.networks=true -c restricted.networks.uplinks=&quot;$UPLINK&quot;     # the last two only with OVN
-incus project set &quot;$PROJECT&quot; restricted.snapshots=allow
-incus project set &quot;$PROJECT&quot; restricted.cluster.target=allow
-incus project set &quot;$PROJECT&quot; restricted.networks.subnets=&quot;$UPLINK:$SERVICE_RANGE&quot;                 # with OVN
-incus profile device add default root disk path=/ pool=local --project &quot;$PROJECT&quot;</code></pre>
-<p><code>restricted.cluster.target=allow</code> lets Apelora place and move instances on named servers. <code>restricted.snapshots=allow</code> allows volume snapshots. <a href="/docs/design/tenancy-isolation/">Tenancy isolation</a> gives the reasons for each setting. Apelora can also prepare an environment's project itself, with the admin identity below.</p>
-<p>Next, create <strong>two client certificates</strong> and trust them. They are ordinary X.509 client certificates, each with an ECDSA P-384 key, for client authentication only. <a href="/docs/decisions/0003-incus-identities-and-cluster-join/">ADR 0003</a> explains why there are two.</p>
-<pre data-lang="sh" tabindex="0"><code>DIR=...                          # a directory outside any repository, mode 0700
-
-# make a key and certificate for each identity
-for NAME in deploy admin; do
-  openssl ecparam -name secp384r1 -genkey -noout | openssl pkcs8 -topk8 -nocrypt -out &quot;$DIR/$NAME.key&quot;
-  openssl req -new -x509 -key &quot;$DIR/$NAME.key&quot; -subj &quot;/CN=apelora-$NAME&quot; -days 90 -out &quot;$DIR/$NAME.crt&quot; \
-    -addext &quot;basicConstraints=critical,CA:FALSE&quot; -addext &quot;keyUsage=critical,digitalSignature&quot; -addext &quot;extendedKeyUsage=clientAuth&quot;
-done
-
-# on a cluster member, with the certificates copied there
-incus config trust add-certificate &quot;$DIR/deploy.crt&quot; --name apelora-deploy --restricted --projects &quot;$PROJECT&quot;
-incus config trust add-certificate &quot;$DIR/admin.crt&quot;  --name apelora-admin</code></pre>
-<ul><li>The <strong>deploy</strong> identity is restricted to the project. The control plane and the worker use it.</li><li>The <strong>admin</strong> identity is unrestricted. Only the control plane gets it, for join tokens and cluster administration.</li></ul>
-<p>These certificates last 90 days. Rotating them has its own runbook: <a href="/docs/runbooks/certificates/">rotation</a>.</p>
-<p>Finally, collect what Apelora needs to reach Incus. They become settings on the next page.</p>
-<ol><li>A server's address: <code>https://$SERVER_IP:8443</code>.</li><li>The <strong>cluster certificate</strong>, <code>/var/lib/incus/cluster.crt</code> on a member. Apelora pins it.</li><li>The <strong>name inside that certificate</strong>, to verify it against: <code>openssl x509 -in cluster.crt -noout -text | grep DNS:</code>.</li></ol>
-<p>Next: <a href="/docs/install/install-on-your-servers/">install Apelora Fabric</a>.</p>
+apt-get update &amp;&amp; apt-get install -y incus</code></pre>
+<p>If a new server is still running its first-boot setup, <code>apt-get</code> may stop with a lock error. Wait for it (<code>cloud-init status --wait</code> on a cloud image) and run the command again.</p></li></ol>
+<ol start="4"><li><p>Check the version against the pin:</p>
+<pre data-lang="sh" tabindex="0"><code>incus version
+apt-cache policy incus | head -3</code></pre>
+<p>Good: <code>Client version: 7.7</code> and <code>Server version: 7.7</code>, and the installed package comes from <code>pkgs.zabbly.com/incus/stable</code>. The <code>stable</code> channel keeps only its newest release, so a server installed days after a new release may get a newer one than the pin. That works: install the <strong>same release on every server</strong>, and the Fabric Console says it is newer than the tested one.</p></li></ol>
+<ol start="5"><li><p>Hold the packages, so that an unattended <code>apt upgrade</code> never upgrades one server alone:</p>
+<pre data-lang="sh" tabindex="0"><code>apt-mark hold incus incus-base incus-client
+apt-mark showhold</code></pre>
+<p>Good: the three names. You upgrade all servers together, on purpose (<a href="/docs/install/incus-troubleshooting/#upgrading-incus-later">upgrades</a>). <em>The lab's packages are not held; the hold has not been tried there.</em></p></li></ol>
+<p>Incus is now installed but not configured. Do not run <code>incus admin init</code> yet: the next page does it with the right answers.</p>
+<p><strong>The long-term series.</strong> You may install from <code>lts-7.0</code> instead (set <code>CHANNEL=lts-7.0</code>): Apelora needs only the API extensions its preflight checks. That series was last tested with Apelora on 7.0.2. Later Apelora versions are tested on the pinned release only, and releases before 7.7 get the security warning. The reasoning is in <a href="/docs/contribute/upstream-incus/">upstream Incus</a>.</p>
+<h2 id="check-that-it-works">Check that it works</h2>
+<p>On every server:</p>
+<pre data-lang="sh" tabindex="0"><code>hostnamectl --static; ip -br addr show &quot;$MGMT_IF&quot;; timedatectl | grep synchronized
+incus version
+ls -l /dev/kvm</code></pre>
+<p>Good: the host name, the static address, <code>System clock synchronized: yes</code>, the same Incus version on every server, and <code>/dev/kvm</code>.</p>
+<p>Next: <a href="/docs/install/form-the-cluster/">form the cluster</a>.</p>
 <h2 id="before-you-rely-on-it">Before you rely on it</h2>
-<ul><li>These steps have been followed on virtual machines with one network card each. Physical servers and a physical uplink have not been tried yet; those parts follow Incus's own documentation. Plan a trial on your own servers before production.</li></ul>
+<ul><li>Every step was run on the lab (Debian 13 arm64 virtual machines, one network card each) except these, which have not been tried there: the static address (the lab's addresses come from a DHCP server that keeps them fixed), the host firewall rules, wiping a real disk, holding the packages, amd64 servers, other distributions and IncusOS.</li><li>Physical servers and physical network cards have not been tried. Plan a trial on your own servers before production.</li></ul>
         </div>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/guides/install-incus.md">docs/guides/install-incus.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/guides/install-incus.md">Suggest a change</a>.</p>
-        <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/install/servers-and-network/"><span>Previous</span>Servers and network</a><a class="next" href="/docs/install/install-on-your-servers/"><span>Next</span>Install Apelora</a></nav>
+        <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/install/servers-and-network/"><span>Previous</span>Servers and network</a><a class="next" href="/docs/install/form-the-cluster/"><span>Next</span>Form the cluster</a></nav>
       </article>
-      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#where-to-get-incus">Where to get Incus</a></li><li class="l2"><a href="#1-install-incus-on-every-server">1. Install Incus on every server</a></li><li class="l3"><a href="#from-the-projects-package-repository">From the project's package repository</a></li><li class="l3"><a href="#from-your-distribution">From your distribution</a></li><li class="l2"><a href="#2-prepare-each-server">2. Prepare each server</a></li><li class="l2"><a href="#3-form-the-cluster">3. Form the cluster</a></li><li class="l3"><a href="#the-first-server">The first server</a></li><li class="l3"><a href="#every-other-server">Every other server</a></li><li class="l2"><a href="#4-networking-for-applications-ovn">4. Networking for applications (OVN)</a></li><li class="l2"><a href="#5-a-project-for-apelora-and-two-identities">5. A project for Apelora, and two identities</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li></ul></nav>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#who-this-is-for">Who this is for</a></li><li class="l2"><a href="#what-you-will-have-at-the-end">What you will have at the end</a></li><li class="l2"><a href="#the-path">The path</a></li><li class="l2"><a href="#before-you-start">Before you start</a></li><li class="l2"><a href="#values-used-on-these-pages">Values used on these pages</a></li><li class="l2"><a href="#1-choose-the-operating-system">1. Choose the operating system</a></li><li class="l3"><a href="#where-incus-comes-from">Where Incus comes from</a></li><li class="l3"><a href="#recommendation">Recommendation</a></li><li class="l2"><a href="#2-check-the-hardware">2. Check the hardware</a></li><li class="l2"><a href="#3-prepare-each-server">3. Prepare each server</a></li><li class="l3"><a href="#31-host-name">3.1 Host name</a></li><li class="l3"><a href="#32-a-static-address">3.2 A static address</a></li><li class="l3"><a href="#33-time">3.3 Time</a></li><li class="l3"><a href="#34-firewall">3.4 Firewall</a></li><li class="l3"><a href="#35-the-disk-for-the-storage-pool">3.5 The disk for the storage pool</a></li><li class="l2"><a href="#4-install-incus">4. Install Incus</a></li><li class="l2"><a href="#check-that-it-works">Check that it works</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li></ul></nav>
     </div>
   </main>
   <footer class="site-footer">

@@ -2,7 +2,7 @@
 title: Signing in to the Fabric Console and the Studio
 section: install
 slug: sign-in
-order: 4
+order: 9
 label: Sign in
 source: docs/guides/signing-in.md
 summary: How people sign in to Apelora, and how an administrator sets it up: the first API token, roles, identity providers, local accounts and directories, and what each message means.

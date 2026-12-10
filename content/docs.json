@@ -179,28 +179,48 @@
         "order": 2
       },
       {
-        "src": "guides/installing-apelora",
+        "src": "guides/form-the-cluster",
         "order": 3
       },
       {
-        "src": "guides/terminal-sessions",
-        "order": 6
-      },
-      {
-        "src": "architecture/SETTINGS",
-        "order": 7
-      },
-      {
-        "src": "guides/signing-in",
+        "src": "guides/incus-storage",
         "order": 4
       },
       {
-        "src": "guides/access-and-tokens",
+        "src": "guides/ovn-networking",
         "order": 5
       },
       {
+        "src": "guides/apelora-project",
+        "order": 6
+      },
+      {
+        "src": "guides/incus-troubleshooting",
+        "order": 7
+      },
+      {
+        "src": "guides/installing-apelora",
+        "order": 8
+      },
+      {
+        "src": "guides/signing-in",
+        "order": 9
+      },
+      {
+        "src": "guides/access-and-tokens",
+        "order": 10
+      },
+      {
         "src": "guides/certificates-and-names",
-        "order": 5.5
+        "order": 11
+      },
+      {
+        "src": "guides/terminal-sessions",
+        "order": 12
+      },
+      {
+        "src": "architecture/SETTINGS",
+        "order": 13
       }
     ],
     "project": [
@@ -286,7 +306,12 @@
     "guides/certificates-and-names": "Certificates and names",
     "guides/looking-after-apelora": "Backups and upgrades",
     "guides/api": "Automating with the API",
-    "guides/glossary": "Glossary"
+    "guides/glossary": "Glossary",
+    "guides/form-the-cluster": "Form the cluster",
+    "guides/incus-storage": "Storage pools",
+    "guides/ovn-networking": "OVN networking",
+    "guides/apelora-project": "Project and identities",
+    "guides/incus-troubleshooting": "Incus upgrades and troubleshooting"
   },
   "extraImages": [
     "01-commerce-stack-1440x900",
@@ -410,7 +435,15 @@
     "install/certificates-and-names": "Apelora's own HTTPS, trusting your own certificate authority for each connection, the pinned Incus certificate, service names, and what is not built yet.",
     "runbooks/backups-and-upgrades": "Back up Apelora's own database, upgrade Apelora to a new release, and upgrade Incus one server at a time with the upgrade assistant.",
     "api/automating-with-the-api": "Tokens for scripts, following jobs and operations, safe retries, a complete deployment in curl and TypeScript, and recipes for CI and audit exports.",
-    "reference/glossary": "The words Apelora uses, in plain English, each with the page that explains it."
+    "reference/glossary": "The words Apelora uses, in plain English, each with the page that explains it.",
+    "install/servers-and-network": "How many servers, which operating system, disks, network cards, addresses and ranges to plan before you install anything.",
+    "install/install-incus": "Step 1 of 5: choose the operating system, check the hardware, prepare each server (address, time, firewall, disk) and install Incus with its signing key checked.",
+    "install/form-the-cluster": "Step 2 of 5: set up the first member with a preseed explained field by field, join every other server with a short-lived token, and check the cluster.",
+    "install/incus-storage": "Step 3 of 5: the local pool (btrfs recommended, and why), a pool for backups, and a shared lvmcluster pool on a SAN with sanlock.",
+    "install/ovn-networking": "Step 4 of 5: OVN with three databases and TLS, the certificates, the uplink network and its routes, and a throwaway instance to prove it works.",
+    "install/apelora-project": "Step 5 of 5: the restricted project Apelora deploys into, placement, and the deploy and admin identities with a pinned-key check.",
+    "install/incus-troubleshooting": "Upgrading Incus later, and every failure met while building the lab, with its cause and what fixed it.",
+    "install/install-on-your-servers": "Install Apelora on its own host: PostgreSQL, verified downloads, the Incus credentials, every setting, NGINX with TLS, the first administrator, preflight and a first application."
   },
   "apiTags": {
     "system": {

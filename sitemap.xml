@@ -75,9 +75,14 @@
   <url><loc>https://apelora.github.io/docs/design/vm-recovery-on-shared-storage/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/access-and-tokens/</loc></url>
+  <url><loc>https://apelora.github.io/docs/install/apelora-project/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/certificates-and-names/</loc></url>
+  <url><loc>https://apelora.github.io/docs/install/form-the-cluster/</loc></url>
+  <url><loc>https://apelora.github.io/docs/install/incus-storage/</loc></url>
+  <url><loc>https://apelora.github.io/docs/install/incus-troubleshooting/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/install-incus/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/install-on-your-servers/</loc></url>
+  <url><loc>https://apelora.github.io/docs/install/ovn-networking/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/servers-and-network/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/settings/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/sign-in/</loc></url>

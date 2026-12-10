@@ -2,7 +2,7 @@
 title: Terminal sessions into instances
 section: install
 slug: terminal-sessions
-order: 6
+order: 12
 label: Terminal access
 source: docs/guides/terminal-sessions.md
 summary: Open a terminal into a running module from the Fabric Console or the Studio, get approval in production, and see or end open sessions. You need to be signed in with permission to open terminals.
