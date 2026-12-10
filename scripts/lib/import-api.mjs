@@ -4,15 +4,22 @@ import { createHash } from "node:crypto";
 import { apiPages } from "./api-docs.mjs";
 import { errorCodes } from "./api-errors.mjs";
 
-/** Refresh only the API reference, leaving unrelated product-document snapshots alone. */
-export function importApi(root, repo) {
+/** Throws when the recorded API examples were captured from another OpenAPI document. Call it
+ * before deleting anything: an import that stops here must leave the published pages as they were. */
+export function assertApiExamplesFresh(root, repo) {
   const source = readFileSync(join(repo, "packages/api-client/openapi.json"), "utf8");
-  const api = JSON.parse(source);
   const sha256 = createHash("sha256").update(source).digest("hex");
-  const config = JSON.parse(readFileSync(join(root, "content/docs.json"), "utf8"));
   const capture = join(root, "content/api-examples.json");
   const verified = existsSync(capture) ? JSON.parse(readFileSync(capture, "utf8")) : {};
   if (verified.openapiSha256 && verified.openapiSha256 !== sha256) throw new Error("API examples are stale. Run the local verifier again before importing the changed OpenAPI document.");
+  return { source, sha256, verified };
+}
+
+/** Refresh only the API reference, leaving unrelated product-document snapshots alone. */
+export function importApi(root, repo) {
+  const { source, sha256, verified } = assertApiExamplesFresh(root, repo);
+  const api = JSON.parse(source);
+  const config = JSON.parse(readFileSync(join(root, "content/docs.json"), "utf8"));
   // The error codes each handler can return, read from the product's source and kept for review.
   const codes = errorCodes(repo);
   writeFileSync(join(root, "content/api-errors.json"), JSON.stringify({ openapiSha256: sha256, operations: Object.fromEntries(Object.entries(codes).sort()) }, null, 1) + "\n");

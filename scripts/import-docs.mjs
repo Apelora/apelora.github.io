@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync
 import { join, dirname, basename, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
-import { importApi } from "./lib/import-api.mjs";
+import { assertApiExamplesFresh, importApi } from "./lib/import-api.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const repo = resolve(process.argv[2] ?? join(root, "../apelora-fabric"));
@@ -15,6 +15,9 @@ const config = JSON.parse(readFileSync(join(root, "content/docs.json"), "utf8"))
 if (!existsSync(join(repo, "docs"))) { console.error(`no docs/ in ${repo}`); process.exit(2); }
 
 const out = join(root, "content/docs");
+// Stop before deleting anything when the API reference cannot be rebuilt (2026-12-10: a stale
+// capture stopped the import after every imported page, the API reference included, was removed).
+assertApiExamplesFresh(root, repo);
 // remove earlier imports (never authored pages)
 for (const sec of readdirSync(out, { withFileTypes: true }).filter((e) => e.isDirectory())) {
   for (const f of readdirSync(join(out, sec.name)).filter((x) => x.endsWith(".md"))) {
@@ -70,11 +73,12 @@ for (const n of config.extraImages ?? []) images.add(join(repo, "docs/screenshot
   const apiOperations = Object.values(api.paths).reduce((n, ops) => n + Object.keys(ops).filter((m) => ["get", "post", "put", "patch", "delete"].includes(m)).length, 0);
   const lock = read("upstream.lock.yaml");
   const incusSeries = lock.match(/series:\s*"?([\d.]+)"?/)[1];
+  const incusTested = lock.match(/tested_release:\s*"?([\d.]+)"?/)[1];
   const state = read("docs/architecture/current-state.md");
   const labWord = state.match(/\b(two|three|four|five|six)-member/)[1];
   const f = {
     modules, categories, deployable, deployableWord: nameOf[deployable] ?? deployable, alertRules, apiOperations,
-    apiOperationsFloor: Math.floor(apiOperations / 10) * 10, apiGroups: new Set(Object.values(api.paths).flatMap((ops) => Object.values(ops).map((o) => o?.tags?.[0]).filter(Boolean))).size, incusSeries, labServers: words[labWord], labServersWord: labWord,
+    apiOperationsFloor: Math.floor(apiOperations / 10) * 10, apiGroups: new Set(Object.values(api.paths).flatMap((ops) => Object.values(ops).map((o) => o?.tags?.[0]).filter(Boolean))).size, incusSeries, incusTested, labServers: words[labWord], labServersWord: labWord,
   };
   writeFileSync(join(root, "content/facts.json"), JSON.stringify(f, null, 2) + "\n");
   console.log("facts:", JSON.stringify(f));

@@ -93,8 +93,8 @@ try {
     }
   }
   await page.goto(`${origin}/docs/api/cluster/`);
-  await page.locator('.prose table').first().getByRole("link", { name: "POST /api/v1/provisioners/maas/machines/{system_id}/commission", exact: true }).click();
-  assert.ok(await page.locator("#post-apiv1provisionersmaasmachinessystem_idcommission").isVisible());
+  await page.locator('.prose table').first().getByRole("link", { name: "POST /api/v1/provisioners/maas/machines/{systemId}/commission", exact: true }).click();
+  assert.ok(await page.locator("#post-apiv1provisionersmaasmachinessystemidcommission").isVisible());
   const response = await context.request.get(origin + "/assets/api/openapi.json");
   assert.deepEqual(await response.json(), api);
   assert.deepEqual(errors, []);
