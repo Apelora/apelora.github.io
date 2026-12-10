@@ -1,5 +1,5 @@
 {
- "openapiSha256": "d77b9e0d212044b72b776ea8555172e44508e7cbccc55dee337249662d875ea6",
+ "openapiSha256": "39fc37c5130f436cbd8c44370bf13e2d659d741e7ded202fddd84dc8a3e59c48",
  "operations": {
   "acknowledge_alert": {
    "400": [
@@ -1406,6 +1406,9 @@
    "404": [
     "not_found"
    ],
+   "409": [
+    "still_a_member"
+   ],
    "500": [
     "store_error"
    ],
@@ -1413,6 +1416,7 @@
     "provisioner_unavailable"
    ],
    "503": [
+    "cluster_admin_not_configured",
     "database_not_configured",
     "provisioner_not_configured"
    ]
@@ -1438,6 +1442,11 @@
    "404": [
     "not_found"
    ],
+   "409": [
+    "approval_invalid",
+    "approval_required",
+    "still_a_member"
+   ],
    "500": [
     "store_error"
    ],
@@ -1445,6 +1454,7 @@
     "provisioner_unavailable"
    ],
    "503": [
+    "cluster_admin_not_configured",
     "database_not_configured",
     "provisioner_not_configured"
    ]
@@ -2149,6 +2159,7 @@
   },
   "save_policy": {
    "400": [
+    "approval_not_enforceable",
     "invalid_request"
    ],
    "403": [
@@ -2492,6 +2503,8 @@
     "not_found"
    ],
    "409": [
+    "approval_invalid",
+    "approval_required",
     "evacuation_blocked",
     "no_upgrade",
     "not_upgraded",

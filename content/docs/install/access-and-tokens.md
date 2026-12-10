@@ -103,7 +103,7 @@ A worked example with the API is in [automating with the API](api.md#a-least-pri
 2. Choose **Create token**. Say what will use it, so you recognise it later, and choose how long it lasts: 7, 30, 90 or 365 days.
 3. Copy the token. It is shown once.
 
-A personal token acts as you, with your access at the moment it is used. It cannot open terminals, create tokens or approve requests. It stops working when your account is disabled.
+A personal token acts as you, with your access at the moment it is used. It cannot open terminals, create tokens, re-enable a service identity, or approve or reject requests. It stops working when your account is disabled.
 
 To replace a token without breaking a running script, choose **Replace…**. The new token keeps the name and lifetime. Choose how long the old one keeps working: stop it now, or keep it for 10 minutes, 1 hour or 1 day.
 
@@ -121,7 +121,7 @@ Use these to begin with, and for tools that need a platform-wide role. **Adminis
 
 Some actions run only after a different person approves them. These always need approval:
 
-- deleting or powering a physical machine;
+- deleting or powering a physical machine, or erasing its disks when MAAS releases it;
 - evacuating a server when it is not safe;
 - confirming that a failed server is powered off;
 - changing sensitive cluster settings;
@@ -154,7 +154,7 @@ A request that nobody decides ends after 24 hours. **Cancel request** withdraws 
 1. Open **Identity & Access → Access policies** and choose **Create policy**.
 2. Choose the **Kind**:
    - *Multi-factor sign-in*: tick the environment kinds, and optionally **Infrastructure actions (cluster, networks, storage, hardware)**, under **Require multi-factor sign-in for**.
-   - *Approval*: tick the **Actions that need approval**.
+   - *Approval*: tick the **Actions that need approval**. Only actions that Apelora asks an approval for wherever they are carried out are listed: evacuating a server (`cluster.evacuate`, also the evacuate step of a rolling upgrade) and opening a terminal or a remote desktop (`instance.console`, `instance.desktop`, which need an approval in production anyway). The API refuses a policy on any other action with `400 approval_not_enforceable`, since the approval would never be asked for.
 3. Give it a **Name** and keep **Enabled** ticked. Saving with the same name updates the policy.
 
 A person who signed in without multi-factor authentication is then refused those actions. The refusal says multi-factor sign-in is required.

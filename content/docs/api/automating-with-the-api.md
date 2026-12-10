@@ -491,6 +491,7 @@ Expected: one line per event, newest first, until no `next` is left.
 - Filters: `actor`, `target`, `action`, `outcome` (`success`, `denied`, `failed`), `from` and `to` (RFC 3339 times).
 - `action` is a prefix, such as `application.` or `role.`.
 - Reading the audit log needs permission to read the audit trail (`audit.read`), for example the *Auditor* role.
+- An application's events (`GET /api/v1/applications/{name}/events`) need only `application.view`. Without `audit.read` on the application they hold only its own actions (`application.*`) that were carried out or failed, with an empty `detail`.
 
 ### Export yesterday's audit events every day
 
@@ -510,6 +511,8 @@ Run it from a scheduler with an *Auditor* identity. Keep the files where the peo
 ### An action that needs approval
 
 An access policy can ask for another person's approval before a risky action. The call then answers `409 approval_required`, naming the permission and the target.
+
+A policy may name only actions that every route carrying them out asks an approval for (`approvalPolicy` in `GET /api/v1/identity/permissions`). Saving one on another action answers `400 approval_not_enforceable`.
 
 1. Ask for the approval: `json /api/v1/approvals -X POST -d '{"action": "<permission>", "target": "<target>", "reason": "<why>"}'`. Expected: the request, with its `id`. Keep the `id`.
 2. Someone else approves it. They must hold permission to approve (`approval.grant`) and be signed in as a person. They use the Console under **Identity & Access → Access policies → Approvals**, or `POST /api/v1/approvals/{id}/approve`.

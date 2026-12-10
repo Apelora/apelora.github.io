@@ -101,13 +101,13 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;0d407717-cde5-4089-bc68-ec8a35fcdd80&quot;,
+      &quot;id&quot;: &quot;33e581ba-63e4-4ce7-b50c-3283f6d28f4a&quot;,
       &quot;name&quot;: &quot;docs-verifier&quot;,
       &quot;role&quot;: &quot;fabric-admin&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-10T13:18:46.758521Z&quot;,
-      &quot;expiresAt&quot;: &quot;2026-12-11T13:18:46.715775Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-10T13:28:06.306277Z&quot;,
+      &quot;expiresAt&quot;: &quot;2026-12-11T13:28:06.265634Z&quot;,
       &quot;revokedAt&quot;: null,
-      &quot;lastUsedAt&quot;: &quot;2026-12-10T13:18:58.494543Z&quot;
+      &quot;lastUsedAt&quot;: &quot;2026-12-10T13:28:13.42867Z&quot;
     }
   ]
 }</code></pre>
@@ -148,11 +148,11 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/tokens&quot; \
 <pre data-lang="json" tabindex="0"><code>{
   &quot;token&quot;: &quot;&lt;token, shown once&gt;&quot;,
   &quot;info&quot;: {
-    &quot;id&quot;: &quot;a9fd984b-a31b-4177-bf2f-7e2233756137&quot;,
+    &quot;id&quot;: &quot;348ed83e-0b09-49d6-890f-85b892376e6a&quot;,
     &quot;name&quot;: &quot;monitoring&quot;,
     &quot;role&quot;: &quot;operator&quot;,
-    &quot;createdAt&quot;: &quot;2026-12-10T13:18:58.582684Z&quot;,
-    &quot;expiresAt&quot;: &quot;2027-03-10T13:18:58.568108Z&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-10T13:28:13.446284Z&quot;,
+    &quot;expiresAt&quot;: &quot;2027-03-10T13:28:13.443203Z&quot;,
     &quot;revokedAt&quot;: null,
     &quot;lastUsedAt&quot;: null
   }
@@ -166,10 +166,10 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/tokens&quot; \
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Token id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/tokens/a9fd984b-a31b-4177-bf2f-7e2233756137&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/tokens/348ed83e-0b09-49d6-890f-85b892376e6a&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;revoke_token&quot;, { params: { id: &quot;a9fd984b-a31b-4177-bf2f-7e2233756137&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;revoke_token&quot;, { params: { id: &quot;348ed83e-0b09-49d6-890f-85b892376e6a&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td>—</td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td>—</td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
