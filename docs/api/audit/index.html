@@ -108,30 +108,30 @@
   &quot;items&quot;: [
     {
       &quot;id&quot;: 135,
-      &quot;at&quot;: &quot;2026-12-11T00:07:38.829612Z&quot;,
-      &quot;actor&quot;: &quot;user:da27e743-5fe9-466b-85a9-34c1cc8dc429&quot;,
+      &quot;at&quot;: &quot;2026-12-11T01:04:02.644356Z&quot;,
+      &quot;actor&quot;: &quot;user:20ef93a3-df40-4f43-86c5-f641070b1387&quot;,
       &quot;actorType&quot;: &quot;user&quot;,
       &quot;actorName&quot;: &quot;ada&quot;,
       &quot;action&quot;: &quot;session.request&quot;,
       &quot;target&quot;: &quot;instance:shop/shop-db-01&quot;,
       &quot;outcome&quot;: &quot;success&quot;,
       &quot;scope&quot;: {
-        &quot;application&quot;: &quot;0e42dc5f-1f8f-4767-89df-bf276df2594b&quot;,
-        &quot;organization&quot;: &quot;60dba6e0-67b7-435d-9f06-07af73db3b15&quot;,
-        &quot;project&quot;: &quot;3365e863-bdbf-4bfe-91a9-24378950ac2d&quot;
+        &quot;application&quot;: &quot;c5e0059e-c900-408c-b25f-5fc83156a99d&quot;,
+        &quot;organization&quot;: &quot;bbf2fa49-614a-4118-acbe-cdcad11e27bc&quot;,
+        &quot;project&quot;: &quot;293be508-467d-4491-b58c-444a36309cd2&quot;
       },
       &quot;detail&quot;: {
-        &quot;approval&quot;: &quot;627a1175-9aed-450e-a350-40ebec6ae715&quot;,
+        &quot;approval&quot;: &quot;1e88383f-db79-41cb-8c91-7981ee5ea2af&quot;,
         &quot;kind&quot;: &quot;terminal&quot;,
         &quot;name&quot;: &quot;ada&quot;,
-        &quot;requestId&quot;: &quot;63d727b3-7ccd-453e-b578-1215f6d8251b&quot;,
-        &quot;session&quot;: &quot;ee7b7d74-3aa8-4218-9979-be3f484541df&quot;
+        &quot;requestId&quot;: &quot;c8ffb4ed-3c55-4ee7-b245-a78f3b0cb6bd&quot;,
+        &quot;session&quot;: &quot;f2d4f6b5-ed49-4592-8649-1960fa306e74&quot;
       }
     },
     {
       &quot;id&quot;: 134,
-      &quot;at&quot;: &quot;2026-12-11T00:07:38.814962Z&quot;,
-      &quot;actor&quot;: &quot;user:a07bcaf8-61d2-4269-b64d-d99f31852fbd&quot;,
+      &quot;at&quot;: &quot;2026-12-11T01:04:02.630412Z&quot;,
+      &quot;actor&quot;: &quot;user:249a7bec-8360-46ad-bb81-66dd7c60521a&quot;,
       &quot;actorType&quot;: &quot;user&quot;,
       &quot;actorName&quot;: &quot;grace&quot;,
       &quot;action&quot;: &quot;approval.grant&quot;,
@@ -141,10 +141,10 @@
       &quot;detail&quot;: {
         &quot;action&quot;: &quot;instance.console&quot;,
         &quot;emergencyAccess&quot;: true,
-        &quot;id&quot;: &quot;627a1175-9aed-450e-a350-40ebec6ae715&quot;,
+        &quot;id&quot;: &quot;1e88383f-db79-41cb-8c91-7981ee5ea2af&quot;,
         &quot;name&quot;: &quot;grace&quot;,
-        &quot;requestId&quot;: &quot;5a3c38d7-76ca-416a-bc2f-6392373906b2&quot;,
-        &quot;requester&quot;: &quot;user:da27e743-5fe9-466b-85a9-34c1cc8dc429&quot;
+        &quot;requestId&quot;: &quot;fb664e1c-03e2-464b-82d6-a963b4f24532&quot;,
+        &quot;requester&quot;: &quot;user:20ef93a3-df40-4f43-86c5-f641070b1387&quot;
       }
     }
   ],
@@ -167,7 +167,7 @@
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/x-ndjson&quot;</code></pre>
 <p><strong>With options</strong> (<code>action</code>, <code>from</code>):</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/audit/export?format=csv&amp;action=token.&amp;from=2026-12-10T00%3A07%3A38Z&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/audit/export?format=csv&amp;action=token.&amp;from=2026-12-10T01%3A04%3A02Z&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: text/csv&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
@@ -176,14 +176,14 @@
 <p>Content-Type: <code>text/csv</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ. The first 4 of 137 lines.</p>
 <pre data-lang="text" tabindex="0"><code>id,at,actor,actorName,actorType,action,target,outcome,requestId,scope,detail
-136,2026-12-11T00:07:38.873473Z,token:docs-verifier,docs-verifier,token,audit.exported,audit,success,0c85af59-f78d-46a5-b48b-ef98c0d12f56,,&quot;{&quot;&quot;filters&quot;&quot;:{},&quot;&quot;format&quot;&quot;:&quot;&quot;csv&quot;&quot;,&quot;&quot;name&quot;&quot;:&quot;&quot;docs-verifier&quot;&quot;,&quot;&quot;requestId&quot;&quot;:&quot;&quot;0c85af59-f78d-46a5-b48b-ef98c0d12f56&quot;&quot;,&quot;&quot;role&quot;&quot;:&quot;&quot;fabric-admin&quot;&quot;}&quot;
-135,2026-12-11T00:07:38.829612Z,user:da27e743-5fe9-466b-85a9-34c1cc8dc429,ada,user,session.request,instance:shop/shop-db-01,success,63d727b3-7ccd-453e-b578-1215f6d8251b,&quot;{&quot;&quot;application&quot;&quot;:&quot;&quot;0e42dc5f-1f8f-4767-89df-bf276df2594b&quot;&quot;,&quot;&quot;organization&quot;&quot;:&quot;&quot;60dba6e0-67b7-435d-9f06-07af73db3b15&quot;&quot;,&quot;&quot;project&quot;&quot;:&quot;&quot;3365e863-bdbf-4bfe-91a9-24378950ac2d&quot;&quot;}&quot;,&quot;{&quot;&quot;approval&quot;&quot;:&quot;&quot;627a1175-9aed-450e-a350-40ebec6ae715&quot;&quot;,&quot;&quot;kind&quot;&quot;:&quot;&quot;terminal&quot;&quot;,&quot;&quot;name&quot;&quot;:&quot;&quot;ada&quot;&quot;,&quot;&quot;requestId&quot;&quot;:&quot;&quot;63d727b3-7ccd-453e-b578-1215f6d8251b&quot;&quot;,&quot;&quot;session&quot;&quot;:&quot;&quot;ee7b7d74-3aa8-4218-9979-be3f484541df&quot;&quot;}&quot;
-134,2026-12-11T00:07:38.814962Z,user:a07bcaf8-61d2-4269-b64d-d99f31852fbd,grace,user,approval.grant,instance:shop/shop-db-01,success,5a3c38d7-76ca-416a-bc2f-6392373906b2,,&quot;{&quot;&quot;action&quot;&quot;:&quot;&quot;instance.console&quot;&quot;,&quot;&quot;emergencyAccess&quot;&quot;:true,&quot;&quot;id&quot;&quot;:&quot;&quot;627a1175-9aed-450e-a350-40ebec6ae715&quot;&quot;,&quot;&quot;name&quot;&quot;:&quot;&quot;grace&quot;&quot;,&quot;&quot;requestId&quot;&quot;:&quot;&quot;5a3c38d7-76ca-416a-bc2f-6392373906b2&quot;&quot;,&quot;&quot;requester&quot;&quot;:&quot;&quot;user:da27e743-5fe9-466b-85a9-34c1cc8dc429&quot;&quot;}&quot;</code></pre>
+136,2026-12-11T01:04:02.687484Z,token:docs-verifier,docs-verifier,token,audit.exported,audit,success,a55dd472-f447-4215-a4ee-e104ce780be9,,&quot;{&quot;&quot;filters&quot;&quot;:{},&quot;&quot;format&quot;&quot;:&quot;&quot;csv&quot;&quot;,&quot;&quot;name&quot;&quot;:&quot;&quot;docs-verifier&quot;&quot;,&quot;&quot;requestId&quot;&quot;:&quot;&quot;a55dd472-f447-4215-a4ee-e104ce780be9&quot;&quot;,&quot;&quot;role&quot;&quot;:&quot;&quot;fabric-admin&quot;&quot;}&quot;
+135,2026-12-11T01:04:02.644356Z,user:20ef93a3-df40-4f43-86c5-f641070b1387,ada,user,session.request,instance:shop/shop-db-01,success,c8ffb4ed-3c55-4ee7-b245-a78f3b0cb6bd,&quot;{&quot;&quot;application&quot;&quot;:&quot;&quot;c5e0059e-c900-408c-b25f-5fc83156a99d&quot;&quot;,&quot;&quot;organization&quot;&quot;:&quot;&quot;bbf2fa49-614a-4118-acbe-cdcad11e27bc&quot;&quot;,&quot;&quot;project&quot;&quot;:&quot;&quot;293be508-467d-4491-b58c-444a36309cd2&quot;&quot;}&quot;,&quot;{&quot;&quot;approval&quot;&quot;:&quot;&quot;1e88383f-db79-41cb-8c91-7981ee5ea2af&quot;&quot;,&quot;&quot;kind&quot;&quot;:&quot;&quot;terminal&quot;&quot;,&quot;&quot;name&quot;&quot;:&quot;&quot;ada&quot;&quot;,&quot;&quot;requestId&quot;&quot;:&quot;&quot;c8ffb4ed-3c55-4ee7-b245-a78f3b0cb6bd&quot;&quot;,&quot;&quot;session&quot;&quot;:&quot;&quot;f2d4f6b5-ed49-4592-8649-1960fa306e74&quot;&quot;}&quot;
+134,2026-12-11T01:04:02.630412Z,user:249a7bec-8360-46ad-bb81-66dd7c60521a,grace,user,approval.grant,instance:shop/shop-db-01,success,fb664e1c-03e2-464b-82d6-a963b4f24532,,&quot;{&quot;&quot;action&quot;&quot;:&quot;&quot;instance.console&quot;&quot;,&quot;&quot;emergencyAccess&quot;&quot;:true,&quot;&quot;id&quot;&quot;:&quot;&quot;1e88383f-db79-41cb-8c91-7981ee5ea2af&quot;&quot;,&quot;&quot;name&quot;&quot;:&quot;&quot;grace&quot;&quot;,&quot;&quot;requestId&quot;&quot;:&quot;&quot;fb664e1c-03e2-464b-82d6-a963b4f24532&quot;&quot;,&quot;&quot;requester&quot;&quot;:&quot;&quot;user:20ef93a3-df40-4f43-86c5-f641070b1387&quot;&quot;}&quot;</code></pre>
 <p>Content-Type: <code>application/x-ndjson</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ. The first 3 of 137 lines.</p>
-<pre data-lang="text" tabindex="0"><code>{&quot;id&quot;:137,&quot;at&quot;:&quot;2026-12-11T00:07:38.882969Z&quot;,&quot;actor&quot;:&quot;token:docs-verifier&quot;,&quot;actorType&quot;:&quot;token&quot;,&quot;actorName&quot;:&quot;docs-verifier&quot;,&quot;action&quot;:&quot;audit.exported&quot;,&quot;target&quot;:&quot;audit&quot;,&quot;outcome&quot;:&quot;success&quot;,&quot;scope&quot;:null,&quot;detail&quot;:{&quot;filters&quot;:{},&quot;format&quot;:&quot;jsonl&quot;,&quot;name&quot;:&quot;docs-verifier&quot;,&quot;requestId&quot;:&quot;ddcb4ca5-d6b1-4fad-8afe-fea754ca31d5&quot;,&quot;role&quot;:&quot;fabric-admin&quot;}}
-{&quot;id&quot;:136,&quot;at&quot;:&quot;2026-12-11T00:07:38.873473Z&quot;,&quot;actor&quot;:&quot;token:docs-verifier&quot;,&quot;actorType&quot;:&quot;token&quot;,&quot;actorName&quot;:&quot;docs-verifier&quot;,&quot;action&quot;:&quot;audit.exported&quot;,&quot;target&quot;:&quot;audit&quot;,&quot;outcome&quot;:&quot;success&quot;,&quot;scope&quot;:null,&quot;detail&quot;:{&quot;filters&quot;:{},&quot;format&quot;:&quot;csv&quot;,&quot;name&quot;:&quot;docs-verifier&quot;,&quot;requestId&quot;:&quot;0c85af59-f78d-46a5-b48b-ef98c0d12f56&quot;,&quot;role&quot;:&quot;fabric-admin&quot;}}
-{&quot;id&quot;:135,&quot;at&quot;:&quot;2026-12-11T00:07:38.829612Z&quot;,&quot;actor&quot;:&quot;user:da27e743-5fe9-466b-85a9-34c1cc8dc429&quot;,&quot;actorType&quot;:&quot;user&quot;,&quot;actorName&quot;:&quot;ada&quot;,&quot;action&quot;:&quot;session.request&quot;,&quot;target&quot;:&quot;instance:shop/shop-db-01&quot;,&quot;outcome&quot;:&quot;success&quot;,&quot;scope&quot;:{&quot;application&quot;:&quot;0e42dc5f-1f8f-4767-89df-bf276df2594b&quot;,&quot;organization&quot;:&quot;60dba6e0-67b7-435d-9f06-07af73db3b15&quot;,&quot;project&quot;:&quot;3365e863-bdbf-4bfe-91a9-24378950ac2d&quot;},&quot;detail&quot;:{&quot;approval&quot;:&quot;627a1175-9aed-450e-a350-40ebec6ae715&quot;,&quot;kind&quot;:&quot;terminal&quot;,&quot;name&quot;:&quot;ada&quot;,&quot;requestId&quot;:&quot;63d727b3-7ccd-453e-b578-1215f6d8251b&quot;,&quot;session&quot;:&quot;ee7b7d74-3aa8-4218-9979-be3f484541df&quot;}}</code></pre>
+<pre data-lang="text" tabindex="0"><code>{&quot;id&quot;:137,&quot;at&quot;:&quot;2026-12-11T01:04:02.695433Z&quot;,&quot;actor&quot;:&quot;token:docs-verifier&quot;,&quot;actorType&quot;:&quot;token&quot;,&quot;actorName&quot;:&quot;docs-verifier&quot;,&quot;action&quot;:&quot;audit.exported&quot;,&quot;target&quot;:&quot;audit&quot;,&quot;outcome&quot;:&quot;success&quot;,&quot;scope&quot;:null,&quot;detail&quot;:{&quot;filters&quot;:{},&quot;format&quot;:&quot;jsonl&quot;,&quot;name&quot;:&quot;docs-verifier&quot;,&quot;requestId&quot;:&quot;9cddd133-4c32-48ce-8ffb-50e96ec41a47&quot;,&quot;role&quot;:&quot;fabric-admin&quot;}}
+{&quot;id&quot;:136,&quot;at&quot;:&quot;2026-12-11T01:04:02.687484Z&quot;,&quot;actor&quot;:&quot;token:docs-verifier&quot;,&quot;actorType&quot;:&quot;token&quot;,&quot;actorName&quot;:&quot;docs-verifier&quot;,&quot;action&quot;:&quot;audit.exported&quot;,&quot;target&quot;:&quot;audit&quot;,&quot;outcome&quot;:&quot;success&quot;,&quot;scope&quot;:null,&quot;detail&quot;:{&quot;filters&quot;:{},&quot;format&quot;:&quot;csv&quot;,&quot;name&quot;:&quot;docs-verifier&quot;,&quot;requestId&quot;:&quot;a55dd472-f447-4215-a4ee-e104ce780be9&quot;,&quot;role&quot;:&quot;fabric-admin&quot;}}
+{&quot;id&quot;:135,&quot;at&quot;:&quot;2026-12-11T01:04:02.644356Z&quot;,&quot;actor&quot;:&quot;user:20ef93a3-df40-4f43-86c5-f641070b1387&quot;,&quot;actorType&quot;:&quot;user&quot;,&quot;actorName&quot;:&quot;ada&quot;,&quot;action&quot;:&quot;session.request&quot;,&quot;target&quot;:&quot;instance:shop/shop-db-01&quot;,&quot;outcome&quot;:&quot;success&quot;,&quot;scope&quot;:{&quot;application&quot;:&quot;c5e0059e-c900-408c-b25f-5fc83156a99d&quot;,&quot;organization&quot;:&quot;bbf2fa49-614a-4118-acbe-cdcad11e27bc&quot;,&quot;project&quot;:&quot;293be508-467d-4491-b58c-444a36309cd2&quot;},&quot;detail&quot;:{&quot;approval&quot;:&quot;1e88383f-db79-41cb-8c91-7981ee5ea2af&quot;,&quot;kind&quot;:&quot;terminal&quot;,&quot;name&quot;:&quot;ada&quot;,&quot;requestId&quot;:&quot;c8ffb4ed-3c55-4ee7-b245-a78f3b0cb6bd&quot;,&quot;session&quot;:&quot;f2d4f6b5-ed49-4592-8649-1960fa306e74&quot;}}</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
         </div>

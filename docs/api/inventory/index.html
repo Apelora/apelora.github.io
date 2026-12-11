@@ -101,7 +101,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-11T00:07:39.318685Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-11T01:04:03.115386Z&quot;
   },
   &quot;named&quot;: true,
   &quot;volumePool&quot;: &quot;mock-local&quot;,
@@ -146,7 +146,21 @@
     &quot;memoryFreeBytes&quot;: 52613349376,
     &quot;memoryTotalBytes&quot;: 68719476736,
     &quot;volumePoolFreeBytes&quot;: 858993459200
-  }
+  },
+  &quot;architectures&quot;: [
+    {
+      &quot;architecture&quot;: &quot;x86_64&quot;,
+      &quot;servers&quot;: 3,
+      &quot;totals&quot;: {
+        &quot;serversAccepting&quot;: 2,
+        &quot;cpuThreads&quot;: 16,
+        &quot;memoryFreeBytes&quot;: 52613349376,
+        &quot;memoryTotalBytes&quot;: 68719476736,
+        &quot;volumePoolFreeBytes&quot;: 858993459200
+      }
+    }
+  ],
+  &quot;connectedArchitecture&quot;: &quot;x86_64&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>502</code></td><td>an <code>incus_…</code> code</td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code>, <code>store_unavailable</code></td></tr></tbody></table></div>
@@ -166,7 +180,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-11T00:07:39.32068Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-11T01:04:03.117155Z&quot;
   },
   &quot;server&quot;: {
     &quot;apiVersion&quot;: &quot;1.0&quot;,
@@ -176,6 +190,7 @@
     &quot;architectures&quot;: [
       &quot;x86_64&quot;
     ],
+    &quot;serverName&quot;: &quot;mock-member-01&quot;,
     &quot;clustered&quot;: true,
     &quot;auth&quot;: &quot;mock&quot;
   },
@@ -233,7 +248,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-11T00:07:22.587393Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-11T00:47:18.896763Z&quot;
   },
   &quot;items&quot;: [
     {
@@ -277,7 +292,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-11T00:07:22.590879Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-11T00:47:18.90071Z&quot;
   },
   &quot;instance&quot;: {
     &quot;name&quot;: &quot;mock-web-01&quot;,
@@ -385,7 +400,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-11T00:07:22.604895Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-11T00:47:18.913501Z&quot;
   },
   &quot;file&quot;: &quot;console&quot;,
   &quot;tailKib&quot;: 64,
@@ -414,7 +429,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-11T00:07:22.593947Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-11T00:47:18.90294Z&quot;
   },
   &quot;files&quot;: [
     &quot;lxc.log&quot;
@@ -443,7 +458,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-11T00:07:22.597287Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-11T00:47:18.906058Z&quot;
   },
   &quot;file&quot;: &quot;lxc.log&quot;,
   &quot;tailKib&quot;: 64,
@@ -471,7 +486,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-11T00:07:39.445484Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-11T01:04:03.243626Z&quot;
   },
   &quot;items&quot;: [
     {
@@ -507,7 +522,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-11T00:07:39.450448Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-11T01:04:03.249248Z&quot;
   },
   &quot;incusError&quot;: null,
   &quot;items&quot;: [
@@ -559,7 +574,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-11T00:07:39.454043Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-11T01:04:03.255817Z&quot;
   },
   &quot;uplink&quot;: null,
   &quot;serviceRange&quot;: null,
@@ -618,7 +633,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-11T00:07:39.455885Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-11T01:04:03.258482Z&quot;
   },
   &quot;overall&quot;: &quot;fail&quot;,
   &quot;checks&quot;: [
@@ -654,7 +669,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-11T00:07:39.457933Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-11T01:04:03.260814Z&quot;
   },
   &quot;items&quot;: [
     {
@@ -687,7 +702,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-11T00:07:39.480264Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-11T01:04:03.283812Z&quot;
   },
   &quot;projects&quot;: [
     &quot;acme-shop-staging&quot;,
@@ -715,7 +730,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-11T00:07:39.482675Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-11T01:04:03.286225Z&quot;
   },
   &quot;volumePool&quot;: &quot;mock-local&quot;,
   &quot;backupPool&quot;: &quot;mock-local&quot;,
@@ -765,7 +780,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-11T00:07:23.643144Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-11T00:47:19.901525Z&quot;
   },
   &quot;backupPool&quot;: &quot;mock-local&quot;,
   &quot;incusError&quot;: null,
