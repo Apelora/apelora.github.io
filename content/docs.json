@@ -139,8 +139,12 @@
       "adr/0015-application-lifecycle-verbs",
       "adr/0016-group-mappings-name-their-source",
       "adr/0017-follow-the-newest-incus-release",
+      "adr/0018-deploying-into-a-sector",
       "adr/0019-certificates-and-tls",
-      "adr/0020-names-for-published-applications"
+      "adr/0020-names-for-published-applications",
+      "adr/0021-a-replica-joins-a-service-once-another-member-reaches-it",
+      "adr/0023-schema-changes-run-by-the-owner-services-run-least-privilege",
+      "adr/0024-enterprise-roadmap-decisions"
     ],
     "contribute": [
       "development/TEST-CLUSTER",
@@ -215,6 +219,10 @@
       {
         "src": "guides/certificates-and-names",
         "order": 11
+      },
+      {
+        "src": "guides/sectors",
+        "order": 11.5
       },
       {
         "src": "guides/terminal-sessions",
@@ -313,7 +321,8 @@
     "guides/incus-storage": "Storage pools",
     "guides/ovn-networking": "OVN networking",
     "guides/apelora-project": "Project and identities",
-    "guides/incus-troubleshooting": "Incus upgrades and troubleshooting"
+    "guides/incus-troubleshooting": "Incus upgrades and troubleshooting",
+    "guides/sectors": "Another cluster as a sector"
   },
   "extraImages": [
     "01-commerce-stack-1440x900",
@@ -364,7 +373,7 @@
     "contribute/lessons-learned": "What went wrong while building Apelora, why, and the rule followed now.",
     "contribute/mcp-hosting": "Which developer tools run where, and why none of them touches a cluster.",
     "contribute/production-like-tests": "The plan for testing outside the lab: a hypervisor lab on x86 servers, then two AWS regions as sectors. Not run yet.",
-    "contribute/mutation-testing":"Checking that tests would fail if a rule were wrong, for the security-relevant code.",
+    "contribute/mutation-testing": "Checking that tests would fail if a rule were wrong, for the security-relevant code.",
     "contribute/test-cluster": "The disposable Incus lab: how it is built, how to use it, and what was learned from it.",
     "contribute/upstream-incus": "How Apelora tracks Incus releases and when it moves to a new one.",
     "decisions/0001-incus-first": "Why Apelora runs modules on Incus and keeps its own control plane to application state.",
@@ -432,8 +441,8 @@
     "reference/settings": "Every environment variable the control plane and the worker read, with its default. Generated from the code.",
     "design/certificates-and-names": "Accepted: TLS certificates for published applications and for Apelora itself, including the organisation's own CA, and DNS names for published applications. Being built in slices.",
     "design/enterprise-readiness": "Apelora against what organisations expect from their application platform: the gaps, and a roadmap to enterprise use.",
-    "decisions/0019-certificates-and-tls": "Proposed: how certificates are issued, stored, renewed and used, for applications and for Apelora.",
-    "decisions/0020-names-for-published-applications": "Proposed: DNS names for published applications, under domains administrators grant.",
+    "decisions/0019-certificates-and-tls": "How certificates are issued, stored, renewed and used, for applications and for Apelora. Accepted; the trust bundle and Incus trusted by authority are built.",
+    "decisions/0020-names-for-published-applications": "DNS names for published applications, under domains administrators grant. Accepted, not built yet.",
     "install/sign-in": "The first API token, what each role may do, signing in to the Console and the Studio, identity providers, local accounts, directories, and every message.",
     "install/access-and-tokens": "Give people and scripts the access they need: roles and scopes, groups, custom roles, automation identities, personal tokens, approvals, policies, emergency access and quotas.",
     "install/certificates-and-names": "Apelora's own HTTPS, trusting your own certificate authority for each connection, the pinned Incus certificate, service names, and what is not built yet.",
@@ -447,7 +456,12 @@
     "install/ovn-networking": "Step 4 of 5: OVN with three databases and TLS, the certificates, the uplink network and its routes, and a throwaway instance to prove it works.",
     "install/apelora-project": "Step 5 of 5: the restricted project Apelora deploys into, placement, and the deploy and admin identities with a pinned-key check.",
     "install/incus-troubleshooting": "Upgrading Incus later, and every failure met while building the lab, with its cause and what fixed it.",
-    "install/install-on-your-servers": "Install Apelora on its own host: PostgreSQL, verified downloads, the Incus credentials, every setting, NGINX with TLS, the first administrator, preflight and a first application."
+    "install/install-on-your-servers": "Install Apelora on its own host: PostgreSQL, verified downloads, the Incus credentials, every setting, NGINX with TLS, the first administrator, preflight and a first application.",
+    "decisions/0018-deploying-into-a-sector": "Why an application deploys into one registered sector that admits its project, and stays there.",
+    "decisions/0021-a-replica-joins-a-service-once-another-member-reaches-it": "Why a replica joins a serving service address only once another server reaches it, and is taken out when they stop reaching it.",
+    "decisions/0023-schema-changes-run-by-the-owner-services-run-least-privilege": "Why schema changes run as the database owner with migrate, and the services sign in as a role that cannot change the tables or the audit trail.",
+    "decisions/0024-enterprise-roadmap-decisions": "The owner's decisions on the enterprise review: availability and recovery targets, where Apelora runs, releases, API freeze, secrets, audit, sign-in, tiers and backups.",
+    "install/sectors": "Deploy into a second Incus cluster from the same installation: prepare a restricted project and certificate there, register it as a sector, admit projects, and deploy."
   },
   "apiTags": {
     "system": {

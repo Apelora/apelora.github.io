@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-riitXBKGtl5y5ccA7GF6ccqJuwEVP5tm8j0ff/fbw9U='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>ADR 0021 — A replica joins a serving service address… · Apelora</title>
+  <meta name="description" content="Why a replica joins a serving service address only once another server reaches it, and is taken out when they stop reaching it.">
+  <link rel="canonical" href="https://apelora.github.io/docs/decisions/0021-a-replica-joins-a-service-once-another-member-reaches-it/">
+  <meta name="theme-color" content="#ffffff">
+  
+  
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Apelora">
+  <meta property="og:title" content="ADR 0021 — A replica joins a serving service address… · Apelora">
+  <meta property="og:description" content="Why a replica joins a serving service address only once another server reaches it, and is taken out when they stop reaching it.">
+  <meta property="og:url" content="https://apelora.github.io/docs/decisions/0021-a-replica-joins-a-service-once-another-member-reaches-it/">
+  <meta property="og:image" content="https://apelora.github.io/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>document.documentElement.className += " js";</script>
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Apelora, home">
+        <img src="/assets/img/logo.svg" alt="" width="32" height="32">
+        <span>Apelora</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.25 6 8l4-3.75" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/product/">Product</a>
+        <a href="/services/">Services</a>
+        <a href="/training/">Training</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/docs/" aria-current="page">Documentation</a>
+        <a class="nav-gh" href="https://github.com/Apelora/apelora-fabric" aria-label="Apelora Fabric on GitHub" title="Apelora Fabric on GitHub">
+          <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span class="nav-gh-text">GitHub</span>
+        </a>
+        <a class="btn btn-primary btn-sm nav-cta" href="/contact/?type=demo">Request a demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="docs">
+    <div class="wrap docs-wrap">
+      <button class="docs-menu-btn" type="button" aria-expanded="false" aria-controls="docs-nav" hidden>Documentation menu<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+      <div class="docs-search" role="search">
+        <label for="docs-q" class="sr-only">Search the documentation</label>
+        <input id="docs-q" type="search" role="combobox" aria-autocomplete="list" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="docs-results" aria-expanded="false" hidden>
+        <ul id="docs-results" class="docs-results" role="listbox" aria-label="Search results" hidden></ul>
+      </div>
+      <a class="dn-home" href="/docs/">Documentation home</a>
+      <details class="dn-group"><summary>Get started<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/start/what-you-need/">Before you start</a></li><li><a href="/docs/start/try-it-on-your-workstation/">Try it on your workstation</a></li><li><a href="/docs/start/your-first-application/">Your first application</a></li><li><a href="/docs/start/design-in-the-studio/">Design in the Studio</a></li><li><a href="/docs/start/deploy-and-update/">Deploy and update</a></li><li><a href="/docs/start/fabric-console/">Manage in the Fabric Console</a></li><li><a href="/docs/start/when-something-goes-wrong/">When something goes wrong</a></li></ul></details>
+      <details class="dn-group"><summary>Install and configure<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/install/servers-and-network/">Servers and network</a></li><li><a href="/docs/install/install-incus/">Install Incus</a></li><li><a href="/docs/install/form-the-cluster/">Form the cluster</a></li><li><a href="/docs/install/incus-storage/">Storage pools</a></li><li><a href="/docs/install/ovn-networking/">OVN networking</a></li><li><a href="/docs/install/apelora-project/">Project and identities</a></li><li><a href="/docs/install/incus-troubleshooting/">Incus upgrades and troubleshooting</a></li><li><a href="/docs/install/install-on-your-servers/">Install Apelora</a></li><li><a href="/docs/install/sign-in/">Sign in</a></li><li><a href="/docs/install/access-and-tokens/">Access, roles and tokens</a></li><li><a href="/docs/install/certificates-and-names/">Certificates and names</a></li><li><a href="/docs/install/sectors/">Another cluster as a sector</a></li><li><a href="/docs/install/terminal-sessions/">Terminal access</a></li><li><a href="/docs/install/settings/">Settings reference</a></li></ul></details>
+      <details class="dn-group"><summary>Operate<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/runbooks/overview/">Runbooks: start here</a></li><li><a href="/docs/runbooks/backups-and-upgrades/">Backups and upgrades</a></li><li><a href="/docs/runbooks/member-join/">Add a server to the cluster</a></li><li><a href="/docs/runbooks/member-maintenance/">Maintenance on a server</a></li><li><a href="/docs/runbooks/member-failure/">A server fails</a></li><li><a href="/docs/runbooks/member-removal/">Remove a server from the cluster for good</a></li><li><a href="/docs/runbooks/quorum-loss/">The cluster loses quorum</a></li><li><a href="/docs/runbooks/incus-rolling-upgrade/">Reading quorum, and a rolling Incus upgrade</a></li><li><a href="/docs/runbooks/replica-unhealthy/">A replica fails its health check</a></li><li><a href="/docs/runbooks/volumes/">An application's volumes: kept, missing or to be deleted</a></li><li><a href="/docs/runbooks/storage-incident/">A storage problem: a pool filling up, a pool that is down, or backups that stop</a></li><li><a href="/docs/runbooks/network-incident/">Network incidents (OVN)</a></li><li><a href="/docs/runbooks/api-outage/">The control plane or the worker is down</a></li><li><a href="/docs/runbooks/health-page/">Reading the Health page</a></li><li><a href="/docs/runbooks/alerts/">Alerts</a></li><li><a href="/docs/runbooks/troubleshooting/">Troubleshooting with logs and the audit trail</a></li><li><a href="/docs/runbooks/certificates/">Rotate Apelora's Incus certificates</a></li><li><a href="/docs/runbooks/deploy-identity/">The deploy identity cannot see its project</a></li><li><a href="/docs/runbooks/access-revocation/">Revoke access</a></li><li><a href="/docs/runbooks/security-incident/">A security incident: a stolen credential, a misused account or a session you did not expect</a></li><li><a href="/docs/runbooks/tenancy-quotas/">Tenancy: environments' Incus projects and quotas</a></li><li><a href="/docs/runbooks/apelora-database-backup/">Back up and restore Apelora's own database</a></li><li><a href="/docs/runbooks/offline-update/">Update Apelora without internet access</a></li></ul></details>
+      <details class="dn-group"><summary>API<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/api/overview/">Overview</a></li><li><a href="/docs/api/automating-with-the-api/">Automating with the API</a></li><li><a href="/docs/api/system/">System</a></li><li><a href="/docs/api/inventory/">Inventory</a></li><li><a href="/docs/api/deployment/">Deployment</a></li><li><a href="/docs/api/applications/">Applications</a></li><li><a href="/docs/api/cluster/">Cluster</a></li><li><a href="/docs/api/administration/">Administration</a></li><li><a href="/docs/api/audit/">Audit</a></li><li><a href="/docs/api/identity/">Identity and access</a></li><li><a href="/docs/api/sessions/">Sessions</a></li><li><a href="/docs/api/alerts/">Alerts</a></li></ul></details>
+      <details class="dn-group"><summary>Reference<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/reference/module-catalog/">Module catalog</a></li><li><a href="/docs/reference/module-ports/">Module ports</a></li><li><a href="/docs/reference/glossary/">Glossary</a></li></ul></details>
+      <details class="dn-group"><summary>Concepts<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/concepts/platform-architecture/">Platform architecture</a></li><li><a href="/docs/concepts/component-model/">Component model</a></li><li><a href="/docs/concepts/connections-and-scale/">Connections and scale</a></li><li><a href="/docs/concepts/every-size/">One design at every size</a></li><li><a href="/docs/concepts/storage/">Storage</a></li><li><a href="/docs/concepts/access-and-roles/">Access, roles and security</a></li><li><a href="/docs/concepts/identity-and-authorization/">Identity and authorization</a></li><li><a href="/docs/concepts/monitoring/">Monitoring</a></li><li><a href="/docs/concepts/disconnected/">Without internet access</a></li></ul></details>
+      <p class="dn-heading">Project and engineering</p>
+      <details class="dn-group"><summary>Project status and roadmap<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/project/current-state/">What works today</a></li><li><a href="/docs/project/testing-without-hardware/">Testing without hardware</a></li><li><a href="/docs/project/global-fabric/">The global fabric</a></li><li><a href="/docs/project/hypervisor-providers/">Runtime providers</a></li><li><a href="/docs/project/cloud-roadmap/">Roadmap to a full cloud</a></li></ul></details>
+      <details class="dn-group"><summary>Design notes<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/design/application-deployment/">Deploying an application from the Studio</a></li><li><a href="/docs/design/applications-view/">Applications view: create an application, open its canvas</a></li><li><a href="/docs/design/application-readiness/">Application-level readiness</a></li><li><a href="/docs/design/health-and-capacity/">Health and capacity</a></li><li><a href="/docs/design/alerts/">Alerts</a></li><li><a href="/docs/design/mobility-and-ha/">Moving modules and surviving failures</a></li><li><a href="/docs/design/vm-recovery-on-shared-storage/">Restarting a virtual machine</a></li><li><a href="/docs/design/node-enrolment/">Enrolling a server</a></li><li><a href="/docs/design/provisioner-maas/">Installing a server with MAAS</a></li><li><a href="/docs/design/sign-in-methods/">Sign-in methods: local accounts and a directory</a></li><li><a href="/docs/design/tenancy-isolation/">Tenancy isolation and quotas</a></li><li><a href="/docs/design/capacity-global-fabric/">Capacity: a global fabric</a></li><li><a href="/docs/design/studio-architecture/">Studio architecture</a></li><li><a href="/docs/design/studio-interface/">Studio interface</a></li><li><a href="/docs/design/certificates-and-names/">Certificates and names</a></li><li><a href="/docs/design/enterprise-readiness/">Enterprise readiness review</a></li></ul></details>
+      <details class="dn-group" open><summary>Decisions<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/decisions/0001-incus-first/">0001 · Incus-first runtime and control-plane boundaries</a></li><li><a href="/docs/decisions/0002-bare-metal-provisioning-maas/">0002 · Bare-metal provisioning through MAAS</a></li><li><a href="/docs/decisions/0003-incus-identities-and-cluster-join/">0003 · Two Incus identities; members join with single-use tokens</a></li><li><a href="/docs/decisions/0004-service-discovery/">0004 · Service discovery: stable addresses, delivered as environment; DNS optional later</a></li><li><a href="/docs/decisions/0005-access-model/">0005 · Access model: roles bound to scopes, applications owned by projects</a></li><li><a href="/docs/decisions/0006-modules/">0006 · The parts of an application are called modules</a></li><li><a href="/docs/decisions/0007-sign-in-methods/">0007 · Sign-in methods: identity providers, local accounts and a directory</a></li><li><a href="/docs/decisions/0008-sectors/">0008 · Sectors: linking Incus clusters into one fabric</a></li><li><a href="/docs/decisions/0009-global-fabric/">0009 · A global fabric: regions, sites and sectors, with a control plane per region</a></li><li><a href="/docs/decisions/0010-disconnected-installations/">0010 · Installations without internet access (air-gapped and disconnected)</a></li><li><a href="/docs/decisions/0011-one-design-every-size/">0011 · One design at every size: same mechanisms from three servers to the global fabric</a></li><li><a href="/docs/decisions/0012-tenancy-on-incus-projects/">0012 · Environments own restricted Incus projects that Apelora prepares; quotas are Apelora's, mirrored as Incus limits</a></li><li><a href="/docs/decisions/0013-fencing-before-restart/">0013 · Fencing before a module restarts on another server</a></li><li><a href="/docs/decisions/0014-bmc-power-off-fencing/">0014 · Fencing by switching a server off through its BMC</a></li><li><a href="/docs/decisions/0015-application-lifecycle-verbs/">0015 · Application lifecycle verbs: Shut down, Stop, and Migrate</a></li><li><a href="/docs/decisions/0016-group-mappings-name-their-source/">0016 · A group mapped from outside Apelora names its source</a></li><li><a href="/docs/decisions/0017-follow-the-newest-incus-release/">0017 · Apelora follows the newest Incus release</a></li><li><a href="/docs/decisions/0018-deploying-into-a-sector/">0018 · Deploying an application into a sector</a></li><li><a href="/docs/decisions/0019-certificates-and-tls/">0019 · Certificates and TLS: issuers, an encrypted store, an edge per application, one trust bundle</a></li><li><a href="/docs/decisions/0020-names-for-published-applications/">0020 · Names for published applications: granted domains, fed to the organisation's DNS</a></li><li><a href="/docs/decisions/0021-a-replica-joins-a-service-once-another-member-reaches-it/" aria-current="page">0021 · A replica joins a serving service address once another member reaches it</a></li><li><a href="/docs/decisions/0023-schema-changes-run-by-the-owner-services-run-least-privilege/">0023 · Schema changes are run by the database owner; the services run with least privilege</a></li><li><a href="/docs/decisions/0024-enterprise-roadmap-decisions/">0024 · Decisions on the enterprise readiness questions</a></li></ul></details>
+      <details class="dn-group"><summary>Contribute<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/contribute/test-cluster/">Disposable Incus test cluster</a></li><li><a href="/docs/contribute/production-like-tests/">Production-like tests</a></li><li><a href="/docs/contribute/ci/">Continuous integration</a></li><li><a href="/docs/contribute/implementation-phases/">Implementation phases</a></li><li><a href="/docs/contribute/console-plan/">Fabric Console: what is missing, and the build plan</a></li><li><a href="/docs/contribute/lessons-learned/">Lessons learned</a></li><li><a href="/docs/contribute/mutation-testing/">Mutation testing</a></li><li><a href="/docs/contribute/upstream-incus/">Staying in sync with upstream Incus</a></li><li><a href="/docs/contribute/mcp-hosting/">MCP and tooling: what runs where</a></li></ul></details>
+    </nav>
+      <article class="docs-body">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/decisions/">Decisions</a></nav>
+        <h1>ADR 0021 — A replica joins a serving service address once another member reaches it</h1>
+        <div class="prose">
+<p>Status: <strong>accepted</strong> (2026-12-10, owner's standing instruction: decide by best practice and record it; amended the same day with point 6, the checks after joining) · Date: 2026-12-10</p>
+<h2 id="context">Context</h2>
+<p>A service address is an OVN load balancer over a module's replicas (ADR 0004). OVN checks each
+backend's port, but it sends that check from the chassis (the member) that hosts the backend. A
+replica can therefore pass its health check while the path to it from the other members is
+broken: a binding or tunnel that has not settled after the replica moved, for example.</p>
+<p>That happened once on the lab (2026-10-26, issue #51): after a member was restored, the replica
+that moved back to it was unreachable from the other members for at least 11 s while OVN
+reported it online, and about 40 % of the requests to the service address failed. Five later
+runs of the same scenario were clean, the last two on Incus 7.6 and 7.7. The cause was not
+found, so the fix cannot target it; it has to stop such a replica from getting requests.</p>
+<p>Apelora already takes a replica out of its service address before Incus moves it (the drain,
+<code>instance_drains</code>), and puts it back at the next <code>network.sync</code> once it runs and has its address.
+That moment, when a replica is added to a load balancer that already serves, is where a check
+belongs.</p>
+<h2 id="decision">Decision</h2>
+<ol><li><strong>Before <code>network.sync</code> adds a replica to a service address that other replicas already
+serve, an instance on another member must reach the replica's port.</strong> This covers a replica
+that moved back after a restore, one that moved away in an evacuation, a substitute, a new
+replica and a rolling update's replacement. A service address that serves nothing yet (a
+first deployment) is not delayed: holding its only replicas back would leave nothing serving.</li><li><strong>The check runs from the instances that really use the module.</strong> The checkers are running
+instances of the modules connected to it over TCP on a port, on online members other than
+the replica's, one per member. The application's network rules let exactly these through.
+Each opens a TCP connection to the replica's own address on its connection's port, inside the
+instance, through the readiness-command mechanism the worker already has (Incus exec as an
+unprivileged user, <code>APELORA_PROBE_UID</code>). It uses the instance's <code>bash</code> (<code>/dev/tcp</code>) or <code>nc</code>.
+No new privilege, no helper instance, and nothing outside the Incus API.</li><li><strong>Every checker must get an answer.</strong> One that gets none (refused, or no answer within 5 s)
+keeps the replica out. A checker that cannot run the check (no tool, Incus refused the exec)
+says nothing about the path and is ignored. With no checker on another member, or none able
+to check, the replica joins as before and the worker logs that it was not checked.</li><li><strong>Held for at most 120 s, then it joins anyway</strong> with a warning in the worker's log. The
+checkers' own trouble must not keep capacity out for good, and OVN's own health check still
+guards the replica once it is in.</li><li><strong>The reason is visible.</strong> While held, the sync fails its attempt with <code>waiting for &lt;replica&gt;
+on &lt;member&gt; to answer &lt;checker&gt; on &lt;member&gt; at port &lt;port&gt; (…)</code>, which is the <code>network.sync</code>
+job's error, so it retries (2, 4, 8, 16 s, then the supervisor's minute). The worker counts
+each decision in <code>apelora_supervisor_actions_total{action=&quot;rejoin_check&quot;}</code> with outcome
+<code>passed</code>, <code>held</code>, <code>hold_ended</code> or <code>unchecked</code>.</li><li><strong>After joining, the checks go on (amended 2026-12-10).</strong> A check before joining cannot see a
+path that breaks after it, which is what the lab showed (see Consequences). The worker that
+holds the supervisor's lease runs a reachability watch every 10 s. It checks each replica in
+a service address from the same checkers as above: every 10 s for the first 5 minutes after
+the replica joined, then at the health cadence (<code>APELORA_SUPERVISE_SECS</code>).
+<ul><li><strong>Taken out</strong> when a checker gets no answer while OVN's check from the replica's own member
+passes, the replica answers a connection to its own address from inside itself, and the
+same checker still reaches another replica of the service. Without that last answer the
+checker's own trouble cannot be ruled out; without the answer inside the replica, its
+application may simply have stopped, which OVN's check notices only about 10 s later (the
+lab showed this: a closed port was taken for a broken path). A replica with no tool inside
+to tell needs two failed checks in a row. The last replica that answers is never taken
+out. A replica on a member Incus does not report online is not checked and does not count
+as answering: OVN's state for it is stale, and the member-failure path owns it (the lab
+showed the watch checking a replica on a member that had just been force-stopped).</li><li><strong>How:</strong> a drain recorded by <code>supervisor:unreachable</code> (the same mechanism as before a move,
+so the sync leaves it out), the audit action <code>application.replica.unreachable</code> with the
+checker, its member, the port and the reason, and a network sync.</li><li><strong>Put back</strong> when the checkers reach it again, when no checker is left, or when it does not
+answer inside itself either (then it is the health check's to find and restart): the drain
+ends, <code>application.replica.reachable</code> is audited, and the sync lets it join after the check
+before joining (point 1). While it stays unreachable, the watch renews its drain so the
+15-minute limit on drains does not put it back.</li><li>Counted in <code>apelora_supervisor_actions_total{action=&quot;reach_watch&quot;}</code> with outcome <code>passed</code>,
+<code>unchecked</code>, <code>inconclusive</code>, <code>taken_out</code>, <code>kept_out</code> or <code>put_back</code>.</li></ul></li></ol>
+<h2 id="consequences">Consequences</h2>
+<ul><li>A replica whose path from the other members is broken no longer receives a share of the
+service's requests while OVN calls it healthy, for the first 120 s after it joins.</li><li>Joining costs one exec per other member that runs a connected instance, a few milliseconds
+each when the path works. The checks run side by side.</li><li>A module reached only through a published port, or only over UDP, has no checker: its
+replicas join unchecked, as before.</li><li>A replica that Incus moves without a drain stays in the load balancer throughout, so it is
+never &quot;joining&quot; and is not checked. Evacuation and restore through Apelora always drain.</li><li><strong>Not enough on its own (lab, 2026-12-10).</strong> With the path broken on purpose, the returning
+replica was held out and joined once it was fixed. But in one of four ordinary runs the #51
+symptom came back: the replica answered the check, joined, and 8 s later every request the
+load balancer sent it failed for at least five minutes while OVN called it online. Either the
+path broke after the check, or only the path through the load balancer was broken. Issue #51
+stays open; the next step depends on which (see current-state.md).</li><li><strong>The watch after joining (point 6) checks the direct path only.</strong> A checker opens a
+connection to the replica's own address. If the fault is only on the path through the load
+balancer (the translated address on the client's member), the watch cannot see it: a request
+to the service address cannot be sent to one chosen backend. The #51 recurrence did not show
+which path was broken, because the demo's probe of the replica's own address then measured
+the other replica. <code>scripts/test-cluster/path-capture.sh</code> now snapshots both paths when
+requests fail, so the next recurrence will tell.</li><li>The watch costs one exec per checker for each replica every 10 s for 5 minutes after it
+joins, then one per health interval; and, only when a check fails, one more to the other
+replica and one inside the replica.</li><li>The hold lives in the worker's memory. A worker that restarts, or another worker that takes
+the next attempt, starts the 120 s again; the hold is still bounded.</li></ul>
+<h2 id="alternatives">Alternatives</h2>
+<ul><li><strong>Rely on OVN's health check.</strong> It runs on the backend's own member; issue #51 shows it can
+pass while other members cannot reach the backend.</li><li><strong>A helper instance per member to send checks from.</strong> Adds instances, images and rules to
+every application for a check the existing consumers can make.</li><li><strong>Checks from the worker host or the members' own network stack.</strong> They do not go through the
+application's OVN network the way consumers do, and would need access the worker does not
+have.</li><li><strong>Hold until the check passes, without a limit.</strong> A checker with its own trouble would keep a
+healthy replica out for good.</li></ul>
+        </div>
+        <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/adr/0021-a-replica-joins-a-service-once-another-member-reaches-it.md">docs/adr/0021-a-replica-joins-a-service-once-another-member-reaches-it.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/adr/0021-a-replica-joins-a-service-once-another-member-reaches-it.md">Suggest a change</a>.</p>
+        <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/decisions/0020-names-for-published-applications/"><span>Previous</span>0020 · Names for published applications: granted domains, fed to the organisation's DNS</a><a class="next" href="/docs/decisions/0023-schema-changes-run-by-the-owner-services-run-least-privilege/"><span>Next</span>0023 · Schema changes are run by the database owner; the services run with least privilege</a></nav>
+      </article>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#context">Context</a></li><li class="l2"><a href="#decision">Decision</a></li><li class="l2"><a href="#consequences">Consequences</a></li><li class="l2"><a href="#alternatives">Alternatives</a></li></ul></nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot">
+        <div class="foot-brand">
+          <a class="brand" href="/" aria-label="Apelora, home"><img src="/assets/img/logo.svg" alt="" width="32" height="32"><span>Apelora</span></a>
+          <p>Design applications, control infrastructure. Open source, on your own Linux servers.</p>
+        </div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/product/">Product</a></li>
+            <li><a href="/use-cases/">Use cases</a></li>
+            <li><a href="/compare/">Compare</a></li>
+            <li><a href="/services/">Services</a></li>
+            <li><a href="/training/">Training</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/docs/">Documentation</a></li>
+            <li><a href="https://github.com/Apelora/apelora-fabric">Source code</a></li>
+            <li><a href="/docs/project/current-state/">What works today</a></li>
+            <li><a href="https://github.com/Apelora/apelora-fabric/issues">Report a problem</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Talk to us</h2>
+          <ul>
+            <li><a href="/contact/?type=demo">Request a demo</a></li>
+            <li><a href="/contact/?type=support">Ask about support</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="/legal/#licence">Licence: AGPL-3.0</a></li>
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/terms/">Terms of use</a></li>
+            <li><a href="/refunds/">Refunds and cancellation</a></li>
+            <li><a href="/cookies/">Cookie policy</a></li>
+            <li><a href="/legal/#names">Names and logos</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legalese">Apelora is an independent open-source project. Incus is a project of the Linux Containers community. Product names and logos in screenshots belong to their owners and appear only to show the modules the catalog offers; they imply no endorsement.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

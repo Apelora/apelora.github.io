@@ -56,8 +56,12 @@
   <url><loc>https://apelora.github.io/docs/decisions/0015-application-lifecycle-verbs/</loc></url>
   <url><loc>https://apelora.github.io/docs/decisions/0016-group-mappings-name-their-source/</loc></url>
   <url><loc>https://apelora.github.io/docs/decisions/0017-follow-the-newest-incus-release/</loc></url>
+  <url><loc>https://apelora.github.io/docs/decisions/0018-deploying-into-a-sector/</loc></url>
   <url><loc>https://apelora.github.io/docs/decisions/0019-certificates-and-tls/</loc></url>
   <url><loc>https://apelora.github.io/docs/decisions/0020-names-for-published-applications/</loc></url>
+  <url><loc>https://apelora.github.io/docs/decisions/0021-a-replica-joins-a-service-once-another-member-reaches-it/</loc></url>
+  <url><loc>https://apelora.github.io/docs/decisions/0023-schema-changes-run-by-the-owner-services-run-least-privilege/</loc></url>
+  <url><loc>https://apelora.github.io/docs/decisions/0024-enterprise-roadmap-decisions/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/alerts/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/application-deployment/</loc></url>
@@ -85,6 +89,7 @@
   <url><loc>https://apelora.github.io/docs/install/install-incus/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/install-on-your-servers/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/ovn-networking/</loc></url>
+  <url><loc>https://apelora.github.io/docs/install/sectors/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/servers-and-network/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/settings/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/sign-in/</loc></url>

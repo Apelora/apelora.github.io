@@ -16,7 +16,7 @@ Values you choose are written as variables, for example `$STUDIO_HOST`. Each is 
 You need all of these. Tick them off first.
 
 - [ ] **The Incus cluster**, built with the five Incus pages from [install Incus](install-incus.md) to [the project and identities](apelora-project.md). From the last of them you have, in `/root/apelora-incus/` on the machine where you made them: `cluster.crt`, `deploy.crt`, `deploy.key`, `admin.crt`, `admin.key`, and the name inside `cluster.crt`.
-- [ ] **A machine for Apelora** (the *Apelora host*), described below.
+- [ ] **A machine for Apelora** (the *Apelora host*), outside the Incus cluster for production, described below.
 - [ ] **PostgreSQL**: installed on the Apelora host in step 2 (recommended), or an existing server reached over TLS with a certificate from your certificate authority (step 2 explains).
 - [ ] **Two DNS names** pointing at the Apelora host, one for the Studio and one for the Console, for example `studio.example.internal` and `console.example.internal`.
 - [ ] **A TLS certificate and key for each name**, from your organisation's certificate authority or a public one. Browsers must trust it.
@@ -29,7 +29,7 @@ You need all of these. Tick them off first.
 | What | Recommended | Notes |
 |---|---|---|
 | Operating system | **Debian 13**, x86-64 or arm64 | The lab ran these units on a Debian 13 arm64 cluster member. Releases are built for `x86_64` and `aarch64` Linux. |
-| Where | **A machine of its own** (a small VM outside the cluster, or a server) | Apelora is not in the data path: running instances keep running if it is down. It can run on a cluster member (the lab does), but then losing that member also takes away the tool you would use to deal with it. Do not run it as an instance on the cluster it manages. |
+| Where | **A machine of its own, outside the Incus cluster** (a small VM on other hardware, or a server) | **In production, the control plane, the worker and PostgreSQL run outside the cluster they manage** ([ADR 0024](../adr/0024-enterprise-roadmap-decisions.md), decision 3). Losing a member must not take away the tool you would use to deal with it. Running Apelora on a cluster member is for evaluation installations only (the lab and the trials of this page do it). Never run it as an instance on the cluster it manages. Apelora is not in the data path: running instances keep running while it is down. |
 | CPU and memory | 2 CPUs, 4 GiB of memory | A recommendation with room to spare. Measured on the lab: the control plane uses 17 to 27 MiB and a worker 15 to 20 MiB of memory with 40 to 120 containers ([lab sizing](../design/capacity-lab-sizing.md)); PostgreSQL grew by under a megabyte. |
 | Disk | 20 GiB, plus room for database backups | Apelora's own records are small. |
 | Address | A static address on the management network | Example `10.0.10.5`. [Install Incus, step 3](install-incus.md#3-prepare-each-server) shows how to set the address, host name and time; do the same here. |
@@ -53,7 +53,7 @@ Set these in the shell you work in. Each step repeats the ones it needs.
 
 | Variable | Example | What it is, and where it comes from |
 |---|---|---|
-| `TAG` | `v0.1.0-alpha.13` | The release to install: the newest one, as step 3 shows. |
+| `TAG` | `v0.1.0-alpha.14` | The release to install: the newest one, as step 3 shows. |
 | `ARCH` | `aarch64` | The host's processor: `uname -m` prints `x86_64` or `aarch64`. |
 | `INCUS_URL` | `https://10.0.10.11:8443` | Any cluster member's API address ([collect what Apelora needs](apelora-project.md#5-collect-what-apelora-needs)). |
 | `CERT_NAME` | `srv1` | The name inside `cluster.crt` (same page). |
@@ -240,7 +240,7 @@ jq -rn --arg p 'p@ss:w/rd' '$p|@uri'        # prints p%40ss%3Aw%2Frd
    echo "$TAG $ARCH"
    ```
 
-   Good, at the time of writing: `v0.1.0-alpha.13 aarch64` (or `x86_64`). With the GitHub CLI, `gh release list --repo Apelora/apelora-fabric --limit 3` shows the same. All releases, with their notes: <https://github.com/Apelora/apelora-fabric/releases>.
+   Good, at the time of writing: `v0.1.0-alpha.14 aarch64` (or `x86_64`). With the GitHub CLI, `gh release list --repo Apelora/apelora-fabric --limit 3` shows the same. All releases, with their notes: <https://github.com/Apelora/apelora-fabric/releases>.
 
 2. **Download** the two services for your processor, the two screens, the install files, and the checksum files:
 
@@ -287,7 +287,7 @@ jq -rn --arg p 'p@ss:w/rd' '$p|@uri'        # prints p%40ss%3Aw%2Frd
    /usr/local/bin/apelora-deployment-worker --version
    ```
 
-   Good: three programs, and each program's name followed by the release without its `v`, for example `apelora-control-plane 0.1.0-alpha.13`. Releases up to `v0.1.0-alpha.12` do not know `--version`: the control plane prints `Error: "unknown arguments: --version"`, and the worker prints a warning that `DATABASE_URL is not set` and stops. Both are harmless, and the `ls` line is the check for those releases.
+   Good: three programs, and each program's name followed by the release without its `v`, for example `apelora-control-plane 0.1.0-alpha.14`. Releases up to `v0.1.0-alpha.12` do not know `--version`: the control plane prints `Error: "unknown arguments: --version"`, and the worker prints a warning that `DATABASE_URL is not set` and stops. Both are harmless, and the `ls` line is the check for those releases.
 
 6. **Install the service units and web server files.** They are in `apelora-install-files-$TAG.tar.gz`, at the same paths as in the source repository. The checksums and the attestations of steps 3 and 4 cover this archive too. **If your `TAG` is `v0.1.0-alpha.12` or earlier**, there is no such archive: skip the next block and use the one for those releases below it.
 
@@ -505,7 +505,7 @@ The two screens are static files. NGINX serves them over HTTPS, each on its own 
    /etc/apelora/tls/<CONSOLE_HOST>.key    root:root 0600
    ```
 
-   With your **organisation's own certificate authority**: the `.crt` file holds the server certificate followed by the intermediate certificates (not the root), and people's browsers must trust your root, as they do for your other internal sites. Apelora itself does not need it. Managing these certificates inside Apelora is [proposed, not built](../design/certificates-and-names.md). For a trial only, a self-signed certificate (browsers will warn), in the same shell as step 2:
+   With your **organisation's own certificate authority**: the `.crt` file holds the server certificate followed by the intermediate certificates (not the root), and people's browsers must trust your root, as they do for your other internal sites. Apelora itself does not need it. NGINX reads these files; Apelora does not manage or renew them. [Certificates and names](certificates-and-names.md) covers renewing them, and making Apelora trust your authority for its own connections. For a trial only, a self-signed certificate (browsers will warn), in the same shell as step 2:
 
    ```sh
    for h in "$STUDIO_HOST" "$CONSOLE_HOST"; do
@@ -680,7 +680,7 @@ Do this once. The bundle route needs it.
 1. **Set the values,** with the new release's tag:
 
    ```sh
-   TAG=v0.1.0-alpha.13
+   TAG=v0.1.0-alpha.14
    ARCH=$(uname -m)
    SCRIPTS=/usr/local/lib/apelora/scripts
    BUNDLE=/srv/apelora-releases/apelora-bundle-$TAG-$ARCH.tar.gz
@@ -721,7 +721,7 @@ Do this once. The bundle route needs it.
    BUNDLE=$BUNDLE PREFIX=$PREFIX BACKUP=$BACKUP "$SCRIPTS/ops/upgrade.sh"
    ```
 
-   Good: the steps in order and `version in this bundle: v0.1.0-alpha.13`.
+   Good: the steps in order and `version in this bundle: v0.1.0-alpha.14`.
 7. **Stop the worker, then the control plane:**
 
    ```sh
@@ -736,7 +736,7 @@ Do this once. The bundle route needs it.
    APPLY=1 APELORA_SIGNERS=$APELORA_SIGNERS BUNDLE=$BUNDLE PREFIX=$PREFIX BACKUP=$BACKUP "$SCRIPTS/ops/upgrade.sh"
    ```
 
-   It checks the bundle again, on its own copy, and copies nothing if that check fails. Good: `upgrade: installed v0.1.0-alpha.13 under /usr/local/share/apelora …`.
+   It checks the bundle again, on its own copy, and copies nothing if that check fails. Good: `upgrade: installed v0.1.0-alpha.14 under /usr/local/share/apelora …`.
 9. **Put the programs and the screens in place:**
 
    ```sh
@@ -797,7 +797,7 @@ Do this once. The bundle route needs it.
    echo "${TAG#v}"
    ```
 
-   Good: the same line twice, for example `0.1.0-alpha.13`. The Console shows the same version under **Administration → System**, on the **Apelora control plane** row. A release up to `v0.1.0-alpha.12` always reports `0.0.0`; for those, the `TAG` you installed is the record of the version.
+   Good: the same line twice, for example `0.1.0-alpha.14`. The Console shows the same version under **Administration → System**, on the **Apelora control plane** row. A release up to `v0.1.0-alpha.12` always reports `0.0.0`; for those, the `TAG` you installed is the record of the version.
 
 To go back: stop both, put back the previous programs and screens, restore the database from step 1's backup with the owner's connection ([update without internet access](../runbooks/offline-update.md), section 7), and start them. If the previous release is `v0.1.0-alpha.13` or earlier, first put the owner's `DATABASE_URL` line from `migrate.env` into `apelora.env`, as for the bundle route.
 

@@ -2,7 +2,7 @@
 title: ADR 0019 — Certificates and TLS: issuers, an encrypted store, an edge per application, one trust bundle
 section: decisions
 slug: 0019-certificates-and-tls
-order: 17
+order: 18
 label: 
 source: docs/adr/0019-certificates-and-tls.md
 summary: Published applications are reached over layer 4 today. Nothing gives a deployed module a TLS certificate: the NGINX class's certificate setting and the gateway's Terminate TLS are kept in the design…

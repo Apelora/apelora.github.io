@@ -2,7 +2,7 @@
 title: ADR 0020 — Names for published applications: granted domains, fed to the organisation's DNS
 section: decisions
 slug: 0020-names-for-published-applications
-order: 18
+order: 19
 label: 
 source: docs/adr/0020-names-for-published-applications.md
 summary: Inside an application, modules find each other through the APELORA_SERVICE_<MODULE> environment and the optional resolver (ADR 0004). Outside, nothing gives a published application a name: users need…

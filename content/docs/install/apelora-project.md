@@ -68,7 +68,7 @@ Apelora can also create a project per environment itself, with the admin identit
 Incus decides which member a new instance goes to. Apelora ships a small placement script that puts replicas of one module on different members: `infra/incus/placement.star`. Install it on any member:
 
 ```sh
-TAG=v0.1.0-alpha.13        # the Apelora release you will install (see install Apelora)
+TAG=v0.1.0-alpha.14        # the Apelora release you will install (see install Apelora)
 curl -fsSLo /root/placement.star "https://raw.githubusercontent.com/Apelora/apelora-fabric/$TAG/infra/incus/placement.star"
 incus config set "instances.placement.scriptlet=$(cat /root/placement.star)"
 incus config get instances.placement.scriptlet | head -3
@@ -78,7 +78,7 @@ Good: the first lines of the script. Use the `key=value` form shown: with `key v
 
 ## 3. Make the two client certificates
 
-Each is an ordinary X.509 version 3 client certificate with an ECDSA P-384 key, for client authentication only. Make them on the machine that will run Apelora if it exists already (the keys then never travel), otherwise on your workstation, in a directory only root can read:
+Each is an ordinary X.509 version 3 client certificate with an ECDSA P-384 key, for client authentication only. Make them on the machine that will run Apelora if it exists already (the keys then never travel), otherwise on your workstation, in a directory only root can read. In production that machine is outside this Incus cluster ([install Apelora, the Apelora host](installing-apelora.md#the-apelora-host)); a cluster member is for evaluation installations only:
 
 ```sh
 DIR=/root/apelora-incus
