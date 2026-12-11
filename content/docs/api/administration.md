@@ -53,13 +53,14 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "bdba7f9d-7a58-4241-815d-85cbd66fdec9",
+      "id": "ecb7f1fb-0833-45fe-a30c-54c5c5f38e46",
       "name": "docs-verifier",
       "role": "fabric-admin",
-      "createdAt": "2026-12-11T13:39:06.70464Z",
-      "expiresAt": "2026-12-12T13:39:06.704637Z",
+      "legacy": true,
+      "createdAt": "2026-12-11T16:09:09.704714Z",
+      "expiresAt": "2026-12-12T16:09:09.670302Z",
       "revokedAt": null,
-      "lastUsedAt": "2026-12-11T13:39:10.043408Z"
+      "lastUsedAt": "2026-12-11T16:10:02.74192Z"
     }
   ]
 }
@@ -77,7 +78,7 @@ Content-Type: `application/json`.
 
 ### `POST /api/v1/tokens`
 
-Creates an API token, shown only in this response. Needs `manage-tokens` and every permission the token's role carries (a token never does more than its creator). The role is named by its built-in role key (`fabric-administrator`, `application-operator`, `application-designer`, `auditor`) or by its older name. A `fabric-administrator` token also needs another person's approval of `token.create_admin` on `token:fabric-admin`, sent as `Apelora-Approval`; an API token cannot present one, so it cannot create such tokens. Legacy API tokens are being retired in favour of service identities (`POST /api/v1/identity/service-identities`).
+Creates an API token, shown only in this response. Needs `manage-tokens` and every permission the token's role carries (a token never does more than its creator). A built-in role key (`fabric-administrator`, `application-operator`, `application-designer`, `auditor`) gives the token exactly that built-in role, across the whole platform; an older name (`fabric-admin`, `operator`, `studio-designer`) gives the wider older role. The record answers the role and whether it is an older one (`legacy`). A `fabric-administrator` or `fabric-admin` token also needs another person's approval of `token.create_admin` on `token:fabric-admin`, sent as `Apelora-Approval`; an API token cannot present one, so it cannot create such tokens. Legacy API tokens are being retired in favour of service identities (`POST /api/v1/identity/service-identities`).
 
 **Operation ID:** `create_token`
 
@@ -85,7 +86,7 @@ Creates an API token, shown only in this response. Needs `manage-tokens` and eve
 
 | Parameter | In | Type | Required | Default | Meaning |
 |---|---|---|---|---|---|
-| `Apelora-Approval` | header | string (uuid) | no | — | For a fabric-admin token: the approval another person granted for token.create_admin on token:fabric-admin |
+| `Apelora-Approval` | header | string (uuid) | no | — | For a fabric-administrator or fabric-admin token: the approval another person granted for token.create_admin on token:fabric-admin |
 
 **Request body** (JSON):
 
@@ -93,7 +94,7 @@ Creates an API token, shown only in this response. Needs `manage-tokens` and eve
 |---|---|---|---|
 | `expiresInDays` | integer or null | no | 1–365 days; 90 when omitted. |
 | `name` | string | yes | Who or what uses it, e.g. "ci" or a person's name. |
-| `role` | one of `fabric-administrator`, `application-operator`, `application-designer`, `auditor`, `fabric-admin`, `operator`, `studio-designer` | yes | The token's role, by the built-in role key or by its older name. |
+| `role` | one of `fabric-administrator`, `application-operator`, `application-designer`, `auditor`, `fabric-admin`, `operator`, `studio-designer` | yes | The token's role: a built-in role key (exactly that role) or an older name (the older, wider role). |
 
 ```json
 {
@@ -143,11 +144,12 @@ Content-Type: `application/json`.
 {
   "token": "<token, shown once>",
   "info": {
-    "id": "49c5e8fa-44a4-4f74-840b-0dd9734e892f",
+    "id": "ec92da31-8c71-419e-9e4c-892da42c9336",
     "name": "monitoring",
     "role": "operator",
-    "createdAt": "2026-12-11T13:39:10.048938Z",
-    "expiresAt": "2027-03-11T13:39:10.048781Z",
+    "legacy": true,
+    "createdAt": "2026-12-11T16:10:03.034197Z",
+    "expiresAt": "2027-03-11T16:10:02.825958Z",
     "revokedAt": null,
     "lastUsedAt": null
   }
@@ -183,14 +185,14 @@ Revokes an API token; it stops working at once. Needs `manage-tokens`.
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/tokens/49c5e8fa-44a4-4f74-840b-0dd9734e892f" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/tokens/ec92da31-8c71-419e-9e4c-892da42c9336" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("revoke_token", { params: { id: "49c5e8fa-44a4-4f74-840b-0dd9734e892f" } });
+await client.request("revoke_token", { params: { id: "ec92da31-8c71-419e-9e4c-892da42c9336" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.

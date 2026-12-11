@@ -101,25 +101,26 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;bdba7f9d-7a58-4241-815d-85cbd66fdec9&quot;,
+      &quot;id&quot;: &quot;ecb7f1fb-0833-45fe-a30c-54c5c5f38e46&quot;,
       &quot;name&quot;: &quot;docs-verifier&quot;,
       &quot;role&quot;: &quot;fabric-admin&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-11T13:39:06.70464Z&quot;,
-      &quot;expiresAt&quot;: &quot;2026-12-12T13:39:06.704637Z&quot;,
+      &quot;legacy&quot;: true,
+      &quot;createdAt&quot;: &quot;2026-12-11T16:09:09.704714Z&quot;,
+      &quot;expiresAt&quot;: &quot;2026-12-12T16:09:09.670302Z&quot;,
       &quot;revokedAt&quot;: null,
-      &quot;lastUsedAt&quot;: &quot;2026-12-11T13:39:10.043408Z&quot;
+      &quot;lastUsedAt&quot;: &quot;2026-12-11T16:10:02.74192Z&quot;
     }
   ]
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
 <h3 id="post-apiv1tokens"><code>POST /api/v1/tokens</code></h3>
-<p>Creates an API token, shown only in this response. Needs <code>manage-tokens</code> and every permission the token's role carries (a token never does more than its creator). The role is named by its built-in role key (<code>fabric-administrator</code>, <code>application-operator</code>, <code>application-designer</code>, <code>auditor</code>) or by its older name. A <code>fabric-administrator</code> token also needs another person's approval of <code>token.create_admin</code> on <code>token:fabric-admin</code>, sent as <code>Apelora-Approval</code>; an API token cannot present one, so it cannot create such tokens. Legacy API tokens are being retired in favour of service identities (<code>POST /api/v1/identity/service-identities</code>).</p>
+<p>Creates an API token, shown only in this response. Needs <code>manage-tokens</code> and every permission the token's role carries (a token never does more than its creator). A built-in role key (<code>fabric-administrator</code>, <code>application-operator</code>, <code>application-designer</code>, <code>auditor</code>) gives the token exactly that built-in role, across the whole platform; an older name (<code>fabric-admin</code>, <code>operator</code>, <code>studio-designer</code>) gives the wider older role. The record answers the role and whether it is an older one (<code>legacy</code>). A <code>fabric-administrator</code> or <code>fabric-admin</code> token also needs another person's approval of <code>token.create_admin</code> on <code>token:fabric-admin</code>, sent as <code>Apelora-Approval</code>; an API token cannot present one, so it cannot create such tokens. Legacy API tokens are being retired in favour of service identities (<code>POST /api/v1/identity/service-identities</code>).</p>
 <p><strong>Operation ID:</strong> <code>create_token</code></p>
 <p><strong>Needs:</strong> <code>manage-tokens</code> and every permission the token's role carries (a token never does more than its creator).</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>Apelora-Approval</code></td><td>header</td><td>string (uuid)</td><td>no</td><td>—</td><td>For a fabric-admin token: the approval another person granted for token.create_admin on token:fabric-admin</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>Apelora-Approval</code></td><td>header</td><td>string (uuid)</td><td>no</td><td>—</td><td>For a fabric-administrator or fabric-admin token: the approval another person granted for token.create_admin on token:fabric-admin</td></tr></tbody></table></div>
 <p><strong>Request body</strong> (JSON):</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>expiresInDays</code></td><td>integer or null</td><td>no</td><td>1–365 days; 90 when omitted.</td></tr><tr><td><code>name</code></td><td>string</td><td>yes</td><td>Who or what uses it, e.g. &quot;ci&quot; or a person's name.</td></tr><tr><td><code>role</code></td><td>one of <code>fabric-administrator</code>, <code>application-operator</code>, <code>application-designer</code>, <code>auditor</code>, <code>fabric-admin</code>, <code>operator</code>, <code>studio-designer</code></td><td>yes</td><td>The token's role, by the built-in role key or by its older name.</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>expiresInDays</code></td><td>integer or null</td><td>no</td><td>1–365 days; 90 when omitted.</td></tr><tr><td><code>name</code></td><td>string</td><td>yes</td><td>Who or what uses it, e.g. &quot;ci&quot; or a person's name.</td></tr><tr><td><code>role</code></td><td>one of <code>fabric-administrator</code>, <code>application-operator</code>, <code>application-designer</code>, <code>auditor</code>, <code>fabric-admin</code>, <code>operator</code>, <code>studio-designer</code></td><td>yes</td><td>The token's role: a built-in role key (exactly that role) or an older name (the older, wider role).</td></tr></tbody></table></div>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;name&quot;: &quot;monitoring&quot;,
   &quot;role&quot;: &quot;operator&quot;,
@@ -148,11 +149,12 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/tokens&quot; \
 <pre data-lang="json" tabindex="0"><code>{
   &quot;token&quot;: &quot;&lt;token, shown once&gt;&quot;,
   &quot;info&quot;: {
-    &quot;id&quot;: &quot;49c5e8fa-44a4-4f74-840b-0dd9734e892f&quot;,
+    &quot;id&quot;: &quot;ec92da31-8c71-419e-9e4c-892da42c9336&quot;,
     &quot;name&quot;: &quot;monitoring&quot;,
     &quot;role&quot;: &quot;operator&quot;,
-    &quot;createdAt&quot;: &quot;2026-12-11T13:39:10.048938Z&quot;,
-    &quot;expiresAt&quot;: &quot;2027-03-11T13:39:10.048781Z&quot;,
+    &quot;legacy&quot;: true,
+    &quot;createdAt&quot;: &quot;2026-12-11T16:10:03.034197Z&quot;,
+    &quot;expiresAt&quot;: &quot;2027-03-11T16:10:02.825958Z&quot;,
     &quot;revokedAt&quot;: null,
     &quot;lastUsedAt&quot;: null
   }
@@ -166,10 +168,10 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/tokens&quot; \
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Token id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/tokens/49c5e8fa-44a4-4f74-840b-0dd9734e892f&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/tokens/ec92da31-8c71-419e-9e4c-892da42c9336&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;revoke_token&quot;, { params: { id: &quot;49c5e8fa-44a4-4f74-840b-0dd9734e892f&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;revoke_token&quot;, { params: { id: &quot;ec92da31-8c71-419e-9e4c-892da42c9336&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td>—</td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td>—</td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>

@@ -65,7 +65,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-11T13:39:27.448338Z"
+    "observedAt": "2026-12-11T16:10:58.740871Z"
   },
   "named": true,
   "volumePool": "mock-local",
@@ -171,7 +171,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-11T13:39:27.449945Z"
+    "observedAt": "2026-12-11T16:10:58.812433Z"
   },
   "server": {
     "apiVersion": "1.0",
@@ -266,7 +266,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-11T13:39:10.283237Z"
+    "observedAt": "2026-12-11T16:10:07.791803Z"
   },
   "items": [
     {
@@ -341,7 +341,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-11T13:39:10.289539Z"
+    "observedAt": "2026-12-11T16:10:07.821971Z"
   },
   "instance": {
     "name": "mock-web-01",
@@ -487,7 +487,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-11T13:39:10.313336Z"
+    "observedAt": "2026-12-11T16:10:07.99333Z"
   },
   "file": "console",
   "tailKib": 64,
@@ -549,7 +549,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-11T13:39:10.29311Z"
+    "observedAt": "2026-12-11T16:10:07.845245Z"
   },
   "files": [
     "lxc.log"
@@ -617,7 +617,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-11T13:39:10.299156Z"
+    "observedAt": "2026-12-11T16:10:07.890386Z"
   },
   "file": "lxc.log",
   "tailKib": 64,
@@ -674,7 +674,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-11T13:39:27.547109Z"
+    "observedAt": "2026-12-11T16:11:04.490282Z"
   },
   "items": [
     {
@@ -737,7 +737,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-11T13:39:27.551447Z"
+    "observedAt": "2026-12-11T16:11:04.546967Z"
   },
   "incusError": null,
   "items": [
@@ -815,7 +815,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-11T13:39:27.555139Z"
+    "observedAt": "2026-12-11T16:11:04.617861Z"
   },
   "uplink": null,
   "serviceRange": null,
@@ -901,7 +901,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-11T13:39:27.556848Z"
+    "observedAt": "2026-12-11T16:11:04.630943Z"
   },
   "overall": "fail",
   "checks": [
@@ -964,7 +964,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-11T13:39:27.558678Z"
+    "observedAt": "2026-12-11T16:11:04.648016Z"
   },
   "items": [
     {
@@ -1024,7 +1024,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-11T13:39:27.575517Z"
+    "observedAt": "2026-12-11T16:11:05.098409Z"
   },
   "projects": [
     "acme-shop-staging",
@@ -1079,7 +1079,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-11T13:39:27.576976Z"
+    "observedAt": "2026-12-11T16:11:05.186834Z"
   },
   "volumePool": "mock-local",
   "backupPool": "mock-local",
@@ -1156,7 +1156,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-11T13:39:11.583265Z"
+    "observedAt": "2026-12-11T16:10:20.767528Z"
   },
   "backupPool": "mock-local",
   "incusError": null,
