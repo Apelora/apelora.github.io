@@ -58,8 +58,8 @@
 
     <section class="page-head" style="padding-bottom:0">
       <div class="wrap">
-        <h1>One product, from the drawing to the audit log.</h1>
-        <p>Apelora Fabric has two screens and one control plane. Studio is where you design; Fabric Console is where you operate. Every result here says how it was checked. <a href="/compare/">How it compares with Proxmox VE, VMware and Kubernetes</a>.</p>
+        <h1>One product, from the drawing to the audit trail.</h1>
+        <p>Apelora Fabric has two screens and one control plane. Studio is where you design. Fabric Console is where you operate. It is alpha software: every result here says how it was checked. <a href="/compare/">How it compares with other ways to run your servers</a>.</p>
         <nav class="subnav" aria-label="On this page">
           <a class="chip" href="#design">Design</a><a class="chip" href="#deploy">Plan and deploy</a><a class="chip" href="#connect">Connect</a><a class="chip" href="#recover">Recover</a><a class="chip" href="#operate">Operate</a><a class="chip" href="#secure">Secure</a><a class="chip" href="#monitor">Monitor</a><a class="chip" href="#roadmap">Roadmap</a>
         </nav>
@@ -89,13 +89,15 @@
       <article class="feature reverse" id="deploy">
         <div class="copy">
           <h2>Plan and deploy</h2>
-          <p>Before anything changes, Fabric shows what would be created, replaced, resized or removed, and whether it fits your servers.</p>
+          <p>Before anything changes, Apelora shows what would be created, replaced, resized or removed, and whether it fits your servers.</p>
           <ul class="checks">
             <li><span>Containers and virtual machines, one per replica, with CPU and memory limits.</span></li>
+            <li><span>A new version replaces a stateless module's replicas one at a time, each checked before the old one leaves. In the lab, no request failed during these updates.</span></li>
             <li><span>Volumes that outlive their instance: grow online, snapshot, back up to another pool, restore.</span></li>
-            <li><span>Resize running instances in place, and move an instance to another server (virtual machines move live).</span></li>
+            <li><span>Resize running instances in place, and move an instance to another server. Virtual machines with live migration on keep running while they move.</span></li>
+            <li><span>The capacity check is advice. It counts each module only on servers of an architecture it can run on, x86-64 or ARM64.</span></li>
           </ul>
-          <div class="evidence"><span class="tag">Real Incus tested</span></div>
+          <div class="evidence"><span class="tag">Real Incus tested</span><span class="tag plain">Capacity check: stand-ins</span></div>
         </div>
         <figure class="shot">
           <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>Apelora Studio · capacity check</span></div>
@@ -124,7 +126,7 @@
       <article class="feature reverse" id="recover">
         <div class="copy">
           <h2>Recover</h2>
-          <p>Failed replicas are restarted or replaced. For a module that keeps data, Fabric fences first, then restarts.</p>
+          <p>Failed replicas are restarted or replaced. For a module that keeps its data on shared storage, Apelora fences the failed server first, then restarts the module elsewhere.</p>
           <ul class="checks">
             <li><span><b>Fenced</b> means proven stopped: its storage lease is dead, its power is confirmed off, or a person confirms it. Two servers never write the same disk.</span></li>
             <li><span>A container with data ran again 144 to 155 seconds after a forced stop, in three lab drills; a virtual machine with its disks on shared storage, 141 to 144 seconds.</span></li>
@@ -168,10 +170,12 @@
           <p>Fabric Console, in your browser.</p>
           <ul class="checks">
             <li><span>Servers, maintenance with evacuation, joining and removing servers, and cluster settings with a dry-run review.</span></li>
-            <li><span>Instances with logs and terminals; operations you can retry or cancel; networks and storage.</span></li>
-            <li><span>Applications start, restart and stop in dependency order, with a warning when clients would lose service.</span></li>
+            <li><span>One cluster can hold x86-64 and ARM64 servers. A move to a server of the other architecture is refused before anything changes.</span></li>
+            <li><span>Instances with logs and terminals. Operations you can retry or cancel. Networks and storage.</span></li>
+            <li><span>Applications start, restart, shut down and stop in dependency order, and Migrate moves them to one server. You are warned first when clients would lose service.</span></li>
+            <li><span>Readiness checks for your load balancer. Both services stop cleanly: running work finishes or goes back to the queue. Finished jobs are deleted after 90 days by default.</span></li>
           </ul>
-          <div class="evidence"><span class="tag">Real Incus tested</span><span class="tag plain">Terminals: checked against a stand-in</span></div>
+          <div class="evidence"><span class="tag">Real Incus tested</span><span class="tag plain">Terminals, clean stop: stand-ins</span></div>
         </div>
         <figure class="shot">
           <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>Fabric Console · Servers</span></div>
@@ -187,9 +191,11 @@
           <ul class="checks">
             <li><span>OpenID Connect, LDAP and local sign-in; roles at organisation, project and application scope.</span></li>
             <li><span>A second person approves sensitive changes. A token can never grant more than its creator holds.</span></li>
-            <li><span>An append-only audit log, searchable and exportable. Credentials stay in the backend, never in the browser.</span></li>
+            <li><span>An audit trail that cannot be edited, searchable and exportable. Credentials stay in the backend, never in the browser.</span></li>
+            <li><span>Your own certificate authority: Apelora trusts it for its outgoing connections, Incus included, reloads its web certificate without a restart, and warns before any certificate expires.</span></li>
+            <li><span>The database on another server is reached only over verified TLS. Schema changes are a separate step run by the database owner. The services connect with a role that cannot change the schema or the audit trail.</span></li>
           </ul>
-          <div class="evidence"><span class="tag">Checked with test identity servers</span><span class="tag plain">Not independently audited</span></div>
+          <div class="evidence"><span class="tag">Checked with test identity servers</span><span class="tag plain">Certificates: a test authority</span><span class="tag plain">Not independently audited</span></div>
         </div>
         <figure class="shot">
           <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>Fabric Console · Sign-in</span></div>
@@ -204,7 +210,7 @@
           <p>Know before your users do.</p>
           <ul class="checks">
             <li><span>17 built-in alert rules (failed jobs, silent workers, offline servers, expiring certificates, failed backups) with signed webhooks.</span></li>
-            <li><span>A metrics endpoint for the control plane and the worker, for your own monitoring.</span></li>
+            <li><span>A metrics endpoint for the control plane and the worker, for your own monitoring, and an example alert rule file for it. The example rules have not yet fired on a running installation.</span></li>
             <li><span>A support bundle with versions, health and failed jobs; secrets are never included.</span></li>
           </ul>
           <div class="evidence"><span class="tag plain">Checked against stand-ins and a real database</span></div>
@@ -227,15 +233,18 @@
           <table>
             <thead><tr><th scope="col">Item</th><th scope="col">State</th><th scope="col">What it means for you</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Production use</th><td data-label="State">Not yet</td><td data-label="Meaning">Tested on a four-server lab of virtual machines; no real servers have run it, and speed and scale are unmeasured.</td></tr>
+              <tr><th scope="row">Production use</th><td data-label="State">Not yet</td><td data-label="Meaning">The releases are alpha pre-releases. Apelora has been tested on a four-server lab of virtual machines. No published release has been installed on a production server yet, and speed and scale are unmeasured.</td></tr>
               <tr><th scope="row">Virtual machines after a server dies</th><td data-label="State">Lab-tested</td><td data-label="Meaning">On the lab, a virtual machine with its disks on shared storage was running again 141–144 seconds after its server was stopped, three times, and the file written beforehand was still there. The restart is a cold start. This was nested virtual machines, not a physical server.</td></tr>
               <tr><th scope="row">Operating systems through MAAS</th><td data-label="State">Built, not tried on real MAAS</td><td data-label="Meaning">Listing and registering MAAS machines was tried against a real MAAS. Commissioning a machine and installing its operating system through MAAS is built, but was checked only against a stand-in that answers like MAAS, not on real hardware. Servers installed by hand join with a token.</td></tr>
               <tr><th scope="row">Management controllers</th><td data-label="State">Partly built</td><td data-label="Meaning">Redfish and IPMI can switch a failed server off and read that it is off. Both were tried against test controllers only, not a real server's controller.</td></tr>
               <tr><th scope="row">More deployable modules</th><td data-label="State">Ongoing</td><td data-label="Meaning">17 of 143 modules deploy; each new runtime is added after its images have run on the lab.</td></tr>
               <tr><th scope="row">Rebalancing</th><td data-label="State">Lab-tested, off by default</td><td data-label="Meaning">When replicas of a stateless module end up on the same server, Apelora can spread them out, one move at a time. Virtual machines with live migration keep running while they move; containers and other virtual machines restart on the new server. Tried on the lab for both. It stays off until you switch it on.</td></tr>
               <tr><th scope="row">Rolling Incus upgrades</th><td data-label="State">Partly built</td><td data-label="Meaning">The Console's upgrade assistant takes the cluster one server at a time: it empties the server, waits while you upgrade its Incus packages, and brings it back, with the database leader last. Installing the packages stays a step you do on each server, and the assistant has not yet driven a real upgrade.</td></tr>
-              <tr><th scope="row">Several sites and regions</th><td data-label="State">Partly built</td><td data-label="Meaning">Other Incus clusters can be registered, and an application can be deployed into one that accepts its project, where it then stays (tested on a second Incus server). There is no network between sites and no moving between them yet, and volumes and automatic recovery work only in the home cluster.</td></tr>
-              <tr><th scope="row">Remote desktop sessions</th><td data-label="State">Built, not tried</td><td data-label="Meaning">Terminal sessions work. Remote desktop to Windows modules is built, but it has not been run against a Windows machine yet, and it stays off until you switch it on.</td></tr>
+              <tr><th scope="row">Several sites and regions</th><td data-label="State">Partly built</td><td data-label="Meaning">Other Incus clusters can be registered as sectors, and an application can be deployed into one that accepts its project, where it then stays. This was tested with a second Incus server. In a sector there are no volumes, quotas, replica supervision, recovery, enforced connections, service addresses or terminal sessions yet. There is no network between sites and no moving between them.</td></tr>
+              <tr><th scope="row">Terminal and remote desktop sessions</th><td data-label="State">Built, not tried</td><td data-label="Meaning">Terminal sessions are built and checked against a stand-in, but none has been opened into a real instance yet. Remote desktop to Windows modules is built too. It has not been run against a Windows machine, and it stays off until you switch it on.</td></tr>
+              <tr><th scope="row">Servers of two architectures</th><td data-label="State">Lab-tested</td><td data-label="Meaning">A cluster with one ARM64 and one x86-64 server was tried on lab virtual machines, the x86-64 one emulated. Modules landed on the right architecture, moves to the other one were refused, and the release archives for both ran. Modules from container registries (OCI) run only on the architecture of the server Apelora connects to. Physical servers, and more than one server of each architecture, have not been tried.</td></tr>
+              <tr><th scope="row">Your own certificate authority</th><td data-label="State">Partly built</td><td data-label="Meaning">Apelora can trust your authority for its own connections, reload its web certificate without a restart and warn before certificates expire. Trusting Incus this way was tried on one lab server. Certificates for your published applications, automatic issuing and DNS names for them are not built yet.</td></tr>
+              <tr><th scope="row">Signed upgrade bundles</th><td data-label="State">Waiting for the release key</td><td data-label="Meaning">Every release has SHA-256 checksums and a build-provenance attestation for each archive. The upgrade bundles are published unsigned until the project's release key exists. A maintainer will then sign them offline, and the upgrade script refuses a bundle without a signature.</td></tr>
             </tbody>
           </table>
         </div>
@@ -249,9 +258,9 @@
         <dl class="terms">
           <div><dt>Module</dt><dd>A building block on the canvas, such as a web server or a database, with typed ports.</dd></div>
           <div><dt>Instance</dt><dd>A running container or virtual machine that a module becomes. A module with three replicas becomes three instances.</dd></div>
-          <div><dt>Incus</dt><dd>The open-source system that runs containers and virtual machines across a cluster of servers. Fabric builds on it and does not replace it.</dd></div>
-          <div><dt>Fenced</dt><dd>A failed server is proven stopped, so it cannot write to shared storage while its modules restart elsewhere.</dd></div>
-          <div><dt>Replica</dt><dd>One of several identical copies of a module, run on different servers.</dd></div>
+          <div><dt>Incus</dt><dd>The open-source system that runs containers and virtual machines across a cluster of servers. Apelora builds on it and does not replace it.</dd></div>
+          <div><dt>Fencing</dt><dd>Proving that a failed server is really off before its stateful modules restart elsewhere, so two servers never write the same disk.</dd></div>
+          <div><dt>Replica</dt><dd>One of several identical instances of a stateless module. Apelora spreads replicas across servers and replaces a lost one.</dd></div>
           <div><dt>Runbook</dt><dd>A written procedure for a situation such as a failed server, with each step marked as tested or not.</dd></div>
         </dl>
       </div>

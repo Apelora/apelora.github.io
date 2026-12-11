@@ -60,7 +60,7 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title"><span>Design your applications.</span> <span>Control your infrastructure.</span></h1>
-          <p class="lede">For platform and operations teams that run their own Linux servers. Draw an application once; Apelora Fabric sets up its network rules and addresses, runs it on your servers and handles failures.</p>
+          <p class="lede">For platform and operations teams that run their own Linux servers. Draw an application once. Apelora Fabric sets up its network rules and addresses, runs it on your servers and handles failures.</p>
           <div class="actions">
             <a class="btn btn-primary" href="/contact/?type=demo">Request a demo</a>
             <a class="btn btn-line" href="/docs/start/what-you-need/">Start building</a>
@@ -73,7 +73,7 @@
             </div>
             <span class="try-note">Needs Node.js 22 or newer. Mock data, nothing is deployed. <a href="/docs/start/try-it-on-your-workstation/">All the steps</a></span>
           </div>
-          <a class="lozenge" href="/product/#roadmap">Early development: tested on a four-server lab, not yet on production hardware</a>
+          <a class="lozenge" href="/product/#roadmap">Alpha software: tested on a four-server lab, not yet on production servers</a>
         </div>
         <div class="preview">
           <div class="tabs" role="tablist" aria-label="Apelora Fabric screens">
@@ -121,13 +121,13 @@
     <section id="features" aria-labelledby="features-title">
       <div class="wrap">
         <div class="sec-head reveal">
-          <h2 id="features-title">From the drawing to the audit log.</h2>
+          <h2 id="features-title">From the drawing to the audit trail.</h2>
           <p>Two screens and one control plane. Each result says how it was checked.</p>
         </div>
         <div class="bento reveal">
           <article class="tile big">
             <h3>Design with guardrails</h3>
-            <p>Drag modules onto a canvas and connect their typed ports. A link that cannot work is refused before anything is deployed, and a capacity check says whether the design fits your cluster.</p>
+            <p>Drag modules onto a canvas and connect their typed ports. A link that cannot work is refused before anything is deployed. A capacity check advises whether the design fits your servers, counting each module only on servers of an architecture it can run on.</p>
             <div class="evidence"><span class="tag">Checked in a real browser</span></div>
             <a class="more" href="/product/#design">More about design <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m5 2.5 4.5 4.5L5 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <img src="/assets/img/crop-studio-validation.webp" width="860" height="590" loading="lazy" alt="Apelora Studio: a module's Properties window is open on the Ports tab, and the validation panel at the bottom left reports one error, that a web server's required input has no connection.">
@@ -147,13 +147,13 @@
           </article>
           <article class="tile sm">
             <h3>Access is explicit</h3>
-            <p>Roles at organisation, project and application scope. A second person approves sensitive changes, and every change lands in an append-only audit log.</p>
+            <p>Roles at organisation, project and application scope. A second person approves sensitive changes, and every change lands in an audit trail that cannot be edited.</p>
             <div class="evidence"><span class="tag plain">Not independently audited</span></div>
             <a class="more" href="/product/#secure">How access works <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m5 2.5 4.5 4.5L5 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </article>
           <article class="tile sm">
             <h3>Know before your users do</h3>
-            <p>17 built-in alert rules for failed jobs, silent workers, offline servers and expiring certificates, plus metrics for your own monitoring.</p>
+            <p>17 built-in alert rules for failed jobs, silent workers, offline servers and expiring certificates. Metrics and example alert rules feed your own monitoring.</p>
             <div class="evidence"><span class="tag plain">Checked against stand-ins</span></div>
             <a class="more" href="/product/#monitor">About monitoring <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m5 2.5 4.5 4.5L5 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </article>
@@ -166,7 +166,7 @@
       <article class="feature reveal">
         <div class="copy">
           <h2>When a server fails, you know what happens next.</h2>
-          <p>Health is written in words, with the reason and the next step. Fabric restarts a module on another server only once it knows the first one has stopped.</p>
+          <p>Health is written in words, with the reason and the next step. Lost replicas are replaced. A module that keeps its data on shared storage restarts on another server only once Apelora knows the first server has stopped.</p>
           <ul class="checks">
             <li><span><b>Stopped first.</b> A failed server is "fenced": proven stopped, so two servers never write the same disk.</span></li>
             <li><span><b>Measured.</b> A container with data ran again 144 to 155 seconds after its server was force-stopped, in three lab drills.</span></li>
@@ -211,13 +211,13 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <h2 id="how-title">From drawing to running application.</h2>
-          <p>Fabric owns the application: its design, connections, replicas and health. Incus, the open-source system that runs containers and virtual machines on a cluster, owns the servers. Fabric talks to Incus only through its documented API.</p>
+          <p>Apelora owns the application: its design, connections, replicas and health. Incus, the open-source system that runs containers and virtual machines on a cluster, owns the servers. Apelora talks to Incus only through its documented API.</p>
         </div>
         <ol class="steps reveal">
           <li><h3>Design</h3><p>Connect modules on a canvas in Studio.</p></li>
           <li><h3>Plan</h3><p>See what would be created, replaced, resized or removed, and whether it fits.</p></li>
-          <li><h3>Deploy</h3><p>A worker creates the instances as durable jobs. A crash or a repeated request never makes duplicates.</p></li>
-          <li><h3>Operate</h3><p>Health, recovery, backups and the audit log run from the Console.</p></li>
+          <li><h3>Deploy</h3><p>A worker creates the instances as durable jobs. A worker crash or a repeated request does not create duplicates.</p></li>
+          <li><h3>Operate</h3><p>Health, recovery, backups and the audit trail are in the Console.</p></li>
         </ol>
         <figure class="shot paper reveal" style="margin-top:48px">
           <a href="/assets/diagrams/design-to-cluster.svg" aria-label="Open the diagram full size"><img src="/assets/diagrams/design-to-cluster.svg" width="1200" height="600" loading="lazy" alt="A design with a gateway, a web module with three replicas and a database with a volume. On three servers the web replicas run apart on the application's network behind one service address, and the database keeps its volume."></a>
