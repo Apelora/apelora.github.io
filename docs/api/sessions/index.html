@@ -83,7 +83,7 @@
 <p>Terminal sessions into running modules. This page lists 4 operations.</p>
 <p>Set variables in the <a href="/docs/api/overview/">API overview</a>. Download <a href="/assets/api/openapi.json">OpenAPI</a>.</p>
 <h2 id="operations">Operations</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Operation</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><a href="#get-apiv1applicationsnameaccess"><code>GET /api/v1/applications/{name}/access</code></a></td><td>What the caller may open on each instance of the application now, with the reason when not.</td></tr><tr><td><a href="#post-apiv1applicationsnameinstancesinstancesessions"><code>POST /api/v1/applications/{name}/instances/{instance}/sessions</code></a></td><td>Opens a session: checks the caller, the instance and the approval rule, and answers with a single-use ticket for the websocket.</td></tr><tr><td><a href="#get-apiv1sessions"><code>GET /api/v1/sessions</code></a></td><td>Open sessions the caller started, and those on applications they may operate.</td></tr><tr><td><a href="#delete-apiv1sessionsid"><code>DELETE /api/v1/sessions/{id}</code></a></td><td>Ends a session now.</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Operation</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><a href="#get-apiv1applicationsnameaccess"><code>GET /api/v1/applications/{name}/access</code></a></td><td>What the caller may open on each instance of the application now, with the reason when not.</td></tr><tr><td><a href="#post-apiv1applicationsnameinstancesinstanceremote-sessions"><code>POST /api/v1/applications/{name}/instances/{instance}/remote-sessions</code></a></td><td>Opens a session: checks the caller, the instance and the approval rule, and answers with a single-use ticket for the websocket.</td></tr><tr><td><a href="#get-apiv1remote-sessions"><code>GET /api/v1/remote-sessions</code></a></td><td>Open sessions the caller started, and those on applications they may operate.</td></tr><tr><td><a href="#delete-apiv1remote-sessionsid"><code>DELETE /api/v1/remote-sessions/{id}</code></a></td><td>Ends a session now.</td></tr></tbody></table></div>
 <h2 id="details">Details</h2>
 <h3 id="get-apiv1applicationsnameaccess"><code>GET /api/v1/applications/{name}/access</code></h3>
 <p>What the caller may open on each instance of the application now, with the reason when not. This is the source for the interface's menu entries. Needs <code>application.view</code>.</p>
@@ -137,7 +137,7 @@
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
-<h3 id="post-apiv1applicationsnameinstancesinstancesessions"><code>POST /api/v1/applications/{name}/instances/{instance}/sessions</code></h3>
+<h3 id="post-apiv1applicationsnameinstancesinstanceremote-sessions"><code>POST /api/v1/applications/{name}/instances/{instance}/remote-sessions</code></h3>
 <p>Opens a session: checks the caller, the instance and the approval rule, and answers with a single-use ticket for the websocket. Needs <code>instance.console</code> (terminal, PowerShell) or <code>instance.desktop</code> (RDP) on the application; in production also an approval (<code>Apelora-Approval: &lt;id&gt;</code>) of <code>instance.console</code> on <code>instance:&lt;application&gt;/&lt;instance&gt;</code>.</p>
 <p><strong>Operation ID:</strong> <code>open_remote_session</code></p>
 <p><strong>Needs:</strong> <code>instance.console</code> (terminal, PowerShell) or <code>instance.desktop</code> (RDP) on the application; in production also an approval (<code>Apelora-Approval: &lt;id&gt;</code>) of <code>instance.console</code> on <code>instance:&lt;application&gt;/&lt;instance&gt;</code>.</p>
@@ -151,7 +151,7 @@
 }</code></pre>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/instances/shop-db-01/sessions&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/applications/shop/instances/shop-db-01/remote-sessions&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot; \
   -H &quot;Content-Type: application/json&quot; \
@@ -162,10 +162,10 @@
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;id&quot;: &quot;f2d4f6b5-ed49-4592-8649-1960fa306e74&quot;,
+  &quot;id&quot;: &quot;bfe1384e-c247-4f29-9c18-32327f7feaff&quot;,
   &quot;ticket&quot;: &quot;&lt;one-time session ticket&gt;&quot;,
-  &quot;expiresAt&quot;: &quot;2026-12-11T01:05:02.644477Z&quot;,
-  &quot;connectPath&quot;: &quot;/api/v1/sessions/connect&quot;,
+  &quot;expiresAt&quot;: &quot;2026-12-11T13:40:26.876358Z&quot;,
+  &quot;connectPath&quot;: &quot;/api/v1/remote-sessions/connect&quot;,
   &quot;protocol&quot;: &quot;apelora.session.v1&quot;,
   &quot;kind&quot;: &quot;terminal&quot;,
   &quot;instance&quot;: &quot;shop-db-01&quot;,
@@ -174,13 +174,13 @@
   &quot;provider&quot;: &quot;mock&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>approval_invalid</code>, <code>approval_required</code>, <code>instance_state_unknown</code>, <code>session_unavailable</code></td></tr><tr><td><code>429</code></td><td><code>too_many_sessions</code>, <code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>console_disabled</code>, <code>no_randomness</code>, <code>database_not_configured</code></td></tr></tbody></table></div>
-<h3 id="get-apiv1sessions"><code>GET /api/v1/sessions</code></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>approval_invalid</code>, <code>approval_required</code>, <code>instance_state_unknown</code>, <code>session_unavailable</code>, <code>too_many_sessions</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>console_disabled</code>, <code>no_randomness</code>, <code>database_not_configured</code></td></tr></tbody></table></div>
+<h3 id="get-apiv1remote-sessions"><code>GET /api/v1/remote-sessions</code></h3>
 <p>Open sessions the caller started, and those on applications they may operate.</p>
 <p><strong>Operation ID:</strong> <code>remote_sessions</code></p>
 <p><strong>Needs:</strong> a signed-in caller; the server decides what that caller may see.</p>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/sessions&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/remote-sessions&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
@@ -193,17 +193,17 @@
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code>, <code>store_unavailable</code></td></tr></tbody></table></div>
-<h3 id="delete-apiv1sessionsid"><code>DELETE /api/v1/sessions/{id}</code></h3>
+<h3 id="delete-apiv1remote-sessionsid"><code>DELETE /api/v1/remote-sessions/{id}</code></h3>
 <p>Ends a session now. Allowed for the person who has it and for whoever may operate its application. Anything else answers 404.</p>
 <p><strong>Operation ID:</strong> <code>end_remote_session</code></p>
 <p><strong>Needs:</strong> a signed-in caller; the server decides what that caller may see.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Session id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/sessions/f2d4f6b5-ed49-4592-8649-1960fa306e74&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/remote-sessions/bfe1384e-c247-4f29-9c18-32327f7feaff&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;end_remote_session&quot;, { params: { id: &quot;f2d4f6b5-ed49-4592-8649-1960fa306e74&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;end_remote_session&quot;, { params: { id: &quot;bfe1384e-c247-4f29-9c18-32327f7feaff&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td>—</td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -211,7 +211,7 @@
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/packages/api-client/openapi.json">packages/api-client/openapi.json</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/packages/api-client/openapi.json">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/api/identity/"><span>Previous</span>Identity and access</a><a class="next" href="/docs/api/alerts/"><span>Next</span>Alerts</a></nav>
       </article>
-      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#operations">Operations</a></li><li class="l2"><a href="#details">Details</a></li><li class="l3"><a href="#get-apiv1applicationsnameaccess">GET /api/v1/applications/{name}/access</a></li><li class="l3"><a href="#post-apiv1applicationsnameinstancesinstancesessions">POST /api/v1/applications/{name}/instances/{instance}/sessions</a></li><li class="l3"><a href="#get-apiv1sessions">GET /api/v1/sessions</a></li><li class="l3"><a href="#delete-apiv1sessionsid">DELETE /api/v1/sessions/{id}</a></li></ul></nav>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#operations">Operations</a></li><li class="l2"><a href="#details">Details</a></li><li class="l3"><a href="#get-apiv1applicationsnameaccess">GET /api/v1/applications/{name}/access</a></li><li class="l3"><a href="#post-apiv1applicationsnameinstancesinstanceremote-sessions">POST /api/v1/applications/{name}/instances/{instance}/remote-sessions</a></li><li class="l3"><a href="#get-apiv1remote-sessions">GET /api/v1/remote-sessions</a></li><li class="l3"><a href="#delete-apiv1remote-sessionsid">DELETE /api/v1/remote-sessions/{id}</a></li></ul></nav>
     </div>
   </main>
   <footer class="site-footer">

@@ -16,9 +16,9 @@ Set variables in the [API overview](/docs/api/overview/). Download [OpenAPI](/as
 | Operation | What it does |
 |---|---|
 | [`GET /api/v1/applications/{name}/access`](#get-apiv1applicationsnameaccess) | What the caller may open on each instance of the application now, with the reason when not. |
-| [`POST /api/v1/applications/{name}/instances/{instance}/sessions`](#post-apiv1applicationsnameinstancesinstancesessions) | Opens a session: checks the caller, the instance and the approval rule, and answers with a single-use ticket for the websocket. |
-| [`GET /api/v1/sessions`](#get-apiv1sessions) | Open sessions the caller started, and those on applications they may operate. |
-| [`DELETE /api/v1/sessions/{id}`](#delete-apiv1sessionsid) | Ends a session now. |
+| [`POST /api/v1/applications/{name}/instances/{instance}/remote-sessions`](#post-apiv1applicationsnameinstancesinstanceremote-sessions) | Opens a session: checks the caller, the instance and the approval rule, and answers with a single-use ticket for the websocket. |
+| [`GET /api/v1/remote-sessions`](#get-apiv1remote-sessions) | Open sessions the caller started, and those on applications they may operate. |
+| [`DELETE /api/v1/remote-sessions/{id}`](#delete-apiv1remote-sessionsid) | Ends a session now. |
 
 ## Details
 
@@ -105,7 +105,7 @@ Content-Type: `application/json`.
 | `500` | `store_error` |
 | `503` | `database_not_configured` |
 
-### `POST /api/v1/applications/{name}/instances/{instance}/sessions`
+### `POST /api/v1/applications/{name}/instances/{instance}/remote-sessions`
 
 Opens a session: checks the caller, the instance and the approval rule, and answers with a single-use ticket for the websocket. Needs `instance.console` (terminal, PowerShell) or `instance.desktop` (RDP) on the application; in production also an approval (`Apelora-Approval: <id>`) of `instance.console` on `instance:<application>/<instance>`.
 
@@ -139,7 +139,7 @@ Opens a session: checks the caller, the instance and the approval rule, and answ
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/instances/shop-db-01/sessions" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/instances/shop-db-01/remote-sessions" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \
@@ -160,10 +160,10 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "f2d4f6b5-ed49-4592-8649-1960fa306e74",
+  "id": "bfe1384e-c247-4f29-9c18-32327f7feaff",
   "ticket": "<one-time session ticket>",
-  "expiresAt": "2026-12-11T01:05:02.644477Z",
-  "connectPath": "/api/v1/sessions/connect",
+  "expiresAt": "2026-12-11T13:40:26.876358Z",
+  "connectPath": "/api/v1/remote-sessions/connect",
   "protocol": "apelora.session.v1",
   "kind": "terminal",
   "instance": "shop-db-01",
@@ -181,12 +181,12 @@ Content-Type: `application/json`.
 | `401` | `unauthenticated`, `invalid_token` |
 | `403` | `forbidden`, `mfa_required` |
 | `404` | `not_found` |
-| `409` | `approval_invalid`, `approval_required`, `instance_state_unknown`, `session_unavailable` |
-| `429` | `too_many_sessions`, `rate_limited` |
+| `409` | `approval_invalid`, `approval_required`, `instance_state_unknown`, `session_unavailable`, `too_many_sessions` |
+| `429` | `rate_limited` |
 | `500` | `store_error` |
 | `503` | `console_disabled`, `no_randomness`, `database_not_configured` |
 
-### `GET /api/v1/sessions`
+### `GET /api/v1/remote-sessions`
 
 Open sessions the caller started, and those on applications they may operate.
 
@@ -197,7 +197,7 @@ Open sessions the caller started, and those on applications they may operate.
 **Example request.** Replace sample names, IDs and body values with resources and settings from your installation.
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/sessions" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/remote-sessions" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -230,7 +230,7 @@ Content-Type: `application/json`.
 | `500` | `store_error` |
 | `503` | `database_not_configured`, `store_unavailable` |
 
-### `DELETE /api/v1/sessions/{id}`
+### `DELETE /api/v1/remote-sessions/{id}`
 
 Ends a session now. Allowed for the person who has it and for whoever may operate its application. Anything else answers 404.
 
@@ -247,14 +247,14 @@ Ends a session now. Allowed for the person who has it and for whoever may operat
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/sessions/f2d4f6b5-ed49-4592-8649-1960fa306e74" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/remote-sessions/bfe1384e-c247-4f29-9c18-32327f7feaff" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("end_remote_session", { params: { id: "f2d4f6b5-ed49-4592-8649-1960fa306e74" } });
+await client.request("end_remote_session", { params: { id: "bfe1384e-c247-4f29-9c18-32327f7feaff" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.

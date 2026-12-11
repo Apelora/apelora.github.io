@@ -1,5 +1,5 @@
 {
- "openapiSha256": "dfe61b484d4499894539df5f49d42d8f0b4c66dc6efa723bcc66c3dee2a727ca",
+ "openapiSha256": "e479a0e518bf0bae9ff79b600890715accbb14adf88f52861e5fbe019ace23d5",
  "operations": {
   "acknowledge_alert": {
    "400": [
@@ -47,14 +47,14 @@
     "mfa_required"
    ],
    "409": [
-    "sector_exists"
+    "already_exists"
    ],
    "500": [
     "internal",
     "invalid_place"
    ],
    "503": [
-    "no_database"
+    "database_not_configured"
    ]
   },
   "admit_machine": {
@@ -496,7 +496,7 @@
     "invalid_place"
    ],
    "503": [
-    "no_database"
+    "database_not_configured"
    ]
   },
   "change_state": {
@@ -594,9 +594,6 @@
     "forbidden",
     "mfa_required"
    ],
-   "409": [
-    "name_taken"
-   ],
    "503": [
     "database_not_configured"
    ]
@@ -663,10 +660,10 @@
     "not_found"
    ],
    "409": [
+    "already_exists",
     "approval_invalid",
     "approval_required",
-    "conflict",
-    "directory_exists"
+    "conflict"
    ],
    "503": [
     "database_not_configured"
@@ -715,10 +712,10 @@
     "mfa_required"
    ],
    "409": [
+    "already_exists",
     "approval_invalid",
     "approval_required",
-    "conflict",
-    "provider_exists"
+    "conflict"
    ],
    "503": [
     "database_not_configured"
@@ -774,8 +771,7 @@
    ],
    "409": [
     "approval_invalid",
-    "approval_required",
-    "username_taken"
+    "approval_required"
    ],
    "503": [
     "database_not_configured"
@@ -1562,10 +1558,11 @@
     "approval_invalid",
     "approval_required",
     "instance_state_unknown",
-    "session_unavailable"
+    "session_unavailable",
+    "too_many_sessions"
    ],
    "429": [
-    "too_many_sessions"
+    "rate_limited"
    ],
    "503": [
     "console_disabled",
@@ -1936,7 +1933,7 @@
     "sector_in_use"
    ],
    "503": [
-    "no_database"
+    "database_not_configured"
    ]
   },
   "request_approval": {
@@ -1947,7 +1944,7 @@
     "forbidden",
     "mfa_required"
    ],
-   "429": [
+   "409": [
     "too_many_open_requests"
    ],
    "503": [
@@ -2414,9 +2411,6 @@
    "404": [
     "not_found"
    ],
-   "409": [
-    "name_taken"
-   ],
    "503": [
     "database_not_configured"
    ]
@@ -2465,10 +2459,10 @@
     "not_found"
    ],
    "409": [
+    "already_exists",
     "approval_invalid",
     "approval_required",
-    "conflict",
-    "directory_exists"
+    "conflict"
    ],
    "503": [
     "database_not_configured"
@@ -2486,10 +2480,10 @@
     "not_found"
    ],
    "409": [
+    "already_exists",
     "approval_invalid",
     "approval_required",
     "conflict",
-    "provider_exists",
     "would_lock_out"
    ],
    "503": [
