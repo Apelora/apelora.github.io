@@ -775,6 +775,8 @@ def main():
     server = None
     run("docker", "exec", "apelora-dev-db", "psql", "-U", "apelora", "-d", "postgres", "-v", "ON_ERROR_STOP=1", "-c", f"CREATE DATABASE {database}")
     try:
+        # Command line tools never change the schema (ADR 0023): the database owner runs migrate first.
+        run(str(BINARY), "migrate", env=env, cwd=REPO)
         # Capture CLI output in memory only: the one-time bearer secret never enters a file or log.
         token_output = run(str(BINARY), "token", "create", "--name", "docs-verifier", "--role", "fabric-admin", "--expires-in-days", "1", env=env, cwd=REPO)
         token = token_output.strip().splitlines()[-1]

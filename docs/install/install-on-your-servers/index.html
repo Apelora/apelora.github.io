@@ -293,6 +293,10 @@ systemctl is-active apelora-control-plane apelora-deployment-worker
 curl -fsS http://127.0.0.1:8080/api/v1/health; echo</code></pre>
 <p>Good: <code>active</code> twice, and an answer with <code>&quot;status&quot;:&quot;ok&quot;</code>, <code>&quot;provider&quot;:&quot;incus&quot;</code>, <code>&quot;auth&quot;:&quot;tokens&quot;</code> and <code>&quot;incus&quot;:{&quot;connected&quot;:true}</code>. If Incus is not connected yet, wait 15 seconds (the answer is cached) and ask again. <code>journalctl -u apelora-control-plane -n 20</code> should show <code>control plane listening</code>.</p></li></ol>
 <p>If <code>systemctl is-active</code> says <code>activating</code> or <code>failed</code>, read <code>journalctl -u apelora-control-plane -n 20</code>, and see <a href="#if-something-goes-wrong">if something goes wrong</a>.</p>
+<p>Releases after <code>v0.1.0-alpha.13</code> also answer readiness, for a load balancer or a service manager:</p>
+<pre data-lang="sh" tabindex="0"><code>curl -fsS http://127.0.0.1:8080/api/v1/ready; echo
+curl -fsS http://127.0.0.1:9471/readyz; echo</code></pre>
+<p>Good: <code>{&quot;status&quot;:&quot;ready&quot;}</code> twice. Each answers <code>503</code> with <code>&quot;code&quot;:&quot;not_ready&quot;</code> while its database does not answer or while it is stopping. <code>/api/v1/health</code> answers whenever the control plane runs: use it to see that the process is alive, and <code>/api/v1/ready</code> to decide whether to send it requests. On <code>v0.1.0-alpha.13</code> and earlier both readiness addresses answer <code>404</code>.</p>
 <p>You can run several workers at once (on this host or others): they share the job queue safely. On another host, a worker needs <code>apelora.env</code>, the deploy identity, <code>cluster.crt</code>, and <code>db-ca.crt</code> if PostgreSQL uses TLS. Never copy <code>control-plane.env</code> or the admin key to it.</p>
 <h2 id="7-serve-the-studio-and-the-console">7. Serve the Studio and the Console</h2>
 <p>The two screens are static files. NGINX serves them over HTTPS, each on its own host name, and passes <code>/api/</code> on each to the control plane, so every browser talks to one origin.</p>
@@ -407,7 +411,7 @@ gh attestation verify apelora-bundle-$TAG-$ARCH.tar.gz --repo Apelora/apelora-fa
 <p>Good: the steps in order and <code>version in this bundle: v0.1.0-alpha.13</code>.</p></li><li><p><strong>Stop the worker, then the control plane:</strong></p>
 <pre data-lang="sh" tabindex="0"><code>systemctl stop apelora-deployment-worker
 systemctl stop apelora-control-plane</code></pre>
-<p>Running instances are not affected.</p></li><li><p><strong>Install the bundle under <code>PREFIX</code>:</strong></p>
+<p>Running instances are not affected. From the first release after <code>v0.1.0-alpha.13</code>, the control plane stops cleanly on <code>systemctl stop</code>: it stops taking connections, ends open terminal sessions with the reason &quot;the control plane is stopping&quot;, and gives requests in progress up to 20 seconds, within the unit's 30-second stop timeout.</p></li><li><p><strong>Install the bundle under <code>PREFIX</code>:</strong></p>
 <pre data-lang="sh" tabindex="0"><code>APPLY=1 APELORA_SIGNERS=$APELORA_SIGNERS BUNDLE=$BUNDLE PREFIX=$PREFIX BACKUP=$BACKUP &quot;$SCRIPTS/ops/upgrade.sh&quot;</code></pre>
 <p>It checks the bundle again, on its own copy, and copies nothing if that check fails. Good: <code>upgrade: installed v0.1.0-alpha.13 under /usr/local/share/apelora …</code>.</p></li><li><p><strong>Put the programs and the screens in place:</strong></p>
 <pre data-lang="sh" tabindex="0"><code>install -m 0755 &quot;$PREFIX/bin/apelora-control-plane&quot; &quot;$PREFIX/bin/apelora-deployment-worker&quot; &quot;$PREFIX/bin/apelora-dns&quot; /usr/local/bin/

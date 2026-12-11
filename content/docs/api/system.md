@@ -7,7 +7,7 @@ label: System
 source: packages/api-client/openapi.json
 summary: Health, versions, sign-in, settings, metrics, who am I.
 ---
-Health and versions, signing in and out, passwords, settings, metrics and monitoring, image mirrors, database backups, support bundles and caller identity. This page lists 15 operations.
+Health and versions, signing in and out, passwords, settings, metrics and monitoring, image mirrors, database backups, support bundles and caller identity. This page lists 16 operations.
 
 Set variables in the [API overview](/docs/api/overview/). Download [OpenAPI](/assets/api/openapi.json).
 
@@ -21,6 +21,7 @@ Set variables in the [API overview](/docs/api/overview/). Download [OpenAPI](/as
 | [`GET /api/v1/health/servers`](#get-apiv1healthservers) | Each server's status, CPU, memory, storage and the instances on it, with warnings. |
 | [`GET /api/v1/image-mirrors`](#get-apiv1image-mirrors) | Image mirrors: the configuration this control plane runs with (upstream → mirror pairs and whether only mirrors may be used; URLs, not secrets), whether each mirror answers (probed at most once a minute), and the image servers each deployable catalog class needs with whether it is covered. |
 | [`GET /api/v1/monitoring`](#get-apiv1monitoring) | Where each metrics endpoint is, whether the caller may scrape, and the region, site and sector labels. |
+| [`GET /api/v1/ready`](#get-apiv1ready) | Public readiness for load balancers and service managers: 200 while the database answers a trivial query within 2 s (asked at most every 2 s, whatever the request rate) and the process is not stopping; otherwise 503 `not_ready` with a short reason. |
 | [`GET /api/v1/settings`](#get-apiv1settings) | The settings this control plane runs with: every setting the control plane and the worker read, the value when it may be shown (never a secret, a key or a certificate path), whether it is the default and where it came from; sign-in settings saved in the Console; the workers seen recently. |
 | [`GET /api/v1/sign-in`](#get-apiv1sign-in) | How people can sign in to this control plane. |
 | [`POST /api/v1/sign-in/password`](#post-apiv1sign-inpassword) | Signs a person in with a username and password and returns an Apelora session. |
@@ -135,7 +136,7 @@ Content-Type: `application/json`.
   "incus": {
     "connected": false
   },
-  "checkedAt": "2026-12-10T22:05:20.161134Z"
+  "checkedAt": "2026-12-11T00:07:19.57558Z"
 }
 ```
 
@@ -175,13 +176,13 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "checkedAt": "2026-12-10T22:05:40.746692Z",
+  "checkedAt": "2026-12-11T00:07:39.340528Z",
   "overall": "degraded",
   "controlPlane": {
     "state": "healthy",
     "version": "0.0.0-dev",
     "apiVersion": "v1",
-    "startedAt": "2026-12-10T22:05:24.455725Z",
+    "startedAt": "2026-12-11T00:07:22.904711Z",
     "uptimeSecs": 16,
     "auth": "tokens",
     "provider": "mock",
@@ -190,9 +191,9 @@ Content-Type: `application/json`.
   },
   "database": {
     "state": "healthy",
-    "roundTripMs": 1,
-    "schemaVersion": 38,
-    "expectedSchemaVersion": 38,
+    "roundTripMs": 1.1,
+    "schemaVersion": 39,
+    "expectedSchemaVersion": 39,
     "reason": null,
     "nextStep": null
   },
@@ -203,8 +204,8 @@ Content-Type: `application/json`.
         "id": "docs-worker",
         "host": "unknown",
         "version": "0.0.0-dev",
-        "startedAt": "2026-12-10T22:05:24.56283Z",
-        "lastSeen": "2026-12-10T22:05:39.568178Z",
+        "startedAt": "2026-12-11T00:07:23.003925Z",
+        "lastSeen": "2026-12-11T00:07:38.009048Z",
         "secondsSinceSeen": 1,
         "state": "running"
       }
@@ -308,7 +309,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-10T22:05:40.748919Z"
+    "observedAt": "2026-12-11T00:07:39.343389Z"
   },
   "clustered": true,
   "items": [
@@ -595,6 +596,46 @@ Content-Type: `application/json`.
 | `500` | `store_error` |
 | `503` | `database_not_configured`, `store_unavailable` |
 
+### `GET /api/v1/ready`
+
+Public readiness for load balancers and service managers: 200 while the database answers a trivial query within 2 s (asked at most every 2 s, whatever the request rate) and the process is not stopping; otherwise 503 `not_ready` with a short reason. Incus is not part of it, and the database's error is logged, never answered. `GET /api/v1/health` stays the answer for people (and a liveness check: it answers while the process runs).
+
+**Operation ID:** `readiness`
+
+**Sign-in:** none; this operation is public.
+
+**Example request.** Replace sample names, IDs and body values with resources and settings from your installation.
+
+```sh
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/ready" \
+  -H "Accept: application/json"
+```
+
+**TypeScript:**
+
+```ts
+const result = await client.request("readiness", {});
+```
+
+**Response `200`** — Done; the response holds the result..
+
+Content-Type: `application/json`.
+
+**Example response** from a test installation; your IDs, names and times differ.
+
+```json
+{
+  "status": "ready"
+}
+```
+
+**Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
+
+| Status | Codes |
+|---|---|
+| `429` | `rate_limited` |
+| `503` | `not_ready`, `database_not_configured`, `store_unavailable` |
+
 ### `GET /api/v1/settings`
 
 The settings this control plane runs with: every setting the control plane and the worker read, the value when it may be shown (never a secret, a key or a certificate path), whether it is the default and where it came from; sign-in settings saved in the Console; the workers seen recently. Needs `cluster.view` on the platform.
@@ -690,10 +731,10 @@ Content-Type: `application/json`.
       "id": "docs-worker",
       "host": "unknown",
       "version": "0.0.0-dev",
-      "lastSeen": "2026-12-10T22:05:39.568178Z"
+      "lastSeen": "2026-12-11T00:07:38.009048Z"
     }
   ],
-  "readAt": "2026-12-10T22:05:24.455725Z"
+  "readAt": "2026-12-11T00:07:22.904711Z"
 }
 ```
 
@@ -798,7 +839,7 @@ Content-Type: `application/json`.
 ```json
 {
   "token": "<token, shown once>",
-  "expiresAt": "2026-12-11T06:05:21.019424Z",
+  "expiresAt": "2026-12-11T08:07:20.188489Z",
   "name": "Ada Lovelace"
 }
 ```
@@ -935,15 +976,15 @@ tar -tf support-bundle.tar
 **Example contents:**
 
 ```text
-apelora-support-20261210-220540/manifest.json
-apelora-support-20261210-220540/versions.json
-apelora-support-20261210-220540/settings.json
-apelora-support-20261210-220540/health.json
-apelora-support-20261210-220540/preflight.json
-apelora-support-20261210-220540/jobs-failed.json
-apelora-support-20261210-220540/metrics.txt
-apelora-support-20261210-220540/logs/README.txt
-apelora-support-20261210-220540/README.txt
+apelora-support-20261211-000739/manifest.json
+apelora-support-20261211-000739/versions.json
+apelora-support-20261211-000739/settings.json
+apelora-support-20261211-000739/health.json
+apelora-support-20261211-000739/preflight.json
+apelora-support-20261211-000739/jobs-failed.json
+apelora-support-20261211-000739/metrics.txt
+apelora-support-20261211-000739/logs/README.txt
+apelora-support-20261211-000739/README.txt
 ```
 
 **Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
@@ -1111,7 +1152,7 @@ const result = await client.request("metrics", {});
 
 Content-Type: `text/plain`.
 
-**Example response** from a test installation; your IDs, names and times differ. The first 15 of 1829 lines.
+**Example response** from a test installation; your IDs, names and times differ. The first 15 of 1844 lines.
 
 ```text
 # HELP apelora_build_info Always 1: which component, version and commit is running.

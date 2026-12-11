@@ -1,5 +1,5 @@
 {
- "openapiSha256": "c9792c408d4241a5bde81c05b2efa2bb4dcbae38dcdaf78f977d263fce443fd3",
+ "openapiSha256": "9c325f9365e0ab701d5ff1fde68fc12521178fea88af1894bd346aeb80c1d088",
  "operations": {
   "acknowledge_alert": {
    "400": [
@@ -1823,6 +1823,11 @@
    ],
    "503": [
     "database_not_configured"
+   ]
+  },
+  "readiness": {
+   "503": [
+    "not_ready"
    ]
   },
   "register_machine": {

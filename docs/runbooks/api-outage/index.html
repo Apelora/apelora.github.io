@@ -88,6 +88,10 @@
 <h2 id="find-which-part-is-down">Find which part is down</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">What you see</th><th scope="col">Which part is down</th></tr></thead><tbody><tr><td>The Studio and the Fabric Console say the API is not reachable</td><td>The control plane</td></tr><tr><td>Deployments are accepted but stay queued, and lost replicas are not replaced</td><td>The worker</td></tr><tr><td>Both services fail requests that need stored data</td><td>PostgreSQL</td></tr></tbody></table></div>
 <p>The Studio and the Fabric Console show the error. They never fill in data they could not read.</p>
+<p>From a shell on the host, readiness says the same in one request each (releases after <code>v0.1.0-alpha.13</code>):</p>
+<pre data-lang="sh" tabindex="0"><code>curl -s http://127.0.0.1:8080/api/v1/ready; echo   # the control plane
+curl -s http://127.0.0.1:9471/readyz; echo         # the worker</code></pre>
+<p><code>{&quot;status&quot;:&quot;ready&quot;}</code> means that part answers and reaches PostgreSQL. <code>&quot;the database does not answer&quot;</code> from both points at PostgreSQL. No answer at all means that process is not running. The example collector's rule <code>ApeloraControlPlaneNotReady</code> fires on the same condition (<a href="/docs/concepts/monitoring/#example-alert-rules-infraobservealertsyml">monitoring</a>).</p>
 <h2 id="the-control-plane-is-down">The control plane is down</h2>
 <p>While it is down, nothing new can be deployed.</p>
 <ol><li><strong>Restart the control plane.</strong> For example: <code>sudo systemctl restart apelora-control-plane</code>.</li><li><strong>Check its settings if it does not start.</strong> It needs the database address (<code>DATABASE_URL</code>) and its Incus settings. Its log says what is missing (see <a href="/docs/runbooks/troubleshooting/">troubleshooting</a>).</li><li><strong>Check.</strong> The Fabric Console loads, and <strong>Health</strong> shows the control plane.</li></ol>
