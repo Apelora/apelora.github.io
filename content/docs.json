@@ -65,6 +65,7 @@
       "architecture/ACCESS-AND-ROLES",
       "architecture/IDENTITY-AND-AUTHORIZATION",
       "architecture/MONITORING",
+      "architecture/AVAILABILITY-AND-RECOVERY",
       "architecture/DISCONNECTED"
     ],
     "runbooks": [
@@ -332,7 +333,8 @@
     "guides/incus-troubleshooting": "Incus upgrades and troubleshooting",
     "guides/sectors": "Another cluster as a sector",
     "guides/hardening-apelora": "Harden an installation",
-    "development/SCHEMA-CHANGES": "Schema changes: expand, then contract"
+    "development/SCHEMA-CHANGES": "Schema changes: expand, then contract",
+    "architecture/AVAILABILITY-AND-RECOVERY": "Availability and recovery"
   },
   "extraImages": [
     "01-commerce-stack-1440x900",

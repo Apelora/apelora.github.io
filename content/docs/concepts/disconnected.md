@@ -2,7 +2,7 @@
 title: Running Apelora without internet access
 section: concepts
 slug: disconnected
-order: 8
+order: 9
 label: Without internet access
 source: docs/architecture/DISCONNECTED.md
 summary: This page explains what an installation with no internet access needs, what Apelora does for it, and what the operator provides inside the site. Such a site is called disconnected, or air-gapped when…
