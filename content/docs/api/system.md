@@ -136,7 +136,7 @@ Content-Type: `application/json`.
   "incus": {
     "connected": false
   },
-  "checkedAt": "2026-12-11T16:09:12.917605Z"
+  "checkedAt": "2026-12-12T00:53:51.560199Z"
 }
 ```
 
@@ -176,14 +176,14 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "checkedAt": "2026-12-11T16:10:59.669079Z",
+  "checkedAt": "2026-12-12T00:54:15.340855Z",
   "overall": "degraded",
   "controlPlane": {
     "state": "healthy",
     "version": "0.0.0-dev",
     "apiVersion": "v1",
-    "startedAt": "2026-12-11T16:10:12.253316Z",
-    "uptimeSecs": 47,
+    "startedAt": "2026-12-12T00:53:57.673047Z",
+    "uptimeSecs": 17,
     "auth": "tokens",
     "provider": "mock",
     "reason": null,
@@ -191,7 +191,7 @@ Content-Type: `application/json`.
   },
   "database": {
     "state": "healthy",
-    "roundTripMs": 6.4,
+    "roundTripMs": 1.8,
     "schemaVersion": 40,
     "expectedSchemaVersion": 40,
     "reason": null,
@@ -204,9 +204,9 @@ Content-Type: `application/json`.
         "id": "docs-worker",
         "host": "unknown",
         "version": "0.0.0-dev",
-        "startedAt": "2026-12-11T16:10:12.477889Z",
-        "lastSeen": "2026-12-11T16:10:57.676785Z",
-        "secondsSinceSeen": 1,
+        "startedAt": "2026-12-12T00:53:57.726577Z",
+        "lastSeen": "2026-12-12T00:54:12.733549Z",
+        "secondsSinceSeen": 2,
         "state": "running"
       }
     ],
@@ -241,7 +241,7 @@ Content-Type: `application/json`.
       "other": 0
     },
     "reason": "Mock data: no Incus server is configured",
-    "nextStep": "Set APELORA_INCUS_URL and the certificate paths to read a real cluster"
+    "nextStep": "Give the control plane your cluster's address and its Incus identity: the APELORA_INCUS_URL and certificate settings, step 4 of the install guide"
   },
   "networks": {
     "state": "healthy",
@@ -309,7 +309,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-11T16:10:59.678253Z"
+    "observedAt": "2026-12-12T00:54:15.344632Z"
   },
   "clustered": true,
   "items": [
@@ -731,10 +731,10 @@ Content-Type: `application/json`.
       "id": "docs-worker",
       "host": "unknown",
       "version": "0.0.0-dev",
-      "lastSeen": "2026-12-11T16:10:57.676785Z"
+      "lastSeen": "2026-12-12T00:54:12.733549Z"
     }
   ],
-  "readAt": "2026-12-11T16:10:12.253316Z"
+  "readAt": "2026-12-12T00:53:57.673047Z"
 }
 ```
 
@@ -839,7 +839,7 @@ Content-Type: `application/json`.
 ```json
 {
   "token": "<token, shown once>",
-  "expiresAt": "2026-12-12T00:09:24.740955Z",
+  "expiresAt": "2026-12-12T08:53:52.931577Z",
   "name": "Ada Lovelace"
 }
 ```
@@ -976,15 +976,15 @@ tar -tf support-bundle.tar
 **Example contents:**
 
 ```text
-apelora-support-20261211-161105/manifest.json
-apelora-support-20261211-161105/versions.json
-apelora-support-20261211-161105/settings.json
-apelora-support-20261211-161105/health.json
-apelora-support-20261211-161105/preflight.json
-apelora-support-20261211-161105/jobs-failed.json
-apelora-support-20261211-161105/metrics.txt
-apelora-support-20261211-161105/logs/README.txt
-apelora-support-20261211-161105/README.txt
+apelora-support-20261212-005415/manifest.json
+apelora-support-20261212-005415/versions.json
+apelora-support-20261212-005415/settings.json
+apelora-support-20261212-005415/health.json
+apelora-support-20261212-005415/preflight.json
+apelora-support-20261212-005415/jobs-failed.json
+apelora-support-20261212-005415/metrics.txt
+apelora-support-20261212-005415/logs/README.txt
+apelora-support-20261212-005415/README.txt
 ```
 
 **Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
