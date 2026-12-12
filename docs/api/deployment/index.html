@@ -73,7 +73,7 @@
       <p class="dn-heading">Project and engineering</p>
       <details class="dn-group"><summary>Project status and roadmap<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/project/current-state/">What works today</a></li><li><a href="/docs/project/testing-without-hardware/">Testing without hardware</a></li><li><a href="/docs/project/global-fabric/">The global fabric</a></li><li><a href="/docs/project/hypervisor-providers/">Runtime providers</a></li><li><a href="/docs/project/cloud-roadmap/">Roadmap to a full cloud</a></li></ul></details>
       <details class="dn-group"><summary>Design notes<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/design/application-deployment/">Deploying an application from the Studio</a></li><li><a href="/docs/design/applications-view/">Applications view: create an application, open its canvas</a></li><li><a href="/docs/design/application-readiness/">Application-level readiness</a></li><li><a href="/docs/design/health-and-capacity/">Health and capacity</a></li><li><a href="/docs/design/alerts/">Alerts</a></li><li><a href="/docs/design/mobility-and-ha/">Moving modules and surviving failures</a></li><li><a href="/docs/design/vm-recovery-on-shared-storage/">Restarting a virtual machine</a></li><li><a href="/docs/design/node-enrolment/">Enrolling a server</a></li><li><a href="/docs/design/provisioner-maas/">Installing a server with MAAS</a></li><li><a href="/docs/design/sign-in-methods/">Sign-in methods: local accounts and a directory</a></li><li><a href="/docs/design/tenancy-isolation/">Tenancy isolation and quotas</a></li><li><a href="/docs/design/capacity-global-fabric/">Capacity: a global fabric</a></li><li><a href="/docs/design/studio-architecture/">Studio architecture</a></li><li><a href="/docs/design/studio-interface/">Studio interface</a></li><li><a href="/docs/design/certificates-and-names/">Certificates and names</a></li><li><a href="/docs/design/enterprise-readiness/">Enterprise readiness review</a></li></ul></details>
-      <details class="dn-group"><summary>Decisions<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/decisions/0001-incus-first/">0001 · Incus-first runtime and control-plane boundaries</a></li><li><a href="/docs/decisions/0002-bare-metal-provisioning-maas/">0002 · Bare-metal provisioning through MAAS</a></li><li><a href="/docs/decisions/0003-incus-identities-and-cluster-join/">0003 · Two Incus identities; members join with single-use tokens</a></li><li><a href="/docs/decisions/0004-service-discovery/">0004 · Service discovery: stable addresses, delivered as environment; DNS optional later</a></li><li><a href="/docs/decisions/0005-access-model/">0005 · Access model: roles bound to scopes, applications owned by projects</a></li><li><a href="/docs/decisions/0006-modules/">0006 · The parts of an application are called modules</a></li><li><a href="/docs/decisions/0007-sign-in-methods/">0007 · Sign-in methods: identity providers, local accounts and a directory</a></li><li><a href="/docs/decisions/0008-sectors/">0008 · Sectors: linking Incus clusters into one fabric</a></li><li><a href="/docs/decisions/0009-global-fabric/">0009 · A global fabric: regions, sites and sectors, with a control plane per region</a></li><li><a href="/docs/decisions/0010-disconnected-installations/">0010 · Installations without internet access (air-gapped and disconnected)</a></li><li><a href="/docs/decisions/0011-one-design-every-size/">0011 · One design at every size: same mechanisms from three servers to the global fabric</a></li><li><a href="/docs/decisions/0012-tenancy-on-incus-projects/">0012 · Environments own restricted Incus projects that Apelora prepares; quotas are Apelora's, mirrored as Incus limits</a></li><li><a href="/docs/decisions/0013-fencing-before-restart/">0013 · Fencing before a module restarts on another server</a></li><li><a href="/docs/decisions/0014-bmc-power-off-fencing/">0014 · Fencing by switching a server off through its BMC</a></li><li><a href="/docs/decisions/0015-application-lifecycle-verbs/">0015 · Application lifecycle verbs: Shut down, Stop, and Migrate</a></li><li><a href="/docs/decisions/0016-group-mappings-name-their-source/">0016 · A group mapped from outside Apelora names its source</a></li><li><a href="/docs/decisions/0017-follow-the-newest-incus-release/">0017 · Apelora follows the newest Incus release</a></li><li><a href="/docs/decisions/0018-deploying-into-a-sector/">0018 · Deploying an application into a sector</a></li><li><a href="/docs/decisions/0019-certificates-and-tls/">0019 · Certificates and TLS: issuers, an encrypted store, an edge per application, one trust bundle</a></li><li><a href="/docs/decisions/0020-names-for-published-applications/">0020 · Names for published applications: granted domains, fed to the organisation's DNS</a></li><li><a href="/docs/decisions/0021-a-replica-joins-a-service-once-another-member-reaches-it/">0021 · A replica joins a serving service address once another member reaches it</a></li><li><a href="/docs/decisions/0023-schema-changes-run-by-the-owner-services-run-least-privilege/">0023 · Schema changes are run by the database owner; the services run with least privilege</a></li><li><a href="/docs/decisions/0024-enterprise-roadmap-decisions/">0024 · Decisions on the enterprise readiness questions</a></li><li><a href="/docs/decisions/0025-schema-changes-expand-then-contract/">0025 · Schema changes expand first and contract a release later; the previous release runs on the new schema</a></li><li><a href="/docs/decisions/0026-jobs-run-side-by-side-recovery-first/">0026 · Jobs run side by side in each worker, recovery first</a></li><li><a href="/docs/decisions/0027-one-plane-drives-a-cluster/">0027 · One plane drives a cluster: a plane id and epoch recorded in Incus</a></li></ul></details>
+      <details class="dn-group"><summary>Decisions<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/decisions/0001-incus-first/">0001 · Incus-first runtime and control-plane boundaries</a></li><li><a href="/docs/decisions/0002-bare-metal-provisioning-maas/">0002 · Bare-metal provisioning through MAAS</a></li><li><a href="/docs/decisions/0003-incus-identities-and-cluster-join/">0003 · Two Incus identities; members join with single-use tokens</a></li><li><a href="/docs/decisions/0004-service-discovery/">0004 · Service discovery: stable addresses, delivered as environment; DNS optional later</a></li><li><a href="/docs/decisions/0005-access-model/">0005 · Access model: roles bound to scopes, applications owned by projects</a></li><li><a href="/docs/decisions/0006-modules/">0006 · The parts of an application are called modules</a></li><li><a href="/docs/decisions/0007-sign-in-methods/">0007 · Sign-in methods: identity providers, local accounts and a directory</a></li><li><a href="/docs/decisions/0008-sectors/">0008 · Sectors: linking Incus clusters into one fabric</a></li><li><a href="/docs/decisions/0009-global-fabric/">0009 · A global fabric: regions, sites and sectors, with a control plane per region</a></li><li><a href="/docs/decisions/0010-disconnected-installations/">0010 · Installations without internet access (air-gapped and disconnected)</a></li><li><a href="/docs/decisions/0011-one-design-every-size/">0011 · One design at every size: same mechanisms from three servers to the global fabric</a></li><li><a href="/docs/decisions/0012-tenancy-on-incus-projects/">0012 · Environments own restricted Incus projects that Apelora prepares; quotas are Apelora's, mirrored as Incus limits</a></li><li><a href="/docs/decisions/0013-fencing-before-restart/">0013 · Fencing before a module restarts on another server</a></li><li><a href="/docs/decisions/0014-bmc-power-off-fencing/">0014 · Fencing by switching a server off through its BMC</a></li><li><a href="/docs/decisions/0015-application-lifecycle-verbs/">0015 · Application lifecycle verbs: Shut down, Stop, and Migrate</a></li><li><a href="/docs/decisions/0016-group-mappings-name-their-source/">0016 · A group mapped from outside Apelora names its source</a></li><li><a href="/docs/decisions/0017-follow-the-newest-incus-release/">0017 · Apelora follows the newest Incus release</a></li><li><a href="/docs/decisions/0018-deploying-into-a-sector/">0018 · Deploying an application into a sector</a></li><li><a href="/docs/decisions/0019-certificates-and-tls/">0019 · Certificates and TLS: issuers, an encrypted store, an edge per application, one trust bundle</a></li><li><a href="/docs/decisions/0020-names-for-published-applications/">0020 · Names for published applications: granted domains, fed to the organisation's DNS</a></li><li><a href="/docs/decisions/0021-a-replica-joins-a-service-once-another-member-reaches-it/">0021 · A replica joins a serving service address once another member reaches it</a></li><li><a href="/docs/decisions/0023-schema-changes-run-by-the-owner-services-run-least-privilege/">0023 · Schema changes are run by the database owner; the services run with least privilege</a></li><li><a href="/docs/decisions/0024-enterprise-roadmap-decisions/">0024 · Decisions on the enterprise readiness questions</a></li><li><a href="/docs/decisions/0025-schema-changes-expand-then-contract/">0025 · Schema changes expand first and contract a release later; the previous release runs on the new schema</a></li><li><a href="/docs/decisions/0026-jobs-run-side-by-side-recovery-first/">0026 · Jobs run side by side in each worker, recovery first</a></li><li><a href="/docs/decisions/0027-one-plane-drives-a-cluster/">0027 · One plane drives a cluster: a plane id and epoch recorded in Incus</a></li><li><a href="/docs/decisions/0028-volume-exports-leave-the-cluster-encrypted/">0028 · Volume backups leave the cluster as encrypted exports: a mounted directory first, then an object store</a></li><li><a href="/docs/decisions/0029-apelora-reaches-incus-through-every-member/">0029 · Apelora reaches Incus through every member, not one</a></li></ul></details>
       <details class="dn-group"><summary>Contribute<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/contribute/test-cluster/">Disposable Incus test cluster</a></li><li><a href="/docs/contribute/production-like-tests/">Production-like tests</a></li><li><a href="/docs/contribute/ci/">Continuous integration</a></li><li><a href="/docs/contribute/implementation-phases/">Implementation phases</a></li><li><a href="/docs/contribute/console-plan/">Fabric Console: what is missing, and the build plan</a></li><li><a href="/docs/contribute/schema-changes/">Schema changes: expand, then contract</a></li><li><a href="/docs/contribute/lessons-learned/">Lessons learned</a></li><li><a href="/docs/contribute/mutation-testing/">Mutation testing</a></li><li><a href="/docs/contribute/upstream-incus/">Staying in sync with upstream Incus</a></li><li><a href="/docs/contribute/mcp-hosting/">MCP and tooling: what runs where</a></li></ul></details>
     </nav>
       <article class="docs-body">
@@ -126,7 +126,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances&quot; \
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;jobId&quot;: &quot;aaad65d2-8194-433b-b0b3-9a6e3fd5d0b8&quot;,
+  &quot;jobId&quot;: &quot;2a54b1a1-1e89-44de-9f45-42b08cc9e41c&quot;,
   &quot;created&quot;: true
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
@@ -150,7 +150,7 @@ curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/instances/apelora/
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;jobId&quot;: &quot;8bc06960-6112-4e9b-ab42-5b53001f0be9&quot;,
+  &quot;jobId&quot;: &quot;d050f97a-fd6a-4e3d-9b05-e932951e73e1&quot;,
   &quot;created&quot;: true
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
@@ -176,7 +176,7 @@ curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/instances/apelora/
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-12T15:14:57.081835Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-12T19:01:38.207135Z&quot;
   },
   &quot;plan&quot;: {
     &quot;instance&quot;: &quot;mock-web-01&quot;,
@@ -223,7 +223,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/shop-prod/
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;jobId&quot;: &quot;a486c3e0-cace-457e-bfe6-85b8cc9ff61d&quot;,
+  &quot;jobId&quot;: &quot;61f6b893-b50b-4a8e-b394-3bca7346a54b&quot;,
   &quot;created&quot;: true
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
@@ -254,7 +254,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;jobId&quot;: &quot;37b3bf0c-95b0-4551-8596-ea4ae724dcb7&quot;,
+  &quot;jobId&quot;: &quot;f1973f05-8e55-49fe-9827-dbc96de1e22c&quot;,
   &quot;created&quot;: true
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
@@ -281,7 +281,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;53148934-c381-4405-adf4-1113f0347aa2&quot;,
+      &quot;id&quot;: &quot;0765eeb1-f21b-44ab-b3b5-aa35933f4383&quot;,
       &quot;kind&quot;: &quot;instance.create&quot;,
       &quot;status&quot;: &quot;pending&quot;,
       &quot;attempts&quot;: 0,
@@ -289,7 +289,62 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
       &quot;lastError&quot;: null,
       &quot;incusOperation&quot;: null,
       &quot;incusOperations&quot;: [],
-      &quot;requestId&quot;: &quot;91d622a1-beef-4b90-885b-6d213767d830&quot;,
+      &quot;requestId&quot;: &quot;0161b36a-7759-4fdb-a89d-56c25cbfd47f&quot;,
+      &quot;request&quot;: {
+        &quot;architectures&quot;: [
+          &quot;x86_64&quot;,
+          &quot;aarch64&quot;
+        ],
+        &quot;config&quot;: {
+          &quot;environment.APELORA_SERVICE_CACHE_01&quot;: &quot;shop-cache-01&quot;,
+          &quot;environment.APELORA_SERVICE_DB_01&quot;: &quot;shop-db-01&quot;,
+          &quot;limits.cpu&quot;: &quot;1&quot;,
+          &quot;limits.memory&quot;: &quot;512MiB&quot;
+        },
+        &quot;kind&quot;: &quot;container&quot;,
+        &quot;name&quot;: &quot;shop-web-01&quot;,
+        &quot;owner&quot;: {
+          &quot;application&quot;: &quot;shop&quot;,
+          &quot;module&quot;: &quot;web-01&quot;,
+          &quot;replica&quot;: 1
+        },
+        &quot;profiles&quot;: [],
+        &quot;project&quot;: &quot;shop-prod&quot;,
+        &quot;source&quot;: {
+          &quot;alias&quot;: &quot;library/nginx@sha256:eb1c896deef834f4e056829fd6dadac8305501f16cc71ba65fb252c8d0aa168e&quot;,
+          &quot;protocol&quot;: &quot;oci&quot;,
+          &quot;server&quot;: &quot;https://docker.io&quot;
+        },
+        &quot;start&quot;: true
+      },
+      &quot;createdAt&quot;: &quot;2026-12-12T19:01:38.052948Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-12T19:01:38.052948Z&quot;,
+      &quot;queuedBy&quot;: &quot;token:docs-verifier&quot;,
+      &quot;retryOf&quot;: null,
+      &quot;retriedBy&quot;: null,
+      &quot;cancelRequestedAt&quot;: null,
+      &quot;cancelRequestedBy&quot;: null,
+      &quot;actions&quot;: {
+        &quot;retry&quot;: {
+          &quot;allowed&quot;: false,
+          &quot;reason&quot;: &quot;Only failed jobs can be retried.&quot;
+        },
+        &quot;cancel&quot;: {
+          &quot;allowed&quot;: true,
+          &quot;reason&quot;: null
+        }
+      }
+    },
+    {
+      &quot;id&quot;: &quot;3fc715f6-e012-4377-ad21-810410b124cd&quot;,
+      &quot;kind&quot;: &quot;instance.create&quot;,
+      &quot;status&quot;: &quot;pending&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;maxAttempts&quot;: 5,
+      &quot;lastError&quot;: null,
+      &quot;incusOperation&quot;: null,
+      &quot;incusOperations&quot;: [],
+      &quot;requestId&quot;: &quot;0161b36a-7759-4fdb-a89d-56c25cbfd47f&quot;,
       &quot;request&quot;: {
         &quot;architectures&quot;: [
           &quot;x86_64&quot;,
@@ -325,63 +380,8 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
           }
         ]
       },
-      &quot;createdAt&quot;: &quot;2026-12-12T15:14:56.648445Z&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-12T15:14:56.648445Z&quot;,
-      &quot;queuedBy&quot;: &quot;token:docs-verifier&quot;,
-      &quot;retryOf&quot;: null,
-      &quot;retriedBy&quot;: null,
-      &quot;cancelRequestedAt&quot;: null,
-      &quot;cancelRequestedBy&quot;: null,
-      &quot;actions&quot;: {
-        &quot;retry&quot;: {
-          &quot;allowed&quot;: false,
-          &quot;reason&quot;: &quot;Only failed jobs can be retried.&quot;
-        },
-        &quot;cancel&quot;: {
-          &quot;allowed&quot;: true,
-          &quot;reason&quot;: null
-        }
-      }
-    },
-    {
-      &quot;id&quot;: &quot;b301b8b6-803f-4578-9219-3de4d11911f1&quot;,
-      &quot;kind&quot;: &quot;instance.create&quot;,
-      &quot;status&quot;: &quot;pending&quot;,
-      &quot;attempts&quot;: 0,
-      &quot;maxAttempts&quot;: 5,
-      &quot;lastError&quot;: null,
-      &quot;incusOperation&quot;: null,
-      &quot;incusOperations&quot;: [],
-      &quot;requestId&quot;: &quot;91d622a1-beef-4b90-885b-6d213767d830&quot;,
-      &quot;request&quot;: {
-        &quot;architectures&quot;: [
-          &quot;x86_64&quot;,
-          &quot;aarch64&quot;
-        ],
-        &quot;config&quot;: {
-          &quot;environment.APELORA_SERVICE_CACHE_01&quot;: &quot;shop-cache-01&quot;,
-          &quot;environment.APELORA_SERVICE_DB_01&quot;: &quot;shop-db-01&quot;,
-          &quot;limits.cpu&quot;: &quot;1&quot;,
-          &quot;limits.memory&quot;: &quot;512MiB&quot;
-        },
-        &quot;kind&quot;: &quot;container&quot;,
-        &quot;name&quot;: &quot;shop-web-01&quot;,
-        &quot;owner&quot;: {
-          &quot;application&quot;: &quot;shop&quot;,
-          &quot;module&quot;: &quot;web-01&quot;,
-          &quot;replica&quot;: 1
-        },
-        &quot;profiles&quot;: [],
-        &quot;project&quot;: &quot;shop-prod&quot;,
-        &quot;source&quot;: {
-          &quot;alias&quot;: &quot;library/nginx@sha256:eb1c896deef834f4e056829fd6dadac8305501f16cc71ba65fb252c8d0aa168e&quot;,
-          &quot;protocol&quot;: &quot;oci&quot;,
-          &quot;server&quot;: &quot;https://docker.io&quot;
-        },
-        &quot;start&quot;: true
-      },
-      &quot;createdAt&quot;: &quot;2026-12-12T15:14:56.648445Z&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-12T15:14:56.648445Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-12T19:01:38.052948Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-12T19:01:38.052948Z&quot;,
       &quot;queuedBy&quot;: &quot;token:docs-verifier&quot;,
       &quot;retryOf&quot;: null,
       &quot;retriedBy&quot;: null,
@@ -409,16 +409,16 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
 <p><strong>Needs:</strong> <code>read-inventory</code>.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Job id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/jobs/b301b8b6-803f-4578-9219-3de4d11911f1&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/jobs/0765eeb1-f21b-44ab-b3b5-aa35933f4383&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;job&quot;, { params: { id: &quot;b301b8b6-803f-4578-9219-3de4d11911f1&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;job&quot;, { params: { id: &quot;0765eeb1-f21b-44ab-b3b5-aa35933f4383&quot; } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;id&quot;: &quot;b301b8b6-803f-4578-9219-3de4d11911f1&quot;,
+  &quot;id&quot;: &quot;0765eeb1-f21b-44ab-b3b5-aa35933f4383&quot;,
   &quot;kind&quot;: &quot;instance.create&quot;,
   &quot;status&quot;: &quot;succeeded&quot;,
   &quot;attempts&quot;: 1,
@@ -428,7 +428,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
   &quot;incusOperations&quot;: [
     &quot;00000000-0000-4000-8000-000000000002&quot;
   ],
-  &quot;requestId&quot;: &quot;91d622a1-beef-4b90-885b-6d213767d830&quot;,
+  &quot;requestId&quot;: &quot;0161b36a-7759-4fdb-a89d-56c25cbfd47f&quot;,
   &quot;request&quot;: {
     &quot;architectures&quot;: [
       &quot;x86_64&quot;,
@@ -456,8 +456,8 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
     },
     &quot;start&quot;: true
   },
-  &quot;createdAt&quot;: &quot;2026-12-12T15:14:56.648445Z&quot;,
-  &quot;updatedAt&quot;: &quot;2026-12-12T15:14:57.917795Z&quot;,
+  &quot;createdAt&quot;: &quot;2026-12-12T19:01:38.052948Z&quot;,
+  &quot;updatedAt&quot;: &quot;2026-12-12T19:01:38.683489Z&quot;,
   &quot;queuedBy&quot;: &quot;token:docs-verifier&quot;,
   &quot;retryOf&quot;: null,
   &quot;retriedBy&quot;: null,
@@ -483,18 +483,18 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Job id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/jobs/ba74f533-cc59-4dc7-b12c-e7cc5cf3315f/cancel&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/jobs/2dfa1147-d52f-4904-97f9-3c34d7b4da5e/cancel&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;cancel_job&quot;, { params: { id: &quot;ba74f533-cc59-4dc7-b12c-e7cc5cf3315f&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;cancel_job&quot;, { params: { id: &quot;2dfa1147-d52f-4904-97f9-3c34d7b4da5e&quot; } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;outcome&quot;: &quot;cancelled&quot;,
   &quot;job&quot;: {
-    &quot;id&quot;: &quot;ba74f533-cc59-4dc7-b12c-e7cc5cf3315f&quot;,
+    &quot;id&quot;: &quot;2dfa1147-d52f-4904-97f9-3c34d7b4da5e&quot;,
     &quot;kind&quot;: &quot;instance.create&quot;,
     &quot;status&quot;: &quot;cancelled&quot;,
     &quot;attempts&quot;: 0,
@@ -502,7 +502,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
     &quot;lastError&quot;: null,
     &quot;incusOperation&quot;: null,
     &quot;incusOperations&quot;: [],
-    &quot;requestId&quot;: &quot;8d87df31-b438-4b85-a110-e9cbe71ee604&quot;,
+    &quot;requestId&quot;: &quot;fc92f709-f942-4e94-b0f1-5692026b553c&quot;,
     &quot;request&quot;: {
       &quot;architectures&quot;: [
         &quot;x86_64&quot;
@@ -522,12 +522,12 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
       },
       &quot;start&quot;: true
     },
-    &quot;createdAt&quot;: &quot;2026-12-12T15:14:56.930819Z&quot;,
-    &quot;updatedAt&quot;: &quot;2026-12-12T15:14:56.955058Z&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-12T19:01:38.145308Z&quot;,
+    &quot;updatedAt&quot;: &quot;2026-12-12T19:01:38.155842Z&quot;,
     &quot;queuedBy&quot;: &quot;token:docs-verifier&quot;,
     &quot;retryOf&quot;: null,
     &quot;retriedBy&quot;: null,
-    &quot;cancelRequestedAt&quot;: &quot;2026-12-12T15:14:56.955058Z&quot;,
+    &quot;cancelRequestedAt&quot;: &quot;2026-12-12T19:01:38.155842Z&quot;,
     &quot;cancelRequestedBy&quot;: &quot;token:docs-verifier&quot;,
     &quot;actions&quot;: {
       &quot;retry&quot;: {
@@ -549,17 +549,17 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
 <p><strong>Needs:</strong> a signed-in caller; the server decides what that caller may see.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Job id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/jobs/b301b8b6-803f-4578-9219-3de4d11911f1/detail&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/jobs/0765eeb1-f21b-44ab-b3b5-aa35933f4383/detail&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;job_detail&quot;, { params: { id: &quot;b301b8b6-803f-4578-9219-3de4d11911f1&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;job_detail&quot;, { params: { id: &quot;0765eeb1-f21b-44ab-b3b5-aa35933f4383&quot; } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;job&quot;: {
-    &quot;id&quot;: &quot;b301b8b6-803f-4578-9219-3de4d11911f1&quot;,
+    &quot;id&quot;: &quot;0765eeb1-f21b-44ab-b3b5-aa35933f4383&quot;,
     &quot;kind&quot;: &quot;instance.create&quot;,
     &quot;status&quot;: &quot;succeeded&quot;,
     &quot;attempts&quot;: 1,
@@ -569,7 +569,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
     &quot;incusOperations&quot;: [
       &quot;00000000-0000-4000-8000-000000000002&quot;
     ],
-    &quot;requestId&quot;: &quot;91d622a1-beef-4b90-885b-6d213767d830&quot;,
+    &quot;requestId&quot;: &quot;0161b36a-7759-4fdb-a89d-56c25cbfd47f&quot;,
     &quot;request&quot;: {
       &quot;architectures&quot;: [
         &quot;x86_64&quot;,
@@ -597,8 +597,8 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
       },
       &quot;start&quot;: true
     },
-    &quot;createdAt&quot;: &quot;2026-12-12T15:14:56.648445Z&quot;,
-    &quot;updatedAt&quot;: &quot;2026-12-12T15:14:57.917795Z&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-12T19:01:38.052948Z&quot;,
+    &quot;updatedAt&quot;: &quot;2026-12-12T19:01:38.683489Z&quot;,
     &quot;queuedBy&quot;: &quot;token:docs-verifier&quot;,
     &quot;retryOf&quot;: null,
     &quot;retriedBy&quot;: null,
@@ -617,14 +617,14 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
   },
   &quot;application&quot;: &quot;shop&quot;,
   &quot;target&quot;: &quot;shop-prod/shop-web-01&quot;,
-  &quot;startedAt&quot;: &quot;2026-12-12T15:14:57.866966Z&quot;,
-  &quot;finishedAt&quot;: &quot;2026-12-12T15:14:57.917795Z&quot;,
+  &quot;startedAt&quot;: &quot;2026-12-12T19:01:38.658306Z&quot;,
+  &quot;finishedAt&quot;: &quot;2026-12-12T19:01:38.683489Z&quot;,
   &quot;attempts&quot;: [
     {
       &quot;attempt&quot;: 1,
       &quot;worker&quot;: &quot;docs-worker&quot;,
-      &quot;startedAt&quot;: &quot;2026-12-12T15:14:57.866966Z&quot;,
-      &quot;endedAt&quot;: &quot;2026-12-12T15:14:57.917795Z&quot;,
+      &quot;startedAt&quot;: &quot;2026-12-12T19:01:38.658306Z&quot;,
+      &quot;endedAt&quot;: &quot;2026-12-12T19:01:38.683489Z&quot;,
       &quot;outcome&quot;: &quot;succeeded&quot;,
       &quot;error&quot;: null,
       &quot;incusOperations&quot;: [
@@ -634,20 +634,20 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
   ],
   &quot;linked&quot;: [
     {
-      &quot;id&quot;: &quot;53148934-c381-4405-adf4-1113f0347aa2&quot;,
+      &quot;id&quot;: &quot;3fc715f6-e012-4377-ad21-810410b124cd&quot;,
       &quot;kind&quot;: &quot;instance.create&quot;,
       &quot;status&quot;: &quot;succeeded&quot;,
       &quot;relation&quot;: &quot;same-request&quot;,
       &quot;target&quot;: &quot;shop-prod/shop-cache-01&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-12T15:14:56.648445Z&quot;
+      &quot;createdAt&quot;: &quot;2026-12-12T19:01:38.052948Z&quot;
     },
     {
-      &quot;id&quot;: &quot;f2f6902a-f09b-4363-9809-38ed8ad5b0c3&quot;,
+      &quot;id&quot;: &quot;ce962dc5-c53e-443d-b704-733a5e6ebc2c&quot;,
       &quot;kind&quot;: &quot;instance.create&quot;,
       &quot;status&quot;: &quot;succeeded&quot;,
       &quot;relation&quot;: &quot;same-request&quot;,
       &quot;target&quot;: &quot;shop-prod/shop-db-01&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-12T15:14:56.648445Z&quot;
+      &quot;createdAt&quot;: &quot;2026-12-12T19:01:38.052948Z&quot;
     }
   ],
   &quot;safePoints&quot;: &quot;Only before the instance is created. Once it exists, its volumes are attached and it is started, so a cancelled create never leaves a half-built instance.&quot;
@@ -663,17 +663,17 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
 <pre data-lang="sh" tabindex="0"><code># Generate once per distinct change; keep this value when retrying.
 IDEMPOTENCY_KEY=$(uuidgen)
-curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/jobs/0e3eabd4-c135-4d08-a14b-f5c8abf0b869/retry&quot; \
+curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/jobs/8f7ad971-4669-4ec0-8322-26be7807fc61/retry&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot; \
   -H &quot;Idempotency-Key: $IDEMPOTENCY_KEY&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;retry_job&quot;, { params: { id: &quot;0e3eabd4-c135-4d08-a14b-f5c8abf0b869&quot; }, idempotencyKey: newIdempotencyKey() });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;retry_job&quot;, { params: { id: &quot;8f7ad971-4669-4ec0-8322-26be7807fc61&quot; }, idempotencyKey: newIdempotencyKey() });</code></pre>
 <p><strong>Response <code>202</code></strong> — Accepted: the work is queued; the response says how to follow it..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;jobId&quot;: &quot;394d7010-9a76-4f4c-80e2-b169268c26cf&quot;,
+  &quot;jobId&quot;: &quot;f979f7e9-d8e1-4afd-acfb-d4b3aa39f6fc&quot;,
   &quot;created&quot;: true
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>

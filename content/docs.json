@@ -148,7 +148,9 @@
       "adr/0024-enterprise-roadmap-decisions",
       "adr/0025-schema-changes-expand-then-contract",
       "adr/0026-jobs-run-side-by-side-recovery-first",
-      "adr/0027-one-plane-drives-a-cluster"
+      "adr/0027-one-plane-drives-a-cluster",
+      "adr/0028-volume-exports-leave-the-cluster-encrypted",
+      "adr/0029-apelora-reaches-incus-through-every-member"
     ],
     "contribute": [
       "development/TEST-CLUSTER",
@@ -476,7 +478,9 @@
     "install/sectors": "Deploy into a second Incus cluster from the same installation: prepare a restricted project and certificate there, register it as a sector, admit projects, and deploy.",
     "decisions/0025-schema-changes-expand-then-contract": "Why every schema change only adds in one release and removes in a later one, so the previous release keeps running on an upgraded database and a rollback needs no restore.",
     "decisions/0026-jobs-run-side-by-side-recovery-first": "Why each worker runs several jobs at once, claims recovery first and keeps a slot for it, with limits per kind and sector and one job per target.",
-    "decisions/0027-one-plane-drives-a-cluster": "Why each worker records its plane's id and epoch in Incus and stops when another plane or a newer copy is recorded, and why a restored plane changes nothing until it is advanced."
+    "decisions/0027-one-plane-drives-a-cluster": "Why each worker records its plane's id and epoch in Incus and stops when another plane or a newer copy is recorded, and why a restored plane changes nothing until it is advanced.",
+    "decisions/0028-volume-exports-leave-the-cluster-encrypted": "Why volume backups leave the cluster encrypted with age to the organisation's public keys, to a mounted directory or a write-once object store, and come back only as a new backup to restore from.",
+    "decisions/0029-apelora-reaches-incus-through-every-member": "Why Apelora is given several members' addresses, reads the others from Incus, and moves to the next address when the member in use stops answering."
   },
   "apiTags": {
     "system": {

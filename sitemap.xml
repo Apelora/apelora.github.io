@@ -67,6 +67,8 @@
   <url><loc>https://apelora.github.io/docs/decisions/0025-schema-changes-expand-then-contract/</loc></url>
   <url><loc>https://apelora.github.io/docs/decisions/0026-jobs-run-side-by-side-recovery-first/</loc></url>
   <url><loc>https://apelora.github.io/docs/decisions/0027-one-plane-drives-a-cluster/</loc></url>
+  <url><loc>https://apelora.github.io/docs/decisions/0028-volume-exports-leave-the-cluster-encrypted/</loc></url>
+  <url><loc>https://apelora.github.io/docs/decisions/0029-apelora-reaches-incus-through-every-member/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/alerts/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/application-deployment/</loc></url>

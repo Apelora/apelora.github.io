@@ -1,5 +1,5 @@
 {
- "openapiSha256": "ad65ad8c9c982529943ae7083431bdb9b5f58f5119392ad425fb43ac5329e70d",
+ "openapiSha256": "f0a83f47e43a6bb9a129947156e32a7afbc432fc6ec7c558408d6083b712630f",
  "operations": {
   "acknowledge_alert": {
    "400": [
@@ -1182,6 +1182,26 @@
     "database_not_configured"
    ]
   },
+  "export_volume_backup": {
+   "400": [
+    "invalid_request"
+   ],
+   "403": [
+    "forbidden",
+    "mfa_required"
+   ],
+   "404": [
+    "not_found"
+   ],
+   "409": [
+    "approval_invalid",
+    "approval_required",
+    "export_not_configured"
+   ],
+   "503": [
+    "database_not_configured"
+   ]
+  },
   "grant_emergency_access": {
    "400": [
     "invalid_request"
@@ -1254,6 +1274,27 @@
    ]
   },
   "image_mirrors": {},
+  "import_volume_export": {
+   "400": [
+    "confirmation_mismatch",
+    "invalid_request"
+   ],
+   "403": [
+    "forbidden",
+    "mfa_required"
+   ],
+   "404": [
+    "not_found"
+   ],
+   "409": [
+    "approval_invalid",
+    "approval_required",
+    "backup_pool_missing"
+   ],
+   "503": [
+    "database_not_configured"
+   ]
+  },
   "incus_projects": {},
   "instance_console_log": {
    "400": [
@@ -2533,6 +2574,21 @@
    ]
   },
   "volume_backups": {
+   "400": [
+    "invalid_request"
+   ],
+   "403": [
+    "forbidden",
+    "mfa_required"
+   ],
+   "404": [
+    "not_found"
+   ],
+   "503": [
+    "database_not_configured"
+   ]
+  },
+  "volume_exports": {
    "400": [
     "invalid_request"
    ],

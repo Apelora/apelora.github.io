@@ -55,9 +55,9 @@ Set these in the shell you work in. Each step repeats the ones it needs.
 
 | Variable | Example | What it is, and where it comes from |
 |---|---|---|
-| `TAG` | `v0.1.0-alpha.18` | The release to install: the newest one, as step 3 shows. |
+| `TAG` | `v0.1.0-alpha.19` | The release to install: the newest one, as step 3 shows. |
 | `ARCH` | `aarch64` | The host's processor: `uname -m` prints `x86_64` or `aarch64`. |
-| `INCUS_URL` | `https://10.0.10.11:8443` | Any cluster member's API address ([collect what Apelora needs](apelora-project.md#5-collect-what-apelora-needs)). |
+| `INCUS_URL` | `https://10.0.10.11:8443,https://10.0.10.12:8443,https://10.0.10.13:8443` | The API addresses of at least two cluster members, separated by commas ([collect what Apelora needs](apelora-project.md#5-collect-what-apelora-needs)). Apelora talks to one of them at a time and moves to the next when it stops answering. |
 | `CERT_NAME` | `srv1` | The name inside `cluster.crt` (same page). |
 | `PROJECT` | `apelora` | The Incus project you created for Apelora. |
 | `UPLINK` | `uplink` | The OVN uplink network ([OVN](ovn-networking.md#8-the-uplink-network)); `incusbr0` on a trial bridge. |
@@ -242,7 +242,7 @@ jq -rn --arg p 'p@ss:w/rd' '$p|@uri'        # prints p%40ss%3Aw%2Frd
    echo "$TAG $ARCH"
    ```
 
-   Good, at the time of writing: `v0.1.0-alpha.18 aarch64` (or `x86_64`). With the GitHub CLI, `gh release list --repo Apelora/apelora-fabric --limit 3` shows the same. All releases, with their notes: <https://github.com/Apelora/apelora-fabric/releases>.
+   Good, at the time of writing: `v0.1.0-alpha.19 aarch64` (or `x86_64`). With the GitHub CLI, `gh release list --repo Apelora/apelora-fabric --limit 3` shows the same. All releases, with their notes: <https://github.com/Apelora/apelora-fabric/releases>.
 
 2. **Download** the two services for your processor, the two screens, the install files, and the checksum files:
 
@@ -289,7 +289,7 @@ jq -rn --arg p 'p@ss:w/rd' '$p|@uri'        # prints p%40ss%3Aw%2Frd
    /usr/local/bin/apelora-deployment-worker --version
    ```
 
-   Good: three programs, and each program's name followed by the release without its `v`, for example `apelora-control-plane 0.1.0-alpha.18`. Releases up to `v0.1.0-alpha.12` do not know `--version`: the control plane prints `Error: "unknown arguments: --version"`, and the worker prints a warning that `DATABASE_URL is not set` and stops. Both are harmless, and the `ls` line is the check for those releases.
+   Good: three programs, and each program's name followed by the release without its `v`, for example `apelora-control-plane 0.1.0-alpha.19`. Releases up to `v0.1.0-alpha.12` do not know `--version`: the control plane prints `Error: "unknown arguments: --version"`, and the worker prints a warning that `DATABASE_URL is not set` and stops. Both are harmless, and the `ls` line is the check for those releases.
 
 6. **Install the service units and web server files.** They are in `apelora-install-files-$TAG.tar.gz`, at the same paths as in the source repository. The checksums and the attestations of steps 3 and 4 cover this archive too. **If your `TAG` is `v0.1.0-alpha.12` or earlier**, there is no such archive: skip the next block and use the one for those releases below it.
 
@@ -348,7 +348,7 @@ systemd reads the files as root before it starts a service. So they belong to `r
 
    ```sh
    DB_HOST=${DB_HOST:-127.0.0.1} DB_NAME=${DB_NAME:-apelora} DB_OWNER=${DB_OWNER:-apelora} DB_USER=${DB_USER:-apelora_service}
-   INCUS_URL=https://10.0.10.11:8443
+   INCUS_URL=https://10.0.10.11:8443,https://10.0.10.12:8443,https://10.0.10.13:8443
    PROJECT=apelora UPLINK=uplink SERVICE_RANGE=10.0.30.0/28
    umask 077
    cat >/etc/apelora/apelora.env <<EOF
@@ -407,9 +407,10 @@ systemd reads the files as root before it starts a service. So they belong to `r
 | `APELORA_DATABASE_ALLOW_PLAINTEXT` | No | `0` | `1` lets both services reach PostgreSQL on another server without a verified certificate, with a warning at every start. Only on a network you trust. |
 | `APELORA_DATABASE_MAX_CONNECTIONS` | No | `10` | The most connections each service opens to PostgreSQL. Keep the total over every service, plus a few for backups and `migrate`, below PostgreSQL's `max_connections`, which is 100 unless you changed it. |
 | `APELORA_DATABASE_STATEMENT_TIMEOUT_SECS` | No | `30` | PostgreSQL cancels a statement of either service that runs longer than this. Schema changes by `migrate` are never cut off. `0` turns the limit off. |
-| `APELORA_INCUS_URL` | **Yes** | none | Any member's API address. Without it, Apelora uses a simulated cluster. |
+| `APELORA_INCUS_URL` | **Yes** | none | The API addresses of the cluster's members, separated by commas, tried in that order. Give at least two: Apelora talks to one member at a time and moves to the next when that member stops answering, so losing it does not stop Apelora. Each member must answer on the address you give (its `core.https_address`). Without the setting, Apelora uses a simulated cluster. |
+| `APELORA_INCUS_MEMBER_DISCOVERY` | No | `on` | `on`: Apelora also reads the members' addresses from Incus and tries them after the ones in `APELORA_INCUS_URL`. Set `off` when those addresses are on a network Apelora must not reach. |
 | `APELORA_INCUS_CLIENT_CERT`, `_KEY` | **Yes** | none | The restricted deploy identity. Both services use it. |
-| `APELORA_INCUS_SERVER_CERT` | **Yes** | none | The cluster's certificate. Apelora accepts that exact certificate and nothing else. |
+| `APELORA_INCUS_SERVER_CERT` | **Yes** | none | The cluster's certificate. Apelora accepts that exact certificate and nothing else. Every member presents it, so the one file is right for every address in `APELORA_INCUS_URL`. |
 | `APELORA_INCUS_TLS_SERVER_NAME` | **Yes** when `APELORA_INCUS_URL` is an address | the URL's host | The name to check inside the cluster's certificate, which names the first member's host, not its address. |
 | `APELORA_DEPLOY_PROJECTS` | Recommended | `apelora` | The Incus projects Apelora may deploy into. Control plane only. |
 | `APELORA_PLANE_PROJECT` | Recommended | the first of `APELORA_DEPLOY_PROJECTS`, else `apelora` | The Incus project that holds this plane's record: its id and epoch, which stop a second copy of Apelora, such as one restored from a backup, from changing the cluster ([ADR 0027](../adr/0027-one-plane-drives-a-cluster.md)). Both services read it, so it belongs in `apelora.env`; the worker does not load `control-plane.env`. The deploy identity must reach the project. |
@@ -420,6 +421,7 @@ systemd reads the files as root before it starts a service. So they belong to `r
 | `APELORA_VOLUME_POOL` | Recommended | none | The pool for `data-local` volumes. Without it, designs with volumes are refused (preflight warns). |
 | `APELORA_SHARED_POOL` | For replicated volumes | none | The `lvmcluster` pool for `data-replicated` volumes ([storage pools](incus-storage.md)). |
 | `APELORA_BACKUP_POOL` | For backups | none | The pool volume backups are copied to ([a pool for backups](incus-storage.md#2-a-pool-for-backups-optional)). Both services read it: the control plane for backups people start and before a restore, the worker for scheduled backups. Without it, backups are refused. |
+| `APELORA_EXPORT_DIR` or `APELORA_EXPORT_STORE_URL`, `APELORA_EXPORT_AGE_RECIPIENTS`, `APELORA_IMPORT_DIR` | For exports of volume backups | none | The mounted directory on your organisation's storage, or the object store with object lock (with `APELORA_EXPORT_STORE_BUCKET`, the two key files and `APELORA_EXPORT_RETAIN_DAYS`), that backups are exported to, encrypted with `age` to the public keys in the recipients file, and the worker's directory of decrypted exports to import. Both services read `APELORA_EXPORT_DIR`; the other two are the worker's. The set-up, including the `age` program and the worker's `ReadWritePaths=` drop-in, is in the [volumes runbook](../runbooks/volumes.md#export-backups-to-your-organisations-storage). |
 | `APELORA_IMAGE_SERVERS` | Recommended | `any` | Where instances may get their images. With `any`, the default, image sources are **unrestricted**: a design may use any image server its module classes name, on the internet included. Set `mirrors-only`, with `APELORA_IMAGE_MIRRORS`, so that images come only from your own mirrors ([running without internet access](../architecture/DISCONNECTED.md)). Both services read it. |
 | `APELORA_LOG_FORMAT` | No | `text` | `json` for structured logs. |
 | `APELORA_TLS_CERT`, `APELORA_TLS_KEY` | Only without the web server | none | HTTPS served by the control plane itself. |
@@ -445,7 +447,7 @@ printf '[Service]\nInaccessiblePaths=/etc/apelora/admin.key\n' >/etc/systemd/sys
    Good, two lines:
 
    ```text
-   Applied <n> migration(s), 1 to <m>. The database schema is now at migration <m> (apelora 0.1.0-alpha.18).
+   Applied <n> migration(s), 1 to <m>. The database schema is now at migration <m> (apelora 0.1.0-alpha.19).
    Granted the services' privileges to apelora_service: read and write Apelora's tables, append to the audit trail, no schema changes.
    ```
 
@@ -694,7 +696,7 @@ Do this once. The bundle route needs it.
 1. **Set the values,** with the new release's tag:
 
    ```sh
-   TAG=v0.1.0-alpha.18
+   TAG=v0.1.0-alpha.19
    ARCH=$(uname -m)
    SCRIPTS=/usr/local/lib/apelora/scripts
    BUNDLE=/srv/apelora-releases/apelora-bundle-$TAG-$ARCH.tar.gz
@@ -735,7 +737,7 @@ Do this once. The bundle route needs it.
    BUNDLE=$BUNDLE PREFIX=$PREFIX BACKUP=$BACKUP "$SCRIPTS/ops/upgrade.sh"
    ```
 
-   Good: the steps in order and `version in this bundle: v0.1.0-alpha.18`.
+   Good: the steps in order and `version in this bundle: v0.1.0-alpha.19`.
 7. **Stop the worker, then the control plane:**
 
    ```sh
@@ -750,7 +752,7 @@ Do this once. The bundle route needs it.
    APPLY=1 APELORA_SIGNERS=$APELORA_SIGNERS BUNDLE=$BUNDLE PREFIX=$PREFIX BACKUP=$BACKUP "$SCRIPTS/ops/upgrade.sh"
    ```
 
-   It checks the bundle again, on its own copy, and copies nothing if that check fails. Good: `upgrade: installed v0.1.0-alpha.18 under /usr/local/share/apelora …`.
+   It checks the bundle again, on its own copy, and copies nothing if that check fails. Good: `upgrade: installed v0.1.0-alpha.19 under /usr/local/share/apelora …`.
 9. **Put the programs and the screens in place:**
 
    ```sh
@@ -811,7 +813,7 @@ Do this once. The bundle route needs it.
    echo "${TAG#v}"
    ```
 
-   Good: the same line twice, for example `0.1.0-alpha.18`. The Console shows the same version under **Administration → System**, on the **Apelora control plane** row. A release up to `v0.1.0-alpha.12` always reports `0.0.0`; for those, the `TAG` you installed is the record of the version.
+   Good: the same line twice, for example `0.1.0-alpha.19`. The Console shows the same version under **Administration → System**, on the **Apelora control plane** row. A release up to `v0.1.0-alpha.12` always reports `0.0.0`; for those, the `TAG` you installed is the record of the version.
 
 To go back: stop both, put back the previous programs and screens, restore the database from step 1's backup with the owner's connection (not needed when the previous release keeps working on the upgraded tables, see [going back without a restore](#upgrading-apelora)) ([update without internet access](../runbooks/offline-update.md), section 7), and start them. If the previous release is `v0.1.0-alpha.13` or earlier, first put the owner's `DATABASE_URL` line from `migrate.env` into `apelora.env`, as for the bundle route.
 
@@ -874,7 +876,7 @@ Installations made with `v0.1.0-alpha.13` or earlier have one database role, whi
 
 ## Backups
 
-Back up Apelora's own database from the first day: a daily `pg_dump` with the provided scripts and systemd timers, a weekly restore drill, and optional continuous archiving. The runbook has every step: [back up and restore Apelora's own database](../runbooks/apelora-database-backup.md). Your applications' volumes are backed up by Apelora itself into `APELORA_BACKUP_POOL` ([volumes](../runbooks/volumes.md)).
+Back up Apelora's own database from the first day: a daily `pg_dump` with the provided scripts and systemd timers, a weekly restore drill, and optional continuous archiving. The runbook has every step: [back up and restore Apelora's own database](../runbooks/apelora-database-backup.md). Your applications' volumes are backed up by Apelora itself into `APELORA_BACKUP_POOL`, and their backups can be exported, encrypted, to your own storage ([volumes](../runbooks/volumes.md)).
 
 ## Uninstalling
 

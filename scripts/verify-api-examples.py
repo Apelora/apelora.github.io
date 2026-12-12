@@ -66,6 +66,7 @@ PLACEHOLDERS = {
 }
 # Values that only say where this run happened (temporary directories), with what the pages show.
 LOCAL = {}
+EXPORT = {}  # the disposable export and import directories and key, set in main()
 # Why an operation keeps placeholder output: for the maintainers (README), never on reader pages.
 UNAVAILABLE = {
     "end_remote_session": "ends a connected session; the recorder opens one but does not connect a terminal to it (404 not_found)",
@@ -662,6 +663,18 @@ def scenario(api, start_worker):
         backups = [b["name"] for b in call("volume_backups", params={"name": "shop", "volume": v}, expect=200)["items"]]
         assert len(backups) == 2, f"Expected two backups, found {backups}"
         kept, removed = backups
+        # Export the kept backup, encrypted to the throwaway key, then bring it back as a new backup.
+        exporting = call("export_volume_backup", params={"name": "shop", "volume": v, "backup": kept}, headers=idem(), expect=202)
+        wait_for(lambda: api.call("job", params={"id": exporting["jobId"]}, record=False, quiet=True)["status"] in {"succeeded", "failed"}, 90)
+        assert api.call("job", params={"id": exporting["jobId"]}, record=False, quiet=True)["status"] == "succeeded", "The export failed"
+        exported = call("volume_exports", params={"name": "shop", "volume": v}, expect=200)["items"][0]
+        name = exported["file"].rsplit("/", 1)[-1]
+        staged = os.path.join(EXPORT["imports"], name.removesuffix(".age"))
+        run("age", "--decrypt", "-i", EXPORT["identity"], "-o", staged, os.path.join(EXPORT["dir"], exported["file"]))
+        os.chmod(staged, 0o600)
+        importing = call("import_volume_export", params={"name": "shop", "volume": v, "export": exported["id"]}, body={"confirm": name}, headers=idem(), expect=202)
+        wait_for(lambda: api.call("job", params={"id": importing["jobId"]}, record=False, quiet=True)["status"] in {"succeeded", "failed"}, 90)
+        assert api.call("job", params={"id": importing["jobId"]}, record=False, quiet=True)["status"] == "succeeded", "The import failed"
         call("preview_volume_restore", params={"name": "shop", "volume": v, "backup": kept}, expect=200)
         call("preview_volume_restore", params={"name": "shop", "volume": v, "backup": kept}, query={"safetyBackup": False}, variant="options", expect=200)
         # A volume is restored only under a stopped instance: shut the application down first.
@@ -761,6 +774,23 @@ def main():
     url = f"http://127.0.0.1:{port}"
     backups_dir = tempfile.TemporaryDirectory(prefix="apelora-docs-db-backups-")
     LOCAL[backups_dir.name] = "/var/backups/apelora"
+    # Volume exports: a disposable export directory with its marker, an import directory only this
+    # user can write, and a throwaway age key pair that exists only for this run.
+    exports_dir = tempfile.TemporaryDirectory(prefix="apelora-docs-exports-")
+    imports_dir = tempfile.TemporaryDirectory(prefix="apelora-docs-imports-")
+    keys_dir = tempfile.TemporaryDirectory(prefix="apelora-docs-age-")
+    os.chmod(imports_dir.name, 0o700)
+    Path(exports_dir.name, ".apelora-export-target").touch()
+    identity = os.path.join(keys_dir.name, "key.txt")
+    run("age-keygen", "-o", identity)
+    recipient = run("age-keygen", "-y", identity).strip()
+    recipients = os.path.join(keys_dir.name, "recipients.txt")
+    Path(recipients).write_text(recipient + "\n")
+    EXPORT.update(dir=exports_dir.name, imports=imports_dir.name, identity=identity)
+    LOCAL[exports_dir.name] = "/srv/apelora-exports"
+    LOCAL[imports_dir.name] = "/srv/apelora-imports"
+    LOCAL[keys_dir.name] = "/etc/apelora"
+    LOCAL[recipient] = "age1examplerecipient"
     # Intentionally construct a fresh environment; do not inherit a real Incus URL or identity.
     base = {"PATH": os.environ["PATH"], "DATABASE_URL": f"postgres://apelora:apelora-dev-only@127.0.0.1:15432/{database}", "RUST_LOG": "warn",
             "APELORA_BACKUP_POOL": "mock-local", "APELORA_DEPLOY_PROJECTS": "apelora,shop-prod,default", "APELORA_VOLUME_POOL": "mock-local"}
@@ -771,7 +801,9 @@ def main():
     # the dev-worker feature), on the same mock cluster, so the API sees what the worker creates.
     # The worker never delivers outside: no outbox relay, no supervisor actions.
     worker_env = {**env, "APELORA_MOCK_WORKER": "1", "APELORA_OUTBOX_SINK": "off", "APELORA_SUPERVISE_SECS": "0",
-                  "APELORA_ALERT_EVALUATE_SECS": "5", "APELORA_WORKER_ID": "docs-worker"}
+                  "APELORA_ALERT_EVALUATE_SECS": "5", "APELORA_WORKER_ID": "docs-worker",
+                  "APELORA_EXPORT_DIR": exports_dir.name, "APELORA_EXPORT_AGE_RECIPIENTS": recipients,
+                  "APELORA_IMPORT_DIR": imports_dir.name}
     server = None
     run("docker", "exec", "apelora-dev-db", "psql", "-U", "apelora", "-d", "postgres", "-v", "ON_ERROR_STOP=1", "-c", f"CREATE DATABASE {database}")
     try:

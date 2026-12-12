@@ -160,9 +160,9 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "20272342-1540-4292-8fbb-ad954af2e529",
+  "id": "2ad79b94-4a78-4ac5-b2d2-8282a8e2fa91",
   "ticket": "<one-time session ticket>",
-  "expiresAt": "2026-12-12T15:16:23.09623Z",
+  "expiresAt": "2026-12-12T19:02:55.549225Z",
   "connectPath": "/api/v1/remote-sessions/connect",
   "protocol": "apelora.session.v1",
   "kind": "terminal",
@@ -247,14 +247,14 @@ Ends a session now. Allowed for the person who has it and for whoever may operat
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/remote-sessions/20272342-1540-4292-8fbb-ad954af2e529" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/remote-sessions/2ad79b94-4a78-4ac5-b2d2-8282a8e2fa91" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("end_remote_session", { params: { id: "20272342-1540-4292-8fbb-ad954af2e529" } });
+await client.request("end_remote_session", { params: { id: "2ad79b94-4a78-4ac5-b2d2-8282a8e2fa91" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.

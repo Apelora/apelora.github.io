@@ -571,6 +571,33 @@ Follow [back up and restore Apelora's own database](../runbooks/apelora-database
 
 3. **Keep a copy of the configuration without its secrets,** next to the backups: the environment files with each password, key and token removed, and the units. Keep the secrets themselves in your secret store.
 
+**Exports of application volumes.** If you export volume backups to your own storage ([volumes runbook](../runbooks/volumes.md#export-backups-to-your-organisations-storage)), the same rules apply to them:
+
+- The export directory is on storage that does not depend on the cluster, and holds `.apelora-export-target` only while that storage is mounted.
+- Prefer an object store with object lock where you have one: exports there are write-once until `APELORA_EXPORT_RETAIN_DAYS` ends, so an attacker who takes an Apelora server or the store's account cannot delete or encrypt them. Give Apelora's store account the right to write and read objects in its bucket only, not to delete them or change their retention. Keep its access key in the two files named by `APELORA_EXPORT_STORE_ACCESS_KEY_FILE` and `APELORA_EXPORT_STORE_SECRET_KEY_FILE`, owned by root, group `apelora`, mode `0640`, never in `apelora.env`.
+- `APELORA_EXPORT_AGE_RECIPIENTS` holds public keys only. The worker refuses to start if the file holds a private key. Keep the private key in your secret store, away from every Apelora host, and keep a second key in another place if losing one would lose every export.
+- The worker writes the export and import directories only through a `ReadWritePaths=` drop-in. Both belong to `apelora` with mode `0700`.
+- A decrypted export is not encrypted. Put it only in the import directory, and delete every other copy once it is imported. The worker deletes the one it imported.
+
+4. **Check the export settings,** if you use exports:
+
+   ```sh
+   EXPORT_DIR=/srv/apelora-exports
+   sudo stat -c '%U:%G %a %n' "$EXPORT_DIR" "$EXPORT_DIR/.apelora-export-target"
+   sudo grep -c 'AGE-SECRET-KEY' /etc/apelora/export-recipients.txt
+   ```
+
+   Good: `apelora:apelora 700` for the directory, the marker present, and `0` for the count of private keys.
+
+   With an object store, check the key files instead:
+
+   ```sh
+   sudo stat -c '%U:%G %a %n' /etc/apelora/export-store-access-key /etc/apelora/export-store-secret-key
+   sudo journalctl -u apelora-deployment-worker -b | grep 'volume exports go to'
+   ```
+
+   Good: `root:apelora 640` for both files, and the log line `volume exports go to this object store, encrypted and write-once`. A worker that started also found object lock on the bucket.
+
 ## 10. Metrics and health endpoints
 
 Apelora serves metrics in three places. Only the first asks for a token.
@@ -730,7 +757,7 @@ Both services read `apelora.env`. Only the control plane reads `control-plane.en
 - **What has run.** The published `v0.1.0-alpha.16` was installed by the install guide on Debian 13, with systemd 257, Debian's PostgreSQL 17 and NGINX 1.26, in a container on a workstation, with the simulated cluster instead of Incus. On it, the commands of this page were run as written: the firewall and the listener list, the unit confinement and its score, the worker's drop-in, the file modes, the headers and the redirect through the example proxy, the two database roles and the refused audit change, turning API tokens off and the way back in, the Metrics Reader identity, the mirror settings' log lines, the audit export, and the backup timers and directory.
 - **Tried on a workstation build.** The refusals of plain HTTP and of a database without `verify-full`, and the access policies, against a control plane built from the source with PostgreSQL 18.
 - **Changed since that run, and checked by the control plane's tests only** (against PostgreSQL 18, with the simulated cluster): the multi-factor policy's *infrastructure* option no longer covers reads, metrics and alerts, so the metrics collector keeps scraping, and the policy and its last multi-factor provider cannot be removed in a way that would lock everyone out (section 6.3); a misspelt `APELORA_LEGACY_TOKENS` stops the control plane at start, and `token list` prints `expired` for an expired token (section 5.3).
-- **Not run for this page.** A production host, PostgreSQL on another server, the Incus commands of sections 3.4, 3.5 and 12, a real image mirror, a backup and its drill, and sign-in through a real identity provider. Those steps repeat the pages they link to, whose own *Before you rely on it* lists say what was tried.
+- **Not run for this page.** A production host, PostgreSQL on another server, the Incus commands of sections 3.4, 3.5 and 12, a real image mirror, a backup and its drill, a volume export, and sign-in through a real identity provider. Those steps repeat the pages they link to, whose own *Before you rely on it* lists say what was tried.
 - Treat your first hardened installation as an evaluation, and report what you find.
 
 ## Further reading
