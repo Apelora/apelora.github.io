@@ -16,7 +16,7 @@ Set variables in the [API overview](/docs/api/overview/). Download [OpenAPI](/as
 | Operation | What it does |
 |---|---|
 | [`GET /api/v1/database-backups`](#get-apiv1database-backups) | Whether Apelora's database is being backed up and a restore has been proven, from the records the scripts leave in `APELORA_DB_BACKUP_DIR`. |
-| [`GET /api/v1/health`](#get-apiv1health) | Reports that the service answers, the inventory provider, the authentication mode and whether Incus is reachable. |
+| [`GET /api/v1/health`](#get-apiv1health) | Reports that the service answers, Apelora's release, the inventory provider, the authentication mode and whether Incus is reachable. |
 | [`GET /api/v1/health/components`](#get-apiv1healthcomponents) | The state of each part of this installation: control plane, database, deployment workers, job queue, Incus, networks, storage pools and identity providers. |
 | [`GET /api/v1/health/servers`](#get-apiv1healthservers) | Each server's status, CPU, memory, storage and the instances on it, with warnings. |
 | [`GET /api/v1/image-mirrors`](#get-apiv1image-mirrors) | Image mirrors: the configuration this control plane runs with (upstream → mirror pairs and whether only mirrors may be used; URLs, not secrets), whether each mirror answers (probed at most once a minute), and the image servers each deployable catalog class needs with whether it is covered. |
@@ -100,7 +100,7 @@ Content-Type: `application/json`.
 
 ### `GET /api/v1/health`
 
-Public. Reports that the service answers, the inventory provider, the authentication mode and whether Incus is reachable. Incus is asked at most every 15 s whatever the request rate; versions and error text are only on `GET /api/v1/system` (signed in).
+Public. Reports that the service answers, Apelora's release, the inventory provider, the authentication mode and whether Incus is reachable. Incus is asked at most every 15 s whatever the request rate. Apelora's release is public on purpose (the screens' licence page names it too, and install and upgrade checks read it without a token); Incus's and the members' versions and Incus's error text are only on `GET /api/v1/system` (signed in).
 
 **Operation ID:** `health`
 
@@ -136,7 +136,7 @@ Content-Type: `application/json`.
   "incus": {
     "connected": false
   },
-  "checkedAt": "2026-12-12T00:53:51.560199Z"
+  "checkedAt": "2026-12-12T15:14:48.970923Z"
 }
 ```
 
@@ -176,14 +176,14 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "checkedAt": "2026-12-12T00:54:15.340855Z",
+  "checkedAt": "2026-12-12T15:15:25.257719Z",
   "overall": "degraded",
   "controlPlane": {
     "state": "healthy",
     "version": "0.0.0-dev",
     "apiVersion": "v1",
-    "startedAt": "2026-12-12T00:53:57.673047Z",
-    "uptimeSecs": 17,
+    "startedAt": "2026-12-12T15:14:57.761136Z",
+    "uptimeSecs": 27,
     "auth": "tokens",
     "provider": "mock",
     "reason": null,
@@ -191,9 +191,9 @@ Content-Type: `application/json`.
   },
   "database": {
     "state": "healthy",
-    "roundTripMs": 1.8,
-    "schemaVersion": 40,
-    "expectedSchemaVersion": 40,
+    "roundTripMs": 20.8,
+    "schemaVersion": 41,
+    "expectedSchemaVersion": 41,
     "reason": null,
     "nextStep": null
   },
@@ -204,9 +204,9 @@ Content-Type: `application/json`.
         "id": "docs-worker",
         "host": "unknown",
         "version": "0.0.0-dev",
-        "startedAt": "2026-12-12T00:53:57.726577Z",
-        "lastSeen": "2026-12-12T00:54:12.733549Z",
-        "secondsSinceSeen": 2,
+        "startedAt": "2026-12-12T15:14:57.823634Z",
+        "lastSeen": "2026-12-12T15:15:12.829567Z",
+        "secondsSinceSeen": 12,
         "state": "running"
       }
     ],
@@ -309,7 +309,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-12T00:54:15.344632Z"
+    "observedAt": "2026-12-12T15:15:25.305409Z"
   },
   "clustered": true,
   "items": [
@@ -731,10 +731,10 @@ Content-Type: `application/json`.
       "id": "docs-worker",
       "host": "unknown",
       "version": "0.0.0-dev",
-      "lastSeen": "2026-12-12T00:54:12.733549Z"
+      "lastSeen": "2026-12-12T15:15:12.829567Z"
     }
   ],
-  "readAt": "2026-12-12T00:53:57.673047Z"
+  "readAt": "2026-12-12T15:14:57.761136Z"
 }
 ```
 
@@ -839,7 +839,7 @@ Content-Type: `application/json`.
 ```json
 {
   "token": "<token, shown once>",
-  "expiresAt": "2026-12-12T08:53:52.931577Z",
+  "expiresAt": "2026-12-12T23:14:51.016485Z",
   "name": "Ada Lovelace"
 }
 ```
@@ -976,15 +976,15 @@ tar -tf support-bundle.tar
 **Example contents:**
 
 ```text
-apelora-support-20261212-005415/manifest.json
-apelora-support-20261212-005415/versions.json
-apelora-support-20261212-005415/settings.json
-apelora-support-20261212-005415/health.json
-apelora-support-20261212-005415/preflight.json
-apelora-support-20261212-005415/jobs-failed.json
-apelora-support-20261212-005415/metrics.txt
-apelora-support-20261212-005415/logs/README.txt
-apelora-support-20261212-005415/README.txt
+apelora-support-20261212-151528/manifest.json
+apelora-support-20261212-151528/versions.json
+apelora-support-20261212-151528/settings.json
+apelora-support-20261212-151528/health.json
+apelora-support-20261212-151528/preflight.json
+apelora-support-20261212-151528/jobs-failed.json
+apelora-support-20261212-151528/metrics.txt
+apelora-support-20261212-151528/logs/README.txt
+apelora-support-20261212-151528/README.txt
 ```
 
 **Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
@@ -1152,7 +1152,7 @@ const result = await client.request("metrics", {});
 
 Content-Type: `text/plain`.
 
-**Example response** from a test installation; your IDs, names and times differ. The first 15 of 1844 lines.
+**Example response** from a test installation; your IDs, names and times differ. The first 15 of 1866 lines.
 
 ```text
 # HELP apelora_build_info Always 1: which component, version and commit is running.

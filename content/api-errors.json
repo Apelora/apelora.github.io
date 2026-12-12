@@ -1,5 +1,5 @@
 {
- "openapiSha256": "6ebcb3d699dc0c8331c33e6595e790f50f7194cece65601e2bb708fed4e48d65",
+ "openapiSha256": "ad65ad8c9c982529943ae7083431bdb9b5f58f5119392ad425fb43ac5329e70d",
  "operations": {
   "acknowledge_alert": {
    "400": [
@@ -715,7 +715,8 @@
     "already_exists",
     "approval_invalid",
     "approval_required",
-    "conflict"
+    "conflict",
+    "mfa_unavailable"
    ],
    "503": [
     "database_not_configured"
@@ -930,6 +931,7 @@
    "409": [
     "approval_invalid",
     "approval_required",
+    "mfa_unavailable",
     "would_lock_out"
    ],
    "503": [
@@ -2172,6 +2174,9 @@
    "404": [
     "not_found"
    ],
+   "409": [
+    "mfa_unavailable"
+   ],
    "503": [
     "database_not_configured"
    ]
@@ -2484,6 +2489,7 @@
     "approval_invalid",
     "approval_required",
     "conflict",
+    "mfa_unavailable",
     "would_lock_out"
    ],
    "503": [

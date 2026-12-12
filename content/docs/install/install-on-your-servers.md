@@ -53,7 +53,7 @@ Set these in the shell you work in. Each step repeats the ones it needs.
 
 | Variable | Example | What it is, and where it comes from |
 |---|---|---|
-| `TAG` | `v0.1.0-alpha.16` | The release to install: the newest one, as step 3 shows. |
+| `TAG` | `v0.1.0-alpha.17` | The release to install: the newest one, as step 3 shows. |
 | `ARCH` | `aarch64` | The host's processor: `uname -m` prints `x86_64` or `aarch64`. |
 | `INCUS_URL` | `https://10.0.10.11:8443` | Any cluster member's API address ([collect what Apelora needs](apelora-project.md#5-collect-what-apelora-needs)). |
 | `CERT_NAME` | `srv1` | The name inside `cluster.crt` (same page). |
@@ -240,7 +240,7 @@ jq -rn --arg p 'p@ss:w/rd' '$p|@uri'        # prints p%40ss%3Aw%2Frd
    echo "$TAG $ARCH"
    ```
 
-   Good, at the time of writing: `v0.1.0-alpha.16 aarch64` (or `x86_64`). With the GitHub CLI, `gh release list --repo Apelora/apelora-fabric --limit 3` shows the same. All releases, with their notes: <https://github.com/Apelora/apelora-fabric/releases>.
+   Good, at the time of writing: `v0.1.0-alpha.17 aarch64` (or `x86_64`). With the GitHub CLI, `gh release list --repo Apelora/apelora-fabric --limit 3` shows the same. All releases, with their notes: <https://github.com/Apelora/apelora-fabric/releases>.
 
 2. **Download** the two services for your processor, the two screens, the install files, and the checksum files:
 
@@ -287,7 +287,7 @@ jq -rn --arg p 'p@ss:w/rd' '$p|@uri'        # prints p%40ss%3Aw%2Frd
    /usr/local/bin/apelora-deployment-worker --version
    ```
 
-   Good: three programs, and each program's name followed by the release without its `v`, for example `apelora-control-plane 0.1.0-alpha.16`. Releases up to `v0.1.0-alpha.12` do not know `--version`: the control plane prints `Error: "unknown arguments: --version"`, and the worker prints a warning that `DATABASE_URL is not set` and stops. Both are harmless, and the `ls` line is the check for those releases.
+   Good: three programs, and each program's name followed by the release without its `v`, for example `apelora-control-plane 0.1.0-alpha.17`. Releases up to `v0.1.0-alpha.12` do not know `--version`: the control plane prints `Error: "unknown arguments: --version"`, and the worker prints a warning that `DATABASE_URL is not set` and stops. Both are harmless, and the `ls` line is the check for those releases.
 
 6. **Install the service units and web server files.** They are in `apelora-install-files-$TAG.tar.gz`, at the same paths as in the source repository. The checksums and the attestations of steps 3 and 4 cover this archive too. **If your `TAG` is `v0.1.0-alpha.12` or earlier**, there is no such archive: skip the next block and use the one for those releases below it.
 
@@ -402,6 +402,8 @@ systemd reads the files as root before it starts a service. So they belong to `r
 | `APELORA_DATABASE_MIGRATE_ON_START` | Recommended: `0` | `1` | `0`: only `apelora-control-plane migrate` changes the tables, and a service whose database needs a newer schema stops and says to run it. `1`, the old behaviour, is deprecated: a service that signs in as the owner upgrades the tables when it starts. While it is not set, each start logs a warning. |
 | `APELORA_DATABASE_SERVICE_ROLE` | In `migrate.env` | none | The role `migrate` gives the services' rights to: the user in `apelora.env`'s `DATABASE_URL`. Only `migrate` reads it. |
 | `APELORA_DATABASE_ALLOW_PLAINTEXT` | No | `0` | `1` lets both services reach PostgreSQL on another server without a verified certificate, with a warning at every start. Only on a network you trust. |
+| `APELORA_DATABASE_MAX_CONNECTIONS` | No | `10` | The most connections each service opens to PostgreSQL. Keep the total over every service, plus a few for backups and `migrate`, below PostgreSQL's `max_connections`, which is 100 unless you changed it. |
+| `APELORA_DATABASE_STATEMENT_TIMEOUT_SECS` | No | `30` | PostgreSQL cancels a statement of either service that runs longer than this. Schema changes by `migrate` are never cut off. `0` turns the limit off. |
 | `APELORA_INCUS_URL` | **Yes** | none | Any member's API address. Without it, Apelora uses a simulated cluster. |
 | `APELORA_INCUS_CLIENT_CERT`, `_KEY` | **Yes** | none | The restricted deploy identity. Both services use it. |
 | `APELORA_INCUS_SERVER_CERT` | **Yes** | none | The cluster's certificate. Apelora accepts that exact certificate and nothing else. |
@@ -421,7 +423,7 @@ systemd reads the files as root before it starts a service. So they belong to `r
 
 Every other setting, with its default, is in the [settings reference](../architecture/SETTINGS.md); `apelora-control-plane settings` prints the same list. Sign-in with an identity provider is set up later in the Console ([signing in](signing-in.md)).
 
-The worker never reads the admin settings, and with them in `control-plane.env` its unit does not load them at all. It still runs as the same account as the control plane, so it could open the admin key file itself. To hide that file from the worker, add a drop-in for the worker only (*not tried*):
+The worker never reads the admin settings, and with them in `control-plane.env` its unit does not load them at all. It still runs as the same account as the control plane, so it could open the admin key file itself. To hide that file from the worker, add a drop-in for the worker only (tried with `v0.1.0-alpha.16` in a container on a workstation; not yet on the lab or a production host):
 
 ```sh
 mkdir -p /etc/systemd/system/apelora-deployment-worker.service.d
@@ -439,7 +441,7 @@ printf '[Service]\nInaccessiblePaths=/etc/apelora/admin.key\n' >/etc/systemd/sys
    Good, two lines:
 
    ```text
-   Applied <n> migration(s), 1 to <m>. The database schema is now at migration <m> (apelora 0.1.0-alpha.16).
+   Applied <n> migration(s), 1 to <m>. The database schema is now at migration <m> (apelora 0.1.0-alpha.17).
    Granted the services' privileges to apelora_service: read and write Apelora's tables, append to the audit trail, no schema changes.
    ```
 
@@ -533,7 +535,7 @@ The two screens are static files. NGINX serves them over HTTPS, each on its own 
 What the three files do:
 
 - `apelora.conf`: port 80 only redirects to HTTPS. One `server` block per screen, each with its certificate, serving its directory: files under `/assets/` carry a content hash in their name and are cached for a year; everything else is the application, never cached, so an upgrade takes effect at once. `$apelora_sign_in_origins` lists identity-provider origins the browser may contact (empty until you add one: [signing in](signing-in.md)).
-- `api-proxy.conf`: passes `/api/` to `127.0.0.1:8080`. It sets `Host`, replaces `X-Forwarded-For` with the client's address (a client cannot add its own), passes websocket upgrades for terminal sessions with a timeout above their one-hour limit, never buffers or caches answers, and limits request bodies to 4 MB.
+- `api-proxy.conf`: passes `/api/`, and exactly `/metrics` for a metrics collector (it still needs a token), to `127.0.0.1:8080`. It sets `Host`, replaces `X-Forwarded-For` with the client's address (a client cannot add its own), passes websocket upgrades for terminal sessions with a timeout above their one-hour limit, never buffers or caches answers, and limits request bodies to 4 MB.
 - `web-security-headers.conf`: a content security policy that lets the screens load nothing from anywhere but their own origin (so they work without internet access), plus `nosniff`, no referrer, no framing and HSTS. Keep these headers.
 
 **Check** from any machine whose browser will be used:
@@ -556,7 +558,7 @@ bash -c 'set -a; . /etc/apelora/apelora.env; set +a; exec /usr/local/bin/apelora
 Good:
 
 ```text
-Created token 6f1c… (first-admin, role fabric-admin, expires in 30 days). It is shown only once:
+Created token 6f1c… (first-admin, role fabric-admin (legacy), expires in 30 days). It is shown only once:
 apl_…
 ```
 
@@ -632,11 +634,17 @@ If a job fails with an Incus error, the deploy identity cannot use its project o
 
 The full procedure: [add a server to the cluster](../runbooks/member-join.md).
 
+## 12. Harden the installation
+
+Before the installation runs anything you depend on, work through [harden an Apelora installation](hardening-apelora.md). It takes you in order through the host firewall, the services' confinement, TLS on every connection, the two database roles, sign-in with a second factor, turning API tokens off, approvals, terminal sessions, the audit trail, backups, metrics, image mirrors and Incus, with a check for each. It also lists what Apelora cannot protect yet.
+
 ## Upgrading Apelora
 
 There are two ways to upgrade. Both replace the two programs and the two screens, and both start with a database backup: `apelora-control-plane migrate` upgrades the database's tables before the services start, and that cannot be undone. Every release's notes say what changed and whether a setting changed.
 
 Both routes run `migrate` with the owner's connection from `/etc/apelora/migrate.env`. An installation made before that file existed has none. Its services sign in as the owner, so load `/etc/apelora/apelora.env` in that command instead, and after the upgrade [give the services a role of their own](#give-the-services-a-role-of-their-own).
+
+**Going back without a restore.** From the first release after `v0.1.0-alpha.16`, every change to the tables follows one rule: a release only adds to them, and something is removed only in a later release, once the release before it no longer uses it. A release made with this rule therefore keeps working on tables that the next release upgraded. If you go back to it and it starts, you need no restore, and nothing written since the upgrade is lost. If it stops with `the database's schema is newer than this program`, the newer release removed something it uses, and you restore the backup as the steps below say. Releases up to `v0.1.0-alpha.16` refuse any newer tables, so going back to one of them always needs the restore. The release notes say when an upgrade removes something.
 
 - **With the upgrade bundle.** Releases after `v0.1.0-alpha.12` carry one bundle per architecture, `apelora-bundle-<tag>-<arch>.tar.gz`, with the programs and the screens in one archive. A maintainer signs it after the release is published, and the signature is attached next to it as `apelora-bundle-<tag>-<arch>.sig`. `scripts/ops/upgrade.sh` checks that signature against the release keys you trust before it unpacks anything, installs the files, and keeps the previous ones so you can put them back. The same route works without internet access: [update without internet access](../runbooks/offline-update.md).
 - **By hand from the release archives.** This works for every release, including one whose bundle is not signed yet and releases up to `v0.1.0-alpha.12`, which have no bundle.
@@ -680,7 +688,7 @@ Do this once. The bundle route needs it.
 1. **Set the values,** with the new release's tag:
 
    ```sh
-   TAG=v0.1.0-alpha.16
+   TAG=v0.1.0-alpha.17
    ARCH=$(uname -m)
    SCRIPTS=/usr/local/lib/apelora/scripts
    BUNDLE=/srv/apelora-releases/apelora-bundle-$TAG-$ARCH.tar.gz
@@ -721,7 +729,7 @@ Do this once. The bundle route needs it.
    BUNDLE=$BUNDLE PREFIX=$PREFIX BACKUP=$BACKUP "$SCRIPTS/ops/upgrade.sh"
    ```
 
-   Good: the steps in order and `version in this bundle: v0.1.0-alpha.16`.
+   Good: the steps in order and `version in this bundle: v0.1.0-alpha.17`.
 7. **Stop the worker, then the control plane:**
 
    ```sh
@@ -736,7 +744,7 @@ Do this once. The bundle route needs it.
    APPLY=1 APELORA_SIGNERS=$APELORA_SIGNERS BUNDLE=$BUNDLE PREFIX=$PREFIX BACKUP=$BACKUP "$SCRIPTS/ops/upgrade.sh"
    ```
 
-   It checks the bundle again, on its own copy, and copies nothing if that check fails. Good: `upgrade: installed v0.1.0-alpha.16 under /usr/local/share/apelora …`.
+   It checks the bundle again, on its own copy, and copies nothing if that check fails. Good: `upgrade: installed v0.1.0-alpha.17 under /usr/local/share/apelora …`.
 9. **Put the programs and the screens in place:**
 
    ```sh
@@ -750,7 +758,7 @@ Do this once. The bundle route needs it.
 11. **Upgrade the tables,** as in step 6 of the route by hand.
 12. **Start the control plane, then the worker, and check the version,** as in steps 7 and 8 of the route by hand.
 
-**To go back:** stop the worker, then the control plane. Restore the database from step 2's backup, with the owner's connection ([update without internet access](../runbooks/offline-update.md), section 7). Run `APPLY=1 ROLLBACK=1 PREFIX=$PREFIX "$SCRIPTS/ops/upgrade.sh"`, which puts the previous files back under `PREFIX`, and repeat step 9. If the previous release is `v0.1.0-alpha.13` or earlier, put the owner's `DATABASE_URL` line from `migrate.env` into `apelora.env`: those releases change the tables when they start, and the service role may not. Then start the control plane and the worker. Restore the database first: an older control plane refuses a database that a newer one has upgraded.
+**To go back:** stop the worker, then the control plane. Restore the database from step 2's backup, with the owner's connection ([update without internet access](../runbooks/offline-update.md), section 7). Run `APPLY=1 ROLLBACK=1 PREFIX=$PREFIX "$SCRIPTS/ops/upgrade.sh"`, which puts the previous files back under `PREFIX`, and repeat step 9. If the previous release is `v0.1.0-alpha.13` or earlier, put the owner's `DATABASE_URL` line from `migrate.env` into `apelora.env`: those releases change the tables when they start, and the service role may not. Then start the control plane and the worker. Restore the database first, unless the previous release is one that keeps working on the upgraded tables (see [going back without a restore](#upgrading-apelora)): an older control plane otherwise refuses a database that a newer one has upgraded.
 
 ### By hand from the release archives
 
@@ -797,9 +805,9 @@ Do this once. The bundle route needs it.
    echo "${TAG#v}"
    ```
 
-   Good: the same line twice, for example `0.1.0-alpha.16`. The Console shows the same version under **Administration → System**, on the **Apelora control plane** row. A release up to `v0.1.0-alpha.12` always reports `0.0.0`; for those, the `TAG` you installed is the record of the version.
+   Good: the same line twice, for example `0.1.0-alpha.17`. The Console shows the same version under **Administration → System**, on the **Apelora control plane** row. A release up to `v0.1.0-alpha.12` always reports `0.0.0`; for those, the `TAG` you installed is the record of the version.
 
-To go back: stop both, put back the previous programs and screens, restore the database from step 1's backup with the owner's connection ([update without internet access](../runbooks/offline-update.md), section 7), and start them. If the previous release is `v0.1.0-alpha.13` or earlier, first put the owner's `DATABASE_URL` line from `migrate.env` into `apelora.env`, as for the bundle route.
+To go back: stop both, put back the previous programs and screens, restore the database from step 1's backup with the owner's connection (not needed when the previous release keeps working on the upgraded tables, see [going back without a restore](#upgrading-apelora)) ([update without internet access](../runbooks/offline-update.md), section 7), and start them. If the previous release is `v0.1.0-alpha.13` or earlier, first put the owner's `DATABASE_URL` line from `migrate.env` into `apelora.env`, as for the bundle route.
 
 ### Give the services a role of their own
 
@@ -904,6 +912,8 @@ Deleting the Incus project (`incus project delete apelora`) is refused while it 
 | Both services stay `activating` and the log says `Error: Database(Configuration(EmptyHost))` | `DATABASE_URL` has no host (`…@:5432/…`), for example after a hand edit or from an older copy of step 5 | Edit `/etc/apelora/apelora.env` and put the host between `@` and `:5432`, for example `@127.0.0.1:5432/`. Then `systemctl restart apelora-control-plane apelora-deployment-worker`. |
 | A service stops at start with `the database's schema is older than this program needs …` or `the database has no Apelora schema yet` | `migrate` has not run for this release | Run `migrate` ([step 6.1](#6-create-the-tables-and-start-the-services), or step 6 of an upgrade), then start the service. |
 | A service stops at start with `the database's schema is newer than this program …` | An older release was started on a database that a newer one upgraded, for example after going back without restoring the database | Start the newer release again, or restore the backup taken before the upgrade, then start the older one. |
+| A service logs `the database's schema is newer than this program: migration(s) … only add to it …` as a warning, and keeps running | A newer release upgraded the tables, and this one still works on them ([going back without a restore](#upgrading-apelora)) | Nothing at once. Upgrade this host's programs to the newer release. |
+| A running service stops and logs `stopping: the database's schema changed to one this control plane cannot use` (or `… this worker …`), then exits with status 1 | Another host ran a newer release's `migrate`, and that release removed something this one uses. The service looks at the tables every 15 seconds | Upgrade this host's programs to that release, then start the service. |
 | A service stops at start with `the database role apelora_service cannot read and write the table(s) …` | `migrate` ran without `APELORA_DATABASE_SERVICE_ROLE`, or with another role | Check that line in `/etc/apelora/migrate.env`, then run `migrate` again. |
 | `migrate` stops with `the database role … may not create tables` | It was run with `apelora.env`, the services' connection | Load `/etc/apelora/migrate.env`, the owner's connection. |
 | `migrate` stops with `the role … is a superuser or a member of the database owner's role` | The service role could change the tables, so the separation would mean nothing | Use a plain login role, made as in step 2. |
@@ -936,6 +946,7 @@ More, with the log lines to look for: [troubleshooting with logs](../runbooks/tr
 - **`v0.1.0-alpha.14` on a lab member (11 December 2026):** the published release was installed over that October installation with the same script, as an upgrade: the archives' checksums and attestations checked, the units and NGINX files the same as in the release's install-files archive, the two environment files (`root:root`, `0600`), and one database role that owns the database, so the services applied the schema changes themselves when they started and logged the deprecation warning. Both units ran under `apelora` and reported `0.1.0-alpha.14`; health and readiness answered through the proxy, and the Studio and Console over TLS. `systemctl stop` stopped each service cleanly within a second (exit status 0, the drain in the journal), and each was ready again within a second of `systemctl start`. Nothing was running when they stopped.
 - **A published release, by this page:** `v0.1.0-alpha.12` was installed by following steps 1 to 10 as written on a fresh two-server Debian 13 arm64 trial cluster (virtual machines built with the Incus pages), with Apelora on one of the members, Debian's PostgreSQL 17, the step 3.6 files from the tag's raw URLs, and self-signed trial certificates. The attestations were checked on a workstation. Both units ran under `apelora`, the first administrator signed in to the Console in a browser, preflight passed apart from the image-mirrors warning, NGINX ran as two replicas on two members and answered, and everything came back after both machines restarted. The worker's drop-in kept the admin key out of the worker's reach, and the worker ran normally with it.
 - **The two database roles:** `migrate`, the service role's rights and the services' start-up checks have run against PostgreSQL 18 on a workstation, with a build from source: the steps 2, 5 and 6.1 commands, `token list` as the service role, and both services started as it. The service role was refused when it tried to delete audit entries or turn off the audit table's protection. Not yet run from a release, on Debian's PostgreSQL 17, or on the lab. [Give the services a role of their own](#give-the-services-a-role-of-their-own) has been checked only in its file edits.
+- **The worker's drop-in** (step 5) ran with `v0.1.0-alpha.16` in a privileged container on a workstation, while writing [harden an Apelora installation](hardening-apelora.md): the admin key was an empty, unreadable file inside the worker's namespace, and a path that does not exist stopped the worker with `226/NAMESPACE`. Not yet on the lab or a production host.
 - **TLS to PostgreSQL:** the control plane and the worker have connected with `verify-full` to PostgreSQL 18 on another address, with a certificate from a private authority, in a test setup on a workstation. A wrong authority and a wrong name were refused.
 - **What has not:** a production host (issue #17): a machine of its own, certificates from a real authority, real DNS names. Also x86-64, a PostgreSQL server on another host with these units, the control plane's drop-in for older units, step 3.6 run as written with a published install-files archive (the `v0.1.0-alpha.13` archive was downloaded on 2026-12-10, its checksum and attestation checked and its contents listed, on a workstation; it has not been installed from), uninstalling, a stop while requests or a job are running, and the upgrade steps run end to end (the staged file upgrade and its rollback are tested; restoring the database is not).
 - `"version"` in the health answer, and `--version`, give the release without its `v` from the first release after `v0.1.0-alpha.12`. Earlier releases report `0.0.0`; the release you run is then the `TAG` you installed. A build from source that is not a release reports `0.0.0-dev`.

@@ -2,7 +2,7 @@
 title: Staying in sync with upstream Incus
 section: contribute
 slug: upstream-incus
-order: 7
+order: 8
 label: 
 source: docs/development/UPSTREAM-INCUS.md
 summary: Moving to a new major version (e.g. 8.0) is a deliberate decision with its own ADR, not an automatic update.

@@ -64,12 +64,12 @@ The built-in alerts stop when no worker runs, and they cannot report that the co
 2. **Download the rules for the release you run,** on the collector's host:
 
    ```sh
-   TAG=v0.1.0-alpha.16
+   TAG=v0.1.0-alpha.17
    curl -fsSLo alerts.yml "https://raw.githubusercontent.com/Apelora/apelora-fabric/$TAG/infra/observe/alerts.yml"
    grep -c 'alert:' alerts.yml
    ```
 
-   Good: the number of rules, `8` in `v0.1.0-alpha.14` to `v0.1.0-alpha.16`. Releases up to `v0.1.0-alpha.13` have no such file. The rules of a newer tag have not been tried against them. From `v0.1.0-alpha.15`, the install-files archive carries the same file at `infra/observe/alerts.yml`.
+   Good: the number of rules, `8` in `v0.1.0-alpha.14` to `v0.1.0-alpha.17`. Releases up to `v0.1.0-alpha.13` have no such file. The rules of a newer tag have not been tried against them. From `v0.1.0-alpha.15`, the install-files archive carries the same file at `infra/observe/alerts.yml`.
 3. **Add the file to your collector's rule files,** check it with your collector's own tool, and reload the collector. Adjust the thresholds to your installation.
 4. **Send the collector's alerts somewhere.** The rules only raise alerts in the collector. Connect it to your paging or chat system as you do for your other systems.
 
@@ -131,7 +131,7 @@ No worker is claiming jobs, or all workers are busy. Check the **Health** page (
 ### Running jobs lost their worker
 `job-leases-expired` · subject: `queue`.
 
-A worker stopped renewing a running job's lease, after a crash, a pause or a lost database connection. Another worker takes the job over. If no other worker runs, start one.
+A worker stopped renewing a running job's lease, after a crash, a pause or a lost database connection. Another worker takes the job over. If no other worker runs, start one. A worker that could not renew a lease stops the job itself before the lease runs out, so it sends no further change to Incus for that job (its log says `job: stopped; this worker no longer holds the job's lease`).
 
 ### A worker stopped reporting
 `worker-silent` · subject: the worker id.

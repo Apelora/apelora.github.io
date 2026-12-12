@@ -36,6 +36,7 @@
   <url><loc>https://apelora.github.io/docs/contribute/mcp-hosting/</loc></url>
   <url><loc>https://apelora.github.io/docs/contribute/mutation-testing/</loc></url>
   <url><loc>https://apelora.github.io/docs/contribute/production-like-tests/</loc></url>
+  <url><loc>https://apelora.github.io/docs/contribute/schema-changes/</loc></url>
   <url><loc>https://apelora.github.io/docs/contribute/test-cluster/</loc></url>
   <url><loc>https://apelora.github.io/docs/contribute/upstream-incus/</loc></url>
   <url><loc>https://apelora.github.io/docs/decisions/</loc></url>
@@ -62,6 +63,8 @@
   <url><loc>https://apelora.github.io/docs/decisions/0021-a-replica-joins-a-service-once-another-member-reaches-it/</loc></url>
   <url><loc>https://apelora.github.io/docs/decisions/0023-schema-changes-run-by-the-owner-services-run-least-privilege/</loc></url>
   <url><loc>https://apelora.github.io/docs/decisions/0024-enterprise-roadmap-decisions/</loc></url>
+  <url><loc>https://apelora.github.io/docs/decisions/0025-schema-changes-expand-then-contract/</loc></url>
+  <url><loc>https://apelora.github.io/docs/decisions/0026-jobs-run-side-by-side-recovery-first/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/alerts/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/application-deployment/</loc></url>
@@ -84,6 +87,7 @@
   <url><loc>https://apelora.github.io/docs/install/apelora-project/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/certificates-and-names/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/form-the-cluster/</loc></url>
+  <url><loc>https://apelora.github.io/docs/install/hardening-apelora/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/incus-storage/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/incus-troubleshooting/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/install-incus/</loc></url>

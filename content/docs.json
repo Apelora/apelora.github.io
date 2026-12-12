@@ -144,7 +144,9 @@
       "adr/0020-names-for-published-applications",
       "adr/0021-a-replica-joins-a-service-once-another-member-reaches-it",
       "adr/0023-schema-changes-run-by-the-owner-services-run-least-privilege",
-      "adr/0024-enterprise-roadmap-decisions"
+      "adr/0024-enterprise-roadmap-decisions",
+      "adr/0025-schema-changes-expand-then-contract",
+      "adr/0026-jobs-run-side-by-side-recovery-first"
     ],
     "contribute": [
       "development/TEST-CLUSTER",
@@ -152,6 +154,7 @@
       "development/CI",
       "development/IMPLEMENTATION-PHASES",
       "development/CONSOLE-PLAN",
+      "development/SCHEMA-CHANGES",
       "development/LESSONS-LEARNED",
       "development/MUTATION-TESTING",
       "development/UPSTREAM-INCUS",
@@ -207,6 +210,10 @@
       {
         "src": "guides/installing-apelora",
         "order": 8
+      },
+      {
+        "src": "guides/hardening-apelora",
+        "order": 8.5
       },
       {
         "src": "guides/signing-in",
@@ -322,7 +329,9 @@
     "guides/ovn-networking": "OVN networking",
     "guides/apelora-project": "Project and identities",
     "guides/incus-troubleshooting": "Incus upgrades and troubleshooting",
-    "guides/sectors": "Another cluster as a sector"
+    "guides/sectors": "Another cluster as a sector",
+    "guides/hardening-apelora": "Harden an installation",
+    "development/SCHEMA-CHANGES": "Schema changes: expand, then contract"
   },
   "extraImages": [
     "01-commerce-stack-1440x900",
@@ -461,7 +470,9 @@
     "decisions/0021-a-replica-joins-a-service-once-another-member-reaches-it": "Why a replica joins a serving service address only once another server reaches it, and is taken out when they stop reaching it.",
     "decisions/0023-schema-changes-run-by-the-owner-services-run-least-privilege": "Why schema changes run as the database owner with migrate, and the services sign in as a role that cannot change the tables or the audit trail.",
     "decisions/0024-enterprise-roadmap-decisions": "The owner's decisions on the enterprise review: availability and recovery targets, where Apelora runs, releases, API freeze, secrets, audit, sign-in, tiers and backups.",
-    "install/sectors": "Deploy into a second Incus cluster from the same installation: prepare a restricted project and certificate there, register it as a sector, admit projects, and deploy."
+    "install/sectors": "Deploy into a second Incus cluster from the same installation: prepare a restricted project and certificate there, register it as a sector, admit projects, and deploy.",
+    "decisions/0025-schema-changes-expand-then-contract": "Why every schema change only adds in one release and removes in a later one, so the previous release keeps running on an upgraded database and a rollback needs no restore.",
+    "decisions/0026-jobs-run-side-by-side-recovery-first": "Why each worker runs several jobs at once, claims recovery first and keeps a slot for it, with limits per kind and sector and one job per target."
   },
   "apiTags": {
     "system": {

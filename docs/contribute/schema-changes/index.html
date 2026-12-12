@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-riitXBKGtl5y5ccA7GF6ccqJuwEVP5tm8j0ff/fbw9U='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Changing the database schema · Contribute · Apelora</title>
+  <meta name="description" content="This page is for anyone who adds a migration to crates/persistence/migrations. After it, you can name the migration so that the previous release keeps running on the new schema, split a change that…">
+  <link rel="canonical" href="https://apelora.github.io/docs/contribute/schema-changes/">
+  <meta name="theme-color" content="#ffffff">
+  
+  
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Apelora">
+  <meta property="og:title" content="Changing the database schema · Contribute · Apelora">
+  <meta property="og:description" content="This page is for anyone who adds a migration to crates/persistence/migrations. After it, you can name the migration so that the previous release keeps running on the new schema, split a change that…">
+  <meta property="og:url" content="https://apelora.github.io/docs/contribute/schema-changes/">
+  <meta property="og:image" content="https://apelora.github.io/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>document.documentElement.className += " js";</script>
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Apelora, home">
+        <img src="/assets/img/logo.svg" alt="" width="32" height="32">
+        <span>Apelora</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.25 6 8l4-3.75" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/product/">Product</a>
+        <a href="/services/">Services</a>
+        <a href="/training/">Training</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/docs/" aria-current="page">Documentation</a>
+        <a class="nav-gh" href="https://github.com/Apelora/apelora-fabric" aria-label="Apelora Fabric on GitHub" title="Apelora Fabric on GitHub">
+          <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span class="nav-gh-text">GitHub</span>
+        </a>
+        <a class="btn btn-primary btn-sm nav-cta" href="/contact/?type=demo">Request a demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="docs">
+    <div class="wrap docs-wrap">
+      <button class="docs-menu-btn" type="button" aria-expanded="false" aria-controls="docs-nav" hidden>Documentation menu<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+      <div class="docs-search" role="search">
+        <label for="docs-q" class="sr-only">Search the documentation</label>
+        <input id="docs-q" type="search" role="combobox" aria-autocomplete="list" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="docs-results" aria-expanded="false" hidden>
+        <ul id="docs-results" class="docs-results" role="listbox" aria-label="Search results" hidden></ul>
+      </div>
+      <a class="dn-home" href="/docs/">Documentation home</a>
+      <details class="dn-group"><summary>Get started<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/start/what-you-need/">Before you start</a></li><li><a href="/docs/start/try-it-on-your-workstation/">Try it on your workstation</a></li><li><a href="/docs/start/your-first-application/">Your first application</a></li><li><a href="/docs/start/design-in-the-studio/">Design in the Studio</a></li><li><a href="/docs/start/deploy-and-update/">Deploy and update</a></li><li><a href="/docs/start/fabric-console/">Manage in the Fabric Console</a></li><li><a href="/docs/start/when-something-goes-wrong/">When something goes wrong</a></li></ul></details>
+      <details class="dn-group"><summary>Install and configure<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/install/servers-and-network/">Servers and network</a></li><li><a href="/docs/install/install-incus/">Install Incus</a></li><li><a href="/docs/install/form-the-cluster/">Form the cluster</a></li><li><a href="/docs/install/incus-storage/">Storage pools</a></li><li><a href="/docs/install/ovn-networking/">OVN networking</a></li><li><a href="/docs/install/apelora-project/">Project and identities</a></li><li><a href="/docs/install/incus-troubleshooting/">Incus upgrades and troubleshooting</a></li><li><a href="/docs/install/install-on-your-servers/">Install Apelora</a></li><li><a href="/docs/install/hardening-apelora/">Harden an installation</a></li><li><a href="/docs/install/sign-in/">Sign in</a></li><li><a href="/docs/install/access-and-tokens/">Access, roles and tokens</a></li><li><a href="/docs/install/certificates-and-names/">Certificates and names</a></li><li><a href="/docs/install/sectors/">Another cluster as a sector</a></li><li><a href="/docs/install/terminal-sessions/">Terminal access</a></li><li><a href="/docs/install/settings/">Settings reference</a></li></ul></details>
+      <details class="dn-group"><summary>Operate<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/runbooks/overview/">Runbooks: start here</a></li><li><a href="/docs/runbooks/backups-and-upgrades/">Backups and upgrades</a></li><li><a href="/docs/runbooks/member-join/">Add a server to the cluster</a></li><li><a href="/docs/runbooks/member-maintenance/">Maintenance on a server</a></li><li><a href="/docs/runbooks/member-failure/">A server fails</a></li><li><a href="/docs/runbooks/member-removal/">Remove a server from the cluster for good</a></li><li><a href="/docs/runbooks/quorum-loss/">The cluster loses quorum</a></li><li><a href="/docs/runbooks/incus-rolling-upgrade/">Reading quorum, and a rolling Incus upgrade</a></li><li><a href="/docs/runbooks/replica-unhealthy/">A replica fails its health check</a></li><li><a href="/docs/runbooks/volumes/">An application's volumes: kept, missing or to be deleted</a></li><li><a href="/docs/runbooks/storage-incident/">A storage problem: a pool filling up, a pool that is down, or backups that stop</a></li><li><a href="/docs/runbooks/network-incident/">Network incidents (OVN)</a></li><li><a href="/docs/runbooks/api-outage/">The control plane or the worker is down</a></li><li><a href="/docs/runbooks/health-page/">Reading the Health page</a></li><li><a href="/docs/runbooks/alerts/">Alerts</a></li><li><a href="/docs/runbooks/troubleshooting/">Troubleshooting with logs and the audit trail</a></li><li><a href="/docs/runbooks/certificates/">Rotate Apelora's Incus certificates</a></li><li><a href="/docs/runbooks/deploy-identity/">The deploy identity cannot see its project</a></li><li><a href="/docs/runbooks/access-revocation/">Revoke access</a></li><li><a href="/docs/runbooks/security-incident/">A security incident: a stolen credential, a misused account or a session you did not expect</a></li><li><a href="/docs/runbooks/tenancy-quotas/">Tenancy: environments' Incus projects and quotas</a></li><li><a href="/docs/runbooks/apelora-database-backup/">Back up and restore Apelora's own database</a></li><li><a href="/docs/runbooks/offline-update/">Update Apelora without internet access</a></li></ul></details>
+      <details class="dn-group"><summary>API<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/api/overview/">Overview</a></li><li><a href="/docs/api/automating-with-the-api/">Automating with the API</a></li><li><a href="/docs/api/system/">System</a></li><li><a href="/docs/api/inventory/">Inventory</a></li><li><a href="/docs/api/deployment/">Deployment</a></li><li><a href="/docs/api/applications/">Applications</a></li><li><a href="/docs/api/cluster/">Cluster</a></li><li><a href="/docs/api/administration/">Administration</a></li><li><a href="/docs/api/audit/">Audit</a></li><li><a href="/docs/api/identity/">Identity and access</a></li><li><a href="/docs/api/sessions/">Sessions</a></li><li><a href="/docs/api/alerts/">Alerts</a></li></ul></details>
+      <details class="dn-group"><summary>Reference<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/reference/module-catalog/">Module catalog</a></li><li><a href="/docs/reference/module-ports/">Module ports</a></li><li><a href="/docs/reference/glossary/">Glossary</a></li></ul></details>
+      <details class="dn-group"><summary>Concepts<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/concepts/platform-architecture/">Platform architecture</a></li><li><a href="/docs/concepts/component-model/">Component model</a></li><li><a href="/docs/concepts/connections-and-scale/">Connections and scale</a></li><li><a href="/docs/concepts/every-size/">One design at every size</a></li><li><a href="/docs/concepts/storage/">Storage</a></li><li><a href="/docs/concepts/access-and-roles/">Access, roles and security</a></li><li><a href="/docs/concepts/identity-and-authorization/">Identity and authorization</a></li><li><a href="/docs/concepts/monitoring/">Monitoring</a></li><li><a href="/docs/concepts/disconnected/">Without internet access</a></li></ul></details>
+      <p class="dn-heading">Project and engineering</p>
+      <details class="dn-group"><summary>Project status and roadmap<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/project/current-state/">What works today</a></li><li><a href="/docs/project/testing-without-hardware/">Testing without hardware</a></li><li><a href="/docs/project/global-fabric/">The global fabric</a></li><li><a href="/docs/project/hypervisor-providers/">Runtime providers</a></li><li><a href="/docs/project/cloud-roadmap/">Roadmap to a full cloud</a></li></ul></details>
+      <details class="dn-group"><summary>Design notes<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/design/application-deployment/">Deploying an application from the Studio</a></li><li><a href="/docs/design/applications-view/">Applications view: create an application, open its canvas</a></li><li><a href="/docs/design/application-readiness/">Application-level readiness</a></li><li><a href="/docs/design/health-and-capacity/">Health and capacity</a></li><li><a href="/docs/design/alerts/">Alerts</a></li><li><a href="/docs/design/mobility-and-ha/">Moving modules and surviving failures</a></li><li><a href="/docs/design/vm-recovery-on-shared-storage/">Restarting a virtual machine</a></li><li><a href="/docs/design/node-enrolment/">Enrolling a server</a></li><li><a href="/docs/design/provisioner-maas/">Installing a server with MAAS</a></li><li><a href="/docs/design/sign-in-methods/">Sign-in methods: local accounts and a directory</a></li><li><a href="/docs/design/tenancy-isolation/">Tenancy isolation and quotas</a></li><li><a href="/docs/design/capacity-global-fabric/">Capacity: a global fabric</a></li><li><a href="/docs/design/studio-architecture/">Studio architecture</a></li><li><a href="/docs/design/studio-interface/">Studio interface</a></li><li><a href="/docs/design/certificates-and-names/">Certificates and names</a></li><li><a href="/docs/design/enterprise-readiness/">Enterprise readiness review</a></li></ul></details>
+      <details class="dn-group"><summary>Decisions<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/decisions/0001-incus-first/">0001 · Incus-first runtime and control-plane boundaries</a></li><li><a href="/docs/decisions/0002-bare-metal-provisioning-maas/">0002 · Bare-metal provisioning through MAAS</a></li><li><a href="/docs/decisions/0003-incus-identities-and-cluster-join/">0003 · Two Incus identities; members join with single-use tokens</a></li><li><a href="/docs/decisions/0004-service-discovery/">0004 · Service discovery: stable addresses, delivered as environment; DNS optional later</a></li><li><a href="/docs/decisions/0005-access-model/">0005 · Access model: roles bound to scopes, applications owned by projects</a></li><li><a href="/docs/decisions/0006-modules/">0006 · The parts of an application are called modules</a></li><li><a href="/docs/decisions/0007-sign-in-methods/">0007 · Sign-in methods: identity providers, local accounts and a directory</a></li><li><a href="/docs/decisions/0008-sectors/">0008 · Sectors: linking Incus clusters into one fabric</a></li><li><a href="/docs/decisions/0009-global-fabric/">0009 · A global fabric: regions, sites and sectors, with a control plane per region</a></li><li><a href="/docs/decisions/0010-disconnected-installations/">0010 · Installations without internet access (air-gapped and disconnected)</a></li><li><a href="/docs/decisions/0011-one-design-every-size/">0011 · One design at every size: same mechanisms from three servers to the global fabric</a></li><li><a href="/docs/decisions/0012-tenancy-on-incus-projects/">0012 · Environments own restricted Incus projects that Apelora prepares; quotas are Apelora's, mirrored as Incus limits</a></li><li><a href="/docs/decisions/0013-fencing-before-restart/">0013 · Fencing before a module restarts on another server</a></li><li><a href="/docs/decisions/0014-bmc-power-off-fencing/">0014 · Fencing by switching a server off through its BMC</a></li><li><a href="/docs/decisions/0015-application-lifecycle-verbs/">0015 · Application lifecycle verbs: Shut down, Stop, and Migrate</a></li><li><a href="/docs/decisions/0016-group-mappings-name-their-source/">0016 · A group mapped from outside Apelora names its source</a></li><li><a href="/docs/decisions/0017-follow-the-newest-incus-release/">0017 · Apelora follows the newest Incus release</a></li><li><a href="/docs/decisions/0018-deploying-into-a-sector/">0018 · Deploying an application into a sector</a></li><li><a href="/docs/decisions/0019-certificates-and-tls/">0019 · Certificates and TLS: issuers, an encrypted store, an edge per application, one trust bundle</a></li><li><a href="/docs/decisions/0020-names-for-published-applications/">0020 · Names for published applications: granted domains, fed to the organisation's DNS</a></li><li><a href="/docs/decisions/0021-a-replica-joins-a-service-once-another-member-reaches-it/">0021 · A replica joins a serving service address once another member reaches it</a></li><li><a href="/docs/decisions/0023-schema-changes-run-by-the-owner-services-run-least-privilege/">0023 · Schema changes are run by the database owner; the services run with least privilege</a></li><li><a href="/docs/decisions/0024-enterprise-roadmap-decisions/">0024 · Decisions on the enterprise readiness questions</a></li><li><a href="/docs/decisions/0025-schema-changes-expand-then-contract/">0025 · Schema changes expand first and contract a release later; the previous release runs on the new schema</a></li><li><a href="/docs/decisions/0026-jobs-run-side-by-side-recovery-first/">0026 · Jobs run side by side in each worker, recovery first</a></li></ul></details>
+      <details class="dn-group" open><summary>Contribute<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/contribute/test-cluster/">Disposable Incus test cluster</a></li><li><a href="/docs/contribute/production-like-tests/">Production-like tests</a></li><li><a href="/docs/contribute/ci/">Continuous integration</a></li><li><a href="/docs/contribute/implementation-phases/">Implementation phases</a></li><li><a href="/docs/contribute/console-plan/">Fabric Console: what is missing, and the build plan</a></li><li><a href="/docs/contribute/schema-changes/" aria-current="page">Schema changes: expand, then contract</a></li><li><a href="/docs/contribute/lessons-learned/">Lessons learned</a></li><li><a href="/docs/contribute/mutation-testing/">Mutation testing</a></li><li><a href="/docs/contribute/upstream-incus/">Staying in sync with upstream Incus</a></li><li><a href="/docs/contribute/mcp-hosting/">MCP and tooling: what runs where</a></li></ul></details>
+    </nav>
+      <article class="docs-body">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/contribute/">Contribute</a></nav>
+        <h1>Changing the database schema</h1>
+        <div class="prose">
+<p>This page is for anyone who adds a migration to <code>crates/persistence/migrations</code>. After it, you can
+name the migration so that the previous release keeps running on the new schema, split a change
+that removes something across two releases, and read the tests and the CI job that check it.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>A checkout of this repository and the Rust toolchain it pins (<code>rust-toolchain.toml</code>).</li><li>A PostgreSQL 18 database for the tests: <code>docker compose -f infra/dev/compose.yaml up -d</code>.</li><li>The rule in one sentence: <strong>a release only adds to the schema; it removes something only once
+no supported release still uses it.</strong> This is called <em>expand, then contract</em>.</li></ul>
+<h2 id="why-the-rule-exists">Why the rule exists</h2>
+<p>During an upgrade, the database is migrated before every service runs the new release. For a
+while the previous release runs on the new schema. If the upgrade goes wrong, the administrator
+puts the previous release back, on the same database. Both only work when the previous release
+can still read and write the new schema.</p>
+<p>Each program checks this itself. When it starts, and every 15 seconds while it runs, it reads
+the names of the migrations it does not know from <code>_sqlx_migrations</code>. It runs on the schema when
+each of them only expanded it. Otherwise it refuses to start, or stops if it is already running.</p>
+<h2 id="add-a-migration-that-only-adds">Add a migration that only adds</h2>
+<p>Most changes only add: a new table, a new column, a new index, a looser check.</p>
+<ol><li><p><strong>Take the next free number.</strong> List the folder and add one to the highest number:</p>
+<pre data-lang="sh" tabindex="0"><code>ls crates/persistence/migrations | tail -3</code></pre></li></ol>
+<ol start="2"><li><p><strong>Name the file <code>&lt;number&gt;_expand_&lt;what&gt;.sql</code>.</strong> For example
+<code>0041_expand_job_priority.sql</code>. The word <code>expand</code> comes right after the number. A word that
+says what changes follows it.</p></li><li><p><strong>Write only statements that add.</strong> See <em>What counts as expand</em> below. A new column must be
+nullable or have a default, because the previous release keeps inserting rows without it.</p></li><li><p><strong>Make the new release cope with rows the previous release writes.</strong> While both run, the
+previous release writes rows that have only the old columns. Read the new column with a
+fallback, or fill it with a default.</p></li><li><p><strong>Run the rule's test:</strong></p>
+<pre data-lang="sh" tabindex="0"><code>cargo test -p apelora-persistence migration_rule</code></pre>
+<p>You should see <code>3 passed</code>. A failure names the migration and the statement that breaks the
+rule.</p></li></ol>
+<ol start="6"><li><strong>Run the full Rust checks</strong> (<code>cargo test --workspace</code>). The CI job <code>previous-release</code> then
+runs the newest published release on your schema (see <em>How CI checks it</em>).</li></ol>
+<h2 id="remove-rename-or-narrow-something">Remove, rename or narrow something</h2>
+<p>A rename, a type change, a dropped column or a new <code>NOT NULL</code> breaks the previous release. Split
+the change across two releases.</p>
+<ol><li><strong>In the release that needs the change, expand.</strong> Add the new table or column with an expand
+migration. Make the code write both the old and the new place, and read only the new one.
+If existing rows need the new column, fill it in the same migration (a backfill <code>UPDATE</code>).</li><li><strong>Publish that release.</strong> The previous release still runs on its schema, because nothing it
+uses has gone.</li><li><strong>In a later release, contract.</strong> Add a migration named
+<code>&lt;number&gt;_contract_after_&lt;m&gt;_&lt;what&gt;.sql</code>. <code>&lt;m&gt;</code> is the number of the expand migration from
+step 1: the first migration whose release no longer uses what you remove. For example
+<code>0047_contract_after_41_drop_jobs_old_priority.sql</code>.</li><li><strong>Remove the code that wrote the old place</strong> in the same change as the contract migration.</li></ol>
+<p>A release whose newest migration is <code>&lt;m&gt;</code> or later runs on the contracted schema. An older
+release refuses it with &quot;may change or remove what this program uses&quot;, and the CI job fails if
+the newest published release is one of them. When that happens, wait one more release before
+contracting.</p>
+<p>If a change cannot be split, use <code>&lt;m&gt;</code> equal to the migration's own number. Every earlier
+release then refuses the schema. Say so in the release notes, because the upgrade must stop every
+service first and going back needs the backup.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">What you see</th><th scope="col">Why</th><th scope="col">What to do</th></tr></thead><tbody><tr><td><code>its file name must say what it does to earlier releases</code></td><td>The migration's name has no <code>expand_</code> or <code>contract_after_&lt;m&gt;_</code> after its number.</td><td>Rename the file. A migration that is already in a published release is never renamed.</td></tr><tr><td><code>an expand migration must not drop a column</code> (or rename, change a type, …)</td><td>The migration is named expand but contains a statement that breaks the previous release.</td><td>Move that statement to a later contract migration, or rename this one to a contract if it must happen now.</td></tr><tr><td><code>contract after N must name this migration or an earlier one that exists</code></td><td><code>&lt;m&gt;</code> is later than the migration itself, or no migration has that number.</td><td>Use the number of the expand migration whose release stopped using what you remove.</td></tr><tr><td>CI job <strong>Previous release on the new schema</strong> fails with <code>refused the schema</code></td><td>The newest published release does not accept the schema. A contract names an <code>&lt;m&gt;</code> it does not have, or the rule's test missed a breaking statement.</td><td>Postpone the contraction, or change the migration so that it only adds.</td></tr><tr><td>CI job fails with <code>migration(s) N of vX are no longer in crates/persistence/migrations</code></td><td>A migration that a release published was removed or renumbered.</td><td>Restore it. Published migrations never change; their checksums are checked at every start.</td></tr><tr><td>CI job fails with <code>a checksum</code> or <code>attestation</code></td><td>The downloaded release archives could not be verified.</td><td>Do not work around it. Re-run the job once; if it fails again, report it as a security issue (<code>SECURITY.md</code>).</td></tr></tbody></table></div>
+<h2 id="details">Details</h2>
+<h3 id="what-counts-as-expand">What counts as expand</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Expand (allowed)</th><th scope="col">Not expand (needs a contract)</th></tr></thead><tbody><tr><td><code>CREATE TABLE</code>, <code>CREATE INDEX</code>, <code>CREATE VIEW</code></td><td><code>DROP TABLE</code>, <code>DROP VIEW</code>, <code>DROP TYPE</code>, <code>DROP SEQUENCE</code></td></tr><tr><td><code>ADD COLUMN</code> that is nullable or has a <code>DEFAULT</code></td><td><code>ADD COLUMN … NOT NULL</code> without a <code>DEFAULT</code></td></tr><tr><td><code>ALTER COLUMN … SET DEFAULT</code></td><td><code>ALTER COLUMN … TYPE</code>, <code>SET NOT NULL</code></td></tr><tr><td><code>DROP CONSTRAINT</code> that loosened a check</td><td><code>DROP COLUMN</code>, any <code>RENAME</code></td></tr><tr><td><code>UPDATE</code> that fills a new column</td><td><code>TRUNCATE</code>, <code>DELETE</code> of rows the previous release reads</td></tr><tr><td>A new trigger that only adds rows elsewhere</td><td>A new <code>CHECK</code> or <code>UNIQUE</code> that the previous release's writes can break</td></tr></tbody></table></div>
+<p>The rule's test reads the SQL by keywords and catches the left column's opposites listed in its
+messages. It cannot see the meaning of a new check or a <code>DELETE</code>; the CI job and your review
+catch those.</p>
+<p><code>DROP NOT NULL</code> passes the test, and the schema change itself is harmless. But the previous
+release reads that column as always present, so the new release must not write an empty value
+there until a later release has contracted.</p>
+<h3 id="where-the-rule-lives-in-the-code">Where the rule lives in the code</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">What</th><th scope="col">Where</th></tr></thead><tbody><tr><td>The kinds and how a name is read</td><td><code>Change</code> in <code>crates/persistence/src/schema.rs</code></td></tr><tr><td>The last migration written before the rule</td><td><code>RULE_BASELINE</code> (40) in the same file</td></tr><tr><td>The start and running checks</td><td><code>schema::prepare</code>, <code>schema::watch</code> (every <code>WATCH_EVERY</code>, 15 s)</td></tr><tr><td>The rule's test</td><td><code>crates/persistence/src/migration_rule_tests.rs</code></td></tr><tr><td>The CI job</td><td><code>previous-release</code> in <code>.github/workflows/ci.yml</code>, running <code>scripts/ci/previous-release-schema.sh</code></td></tr></tbody></table></div>
+<h3 id="how-ci-checks-it">How CI checks it</h3>
+<p>The job <code>previous-release</code> runs whenever Rust code changes. It:</p>
+<ol><li>finds the newest release tag in the history (the same order as the API compatibility check);</li><li>downloads that release's control plane and worker for Linux, and checks their SHA-256 sums
+and build-provenance attestations;</li><li>migrates a fresh database with the change's own <code>apelora-control-plane migrate</code>, granting a
+least-privilege service role;</li><li>runs the previous release as that role, with schema changes at start off: <code>token create</code>,
+both services until ready, a signed-in API call, a job queued through the API and finished by
+the worker (mock provider), and a clean stop on <code>SIGTERM</code>.</li></ol>
+<p>Releases up to v0.1.0-alpha.16 were made before the rule and refuse any newer schema. While one of
+them is the newest release, the job only checks that it refuses a schema with migrations it does
+not know, and says so in a notice.</p>
+<p>To run the job on your machine (Linux, with Docker for the PostgreSQL client):</p>
+<pre data-lang="sh" tabindex="0"><code>export DATABASE_URL=postgres://apelora:apelora-dev-only@127.0.0.1:15432/apelora
+export APELORA_PG_CLIENT_IMAGE=postgres:18-alpine
+cargo build -p apelora-control-plane
+bash scripts/ci/previous-release-schema.sh</code></pre>
+<p><code>DATABASE_URL</code> must name a role that may create roles and databases. The script creates a
+database and two roles with random names and drops them when it ends. On macOS, the release's
+Linux programs do not run; <code>--download-only &lt;empty directory&gt;</code> still fetches and verifies them.</p>
+<h2 id="before-you-rely-on-it">Before you rely on it</h2>
+<ul><li>The rule's test and the running checks are covered by unit and integration tests against
+PostgreSQL 18.</li><li>The CI job runs the real published release. Until a release with the rule is published, it can
+only show that the previous release refuses a newer schema, not that it runs on one.</li><li>The rule's test reads SQL by keywords. It does not prove that a migration is safe; review the
+meaning of every new constraint and every <code>DELETE</code>.</li></ul>
+<h2 id="further-reading">Further reading</h2>
+<ul><li><a href="/docs/decisions/0025-schema-changes-expand-then-contract/">ADR 0025</a>: the decision and the
+alternatives.</li><li><a href="/docs/decisions/0023-schema-changes-run-by-the-owner-services-run-least-privilege/">ADR 0023</a>: who
+runs <code>migrate</code> and what the services' role may do.</li><li><a href="/docs/contribute/ci/">CI</a>: the other jobs.</li></ul>
+        </div>
+        <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/development/SCHEMA-CHANGES.md">docs/development/SCHEMA-CHANGES.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/development/SCHEMA-CHANGES.md">Suggest a change</a>.</p>
+        <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/contribute/console-plan/"><span>Previous</span>Fabric Console: what is missing, and the build plan</a><a class="next" href="/docs/contribute/lessons-learned/"><span>Next</span>Lessons learned</a></nav>
+      </article>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#before-you-start">Before you start</a></li><li class="l2"><a href="#why-the-rule-exists">Why the rule exists</a></li><li class="l2"><a href="#add-a-migration-that-only-adds">Add a migration that only adds</a></li><li class="l2"><a href="#remove-rename-or-narrow-something">Remove, rename or narrow something</a></li><li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li class="l2"><a href="#details">Details</a></li><li class="l3"><a href="#what-counts-as-expand">What counts as expand</a></li><li class="l3"><a href="#where-the-rule-lives-in-the-code">Where the rule lives in the code</a></li><li class="l3"><a href="#how-ci-checks-it">How CI checks it</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li><li class="l2"><a href="#further-reading">Further reading</a></li></ul></nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot">
+        <div class="foot-brand">
+          <a class="brand" href="/" aria-label="Apelora, home"><img src="/assets/img/logo.svg" alt="" width="32" height="32"><span>Apelora</span></a>
+          <p>Design applications, control infrastructure. Open source, on your own Linux servers.</p>
+        </div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/product/">Product</a></li>
+            <li><a href="/use-cases/">Use cases</a></li>
+            <li><a href="/compare/">Compare</a></li>
+            <li><a href="/services/">Services</a></li>
+            <li><a href="/training/">Training</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/docs/">Documentation</a></li>
+            <li><a href="https://github.com/Apelora/apelora-fabric">Source code</a></li>
+            <li><a href="/docs/project/current-state/">What works today</a></li>
+            <li><a href="https://github.com/Apelora/apelora-fabric/issues">Report a problem</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Talk to us</h2>
+          <ul>
+            <li><a href="/contact/?type=demo">Request a demo</a></li>
+            <li><a href="/contact/?type=support">Ask about support</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="/legal/#licence">Licence: AGPL-3.0</a></li>
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/terms/">Terms of use</a></li>
+            <li><a href="/refunds/">Refunds and cancellation</a></li>
+            <li><a href="/cookies/">Cookie policy</a></li>
+            <li><a href="/legal/#names">Names and logos</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legalese">Apelora is an independent open-source project. Incus is a project of the Linux Containers community. Product names and logos in screenshots belong to their owners and appear only to show the modules the catalog offers; they imply no endorsement.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

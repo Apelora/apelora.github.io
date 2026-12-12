@@ -53,14 +53,14 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "c2b9355b-bdf5-40ee-a980-732254881f70",
+      "id": "49673c70-be34-48e0-a539-83ee2dcca4ff",
       "name": "docs-verifier",
       "role": "fabric-admin",
       "legacy": true,
-      "createdAt": "2026-12-12T00:53:51.1619Z",
-      "expiresAt": "2026-12-13T00:53:51.156944Z",
+      "createdAt": "2026-12-12T15:14:48.502165Z",
+      "expiresAt": "2026-12-13T15:14:48.496942Z",
       "revokedAt": null,
-      "lastUsedAt": "2026-12-12T00:53:56.659522Z"
+      "lastUsedAt": "2026-12-12T15:14:56.154734Z"
     }
   ]
 }
@@ -144,12 +144,12 @@ Content-Type: `application/json`.
 {
   "token": "<token, shown once>",
   "info": {
-    "id": "ca08d8aa-09d0-4e41-bf8d-a9a755a8eecc",
+    "id": "71432fe9-9aeb-4dab-868d-4194360da3af",
     "name": "monitoring",
     "role": "operator",
     "legacy": true,
-    "createdAt": "2026-12-12T00:53:56.672344Z",
-    "expiresAt": "2027-03-12T00:53:56.671197Z",
+    "createdAt": "2026-12-12T15:14:56.185822Z",
+    "expiresAt": "2027-03-12T15:14:56.182498Z",
     "revokedAt": null,
     "lastUsedAt": null
   }
@@ -185,14 +185,14 @@ Revokes an API token; it stops working at once. Needs `manage-tokens`.
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/tokens/ca08d8aa-09d0-4e41-bf8d-a9a755a8eecc" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/tokens/71432fe9-9aeb-4dab-868d-4194360da3af" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("revoke_token", { params: { id: "ca08d8aa-09d0-4e41-bf8d-a9a755a8eecc" } });
+await client.request("revoke_token", { params: { id: "71432fe9-9aeb-4dab-868d-4194360da3af" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
