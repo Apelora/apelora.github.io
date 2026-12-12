@@ -146,7 +146,8 @@
       "adr/0023-schema-changes-run-by-the-owner-services-run-least-privilege",
       "adr/0024-enterprise-roadmap-decisions",
       "adr/0025-schema-changes-expand-then-contract",
-      "adr/0026-jobs-run-side-by-side-recovery-first"
+      "adr/0026-jobs-run-side-by-side-recovery-first",
+      "adr/0027-one-plane-drives-a-cluster"
     ],
     "contribute": [
       "development/TEST-CLUSTER",
@@ -472,7 +473,8 @@
     "decisions/0024-enterprise-roadmap-decisions": "The owner's decisions on the enterprise review: availability and recovery targets, where Apelora runs, releases, API freeze, secrets, audit, sign-in, tiers and backups.",
     "install/sectors": "Deploy into a second Incus cluster from the same installation: prepare a restricted project and certificate there, register it as a sector, admit projects, and deploy.",
     "decisions/0025-schema-changes-expand-then-contract": "Why every schema change only adds in one release and removes in a later one, so the previous release keeps running on an upgraded database and a rollback needs no restore.",
-    "decisions/0026-jobs-run-side-by-side-recovery-first": "Why each worker runs several jobs at once, claims recovery first and keeps a slot for it, with limits per kind and sector and one job per target."
+    "decisions/0026-jobs-run-side-by-side-recovery-first": "Why each worker runs several jobs at once, claims recovery first and keeps a slot for it, with limits per kind and sector and one job per target.",
+    "decisions/0027-one-plane-drives-a-cluster": "Why each worker records its plane's id and epoch in Incus and stops when another plane or a newer copy is recorded, and why a restored plane changes nothing until it is advanced."
   },
   "apiTags": {
     "system": {
