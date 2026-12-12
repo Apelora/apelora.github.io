@@ -109,7 +109,7 @@ incus profile show default --project &quot;$PROJECT&quot;</code></pre>
 <p>Apelora can also create a project per environment itself, with the admin identity below, using the same baseline written out key by key.</p>
 <h2 id="2-keep-replicas-apart-placement">2. Keep replicas apart (placement)</h2>
 <p>Incus decides which member a new instance goes to. Apelora ships a small placement script that puts replicas of one module on different members: <code>infra/incus/placement.star</code>. Install it on any member:</p>
-<pre data-lang="sh" tabindex="0"><code>TAG=v0.1.0-alpha.14        # the Apelora release you will install (see install Apelora)
+<pre data-lang="sh" tabindex="0"><code>TAG=v0.1.0-alpha.15        # the Apelora release you will install (see install Apelora)
 curl -fsSLo /root/placement.star &quot;https://raw.githubusercontent.com/Apelora/apelora-fabric/$TAG/infra/incus/placement.star&quot;
 incus config set &quot;instances.placement.scriptlet=$(cat /root/placement.star)&quot;
 incus config get instances.placement.scriptlet | head -3</code></pre>
