@@ -5,13 +5,28 @@ slug: test-cluster
 order: 0
 label: 
 source: docs/development/TEST-CLUSTER.md
-summary: The only Incus that Apelora's tests may change. It runs in local VMs on a developer workstation, holds nothing of value, and is deleted and recreated at will. Results produced against it are labelled…
+summary: This page is for contributors who need to run Apelora against a real Incus cluster. It explains what the test cluster is, how to create it on a Mac, how to run the drills against it, and how to…
 ---
-The **only** Incus that Apelora's tests may change. It runs in local VMs on a developer workstation, holds nothing of value, and is deleted and recreated at will. Results produced against it are labelled **REAL INCUS TESTED**.
+This page is for contributors who need to run Apelora against a real Incus cluster. It explains what the test cluster is, how to create it on a Mac, how to run the drills against it, and how to remove it.
 
-New here, or wondering what a Mac can and cannot test (BMC, PXE, the physical network)? Start with [testing without hardware](../guides/testing-without-hardware.md). What this lab cannot prove is planned in [production-like tests](PRODUCTION-LIKE-TESTS.md): a hypervisor lab on x86 servers, then two AWS regions.
+The test cluster is four virtual machines on your workstation, made with Lima. Each one stands in for a physical server and is one member of the Incus cluster:
 
-Four Lima VMs (`apelora-incus`, `apelora-incus-2`, `-3`, `-4`; Incus members `apelora-test-1` … `-4`) stand in for the physical servers a production cluster has, and a fifth Lima VM (`apelora-san`) stands in for a SAN. Where a result depends on real hardware (disk speed, network latency, fencing through a BMC), the lab says nothing about it.
+| Virtual machine | Incus member |
+|---|---|
+| `apelora-incus` | `apelora-test-1` |
+| `apelora-incus-2` | `apelora-test-2` |
+| `apelora-incus-3` | `apelora-test-3` |
+| `apelora-incus-4` | `apelora-test-4` |
+
+A fifth virtual machine, `apelora-san`, stands in for shared storage (a SAN).
+
+Three rules apply to it:
+
+- It is the **only** Incus that Apelora's tests may change. Never point a test at another cluster.
+- It holds nothing of value. Delete it and create it again whenever you need a clean start.
+- A result measured on it is labelled **REAL INCUS TESTED**, with the date and the number of members.
+
+The test cluster runs on one workstation, so it cannot show anything that depends on real hardware: disk speed, network latency, the physical network, or fencing a server through its management controller (BMC). [Testing without hardware](../guides/testing-without-hardware.md) lists what a Mac can and cannot test. [Production-like tests](PRODUCTION-LIKE-TESTS.md) describes the tests planned on real servers.
 
 ## What it is
 
@@ -20,7 +35,7 @@ Four Lima VMs (`apelora-incus`, `apelora-incus-2`, `-3`, `-4`; Incus members `ap
 | Member VMs | [Lima](https://lima-vm.io) (`brew install lima`), Apple Virtualization (`vz`), 4 CPU, 8 GiB, 40 GiB each (`incus-vm.yaml`) | Local, scriptable, deleted with one command; each stands in for a physical server |
 | SAN VM | `apelora-san` (`san-vm.yaml`): 2 CPU, 2 GiB, 40 GiB, on the members' `user-v2` network, exporting one iSCSI LUN without authentication | Stands in for a SAN, so the clustered LVM pool can be tried; throwaway only |
 | Guest | Debian 13 cloud image, digest-pinned by Lima's template | Kernel 6.12, the Incus 7.0 minimum |
-| Incus | 7.0 LTS from the packaging repository named in Incus's installation guide; the signing key's fingerprint is checked before use | Our pinned series (`upstream.lock.yaml`) |
+| Incus | The newest 7.x feature release from the `stable` channel of the packaging repository named in Incus's installation guide (7.7 since 2026-12-09); the signing key's fingerprint is checked before use | Our pinned series and channel (`upstream.lock.yaml`) |
 | Topology | Four members: three database voters and a standby (the fourth enrolled through Apelora) | Quorum survives the loss of one member; enough members to keep replicas apart |
 | Storage pools | `local` (btrfs, 20 GiB loop file per member: root disks and `data-local` volumes), `backup` (dir per member, `backup-pool.sh`: backup copies), `shared` (`lvmcluster` on the SAN VM's LUN, `shared-storage.sh`, created 2026-10-21) | Local pools need no host setup; `shared` holds `data-replicated` volumes and their modules' root disks, which restart on another member after fencing (ADR 0013) |
 | Network | `incusbr0` (NAT bridge per member) as the uplink only; module traffic runs on one OVN network per application (`ovn.sh`) | A bridge does not span members; OVN does |
@@ -109,6 +124,22 @@ It installs the OVN database on the first member and the OVN controller on every
 With OVN in place, start the control plane with `APELORA_NETWORK_UPLINK=incusbr0` to enforce application connections. `bash scripts/test-cluster/ipv6.sh` (about a minute after a cold compile, needs port 8080 free) checks enforcement over IPv4 and over the IPv6 subnet Incus gives each application network, and an IPv6 service address from `fd42:198:100::/112` (`ovn.sh` sets `ipv6.routes`; the uplink bridge stays `ipv6.address=none`), then removes what it deployed. REAL INCUS TESTED 2026-10-22. `bash scripts/test-cluster/dns.sh` (same port, IPv4 service range) checks that consumers receive `APELORA_SERVICE_NAME_*`, that `network.sync` wrote `dns.domain` and `user.apelora.dns`, and that a client restarted after the optional resolver is up resolves the service name and still resolves the instance name. REAL INCUS TESTED 2026-10-23, including the in-application answer: the restarted client resolved the service name to the service address and the instance name still resolved. The script needs `APELORA_API_ADDR` when 8080 is already in use. `bash scripts/test-cluster/metrics.sh` (dry-run; `APPLY=1` to change the lab) trusts a metrics-only certificate and scrapes `/1.0/metrics` on every member. REAL INCUS TESTED 2026-10-23. Add `APELORA_VOLUME_POOL=local` to deploy modules with volumes, and `APELORA_BACKUP_POOL=backup` (control plane and worker) for backups after `bash scripts/test-cluster/backup-pool.sh` has created that pool.
 
 **Volume exports:** `bash scripts/test-cluster/export-drill.sh` (plan; `run` to do it; needs `DATABASE_URL` of a scratch PostgreSQL and `age`) backs a volume up, exports the backup encrypted, shows another key cannot open it, imports it and restores it (ADR 0028). It allows Incus backups in the deploy project and removes everything else it made. `export-drill.sh plan|run object-store` does the same through an S3-compatible object store with object lock that you provide (`APELORA_EXPORT_STORE_*`, `APELORA_EXPORT_RETAIN_DAYS=1`; a disposable store on a loopback address, never a rented one), and shows the store refusing to delete or change the export; its objects stay until their retention ends.
+
+**An object store over https, on this machine** (ADR 0028 amendment 2), for `export-drill.sh … object-store` and the contract test `services/deployment-worker/tests/object_store.rs`. The certificates come from a throwaway authority; on macOS use Homebrew's `openssl@3`, because the system's LibreSSL writes certificates the worker refuses (see LESSONS-LEARNED). In a new, empty directory:
+
+```sh
+O=/opt/homebrew/opt/openssl@3/bin/openssl   # Linux: O=openssl
+EC=(-newkey ec -pkeyopt ec_paramgen_curve:P-256 -pkeyopt ec_param_enc:named_curve -nodes)
+$O req -x509 "${EC[@]}" -days 2 -subj "/CN=apelora test store authority" \
+  -addext basicConstraints=critical,CA:TRUE -addext keyUsage=critical,keyCertSign,cRLSign \
+  -keyout ca.key -out ca.pem
+$O req -new "${EC[@]}" -subj /CN=localhost -keyout store.key -out store.csr
+printf '%s\n' basicConstraints=critical,CA:FALSE keyUsage=critical,digitalSignature \
+  extendedKeyUsage=serverAuth subjectAltName=DNS:localhost > leaf.ext
+$O x509 -req -in store.csr -CA ca.pem -CAkey ca.key -CAcreateserial -days 2 -extfile leaf.ext -out store.crt
+```
+
+Run an S3-compatible server with object lock in a container, serving https on `127.0.0.1` with `store.crt` and `store.key`, with an account of its own and its telemetry off. Then use `https://localhost:<port>` as `APELORA_EXPORT_STORE_URL` (or `APELORA_TEST_STORE_URL`) and the authority's file as `APELORA_CA_BUNDLE=$PWD/ca.pem`. The certificate names `localhost` only, on purpose: the contract test connects once through `127.0.0.1` and expects the refusal. Make the drill's bucket with object lock on with any S3 client, for example `curl --aws-sigv4 aws:amz:us-east-1:s3 --user "$(cat access):$(cat secret)" --cacert ca.pem -X PUT -H 'x-amz-bucket-object-lock-enabled: true' https://localhost:<port>/apelora-drill`, where `access` and `secret` are files holding the account's key. Afterwards remove the container and the directory: the authority's key is in it.
 
 **Through the screens:** `bash scripts/test-cluster/ui-e2e.sh` runs the real control plane, worker, Fabric Console and Studio against the lab and drives them with Playwright (`tests/lab/`). An administrator signs in to the Console with a token, creates a local account, gives it Project Administrator and turns local accounts on. That person signs in to the Studio with the password, builds three applications on the canvas, publishes and deploys them, and operates them. The test checks against the cluster itself: replicas on different members, instance addresses, the service address answered by both replicas, only drawn connections open, a volume's data kept across Stop and Start, the service name resolved through the resolver, and a virtual machine with an address. It uses its own database (dropped afterwards), its own ports (`APELORA_API_ADDR`, `LAB_STUDIO_PORT`, `LAB_CONSOLE_PORT`) and applications named `e2e-*`, and removes them through the control plane at the end. `--serve` starts everything without the test, for trying the screens by hand; Ctrl-C cleans up.
 

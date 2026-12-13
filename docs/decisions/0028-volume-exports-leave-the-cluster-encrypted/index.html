@@ -252,6 +252,37 @@ name made a new version while the export's version stayed). REAL INCUS TESTED: t
 (<code>scripts/test-cluster/export-drill.sh run object-store</code>) exported a 40 MiB volume backup to
 that store in three parts, showed the same refusals, downloaded and decrypted it, imported it
 and restored the volume with its data.</li></ol>
+<h2 id="amendment-2-2026-12-13-a-store-over-https-with-the-organisations-own-authority">Amendment 2 (2026-12-13): a store over https, with the organisation's own authority</h2>
+<p>Status: <strong>accepted</strong> (owner's standing instruction: decide by best practice and record it).</p>
+<p>Amendment 1 was proven only over plain http on a loopback address. Real stores are https, and
+an organisation's own store often has a certificate from the organisation's own authority.</p>
+<ol><li><strong>The authority goes in <code>APELORA_CA_BUNDLE</code>; no setting of its own.</strong> The worker builds the
+store's client through the trust bundle every outbound connection uses (ADR 0019): the
+system's authorities plus the PEM file <code>APELORA_CA_BUNDLE</code> names, read and checked when the
+worker starts (a file that is missing, holds no certificate or holds a private key stops
+the start). That already gives the worker the authority, so nothing is added. Rejected:
+<ul><li><em><code>APELORA_EXPORT_STORE_CA_FILE</code>, replacing the bundle for the store only</em> (as
+<code>APELORA_MAAS_CA</code> does for MAAS). It would be one more file to keep current, and the
+authority that signs an organisation's store is the one the bundle exists for. It would
+help only an organisation that trusts an authority for its store and for nothing else,
+which nobody has asked for; it can be added then without changing this one.</li><li><em>Trusting the store's own certificate (a pin).</em> Every renewal would stop the exports
+until someone changed the setting.</li></ul></li><li><strong>A refused certificate says which setting fixes it.</strong> The TLS library's words
+(<code>invalid peer certificate: UnknownIssuer</code>, reported as <em>could not be reached</em>) are replaced
+by: an authority the worker does not trust names <code>APELORA_CA_BUNDLE</code>; a certificate that
+does not name the store's host names the host and <code>APELORA_EXPORT_STORE_URL</code>; an expired
+one says so. The cause is found in the error's chain (<code>apelora_tls::certificate_refusal</code>),
+not by matching text.</li><li><strong>A refused certificate does not stop the worker.</strong> As for a store that cannot be reached,
+the worker logs it at start and each export fails with the reason. Stopping would also stop
+the worker's other duties (replicas, recovery) because of the export target.</li><li><strong>Evidence (2026-12-13).</strong> MOCK VERIFIED: a store on loopback behind TLS with a certificate
+from a throwaway authority made in the test: refused without the authority (the message
+names <code>APELORA_CA_BUNDLE</code>), accepted with it as a bundle file, and refused for a certificate
+that names another host although its authority is trusted
+(<code>objectstore_tests.rs</code>). CONTRACT VERIFIED: the ignored contract test
+(<code>tests/object_store.rs</code>) against a real S3-compatible store with object lock served over
+https with a certificate for <code>localhost</code> from a throwaway authority given in
+<code>APELORA_CA_BUNDLE</code>: the same two refusals, then the whole write-once contract of
+amendment 1. The lab drill's result over https is in current state. A store rented from a
+provider has not been tried.</li></ol>
 <h2 id="consequences">Consequences</h2>
 <ul><li>Application data can leave the cluster, encrypted, and come back into it after the cluster
 that made it is gone, provided this plane's database (with the export records) is restored
@@ -285,7 +316,7 @@ directory or an object store.</li></ul>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/adr/0028-volume-exports-leave-the-cluster-encrypted.md">docs/adr/0028-volume-exports-leave-the-cluster-encrypted.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/adr/0028-volume-exports-leave-the-cluster-encrypted.md">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/decisions/0027-one-plane-drives-a-cluster/"><span>Previous</span>0027 · One plane drives a cluster: a plane id and epoch recorded in Incus</a><a class="next" href="/docs/decisions/0029-apelora-reaches-incus-through-every-member/"><span>Next</span>0029 · Apelora reaches Incus through every member, not one</a></nav>
       </article>
-      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#context">Context</a></li><li class="l2"><a href="#decision">Decision</a></li><li class="l3"><a href="#later-slice-an-object-store-with-write-once-retention">Later slice: an object store with write-once retention</a></li><li class="l2"><a href="#amendment-1-2026-12-12-the-object-store-is-built">Amendment 1 (2026-12-12): the object store is built</a></li><li class="l2"><a href="#consequences">Consequences</a></li><li class="l2"><a href="#alternatives">Alternatives</a></li><li class="l2"><a href="#related">Related</a></li></ul></nav>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#context">Context</a></li><li class="l2"><a href="#decision">Decision</a></li><li class="l3"><a href="#later-slice-an-object-store-with-write-once-retention">Later slice: an object store with write-once retention</a></li><li class="l2"><a href="#amendment-1-2026-12-12-the-object-store-is-built">Amendment 1 (2026-12-12): the object store is built</a></li><li class="l2"><a href="#amendment-2-2026-12-13-a-store-over-https-with-the-organisations-own-authority">Amendment 2 (2026-12-13): a store over https, with the organisation's own authority</a></li><li class="l2"><a href="#consequences">Consequences</a></li><li class="l2"><a href="#alternatives">Alternatives</a></li><li class="l2"><a href="#related">Related</a></li></ul></nav>
     </div>
   </main>
   <footer class="site-footer">
