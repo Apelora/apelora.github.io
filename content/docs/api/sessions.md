@@ -123,7 +123,7 @@ Opens a session: checks the caller, the instance and the approval rule, and answ
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `cols` | integer | no | The terminal's width in characters; 80 when omitted. |
-| `kind` | one of `terminal`, `powershell`, `rdp` | yes | `terminal` (Linux), `powershell` (Windows) or `rdp` (Windows, when the remote desktop gateway is on). |
+| `kind` | one of `terminal`, `valkey-cli`, `psql`, `mysql`, `powershell`, `rdp` | yes | One of the session kinds returned by the application access list. |
 | `rows` | integer | no | The terminal's height in lines; 24 when omitted. |
 
 ```json
@@ -160,9 +160,9 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "5d3c65b3-948e-46f5-8183-76a297ba8180",
+  "id": "237fb79a-cd77-46c1-bb18-5b9c77448a25",
   "ticket": "<one-time session ticket>",
-  "expiresAt": "2026-12-15T04:05:06.932566Z",
+  "expiresAt": "2026-12-15T05:56:11.835978Z",
   "connectPath": "/api/v1/remote-sessions/connect",
   "protocol": "apelora.session.v1",
   "kind": "terminal",
@@ -247,14 +247,14 @@ Ends a session now. Allowed for the person who has it and for whoever may operat
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/remote-sessions/5d3c65b3-948e-46f5-8183-76a297ba8180" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/remote-sessions/237fb79a-cd77-46c1-bb18-5b9c77448a25" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("end_remote_session", { params: { id: "5d3c65b3-948e-46f5-8183-76a297ba8180" } });
+await client.request("end_remote_session", { params: { id: "237fb79a-cd77-46c1-bb18-5b9c77448a25" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
