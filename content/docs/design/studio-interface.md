@@ -2,7 +2,7 @@
 title: Apelora Studio — interface specification (front end only)
 section: design
 slug: studio-interface
-order: 13
+order: 14
 label: Studio interface
 source: docs/architecture/STUDIO-UI-SPEC.md
 summary: Everything here runs in the browser against mock data. Nothing is sent to a server or deployed. This is the reference for what the UI must do; STUDIO-MVP.md explains how it is built.

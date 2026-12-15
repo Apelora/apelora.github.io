@@ -2,7 +2,7 @@
 title: Moving modules and surviving failures
 section: design
 slug: mobility-and-ha
-order: 5
+order: 6
 label: 
 source: docs/design/mobility-and-ha.md
 summary: The restricted deploy identity may not choose a member for an instance unless the project allows it (restricted.cluster.target=allow).

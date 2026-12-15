@@ -2,7 +2,7 @@
 title: Enterprise readiness review
 section: design
 slug: enterprise-readiness
-order: 15
+order: 16
 label: 
 source: docs/design/enterprise-readiness.md
 summary: This page reviews Apelora against what an organisation expects from the platform it runs its applications on. It is written for the owner and the maintainers who plan the road from the current alpha…

@@ -2,7 +2,7 @@
 title: Certificates and names
 section: design
 slug: certificates-and-names
-order: 14
+order: 15
 label: 
 source: docs/design/certificates-and-names.md
 summary: How Apelora gets, stores, renews and uses TLS certificates, both for the applications it deploys and for itself, including when an organisation runs its own certificate authority (CA) or PKI. Also…

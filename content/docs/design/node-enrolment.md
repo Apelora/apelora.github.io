@@ -2,7 +2,7 @@
 title: Enrolling a server
 section: design
 slug: node-enrolment
-order: 7
+order: 8
 label: Enrolling a server
 source: docs/design/node-enrolment.md
 summary: A new server goes from known to an Incus member that Apelora can place modules on. An administrator approves each step that changes something, and each step is audited. The operating system can be…

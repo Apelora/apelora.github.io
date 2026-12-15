@@ -2,7 +2,7 @@
 title: Tenancy isolation and quotas
 section: design
 slug: tenancy-isolation
-order: 10
+order: 11
 label: 
 source: docs/design/tenancy-isolation.md
 summary: Apelora already models organisations → projects → environments, and every environment names the Incus project it deploys into (<organisation>-<project>-<environment>, derived by…

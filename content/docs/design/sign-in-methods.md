@@ -2,7 +2,7 @@
 title: Sign-in methods: local accounts and a directory
 section: design
 slug: sign-in-methods
-order: 9
+order: 10
 label: 
 source: docs/design/sign-in-methods.md
 summary: Migration 0017 (0017_sign_in_methods.sql):

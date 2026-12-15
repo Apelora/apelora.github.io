@@ -2,7 +2,7 @@
 title: Capacity estimate: a global fabric of 50,000 servers
 section: design
 slug: capacity-global-fabric
-order: 11
+order: 12
 label: Capacity: a global fabric
 source: docs/design/capacity-global-fabric.md
 summary: An order of magnitude to check that the shape in ADR 0009 holds, and where it must change. Every number is labelled given (owner or upstream), measured (our lab) or guessed.

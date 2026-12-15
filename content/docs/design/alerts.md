@@ -2,7 +2,7 @@
 title: Alerts
 section: design
 slug: alerts
-order: 4
+order: 5
 label: 
 source: docs/design/alerts.md
 summary: An operator must learn that something in Apelora or in an application needs attention without watching the Console: a job keeps failing, a worker died, a member is offline, a backup schedule stopped…

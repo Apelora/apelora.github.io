@@ -2,7 +2,7 @@
 title: Installing a server with MAAS
 section: design
 slug: provisioner-maas
-order: 8
+order: 9
 label: Installing a server with MAAS
 source: docs/design/provisioner-maas.md
 summary: Apelora can use MAAS to find a machine, commission it, install an operating system, run its hardware tests, release it, and switch it off. Apelora does not provide PXE, DHCP, or its own controller…

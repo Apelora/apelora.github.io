@@ -2,7 +2,7 @@
 title: Health and capacity
 section: design
 slug: health-and-capacity
-order: 3
+order: 4
 label: 
 source: docs/design/health-and-capacity.md
 summary: An operator needs one place that answers "is Apelora working, and if not, which part and why?", and a designer needs to know, while drawing, whether the cluster has room for the design. Today the…

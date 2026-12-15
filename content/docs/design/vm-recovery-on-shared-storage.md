@@ -2,7 +2,7 @@
 title: Restarting a virtual machine after its server stops
 section: design
 slug: vm-recovery-on-shared-storage
-order: 6
+order: 7
 label: Restarting a virtual machine
 source: docs/design/vm-recovery-on-shared-storage.md
 summary: When a server stops, a virtual machine whose disks are all on the shared pool is started on another server. It starts cold. The stopped server cannot hand over its memory. A planned move is a…
