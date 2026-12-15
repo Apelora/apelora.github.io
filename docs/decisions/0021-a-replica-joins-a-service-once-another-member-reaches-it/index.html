@@ -184,7 +184,10 @@ which leaves the service address before its delete (<code>leave.rs</code>). The 
 retired</code> while it waits.</li><li>Who serves is read from the application's load balancers: each backend's description starts
 with its instance's name. A module without a service address is decided as before.</li></ol>
 <p>Tests: <code>a_returning_member_keeps_the_substitutes_that_serve_when_spreading_does_not_decide</code> and
-<code>a_substitute_is_retired_only_once_the_replica_kept_serves_again</code> (<code>supervisor.rs</code>).</p>
+<code>a_substitute_is_retired_only_once_the_replica_kept_serves_again</code> (<code>supervisor.rs</code>). Both branches
+were run on the lab (Incus 7.7, four members): point 2 by <code>connected-member.sh run</code> (2026-12-12),
+point 1 and point 3 by <code>connected-member.sh run beside</code> (2026-12-12 and 2026-12-13: the original
+rejoined 30 to 45 s after its member's start, then the substitute left; no request failed).</p>
 <p>Consequences: a substitute's name (<code>&lt;replica&gt;-s&lt;n&gt;</code>) can stay after its member returns. Its slot,
 labels and service address are those of the replica it stands for, so nothing else changes. A kept
 instance that never joins (the reachability watch keeps it out) leaves the other in place, which

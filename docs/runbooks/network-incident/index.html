@@ -119,7 +119,7 @@
 <ul><li>Traffic between modules, inside OVN, continues.</li><li>Internet access, published applications, and anything else routed through the uplink stop.</li></ul>
 <p>Restore the uplink network. Apelora needs no action.</p>
 <h2 id="before-you-rely-on-it">Before you rely on it</h2>
-<ul><li>Only the central database outage has been tried, on a test cluster with one central database. The controller, tunnel and uplink cases are written from how OVN works.</li><li>The refusals while replicas join or leave were reproduced and their fix tried on the four-member test cluster with Incus 7.7 (2026-12-12, scaling from two replicas to eight and back, with the members kept busy). The capture in step 2 was used there; step 3 is how those refusals ended, not a procedure tried on its own.</li></ul>
+<ul><li>Only the central database outage has been tried, on a test cluster with one central database. The controller, tunnel and uplink cases are written from how OVN works.</li><li>The refusals while replicas join or leave were reproduced and their fix tried on the four-member test cluster with Incus 7.7, scaling from two replicas to eight and back while the members were kept busy. The capture in step 2 was used there; step 3 is how those refusals ended, not a procedure tried on its own.</li></ul>
 <h2 id="further-reading">Further reading</h2>
 <ul><li><a href="/docs/install/ovn-networking/">OVN networking</a>: setting up OVN with a clustered central database and TLS.</li><li><a href="/docs/decisions/0004-service-discovery/">Service discovery</a></li></ul>
         </div>
