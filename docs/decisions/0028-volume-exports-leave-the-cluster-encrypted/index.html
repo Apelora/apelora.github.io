@@ -166,7 +166,8 @@ backup of the volume, records it in <code>volume_backups</code> (<code>imported_
 and deletes the archive from the import directory.</li><li>The existing restore (dry run, typed name, safety backup, <code>volume.restore</code>) brings that
 copy back into the module's volume, or it stays available as one more backup.
 The unencrypted archive exists only on the operator's machine and briefly in the worker's
-import directory. The alternatives put the private key in Apelora (see Alternatives).</li></ol></li><li><strong>Permissions and audit.</strong>
+import directory. The alternatives put the private key in Apelora (see Alternatives).</li></ol></li><li><strong>Permissions and audit.</strong> (Amendment 3 gives exporting and importing permissions of
+their own, <code>volume.export</code> and <code>volume.import</code>, and changes the approval targets.)
 <ul><li>Exporting needs <code>application.operate</code>, like backing up: the file is encrypted to the
 organisation's key, so the person who asks for it cannot read it. Data leaves the
 cluster, so where a policy asks for approvals of <code>application.operate</code>, an export needs
@@ -283,6 +284,63 @@ https with a certificate for <code>localhost</code> from a throwaway authority g
 <code>APELORA_CA_BUNDLE</code>: the same two refusals, then the whole write-once contract of
 amendment 1. The lab drill's result over https is in current state. A store rented from a
 provider has not been tried.</li></ol>
+<h2 id="amendment-3-2026-12-13-exporting-and-importing-are-permissions-of-their-own-and-a-policy-can-ask-for-approval-of-them">Amendment 3 (2026-12-13): exporting and importing are permissions of their own, and a policy can ask for approval of them</h2>
+<p>Status: <strong>accepted</strong> (owner's standing instruction: decide by best practice and record it).</p>
+<p>Decision 10 made an export and an import need <code>application.operate</code> and an approval &quot;where a
+policy asks&quot;. No policy could ask: an approval policy names permissions, it may name only those
+whose every route asks for an approval (<code>authz::POLICY_APPROVALS</code>), and <code>application.operate</code>
+also starts, stops, restarts and backs up, whose routes ask for none. Saving a policy on it was
+refused with <code>400 approval_not_enforceable</code>, so the guard in both routes never fired and an
+organisation could not make sending data out of the cluster, or bringing an export back, need a
+second person.</p>
+<ol><li><strong>Two permissions: <code>volume.export</code> and <code>volume.import</code></strong> (tenant class, floor application).
+<code>POST …/backups/{backup}/export</code> needs <code>volume.export</code> and <code>POST …/exports/{export}/import</code>
+needs <code>volume.import</code>, instead of <code>application.operate</code>. One permission per action is the
+access model's rule, and it fits the risk: an export is the one action that sends an
+application's data out of the cluster, so an organisation can now let someone restart an
+application without letting them export it. Listing exports still needs <code>application.view</code>;
+backing up and restoring still need <code>application.operate</code>.</li><li><strong>Nobody loses access.</strong> Every predefined role that holds <code>application.operate</code> (Application
+Operator, Project Administrator, Organization Owner, Platform Super Admin) holds both. Migration
+<code>0045_expand_volume_export_permissions</code> adds both to every custom role that holds
+<code>application.operate</code>. An older token role (<code>deploy</code>) maps both to the same legacy permission as
+<code>application.operate</code>. Programs built before the migration grant nothing for permission ids
+they do not know, so the previous release runs on the new schema unchanged.</li><li><strong>A policy may name them.</strong> Both routes call the approval guard with their own permission, so
+both are listed in <code>authz::POLICY_APPROVALS</code>, and <code>GET /api/v1/identity/permissions</code> marks
+them <code>approvalPolicy</code>. An approval policy with <code>{&quot;actions&quot;: [&quot;volume.export&quot;,
+&quot;volume.import&quot;]}</code> makes every export and import a person asks for wait for another person.</li><li><strong>The targets name the application.</strong> An export's approval target is
+<code>volume:&lt;application&gt;/&lt;volume&gt;/&lt;backup&gt;</code> and an import's is
+<code>volume:&lt;application&gt;/&lt;volume&gt;/&lt;export id&gt;</code> (they were <code>&lt;project&gt;/&lt;volume&gt;/…</code> while nothing
+could ask for them). An approval is spent on that one backup's export or that one export's
+import, and the permission in it keeps an export's approval from being spent on an import or a
+restore.</li><li><strong>Requests and decisions are judged on the application,</strong> as for terminal sessions. Every
+tenant permission's approval is: the request needs <code>approval.request</code> and the action itself on
+the application the target names, and the decision <code>approval.grant</code> there, so an operator of a
+project can ask and an owner of its organisation can approve, without a platform role. A target
+that names no application the caller may see is refused. <code>GET /api/v1/approvals</code> sends a person
+who may approve for some applications the open requests on those, and the Fabric Console offers
+them <strong>Approve</strong> and <strong>Reject</strong>.</li><li><strong>Audit is unchanged in kind.</strong> The request (<code>approval.request</code>), the decision
+(<code>approval.grant</code> or <code>approval.reject</code>) and the export or import request
+(<code>application.volume.export.requested</code>, <code>application.volume.import.requested</code>, whose <code>detail</code>
+names the <code>approval</code> spent) are written as for every other approved action. A spent, foreign or
+mismatched approval is refused with <code>409 approval_invalid</code> and audited as <code>access.denied</code>.</li><li><strong>Scheduled exports are not asked for.</strong> With <code>APELORA_EXPORT_SCHEDULED=1</code> the worker exports
+every scheduled backup without a request. Whoever runs Apelora turned that on, for every
+volume, and the export goes to the same place, encrypted to the same keys; a policy covers the
+exports people ask for.</li><li><strong>In the Console,</strong> the export and import steps request the approval in place when the server
+answers <code>approval_required</code>, show its state as another person decides, and send it once it is
+approved.</li></ol>
+<p>Rejected:</p>
+<ul><li><em>Make <code>application.operate</code> approvable</em>: every start, stop, restart and backup would have to
+ask, or a policy on it would cover only some of its routes and fail open for the rest.</li><li><em>Policies that name sub-actions of a permission</em>: a second vocabulary next to the permission
+catalogue, with its own checks for requests and grants, for what one permission each already
+expresses.</li></ul>
+<p>Evidence (2026-12-13): MOCK VERIFIED through the real router and PostgreSQL
+(<code>exports_tests::export_and_import_can_be_made_to_ask_for_another_persons_approval</code>,
+<code>exporting_and_importing_need_their_own_permissions</code>, the migration test in
+<code>crates/persistence</code>), and in a real browser against a control plane on the simulated cluster
+with the deployment worker writing to a local export directory: an Application Operator's export
+and then import each answered <code>approval_required</code>, were requested in place, approved by the
+organisation's owner in Access policies → Approvals, and went ahead; the audit trail holds the
+request, the grant and the export or import with the approval's id. Not tried on Incus.</p>
 <h2 id="consequences">Consequences</h2>
 <ul><li>Application data can leave the cluster, encrypted, and come back into it after the cluster
 that made it is gone, provided this plane's database (with the export records) is restored
@@ -316,7 +374,7 @@ directory or an object store.</li></ul>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/adr/0028-volume-exports-leave-the-cluster-encrypted.md">docs/adr/0028-volume-exports-leave-the-cluster-encrypted.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/adr/0028-volume-exports-leave-the-cluster-encrypted.md">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/decisions/0027-one-plane-drives-a-cluster/"><span>Previous</span>0027 · One plane drives a cluster: a plane id and epoch recorded in Incus</a><a class="next" href="/docs/decisions/0029-apelora-reaches-incus-through-every-member/"><span>Next</span>0029 · Apelora reaches Incus through every member, not one</a></nav>
       </article>
-      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#context">Context</a></li><li class="l2"><a href="#decision">Decision</a></li><li class="l3"><a href="#later-slice-an-object-store-with-write-once-retention">Later slice: an object store with write-once retention</a></li><li class="l2"><a href="#amendment-1-2026-12-12-the-object-store-is-built">Amendment 1 (2026-12-12): the object store is built</a></li><li class="l2"><a href="#amendment-2-2026-12-13-a-store-over-https-with-the-organisations-own-authority">Amendment 2 (2026-12-13): a store over https, with the organisation's own authority</a></li><li class="l2"><a href="#consequences">Consequences</a></li><li class="l2"><a href="#alternatives">Alternatives</a></li><li class="l2"><a href="#related">Related</a></li></ul></nav>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#context">Context</a></li><li class="l2"><a href="#decision">Decision</a></li><li class="l3"><a href="#later-slice-an-object-store-with-write-once-retention">Later slice: an object store with write-once retention</a></li><li class="l2"><a href="#amendment-1-2026-12-12-the-object-store-is-built">Amendment 1 (2026-12-12): the object store is built</a></li><li class="l2"><a href="#amendment-2-2026-12-13-a-store-over-https-with-the-organisations-own-authority">Amendment 2 (2026-12-13): a store over https, with the organisation's own authority</a></li><li class="l2"><a href="#amendment-3-2026-12-13-exporting-and-importing-are-permissions-of-their-own-and-a-policy-can-ask-for-approval-of-them">Amendment 3 (2026-12-13): exporting and importing are permissions of their own, and a policy can ask for approval of them</a></li><li class="l2"><a href="#consequences">Consequences</a></li><li class="l2"><a href="#alternatives">Alternatives</a></li><li class="l2"><a href="#related">Related</a></li></ul></nav>
     </div>
   </main>
   <footer class="site-footer">

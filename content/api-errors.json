@@ -1,5 +1,5 @@
 {
- "openapiSha256": "f0a83f47e43a6bb9a129947156e32a7afbc432fc6ec7c558408d6083b712630f",
+ "openapiSha256": "09a077fa03ef96509902a6c7951d1113e9dfea9af626df498456651d7375094b",
  "operations": {
   "acknowledge_alert": {
    "400": [
@@ -2103,6 +2103,8 @@
    ],
    "409": [
     "already_retried",
+    "approval_invalid",
+    "approval_required",
     "not_failed",
     "not_retryable",
     "superseded"
