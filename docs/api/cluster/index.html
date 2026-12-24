@@ -101,7 +101,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-15T05:55:12.180316Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-24T08:56:30.621236Z&quot;
   },
   &quot;items&quot;: [
     {
@@ -133,12 +133,12 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-15T05:54:54.774038Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-24T08:56:11.50728Z&quot;
   },
   &quot;items&quot;: [
     {
       &quot;memberName&quot;: &quot;rack2-01&quot;,
-      &quot;expiresAt&quot;: &quot;2026-12-15T06:54:54.772101Z&quot;
+      &quot;expiresAt&quot;: &quot;2026-12-24T09:56:11.501823Z&quot;
     }
   ]
 }</code></pre>
@@ -167,7 +167,7 @@
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;memberName&quot;: &quot;rack2-01&quot;,
-  &quot;expiresAt&quot;: &quot;2026-12-15T06:54:54.772101Z&quot;,
+  &quot;expiresAt&quot;: &quot;2026-12-24T09:56:11.501823Z&quot;,
   &quot;token&quot;: &quot;&lt;token, shown once&gt;&quot;,
   &quot;warnings&quot;: []
 }</code></pre>
@@ -203,7 +203,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-15T05:54:54.738592Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-24T08:56:11.422441Z&quot;
   },
   &quot;clustered&quot;: true,
   &quot;items&quot;: [
@@ -316,7 +316,7 @@
 <p><strong>Needs:</strong> <code>manage-infrastructure</code> and the admin identity; audited.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>member</code></td><td>path</td><td>string</td><td>yes</td><td>—</td><td>Cluster member name</td></tr></tbody></table></div>
 <p><strong>Request body</strong> (JSON):</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>confirm</code></td><td>string</td><td>yes</td><td>The member's name again, typed by the administrator.</td></tr><tr><td><code>force</code></td><td>boolean</td><td>no</td><td>Evacuate although the dry run found blockers (a workload may lose service). Needs the unsafe-evacuation permission and an approval from another person.</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>confirm</code></td><td>string</td><td>yes</td><td>The member's name again, typed by the administrator.</td></tr><tr><td><code>force</code></td><td>boolean</td><td>no</td><td>Accept a possible loss of service with the unsafe-evacuation permission and another person's approval. This cannot override the Incus 7.8 restriction on evacuation.</td></tr></tbody></table></div>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;confirm&quot;: &quot;mock-member-02&quot;,
   &quot;force&quot;: false
@@ -357,7 +357,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-15T05:54:54.741958Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-24T08:56:11.432328Z&quot;
   },
   &quot;plan&quot;: {
     &quot;member&quot;: &quot;mock-member-03&quot;,
@@ -474,7 +474,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-15T05:54:54.754769Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-24T08:56:11.457476Z&quot;
   },
   &quot;plan&quot;: {
     &quot;member&quot;: &quot;mock-member-03&quot;,
@@ -502,7 +502,7 @@
 <p><strong>Needs:</strong> <code>cluster.manage</code>, the admin identity and the member's name typed again; audited.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>member</code></td><td>path</td><td>string</td><td>yes</td><td>—</td><td>Cluster member name</td></tr></tbody></table></div>
 <p><strong>Request body</strong> (JSON):</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>confirm</code></td><td>string</td><td>yes</td><td>The member's name again, typed by the administrator.</td></tr><tr><td><code>force</code></td><td>boolean</td><td>no</td><td>Evacuate although the dry run found blockers (a workload may lose service). Needs the unsafe-evacuation permission and an approval from another person.</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>confirm</code></td><td>string</td><td>yes</td><td>The member's name again, typed by the administrator.</td></tr><tr><td><code>force</code></td><td>boolean</td><td>no</td><td>Accept a possible loss of service with the unsafe-evacuation permission and another person's approval. This cannot override the Incus 7.8 restriction on evacuation.</td></tr></tbody></table></div>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;confirm&quot;: &quot;mock-member-03&quot;,
   &quot;force&quot;: false
@@ -524,7 +524,7 @@
 <p><strong>Needs:</strong> <code>manage-infrastructure</code> and the admin identity; audited.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>member</code></td><td>path</td><td>string</td><td>yes</td><td>—</td><td>Cluster member name</td></tr></tbody></table></div>
 <p><strong>Request body</strong> (JSON):</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>confirm</code></td><td>string</td><td>yes</td><td>The member's name again, typed by the administrator.</td></tr><tr><td><code>force</code></td><td>boolean</td><td>no</td><td>Evacuate although the dry run found blockers (a workload may lose service). Needs the unsafe-evacuation permission and an approval from another person.</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>confirm</code></td><td>string</td><td>yes</td><td>The member's name again, typed by the administrator.</td></tr><tr><td><code>force</code></td><td>boolean</td><td>no</td><td>Accept a possible loss of service with the unsafe-evacuation permission and another person's approval. This cannot override the Incus 7.8 restriction on evacuation.</td></tr></tbody></table></div>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;confirm&quot;: &quot;mock-member-02&quot;,
   &quot;force&quot;: false
@@ -564,7 +564,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-15T05:54:54.781475Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-24T08:56:11.526963Z&quot;
   },
   &quot;items&quot;: []
 }</code></pre>
@@ -586,7 +586,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-15T05:54:54.780153Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-24T08:56:11.523548Z&quot;
   },
   &quot;identity&quot;: &quot;admin&quot;,
   &quot;items&quot;: [
@@ -712,7 +712,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-15T05:55:12.279298Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-24T08:56:30.836821Z&quot;
   },
   &quot;items&quot;: [
     {
@@ -731,12 +731,12 @@
       &quot;nextStep&quot;: &quot;None.&quot;,
       &quot;warnings&quot;: [],
       &quot;registeredBy&quot;: &quot;token:docs-verifier&quot;,
-      &quot;registeredAt&quot;: &quot;2026-12-15T05:54:54.786119Z&quot;,
+      &quot;registeredAt&quot;: &quot;2026-12-24T08:56:11.539496Z&quot;,
       &quot;approvedBy&quot;: null,
       &quot;approvedAt&quot;: null,
       &quot;approvalExpiresAt&quot;: null,
       &quot;admittedBy&quot;: &quot;token:docs-verifier&quot;,
-      &quot;admittedAt&quot;: &quot;2026-12-15T05:54:54.792498Z&quot;
+      &quot;admittedAt&quot;: &quot;2026-12-24T08:56:11.562789Z&quot;
     }
   ]
 }</code></pre>
@@ -781,7 +781,7 @@
   &quot;nextStep&quot;: &quot;Install Incus on the server, then approve it.&quot;,
   &quot;warnings&quot;: [],
   &quot;registeredBy&quot;: &quot;token:docs-verifier&quot;,
-  &quot;registeredAt&quot;: &quot;2026-12-15T05:54:54.782526Z&quot;,
+  &quot;registeredAt&quot;: &quot;2026-12-24T08:56:11.530751Z&quot;,
   &quot;approvedBy&quot;: null,
   &quot;approvedAt&quot;: null,
   &quot;approvalExpiresAt&quot;: null,
@@ -821,7 +821,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-15T05:54:54.790342Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-24T08:56:11.552437Z&quot;
   },
   &quot;name&quot;: &quot;mock-member-03&quot;,
   &quot;admissible&quot;: true,
@@ -860,7 +860,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-15T05:54:54.792577Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-24T08:56:11.562648Z&quot;
   },
   &quot;name&quot;: &quot;mock-member-03&quot;,
   &quot;admissible&quot;: true,
@@ -912,7 +912,7 @@
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;name&quot;: &quot;rack2-01&quot;,
-  &quot;expiresAt&quot;: &quot;2026-12-15T06:54:54.796243Z&quot;,
+  &quot;expiresAt&quot;: &quot;2026-12-24T09:56:11.572537Z&quot;,
   &quot;token&quot;: &quot;&lt;token, shown once&gt;&quot;,
   &quot;enrolCommand&quot;: &quot;sudo bash scripts/enrol/enrol-member.sh --name rack2-01 --address &lt;this server's cluster address&gt; --pool-size &lt;size of the local loop pool, such as 20GiB&gt;&quot;,
   &quot;warnings&quot;: []
@@ -935,7 +935,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-15T05:55:12.299855Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-24T08:56:30.89097Z&quot;
   },
   &quot;configured&quot;: false,
   &quot;items&quot;: []
@@ -1080,7 +1080,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-15T05:54:54.765226Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-24T08:56:11.483023Z&quot;
   },
   &quot;items&quot;: [
     {
@@ -1108,7 +1108,7 @@
         &quot;APELORA_SECTOR_SITE_B_SERVER_CERT&quot;
       ],
       &quot;addedBy&quot;: &quot;token:docs-verifier&quot;,
-      &quot;addedAt&quot;: &quot;2026-12-15 5:54:54.756576 +00:00:00&quot;,
+      &quot;addedAt&quot;: &quot;2026-12-24 8:56:11.46475 +00:00:00&quot;,
       &quot;projects&quot;: [
         {
           &quot;name&quot;: &quot;shop-prod&quot;,
@@ -1160,7 +1160,7 @@
     &quot;APELORA_SECTOR_SITE_B_SERVER_CERT&quot;
   ],
   &quot;addedBy&quot;: &quot;token:docs-verifier&quot;,
-  &quot;addedAt&quot;: &quot;2026-12-15 5:54:54.756576 +00:00:00&quot;,
+  &quot;addedAt&quot;: &quot;2026-12-24 8:56:11.46475 +00:00:00&quot;,
   &quot;projects&quot;: []
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
@@ -1203,7 +1203,7 @@
     &quot;APELORA_SECTOR_SITE_B_SERVER_CERT&quot;
   ],
   &quot;addedBy&quot;: &quot;token:docs-verifier&quot;,
-  &quot;addedAt&quot;: &quot;2026-12-15 5:54:54.756576 +00:00:00&quot;,
+  &quot;addedAt&quot;: &quot;2026-12-24 8:56:11.46475 +00:00:00&quot;,
   &quot;projects&quot;: [
     {
       &quot;name&quot;: &quot;shop-prod&quot;,
