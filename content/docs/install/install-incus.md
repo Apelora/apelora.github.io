@@ -339,7 +339,7 @@ Do this on every server. It takes about two minutes.
 
    Good: `key OK`. Anything else: stop, and do not continue with this key.
 
-3. Add the repository and install:
+3. Add the repository and check which package it offers:
 
    ```sh
    cat >/etc/apt/sources.list.d/zabbly-incus-$CHANNEL.sources <<EOF
@@ -351,21 +351,48 @@ Do this on every server. It takes about two minutes.
    Architectures: $(dpkg --print-architecture)
    Signed-By: /etc/apt/keyrings/zabbly.asc
    EOF
-   apt-get update && apt-get install -y incus
+   apt-get update
+   apt-cache policy incus incus-base incus-client
    ```
+
+   Good: the version table for each package lists the same Incus 7.7 build from `pkgs.zabbly.com/incus/stable`. Check the full tables on every server. The `Candidate:` line can name a newer release even when 7.7 is available.
+
+   **If 7.7 is missing on any server, stop.** Older packages can disappear from the channel. Check the [tested release](https://github.com/Apelora/apelora-fabric/blob/main/upstream.lock.yaml) before choosing another version.
+
+   - Incus 7.8 can leave modules stopped during an evacuation. Maintenance requires [moving each module separately](../runbooks/member-maintenance.md#move-one-module-first).
+   - With Incus 7.8 and Apelora `v0.1.0-alpha.22` or earlier, port checks can restart healthy replicas and modules can lose name resolution.
+
+4. **Preview the install on each new server.** Set `VERSION` to the full version shared by all three packages in step 3. Include the leading `1:`. The example is for Debian 13.
+
+   **Use these steps only on a fresh server.** Never downgrade a member of an existing cluster. An Incus upgrade can change the cluster database in a way that earlier releases cannot read.
+
+   ```sh
+   VERSION=1:7.7-debian13-202612061700
+   apt-get -s install "incus=$VERSION" "incus-base=$VERSION" "incus-client=$VERSION"
+   ```
+
+   Good: the three `Inst` lines for the Incus packages show the selected version. If any server reports a missing version or a downgrade, stop before installing anything.
+
+5. Install the selected packages as root in the same shell.
+
+   ```sh
+   apt-get install "incus=$VERSION" "incus-base=$VERSION" "incus-client=$VERSION"
+   ```
+
+   Good: the command finishes without errors. Check the installed version in the next step.
 
    If a new server is still running its first-boot setup, `apt-get` may stop with a lock error. Wait for it (`cloud-init status --wait` on a cloud image) and run the command again.
 
-4. Check the version against the pin:
+6. Check the version against the pin:
 
    ```sh
    incus version
    apt-cache policy incus | head -3
    ```
 
-   Good: `Client version: 7.7` and `Server version: 7.7`, and the installed package comes from `pkgs.zabbly.com/incus/stable`. On a new server `incus version` also suggests running `incus admin init` and launching a first container: ignore that, the next page initialises Incus. The `stable` channel keeps only its newest release, so a server installed days after a new release may get a newer one than the pin. That works: install the **same release on every server**, and the Fabric Console says it is newer than the tested one.
+   Good: `Client version: 7.7` and `Server version: 7.7`, and the installed package comes from `pkgs.zabbly.com/incus/stable`. On a new server `incus version` also suggests running `incus admin init` and launching a first container: ignore that, the next page initialises Incus. The Fabric Console says when it is newer than the tested one.
 
-5. Hold the packages, so that an unattended `apt upgrade` never upgrades one server alone:
+7. Hold the packages, so that an unattended `apt upgrade` never upgrades one server alone:
 
    ```sh
    apt-mark hold incus incus-base incus-client
@@ -394,5 +421,5 @@ Next: [form the cluster](form-the-cluster.md).
 
 ## Before you rely on it
 
-- Every step was run on the lab (Debian 13 arm64 virtual machines, one network card each). The static address with netplan, the host firewall rules, wiping a second disk and holding the packages were run as written on two fresh Debian 13 arm64 virtual machines that then formed a cluster, ran OVN and Apelora, and came back after a restart with their names, addresses and firewall intact. Not tried: amd64 servers, other distributions and IncusOS.
+- The lab used Debian 13 arm64 virtual machines with one network card each. Selecting all three packages by exact version has been checked with an APT simulation only. The lab installed 7.7 when it was the default candidate. The static address with netplan, the host firewall rules, wiping a second disk and holding the packages were run as written on two fresh Debian 13 arm64 virtual machines that then formed a cluster, ran OVN and Apelora, and came back after a restart with their names, addresses and firewall intact. Not tried: amd64 servers, other distributions and IncusOS.
 - Physical servers and physical network cards have not been tried. Plan a trial on your own servers before production.
