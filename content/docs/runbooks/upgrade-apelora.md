@@ -21,7 +21,7 @@ The command downloads the release, checks where it came from, backs up the datab
 
 ## Set it up once
 
-1. **Install the command.** It is in the install files of the first release after `v0.1.0-alpha.23`, and of every later one. Take them from the newest release, as in [steps 3.1 to 3.4 and 3.6](../guides/installing-apelora.md#3-get-the-programs) of the install guide. Unpack only this archive, and leave the installed programs as they are:
+1. **Install the command.** It is in the install files of `v0.1.0-alpha.24` and later. Take them from the newest release, as in [steps 3.1 to 3.4 and 3.6](../guides/installing-apelora.md#3-get-the-programs) of the install guide. Unpack only this archive, and leave the installed programs as they are:
 
    ```sh
    cd /root/apelora-$TAG
@@ -103,9 +103,9 @@ The command downloads the release, checks where it came from, backs up the datab
    ```
 
    You should see the next run, between 03:30 and 04:15 in the host's time.
-2. **Decide who hears about a failure.** A failed upgrade leaves `apelora-upgrade.service` in the state `failed`. Watch for failed units with the monitoring you use for your other servers.
+2. **Make sure that somebody hears about a failure.** From the first release after `v0.1.0-alpha.24`, Apelora raises the alert [An Apelora upgrade needs a person](alerts.md#an-apelora-upgrade-needs-a-person) when a nightly upgrade fails or stops for a decision. It goes to your [alert channels](alerts.md). A failed upgrade also leaves `apelora-upgrade.service` in the state `failed`, which your other monitoring can watch.
 
-Each night the host installs the newest release that is at least three days old. The wait gives the maintainers time to withdraw a bad release. The timer never installs a release that needs a decision from you. It then says so in its log, and you run `apelora-upgrade apply` yourself.
+Each night the host installs the newest release that is at least three days old. The wait gives the maintainers time to withdraw a bad release. The timer never installs a release that needs a decision from you. It then says so in its log and in the alert, and you run `apelora-upgrade apply` yourself.
 
 To stop, run `systemctl disable --now apelora-upgrade.timer`.
 
@@ -126,13 +126,13 @@ You should see `done: <previous tag> runs`. The command puts back the programs, 
    apelora-upgrade apply <tag> --from /srv/apelora-releases --trust signature
    ```
 
-The bundle must be of a release after `v0.1.0-alpha.23`, and signed. You need no network for this check, only the keys in `/etc/apelora/allowed_signers`.
+The bundle must be `v0.1.0-alpha.24` or later, and signed. You need no network for this check, only the keys in `/etc/apelora/allowed_signers`.
 
 ## If something goes wrong
 
 | What you see | Why | What to do |
 |---|---|---|
-| `<new> was not installed: …. <old> runs again, with its data` | The new release did not come up, and the command went back | Read the lines above it. Report the problem, or wait for the next release |
+| `<new> was not installed: …. <old> runs again, with its data`, or the alert *An Apelora upgrade needs a person* | The new release did not come up, and the command went back | Read the lines above it. Report the problem, or wait for the next release |
 | `neither release runs` | Going back failed too. Applications keep running, but Apelora does not manage them | Follow the three steps it prints. The database backup it names was taken during this upgrade |
 | `the worker is not ready: fix that first` | Apelora was not healthy before the upgrade | `curl http://127.0.0.1:9471/readyz` says why. Fix it, then upgrade |
 | `no release key is trusted on this host` | The trust setting is `signature`, and there is no key | Do step 2 of [Set it up once](#set-it-up-once) |
@@ -155,7 +155,7 @@ The bundle must be of a release after `v0.1.0-alpha.23`, and signed. You need no
 | `APELORA_UPGRADE_CHANNEL` | the kind installed now | `alpha`, `beta`, `rc` or `stable`: the least finished kind of release to install |
 | `APELORA_UPGRADE_WAIT_DAYS` | `3` | How old a release must be before the timer installs it |
 
-**Where things are.** `/var/lib/apelora-upgrade` holds the previous release (`previous/`), the last result (`last.json`) and all results (`history.json`). The timer's log is `journalctl -u apelora-upgrade`. The database backup follows `/etc/apelora/db-backup.env`, as the nightly backup does.
+**Where things are.** `/var/lib/apelora-upgrade` holds the previous release (`previous/`), the last result (`last.json`) and all results (`history.json`). `/var/lib/apelora-upgrade-last.json` is what the worker reads for the alert. The timer's log is `journalctl -u apelora-upgrade`. The database backup follows `/etc/apelora/db-backup.env`, as the nightly backup does.
 
 **Your changes to configuration files.** The command compares three versions of each file: yours, the one your release shipped, and the new one. It keeps your changes and adds the release's. It looks at the service units, the three web server files, and the backup scripts and units if you installed them. It does not change your settings in `/etc/apelora/*.env`.
 
