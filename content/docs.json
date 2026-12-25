@@ -153,7 +153,8 @@
       "adr/0027-one-plane-drives-a-cluster",
       "adr/0028-volume-exports-leave-the-cluster-encrypted",
       "adr/0029-apelora-reaches-incus-through-every-member",
-      "adr/0030-one-command-upgrades-that-go-back-by-themselves"
+      "adr/0030-one-command-upgrades-that-go-back-by-themselves",
+      "adr/0031-the-audit-trail-is-sealed-in-a-chain"
     ],
     "contribute": [
       "development/TEST-CLUSTER",
