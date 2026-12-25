@@ -1,5 +1,5 @@
 {
- "openapiSha256": "adf1ee448577498942e5750e68fdee6d422c2a00a70836dd31596ed149573a9b",
+ "openapiSha256": "a6a9d559776946773777c42f2212840bfcc226a28a1799635c3adcaaccf53f6a",
  "operations": {
   "access_review": {
    "403": [
@@ -219,6 +219,21 @@
    ]
   },
   "application_operations": {
+   "400": [
+    "invalid_request"
+   ],
+   "403": [
+    "forbidden",
+    "mfa_required"
+   ],
+   "404": [
+    "not_found"
+   ],
+   "503": [
+    "database_not_configured"
+   ]
+  },
+  "application_secrets": {
    "400": [
     "invalid_request"
    ],
@@ -1067,6 +1082,7 @@
     "plan_conflict",
     "project_mismatch",
     "quota_exceeded",
+    "secret_not_set",
     "sector_mismatch",
     "sector_not_ready",
     "sector_quota_unsupported",
@@ -1240,6 +1256,28 @@
    ],
    "503": [
     "database_not_configured"
+   ]
+  },
+  "generate_application_secret": {
+   "400": [
+    "invalid_request"
+   ],
+   "403": [
+    "forbidden",
+    "mfa_required"
+   ],
+   "404": [
+    "not_found"
+   ],
+   "409": [
+    "secret_exists"
+   ],
+   "500": [
+    "secret_not_sealed"
+   ],
+   "503": [
+    "database_not_configured",
+    "secret_store_not_configured"
    ]
   },
   "grant_emergency_access": {
@@ -1724,8 +1762,12 @@
     "project_not_allowed",
     "sector_not_admitted"
    ],
+   "404": [
+    "not_found"
+   ],
    "409": [
     "project_mismatch",
+    "secret_not_set",
     "sector_mismatch",
     "sector_not_ready",
     "sector_quota_unsupported"
@@ -1737,6 +1779,7 @@
     "incus_unreachable"
    ],
    "503": [
+    "database_not_configured",
     "quota_unverifiable",
     "sector_not_configured"
    ]
@@ -1943,6 +1986,22 @@
    "403": [
     "forbidden",
     "mfa_required"
+   ]
+  },
+  "remove_application_secret": {
+   "400": [
+    "confirmation_mismatch",
+    "invalid_request"
+   ],
+   "403": [
+    "forbidden",
+    "mfa_required"
+   ],
+   "404": [
+    "not_found"
+   ],
+   "503": [
+    "database_not_configured"
    ]
   },
   "remove_group_member": {
@@ -2329,6 +2388,28 @@
    ],
    "503": [
     "database_not_configured"
+   ]
+  },
+  "set_application_secret": {
+   "400": [
+    "invalid_request"
+   ],
+   "403": [
+    "forbidden",
+    "mfa_required"
+   ],
+   "404": [
+    "not_found"
+   ],
+   "409": [
+    "secret_exists"
+   ],
+   "500": [
+    "secret_not_sealed"
+   ],
+   "503": [
+    "database_not_configured",
+    "secret_store_not_configured"
    ]
   },
   "set_group_external": {

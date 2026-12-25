@@ -554,6 +554,15 @@ def scenario(api, start_worker):
         call("applications", query={"includeArchived": True}, variant="options", expect=200)
         call("application", params={"name": "shop"}, expect=200)
         call("application", params={"name": "storefront"}, expect=404, record=False, error_example=True)
+        # Secrets go in and never come out: the answers carry names, versions and dates only.
+        value = f"docs-{uuid.uuid4().hex}"
+        SECRETS.add(value)
+        call("set_application_secret", params={"name": "shop", "secret": "payment-api-key"}, body={"value": value}, expect=200,
+             shown={"value": "<the secret's value>"})
+        call("generate_application_secret", params={"name": "shop", "secret": "db-password"}, body={"replace": False}, expect=200)
+        call("generate_application_secret", params={"name": "shop", "secret": "db-password"}, body={"replace": False}, expect=409, record=False, error_example=True)
+        call("application_secrets", params={"name": "shop"}, expect=200)
+        call("remove_application_secret", params={"name": "shop", "secret": "payment-api-key"}, query={"confirm": "payment-api-key"}, expect=204)
         call("archive_application", params={"name": "blog"}, expect=204)
         call("restore_application", params={"name": "blog"}, expect=204)
 
@@ -815,6 +824,12 @@ def main():
     recipient = run("age-keygen", "-y", identity).strip()
     recipients = os.path.join(keys_dir.name, "recipients.txt")
     Path(recipients).write_text(recipient + "\n")
+    # The key that seals the applications' secrets: made for this run, gone with it.
+    sealing = os.path.join(keys_dir.name, "secret.key")
+    key = base64.b64encode(os.urandom(32)).decode()
+    SECRETS.add(key)
+    Path(sealing).write_text(key + "\n")
+    os.chmod(sealing, 0o600)
     EXPORT.update(dir=exports_dir.name, imports=imports_dir.name, identity=identity)
     LOCAL[exports_dir.name] = "/srv/apelora-exports"
     LOCAL[imports_dir.name] = "/srv/apelora-imports"
@@ -822,7 +837,8 @@ def main():
     LOCAL[recipient] = "age1examplerecipient"
     # Intentionally construct a fresh environment; do not inherit a real Incus URL or identity.
     base = {"PATH": os.environ["PATH"], "DATABASE_URL": f"postgres://apelora:apelora-dev-only@127.0.0.1:15432/{database}", "RUST_LOG": "warn",
-            "APELORA_BACKUP_POOL": "mock-local", "APELORA_DEPLOY_PROJECTS": "apelora,shop-prod,default", "APELORA_VOLUME_POOL": "mock-local"}
+            "APELORA_BACKUP_POOL": "mock-local", "APELORA_DEPLOY_PROJECTS": "apelora,shop-prod,default", "APELORA_VOLUME_POOL": "mock-local",
+            "APELORA_SECRET_KEY_FILE": sealing}
     env = {**base, "APELORA_API_ADDR": f"127.0.0.1:{port}", "APELORA_DB_BACKUP_DIR": backups_dir.name,
            "APELORA_RATE_LIMIT_WRITES_PER_MIN": "100000", "APELORA_RATE_LIMIT_WRITES_BURST": "100000",
            "APELORA_RATE_LIMIT_PUBLIC_PER_MIN": "100000", "APELORA_RATE_LIMIT_PUBLIC_BURST": "100000"}

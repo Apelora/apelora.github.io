@@ -1,10 +1,10 @@
 {
   "modules": "143",
   "categories": "9",
-  "deployable": "17",
-  "deployableWord": "17",
+  "deployable": "18",
+  "deployableWord": "18",
   "alertRules": 19,
-  "apiOperations": 202,
+  "apiOperations": 206,
   "apiOperationsFloor": 200,
   "apiGroups": 10,
   "incusSeries": "7",

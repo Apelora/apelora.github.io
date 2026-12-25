@@ -136,7 +136,7 @@ Content-Type: `application/json`.
   "incus": {
     "connected": false
   },
-  "checkedAt": "2026-12-25T18:59:29.414781Z"
+  "checkedAt": "2026-12-25T22:59:09.424659Z"
 }
 ```
 
@@ -176,14 +176,14 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "checkedAt": "2026-12-25T19:00:13.642241Z",
+  "checkedAt": "2026-12-25T22:59:34.93739Z",
   "overall": "degraded",
   "controlPlane": {
     "state": "healthy",
     "version": "0.0.0-dev",
     "apiVersion": "v1",
-    "startedAt": "2026-12-25T18:59:47.830404Z",
-    "uptimeSecs": 25,
+    "startedAt": "2026-12-25T22:59:14.687922Z",
+    "uptimeSecs": 20,
     "auth": "tokens",
     "provider": "mock",
     "reason": null,
@@ -191,9 +191,9 @@ Content-Type: `application/json`.
   },
   "database": {
     "state": "healthy",
-    "roundTripMs": 3.4,
-    "schemaVersion": 49,
-    "expectedSchemaVersion": 49,
+    "roundTripMs": 2.3,
+    "schemaVersion": 50,
+    "expectedSchemaVersion": 50,
     "reason": null,
     "nextStep": null
   },
@@ -204,9 +204,9 @@ Content-Type: `application/json`.
         "id": "docs-worker",
         "host": "unknown",
         "version": "0.0.0-dev",
-        "startedAt": "2026-12-25T18:59:48.057291Z",
-        "lastSeen": "2026-12-25T19:00:03.128945Z",
-        "secondsSinceSeen": 10,
+        "startedAt": "2026-12-25T22:59:14.75834Z",
+        "lastSeen": "2026-12-25T22:59:29.773093Z",
+        "secondsSinceSeen": 5,
         "state": "running"
       }
     ],
@@ -309,7 +309,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-25T19:00:13.64702Z"
+    "observedAt": "2026-12-25T22:59:34.941818Z"
   },
   "clustered": true,
   "items": [
@@ -731,10 +731,10 @@ Content-Type: `application/json`.
       "id": "docs-worker",
       "host": "unknown",
       "version": "0.0.0-dev",
-      "lastSeen": "2026-12-25T19:00:03.128945Z"
+      "lastSeen": "2026-12-25T22:59:29.773093Z"
     }
   ],
-  "readAt": "2026-12-25T18:59:47.830404Z"
+  "readAt": "2026-12-25T22:59:14.687922Z"
 }
 ```
 
@@ -840,7 +840,7 @@ Content-Type: `application/json`.
 ```json
 {
   "token": "<token, shown once>",
-  "expiresAt": "2026-12-26T02:59:32.521595Z",
+  "expiresAt": "2026-12-26T06:59:10.31505Z",
   "name": "Ada Lovelace"
 }
 ```
@@ -977,15 +977,15 @@ tar -tf support-bundle.tar
 **Example contents:**
 
 ```text
-apelora-support-20261225-190013/manifest.json
-apelora-support-20261225-190013/versions.json
-apelora-support-20261225-190013/settings.json
-apelora-support-20261225-190013/health.json
-apelora-support-20261225-190013/preflight.json
-apelora-support-20261225-190013/jobs-failed.json
-apelora-support-20261225-190013/metrics.txt
-apelora-support-20261225-190013/logs/README.txt
-apelora-support-20261225-190013/README.txt
+apelora-support-20261225-225935/manifest.json
+apelora-support-20261225-225935/versions.json
+apelora-support-20261225-225935/settings.json
+apelora-support-20261225-225935/health.json
+apelora-support-20261225-225935/preflight.json
+apelora-support-20261225-225935/jobs-failed.json
+apelora-support-20261225-225935/metrics.txt
+apelora-support-20261225-225935/logs/README.txt
+apelora-support-20261225-225935/README.txt
 ```
 
 **Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
