@@ -136,7 +136,7 @@ Content-Type: `application/json`.
   "incus": {
     "connected": false
   },
-  "checkedAt": "2026-12-24T08:56:06.957601Z"
+  "checkedAt": "2026-12-25T15:59:03.583626Z"
 }
 ```
 
@@ -176,14 +176,14 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "checkedAt": "2026-12-24T08:56:30.65864Z",
+  "checkedAt": "2026-12-25T15:59:31.349189Z",
   "overall": "degraded",
   "controlPlane": {
     "state": "healthy",
     "version": "0.0.0-dev",
     "apiVersion": "v1",
-    "startedAt": "2026-12-24T08:56:11.80522Z",
-    "uptimeSecs": 18,
+    "startedAt": "2026-12-25T15:59:09.610425Z",
+    "uptimeSecs": 21,
     "auth": "tokens",
     "provider": "mock",
     "reason": null,
@@ -191,9 +191,9 @@ Content-Type: `application/json`.
   },
   "database": {
     "state": "healthy",
-    "roundTripMs": 1.9,
-    "schemaVersion": 45,
-    "expectedSchemaVersion": 45,
+    "roundTripMs": 6.2,
+    "schemaVersion": 48,
+    "expectedSchemaVersion": 48,
     "reason": null,
     "nextStep": null
   },
@@ -204,9 +204,9 @@ Content-Type: `application/json`.
         "id": "docs-worker",
         "host": "unknown",
         "version": "0.0.0-dev",
-        "startedAt": "2026-12-24T08:56:11.872305Z",
-        "lastSeen": "2026-12-24T08:56:26.879181Z",
-        "secondsSinceSeen": 3,
+        "startedAt": "2026-12-25T15:59:09.75486Z",
+        "lastSeen": "2026-12-25T15:59:24.759844Z",
+        "secondsSinceSeen": 6,
         "state": "running"
       }
     ],
@@ -309,7 +309,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-24T08:56:30.66308Z"
+    "observedAt": "2026-12-25T15:59:31.35976Z"
   },
   "clustered": true,
   "items": [
@@ -731,10 +731,10 @@ Content-Type: `application/json`.
       "id": "docs-worker",
       "host": "unknown",
       "version": "0.0.0-dev",
-      "lastSeen": "2026-12-24T08:56:26.879181Z"
+      "lastSeen": "2026-12-25T15:59:24.759844Z"
     }
   ],
-  "readAt": "2026-12-24T08:56:11.80522Z"
+  "readAt": "2026-12-25T15:59:09.610425Z"
 }
 ```
 
@@ -792,7 +792,7 @@ Content-Type: `application/json`.
 
 ### `POST /api/v1/sign-in/password`
 
-Public. Signs a person in with a username and password and returns an Apelora session. Every refusal answers `invalid_credentials` (unknown, wrong, locked or disabled alike). Limited to 10 attempts a minute per client address.
+Public. Signs a person in with a username and password and returns an Apelora session. Every refusal answers `invalid_credentials` (unknown, wrong, locked or disabled alike), except after the right password of an account with a second factor: `second_factor_required` without a code, `invalid_code` with a wrong or used one, which counts towards the lock. Limited to 10 attempts a minute per client address.
 
 **Operation ID:** `sign_in_with_password`
 
@@ -802,6 +802,7 @@ Public. Signs a person in with a username and password and returns an Apelora se
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
+| `code` | string or null | no | A local account with a second factor: the six digits the app shows, or a recovery code. Without it such a sign-in answers `second_factor_required`. |
 | `directory` | string (uuid) or null | no | Sign in against this directory instead of a local account. |
 | `password` | string | yes | The password. |
 | `username` | string | yes | The local account's or the directory's username. |
@@ -839,7 +840,7 @@ Content-Type: `application/json`.
 ```json
 {
   "token": "<token, shown once>",
-  "expiresAt": "2026-12-24T16:56:07.868984Z",
+  "expiresAt": "2026-12-25T23:59:04.882556Z",
   "name": "Ada Lovelace"
 }
 ```
@@ -849,7 +850,7 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `directory_unavailable`, `invalid_request`, `local_accounts_disabled` |
-| `401` | `invalid_credentials`, `unauthenticated`, `invalid_token` |
+| `401` | `invalid_credentials`, `second_factor_required`, `unauthenticated`, `invalid_token` |
 | `403` | `account_disabled` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
@@ -976,15 +977,15 @@ tar -tf support-bundle.tar
 **Example contents:**
 
 ```text
-apelora-support-20261224-085630/manifest.json
-apelora-support-20261224-085630/versions.json
-apelora-support-20261224-085630/settings.json
-apelora-support-20261224-085630/health.json
-apelora-support-20261224-085630/preflight.json
-apelora-support-20261224-085630/jobs-failed.json
-apelora-support-20261224-085630/metrics.txt
-apelora-support-20261224-085630/logs/README.txt
-apelora-support-20261224-085630/README.txt
+apelora-support-20261225-155932/manifest.json
+apelora-support-20261225-155932/versions.json
+apelora-support-20261225-155932/settings.json
+apelora-support-20261225-155932/health.json
+apelora-support-20261225-155932/preflight.json
+apelora-support-20261225-155932/jobs-failed.json
+apelora-support-20261225-155932/metrics.txt
+apelora-support-20261225-155932/logs/README.txt
+apelora-support-20261225-155932/README.txt
 ```
 
 **Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
@@ -1152,7 +1153,7 @@ const result = await client.request("metrics", {});
 
 Content-Type: `text/plain`.
 
-**Example response** from a test installation; your IDs, names and times differ. The first 15 of 1953 lines.
+**Example response** from a test installation; your IDs, names and times differ. The first 15 of 2014 lines.
 
 ```text
 # HELP apelora_build_info Always 1: which component, version and commit is running.

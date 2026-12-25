@@ -73,7 +73,7 @@
       <p class="dn-heading">Project and engineering</p>
       <details class="dn-group"><summary>Project status and roadmap<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/project/current-state/">What works today</a></li><li><a href="/docs/project/testing-without-hardware/">Testing without hardware</a></li><li><a href="/docs/project/global-fabric/">The global fabric</a></li><li><a href="/docs/project/hypervisor-providers/">Runtime providers</a></li><li><a href="/docs/project/cloud-roadmap/">Roadmap to a full cloud</a></li></ul></details>
       <details class="dn-group"><summary>Design notes<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/design/application-deployment/">Deploying an application from the Studio</a></li><li><a href="/docs/design/applications-view/">Applications view: create an application, open its canvas</a></li><li><a href="/docs/design/application-readiness/">Application-level readiness</a></li><li><a href="/docs/design/connection-rules/">Connection rules</a></li><li><a href="/docs/design/health-and-capacity/">Health and capacity</a></li><li><a href="/docs/design/alerts/">Alerts</a></li><li><a href="/docs/design/mobility-and-ha/">Moving modules and surviving failures</a></li><li><a href="/docs/design/vm-recovery-on-shared-storage/">Restarting a virtual machine</a></li><li><a href="/docs/design/node-enrolment/">Enrolling a server</a></li><li><a href="/docs/design/provisioner-maas/">Installing a server with MAAS</a></li><li><a href="/docs/design/sign-in-methods/">Sign-in methods: local accounts and a directory</a></li><li><a href="/docs/design/tenancy-isolation/">Tenancy isolation and quotas</a></li><li><a href="/docs/design/capacity-global-fabric/">Capacity: a global fabric</a></li><li><a href="/docs/design/studio-architecture/">Studio architecture</a></li><li><a href="/docs/design/studio-interface/">Studio interface</a></li><li><a href="/docs/design/certificates-and-names/">Certificates and names</a></li><li><a href="/docs/design/enterprise-readiness/">Enterprise readiness review</a></li></ul></details>
-      <details class="dn-group"><summary>Decisions<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/decisions/0001-incus-first/">0001 · Incus-first runtime and control-plane boundaries</a></li><li><a href="/docs/decisions/0002-bare-metal-provisioning-maas/">0002 · Bare-metal provisioning through MAAS</a></li><li><a href="/docs/decisions/0003-incus-identities-and-cluster-join/">0003 · Two Incus identities; members join with single-use tokens</a></li><li><a href="/docs/decisions/0004-service-discovery/">0004 · Service discovery: stable addresses, delivered as environment; DNS optional later</a></li><li><a href="/docs/decisions/0005-access-model/">0005 · Access model: roles bound to scopes, applications owned by projects</a></li><li><a href="/docs/decisions/0006-modules/">0006 · The parts of an application are called modules</a></li><li><a href="/docs/decisions/0007-sign-in-methods/">0007 · Sign-in methods: identity providers, local accounts and a directory</a></li><li><a href="/docs/decisions/0008-sectors/">0008 · Sectors: linking Incus clusters into one fabric</a></li><li><a href="/docs/decisions/0009-global-fabric/">0009 · A global fabric: regions, sites and sectors, with a control plane per region</a></li><li><a href="/docs/decisions/0010-disconnected-installations/">0010 · Installations without internet access (air-gapped and disconnected)</a></li><li><a href="/docs/decisions/0011-one-design-every-size/">0011 · One design at every size: same mechanisms from three servers to the global fabric</a></li><li><a href="/docs/decisions/0012-tenancy-on-incus-projects/">0012 · Environments own restricted Incus projects that Apelora prepares; quotas are Apelora's, mirrored as Incus limits</a></li><li><a href="/docs/decisions/0013-fencing-before-restart/">0013 · Fencing before a module restarts on another server</a></li><li><a href="/docs/decisions/0014-bmc-power-off-fencing/">0014 · Fencing by switching a server off through its BMC</a></li><li><a href="/docs/decisions/0015-application-lifecycle-verbs/">0015 · Application lifecycle verbs: Shut down, Stop, and Migrate</a></li><li><a href="/docs/decisions/0016-group-mappings-name-their-source/">0016 · A group mapped from outside Apelora names its source</a></li><li><a href="/docs/decisions/0017-follow-the-newest-incus-release/">0017 · Apelora follows the newest Incus release</a></li><li><a href="/docs/decisions/0018-deploying-into-a-sector/">0018 · Deploying an application into a sector</a></li><li><a href="/docs/decisions/0019-certificates-and-tls/">0019 · Certificates and TLS: issuers, an encrypted store, an edge per application, one trust bundle</a></li><li><a href="/docs/decisions/0020-names-for-published-applications/">0020 · Names for published applications: granted domains, fed to the organisation's DNS</a></li><li><a href="/docs/decisions/0021-a-replica-joins-a-service-once-another-member-reaches-it/">0021 · A replica joins a serving service address once another member reaches it</a></li><li><a href="/docs/decisions/0023-schema-changes-run-by-the-owner-services-run-least-privilege/">0023 · Schema changes are run by the database owner; the services run with least privilege</a></li><li><a href="/docs/decisions/0024-enterprise-roadmap-decisions/">0024 · Decisions on the enterprise readiness questions</a></li><li><a href="/docs/decisions/0025-schema-changes-expand-then-contract/">0025 · Schema changes expand first and contract a release later; the previous release runs on the new schema</a></li><li><a href="/docs/decisions/0026-jobs-run-side-by-side-recovery-first/">0026 · Jobs run side by side in each worker, recovery first</a></li><li><a href="/docs/decisions/0027-one-plane-drives-a-cluster/">0027 · One plane drives a cluster: a plane id and epoch recorded in Incus</a></li><li><a href="/docs/decisions/0028-volume-exports-leave-the-cluster-encrypted/">0028 · Volume backups leave the cluster as encrypted exports: a mounted directory first, then an object store</a></li><li><a href="/docs/decisions/0029-apelora-reaches-incus-through-every-member/">0029 · Apelora reaches Incus through every member, not one</a></li><li><a href="/docs/decisions/0030-one-command-upgrades-that-go-back-by-themselves/">0030 · One command upgrades Apelora, and goes back by itself</a></li><li><a href="/docs/decisions/0031-the-audit-trail-is-sealed-in-a-chain/">0031 · The audit trail is sealed in a chain of digests</a></li></ul></details>
+      <details class="dn-group"><summary>Decisions<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/decisions/0001-incus-first/">0001 · Incus-first runtime and control-plane boundaries</a></li><li><a href="/docs/decisions/0002-bare-metal-provisioning-maas/">0002 · Bare-metal provisioning through MAAS</a></li><li><a href="/docs/decisions/0003-incus-identities-and-cluster-join/">0003 · Two Incus identities; members join with single-use tokens</a></li><li><a href="/docs/decisions/0004-service-discovery/">0004 · Service discovery: stable addresses, delivered as environment; DNS optional later</a></li><li><a href="/docs/decisions/0005-access-model/">0005 · Access model: roles bound to scopes, applications owned by projects</a></li><li><a href="/docs/decisions/0006-modules/">0006 · The parts of an application are called modules</a></li><li><a href="/docs/decisions/0007-sign-in-methods/">0007 · Sign-in methods: identity providers, local accounts and a directory</a></li><li><a href="/docs/decisions/0008-sectors/">0008 · Sectors: linking Incus clusters into one fabric</a></li><li><a href="/docs/decisions/0009-global-fabric/">0009 · A global fabric: regions, sites and sectors, with a control plane per region</a></li><li><a href="/docs/decisions/0010-disconnected-installations/">0010 · Installations without internet access (air-gapped and disconnected)</a></li><li><a href="/docs/decisions/0011-one-design-every-size/">0011 · One design at every size: same mechanisms from three servers to the global fabric</a></li><li><a href="/docs/decisions/0012-tenancy-on-incus-projects/">0012 · Environments own restricted Incus projects that Apelora prepares; quotas are Apelora's, mirrored as Incus limits</a></li><li><a href="/docs/decisions/0013-fencing-before-restart/">0013 · Fencing before a module restarts on another server</a></li><li><a href="/docs/decisions/0014-bmc-power-off-fencing/">0014 · Fencing by switching a server off through its BMC</a></li><li><a href="/docs/decisions/0015-application-lifecycle-verbs/">0015 · Application lifecycle verbs: Shut down, Stop, and Migrate</a></li><li><a href="/docs/decisions/0016-group-mappings-name-their-source/">0016 · A group mapped from outside Apelora names its source</a></li><li><a href="/docs/decisions/0017-follow-the-newest-incus-release/">0017 · Apelora follows the newest Incus release</a></li><li><a href="/docs/decisions/0018-deploying-into-a-sector/">0018 · Deploying an application into a sector</a></li><li><a href="/docs/decisions/0019-certificates-and-tls/">0019 · Certificates and TLS: issuers, an encrypted store, an edge per application, one trust bundle</a></li><li><a href="/docs/decisions/0020-names-for-published-applications/">0020 · Names for published applications: granted domains, fed to the organisation's DNS</a></li><li><a href="/docs/decisions/0021-a-replica-joins-a-service-once-another-member-reaches-it/">0021 · A replica joins a serving service address once another member reaches it</a></li><li><a href="/docs/decisions/0023-schema-changes-run-by-the-owner-services-run-least-privilege/">0023 · Schema changes are run by the database owner; the services run with least privilege</a></li><li><a href="/docs/decisions/0024-enterprise-roadmap-decisions/">0024 · Decisions on the enterprise readiness questions</a></li><li><a href="/docs/decisions/0025-schema-changes-expand-then-contract/">0025 · Schema changes expand first and contract a release later; the previous release runs on the new schema</a></li><li><a href="/docs/decisions/0026-jobs-run-side-by-side-recovery-first/">0026 · Jobs run side by side in each worker, recovery first</a></li><li><a href="/docs/decisions/0027-one-plane-drives-a-cluster/">0027 · One plane drives a cluster: a plane id and epoch recorded in Incus</a></li><li><a href="/docs/decisions/0028-volume-exports-leave-the-cluster-encrypted/">0028 · Volume backups leave the cluster as encrypted exports: a mounted directory first, then an object store</a></li><li><a href="/docs/decisions/0029-apelora-reaches-incus-through-every-member/">0029 · Apelora reaches Incus through every member, not one</a></li><li><a href="/docs/decisions/0030-one-command-upgrades-that-go-back-by-themselves/">0030 · One command upgrades Apelora, and goes back by itself</a></li><li><a href="/docs/decisions/0031-the-audit-trail-is-sealed-in-a-chain/">0031 · The audit trail is sealed in a chain of digests</a></li><li><a href="/docs/decisions/0032-a-second-factor-for-local-accounts/">0032 · A second factor for local accounts</a></li></ul></details>
       <details class="dn-group"><summary>Contribute<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/contribute/test-cluster/">Disposable Incus test cluster</a></li><li><a href="/docs/contribute/production-like-tests/">Production-like tests</a></li><li><a href="/docs/contribute/ci/">Continuous integration</a></li><li><a href="/docs/contribute/implementation-phases/">Implementation phases</a></li><li><a href="/docs/contribute/console-plan/">Fabric Console: what is missing, and the build plan</a></li><li><a href="/docs/contribute/schema-changes/">Schema changes: expand, then contract</a></li><li><a href="/docs/contribute/mutation-testing/">Mutation testing</a></li><li><a href="/docs/contribute/upstream-incus/">Staying in sync with upstream Incus</a></li><li><a href="/docs/contribute/mcp-hosting/">MCP and tooling: what runs where</a></li></ul></details>
     </nav>
       <article class="docs-body">
@@ -145,7 +145,7 @@
   &quot;incus&quot;: {
     &quot;connected&quot;: false
   },
-  &quot;checkedAt&quot;: &quot;2026-12-24T08:56:06.957601Z&quot;
+  &quot;checkedAt&quot;: &quot;2026-12-25T15:59:03.583626Z&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr></tbody></table></div>
@@ -163,14 +163,14 @@
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;checkedAt&quot;: &quot;2026-12-24T08:56:30.65864Z&quot;,
+  &quot;checkedAt&quot;: &quot;2026-12-25T15:59:31.349189Z&quot;,
   &quot;overall&quot;: &quot;degraded&quot;,
   &quot;controlPlane&quot;: {
     &quot;state&quot;: &quot;healthy&quot;,
     &quot;version&quot;: &quot;0.0.0-dev&quot;,
     &quot;apiVersion&quot;: &quot;v1&quot;,
-    &quot;startedAt&quot;: &quot;2026-12-24T08:56:11.80522Z&quot;,
-    &quot;uptimeSecs&quot;: 18,
+    &quot;startedAt&quot;: &quot;2026-12-25T15:59:09.610425Z&quot;,
+    &quot;uptimeSecs&quot;: 21,
     &quot;auth&quot;: &quot;tokens&quot;,
     &quot;provider&quot;: &quot;mock&quot;,
     &quot;reason&quot;: null,
@@ -178,9 +178,9 @@
   },
   &quot;database&quot;: {
     &quot;state&quot;: &quot;healthy&quot;,
-    &quot;roundTripMs&quot;: 1.9,
-    &quot;schemaVersion&quot;: 45,
-    &quot;expectedSchemaVersion&quot;: 45,
+    &quot;roundTripMs&quot;: 6.2,
+    &quot;schemaVersion&quot;: 48,
+    &quot;expectedSchemaVersion&quot;: 48,
     &quot;reason&quot;: null,
     &quot;nextStep&quot;: null
   },
@@ -191,9 +191,9 @@
         &quot;id&quot;: &quot;docs-worker&quot;,
         &quot;host&quot;: &quot;unknown&quot;,
         &quot;version&quot;: &quot;0.0.0-dev&quot;,
-        &quot;startedAt&quot;: &quot;2026-12-24T08:56:11.872305Z&quot;,
-        &quot;lastSeen&quot;: &quot;2026-12-24T08:56:26.879181Z&quot;,
-        &quot;secondsSinceSeen&quot;: 3,
+        &quot;startedAt&quot;: &quot;2026-12-25T15:59:09.75486Z&quot;,
+        &quot;lastSeen&quot;: &quot;2026-12-25T15:59:24.759844Z&quot;,
+        &quot;secondsSinceSeen&quot;: 6,
         &quot;state&quot;: &quot;running&quot;
       }
     ],
@@ -270,7 +270,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-24T08:56:30.66308Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-25T15:59:31.35976Z&quot;
   },
   &quot;clustered&quot;: true,
   &quot;items&quot;: [
@@ -590,10 +590,10 @@
       &quot;id&quot;: &quot;docs-worker&quot;,
       &quot;host&quot;: &quot;unknown&quot;,
       &quot;version&quot;: &quot;0.0.0-dev&quot;,
-      &quot;lastSeen&quot;: &quot;2026-12-24T08:56:26.879181Z&quot;
+      &quot;lastSeen&quot;: &quot;2026-12-25T15:59:24.759844Z&quot;
     }
   ],
-  &quot;readAt&quot;: &quot;2026-12-24T08:56:11.80522Z&quot;
+  &quot;readAt&quot;: &quot;2026-12-25T15:59:09.610425Z&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code>, <code>store_unavailable</code></td></tr></tbody></table></div>
@@ -618,11 +618,11 @@
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr></tbody></table></div>
 <h3 id="post-apiv1sign-inpassword"><code>POST /api/v1/sign-in/password</code></h3>
-<p>Public. Signs a person in with a username and password and returns an Apelora session. Every refusal answers <code>invalid_credentials</code> (unknown, wrong, locked or disabled alike). Limited to 10 attempts a minute per client address.</p>
+<p>Public. Signs a person in with a username and password and returns an Apelora session. Every refusal answers <code>invalid_credentials</code> (unknown, wrong, locked or disabled alike), except after the right password of an account with a second factor: <code>second_factor_required</code> without a code, <code>invalid_code</code> with a wrong or used one, which counts towards the lock. Limited to 10 attempts a minute per client address.</p>
 <p><strong>Operation ID:</strong> <code>sign_in_with_password</code></p>
 <p><strong>Sign-in:</strong> none; this operation is public.</p>
 <p><strong>Request body</strong> (JSON):</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>directory</code></td><td>string (uuid) or null</td><td>no</td><td>Sign in against this directory instead of a local account.</td></tr><tr><td><code>password</code></td><td>string</td><td>yes</td><td>The password.</td></tr><tr><td><code>username</code></td><td>string</td><td>yes</td><td>The local account's or the directory's username.</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>code</code></td><td>string or null</td><td>no</td><td>A local account with a second factor: the six digits the app shows, or a recovery code. Without it such a sign-in answers <code>second_factor_required</code>.</td></tr><tr><td><code>directory</code></td><td>string (uuid) or null</td><td>no</td><td>Sign in against this directory instead of a local account.</td></tr><tr><td><code>password</code></td><td>string</td><td>yes</td><td>The password.</td></tr><tr><td><code>username</code></td><td>string</td><td>yes</td><td>The local account's or the directory's username.</td></tr></tbody></table></div>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;username&quot;: &quot;ada&quot;,
   &quot;password&quot;: &quot;&lt;password&gt;&quot;
@@ -640,11 +640,11 @@
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;token&quot;: &quot;&lt;token, shown once&gt;&quot;,
-  &quot;expiresAt&quot;: &quot;2026-12-24T16:56:07.868984Z&quot;,
+  &quot;expiresAt&quot;: &quot;2026-12-25T23:59:04.882556Z&quot;,
   &quot;name&quot;: &quot;Ada Lovelace&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>directory_unavailable</code>, <code>invalid_request</code>, <code>local_accounts_disabled</code></td></tr><tr><td><code>401</code></td><td><code>invalid_credentials</code>, <code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>account_disabled</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>502</code></td><td><code>directory_entry_unreadable</code>, an <code>incus_…</code> code</td></tr><tr><td><code>503</code></td><td><code>directory_unreachable</code>, <code>database_not_configured</code></td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>directory_unavailable</code>, <code>invalid_request</code>, <code>local_accounts_disabled</code></td></tr><tr><td><code>401</code></td><td><code>invalid_credentials</code>, <code>second_factor_required</code>, <code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>account_disabled</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>502</code></td><td><code>directory_entry_unreadable</code>, an <code>incus_…</code> code</td></tr><tr><td><code>503</code></td><td><code>directory_unreachable</code>, <code>database_not_configured</code></td></tr></tbody></table></div>
 <h3 id="post-apiv1sign-insetup"><code>POST /api/v1/sign-in/setup</code></h3>
 <p>Public. Sets a local account's password with its one-time setup link (24 hours, single use). <code>setup_invalid</code> when the link was used, expired or is unknown; <code>weak_password</code> with the rule when the password does not follow it.</p>
 <p><strong>Operation ID:</strong> <code>complete_password_setup</code></p>
@@ -694,15 +694,15 @@
 <p>Binary download; the command saves the response to a file. For a tar bundle, list the files after a successful download:</p>
 <pre data-lang="sh" tabindex="0"><code>tar -tf support-bundle.tar</code></pre>
 <p><strong>Example contents:</strong></p>
-<pre data-lang="text" tabindex="0"><code>apelora-support-20261224-085630/manifest.json
-apelora-support-20261224-085630/versions.json
-apelora-support-20261224-085630/settings.json
-apelora-support-20261224-085630/health.json
-apelora-support-20261224-085630/preflight.json
-apelora-support-20261224-085630/jobs-failed.json
-apelora-support-20261224-085630/metrics.txt
-apelora-support-20261224-085630/logs/README.txt
-apelora-support-20261224-085630/README.txt</code></pre>
+<pre data-lang="text" tabindex="0"><code>apelora-support-20261225-155932/manifest.json
+apelora-support-20261225-155932/versions.json
+apelora-support-20261225-155932/settings.json
+apelora-support-20261225-155932/health.json
+apelora-support-20261225-155932/preflight.json
+apelora-support-20261225-155932/jobs-failed.json
+apelora-support-20261225-155932/metrics.txt
+apelora-support-20261225-155932/logs/README.txt
+apelora-support-20261225-155932/README.txt</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
 <h3 id="get-apiv1system"><code>GET /api/v1/system</code></h3>
@@ -794,7 +794,7 @@ apelora-support-20261224-085630/README.txt</code></pre>
 <pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;metrics&quot;, {});</code></pre>
 <p><strong>Response <code>200</code></strong> — Metrics in the text exposition format.</p>
 <p>Content-Type: <code>text/plain</code>.</p>
-<p><strong>Example response</strong> from a test installation; your IDs, names and times differ. The first 15 of 1953 lines.</p>
+<p><strong>Example response</strong> from a test installation; your IDs, names and times differ. The first 15 of 2014 lines.</p>
 <pre data-lang="text" tabindex="0"><code># HELP apelora_build_info Always 1: which component, version and commit is running.
 # TYPE apelora_build_info gauge
 apelora_build_info{region=&quot;default&quot;,site=&quot;default&quot;,sector=&quot;default&quot;,component=&quot;control-plane&quot;,version=&quot;0.0.0-dev&quot;,commit=&quot;unknown&quot;} 1

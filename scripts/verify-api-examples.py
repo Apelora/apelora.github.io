@@ -16,13 +16,16 @@ alert channels are never called).
 
 --explore keeps going after an unexpected status and lists every mismatch at the end.
 """
+import base64
 import hashlib
+import hmac
 import io
 import json
 import os
 from pathlib import Path
 import re
 import socket
+import struct
 import subprocess
 import sys
 import tarfile
@@ -55,6 +58,7 @@ MISMATCHES = []
 # Every credential the run sees. None of them may appear in what is written to the site.
 SECRETS = set()
 SECRET_PATTERN = re.compile(r"\bap[a-z]_[A-Za-z0-9]{20,}")
+RECOVERY_CODE = re.compile(r"\b[A-Z2-7]{4}(?:-[A-Z2-7]{4}){3}\b")
 # Fields that carry a credential, with the placeholder the pages show instead.
 PLACEHOLDERS = {
     "token": "<token, shown once>",
@@ -63,6 +67,9 @@ PLACEHOLDERS = {
     "password": "<password>",
     "current": "<current password>",
     "new": "<new password>",
+    # Both only in what an authenticator app gets (secret_fields).
+    "secret": "<secret, shown once>",
+    "uri": "otpauth://totp/Apelora:<username>?secret=<secret, shown once>&issuer=Apelora",
 }
 # Values that only say where this run happened (temporary directories), with what the pages show.
 LOCAL = {}
@@ -110,6 +117,8 @@ def secret_fields(value):
     keys = set(PLACEHOLDERS)
     if "fixed" in value and "items" in value:
         keys.discard("current")
+    if not {"secret", "uri"} <= value.keys():
+        keys -= {"secret", "uri"}
     return keys
 
 
@@ -143,7 +152,7 @@ def scrub(value, key=None, by_name=True):
             value = value.replace(secret, "<token>")
         for local, shown in LOCAL.items():
             value = value.replace(local, shown)
-        return SECRET_PATTERN.sub("<token>", value)
+        return RECOVERY_CODE.sub("<recovery code, shown once>", SECRET_PATTERN.sub("<token>", value))
     return value
 
 
@@ -438,6 +447,7 @@ def scenario(api, start_worker):
         SECRETS.add(new_password)
         call("change_password", token="grace", body={"current": people["grace"]["password"], "new": new_password}, expect=204,
              shown={"current": "<current password>", "new": "<new password>"})
+        people["grace"]["password"] = new_password
         call("whoami", token="ada", record=False, expect=200)
 
     @section
@@ -734,7 +744,20 @@ def scenario(api, start_worker):
 
     @section
     def s17_finally_the_person_s_own_sessi():
-        """finally the person's own session ends"""
+        """finally a person's second factor, and the person's own session ends"""
+        # Here, not with the other sign-ins: the restart in between cleared the limit per address.
+        password = people["grace"]["password"]
+        app = call("start_second_factor", token="grace", body={"password": password}, expect=200)
+        SECRETS.add(app["secret"])
+        key = base64.b32decode(app["secret"])
+        digest = hmac.new(key, struct.pack(">Q", int(time.time()) // 30), hashlib.sha1).digest()
+        at = digest[-1] & 15
+        code = f"{(struct.unpack('>I', digest[at:at + 4])[0] & 0x7FFFFFFF) % 1_000_000:06}"
+        codes = call("confirm_second_factor", token="grace", body={"password": password, "code": code}, expect=200,
+                     shown={"password": "<password>", "code": "<six digits from the app>"})["recoveryCodes"]
+        call("second_factor", token="grace", expect=200)
+        call("remove_second_factor", token="grace", body={"password": password, "code": codes[0]}, expect=204,
+             shown={"password": "<password>", "code": "<six digits, or a recovery code>"})
         last = call("sign_in_with_password", token=None, body={"username": "ada", "password": people["ada"]["password"]}, record=False, expect=200)
         api.tokens["ada-last"] = last["token"]
         call("sign_out", token="ada-last", expect=204)
@@ -855,12 +878,14 @@ def main():
                     continue
                 if any(p.get("required") for p in op.get("parameters", [])):
                     continue
-                personal = operation_id in {"my_sign_ins", "my_tokens"}
-                value = api.call(operation_id, media="text/plain" if operation_id == "metrics" else None, expect=403 if personal else 200)
-                if personal:
-                    assert value["error"]["code"] == "people_only"
+                # Refused to a token that is no person's: the status and the reason.
+                status, reason = {"my_sign_ins": (403, "people_only"), "my_tokens": (403, "people_only"),
+                                  "second_factor": (409, "not_a_local_account")}.get(operation_id, (200, None))
+                value = api.call(operation_id, media="text/plain" if operation_id == "metrics" else None, expect=status)
+                if reason:
+                    assert value["error"]["code"] == reason
                     CHECKS[-1]["note"] = "a legacy CLI token is refused"
-                    ERRORS.append({"operationId": operation_id, "method": "GET", "path": path, "status": 403, "body": value})
+                    ERRORS.append({"operationId": operation_id, "method": "GET", "path": path, "status": status, "body": value})
             missing = sorted(set(OPS) - {r["operationId"] for r in RESPONSES})
             report = {"verifiedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "productCommit": run("git", "rev-parse", "HEAD", cwd=REPO).strip(),
                       "openapiSha256": hashlib.sha256(SPEC_TEXT.encode()).hexdigest(),
