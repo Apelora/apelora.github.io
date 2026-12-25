@@ -136,7 +136,7 @@ Content-Type: `application/json`.
   "incus": {
     "connected": false
   },
-  "checkedAt": "2026-12-25T15:59:03.583626Z"
+  "checkedAt": "2026-12-25T18:59:29.414781Z"
 }
 ```
 
@@ -176,14 +176,14 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "checkedAt": "2026-12-25T15:59:31.349189Z",
+  "checkedAt": "2026-12-25T19:00:13.642241Z",
   "overall": "degraded",
   "controlPlane": {
     "state": "healthy",
     "version": "0.0.0-dev",
     "apiVersion": "v1",
-    "startedAt": "2026-12-25T15:59:09.610425Z",
-    "uptimeSecs": 21,
+    "startedAt": "2026-12-25T18:59:47.830404Z",
+    "uptimeSecs": 25,
     "auth": "tokens",
     "provider": "mock",
     "reason": null,
@@ -191,9 +191,9 @@ Content-Type: `application/json`.
   },
   "database": {
     "state": "healthy",
-    "roundTripMs": 6.2,
-    "schemaVersion": 48,
-    "expectedSchemaVersion": 48,
+    "roundTripMs": 3.4,
+    "schemaVersion": 49,
+    "expectedSchemaVersion": 49,
     "reason": null,
     "nextStep": null
   },
@@ -204,9 +204,9 @@ Content-Type: `application/json`.
         "id": "docs-worker",
         "host": "unknown",
         "version": "0.0.0-dev",
-        "startedAt": "2026-12-25T15:59:09.75486Z",
-        "lastSeen": "2026-12-25T15:59:24.759844Z",
-        "secondsSinceSeen": 6,
+        "startedAt": "2026-12-25T18:59:48.057291Z",
+        "lastSeen": "2026-12-25T19:00:03.128945Z",
+        "secondsSinceSeen": 10,
         "state": "running"
       }
     ],
@@ -309,7 +309,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-25T15:59:31.35976Z"
+    "observedAt": "2026-12-25T19:00:13.64702Z"
   },
   "clustered": true,
   "items": [
@@ -731,10 +731,10 @@ Content-Type: `application/json`.
       "id": "docs-worker",
       "host": "unknown",
       "version": "0.0.0-dev",
-      "lastSeen": "2026-12-25T15:59:24.759844Z"
+      "lastSeen": "2026-12-25T19:00:03.128945Z"
     }
   ],
-  "readAt": "2026-12-25T15:59:09.610425Z"
+  "readAt": "2026-12-25T18:59:47.830404Z"
 }
 ```
 
@@ -840,7 +840,7 @@ Content-Type: `application/json`.
 ```json
 {
   "token": "<token, shown once>",
-  "expiresAt": "2026-12-25T23:59:04.882556Z",
+  "expiresAt": "2026-12-26T02:59:32.521595Z",
   "name": "Ada Lovelace"
 }
 ```
@@ -977,15 +977,15 @@ tar -tf support-bundle.tar
 **Example contents:**
 
 ```text
-apelora-support-20261225-155932/manifest.json
-apelora-support-20261225-155932/versions.json
-apelora-support-20261225-155932/settings.json
-apelora-support-20261225-155932/health.json
-apelora-support-20261225-155932/preflight.json
-apelora-support-20261225-155932/jobs-failed.json
-apelora-support-20261225-155932/metrics.txt
-apelora-support-20261225-155932/logs/README.txt
-apelora-support-20261225-155932/README.txt
+apelora-support-20261225-190013/manifest.json
+apelora-support-20261225-190013/versions.json
+apelora-support-20261225-190013/settings.json
+apelora-support-20261225-190013/health.json
+apelora-support-20261225-190013/preflight.json
+apelora-support-20261225-190013/jobs-failed.json
+apelora-support-20261225-190013/metrics.txt
+apelora-support-20261225-190013/logs/README.txt
+apelora-support-20261225-190013/README.txt
 ```
 
 **Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
@@ -1113,7 +1113,8 @@ Content-Type: `application/json`.
     "default"
   ],
   "localAccount": false,
-  "credential": "api-token"
+  "credential": "api-token",
+  "mfaNeeded": null
 }
 ```
 
@@ -1125,7 +1126,7 @@ Content-Type: `application/json`.
 | `403` | `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured`, `store_unavailable` |
+| `503` | `database_not_configured` |
 
 ### `GET /metrics`
 
@@ -1153,7 +1154,7 @@ const result = await client.request("metrics", {});
 
 Content-Type: `text/plain`.
 
-**Example response** from a test installation; your IDs, names and times differ. The first 15 of 2014 lines.
+**Example response** from a test installation; your IDs, names and times differ. The first 15 of 2044 lines.
 
 ```text
 # HELP apelora_build_info Always 1: which component, version and commit is running.

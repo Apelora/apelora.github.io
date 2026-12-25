@@ -24,6 +24,7 @@ Each section below is one entry of the menu on the left, in the order the Consol
   - **Mock · not a real cluster**: the control plane runs with simulated data;
   - **Not connected**.
 - **Your name and role** are at the top right. The menu under them holds **Your tokens**, **Your sign-ins**, **Change password** and **Two-step sign-in** (local accounts only), and **Sign out**.
+- **A yellow box at the top of every page** says when a role you hold on the platform or a server pool needs a second factor that this sign-in did not have. With a local account, choose **Set up two-step sign-in** in it.
 - **Addresses can be shared.** Each page has its own address, such as `#/servers/upgrades` or `#/audit?…`. A link opens the same view for a colleague who may see it.
 
 Who may do what is explained in [identity and authorization](../architecture/IDENTITY-AND-AUTHORIZATION.md). Giving people access is in [access, roles and tokens](access-and-tokens.md).
@@ -295,7 +296,7 @@ A group of pages. Each is offered when you hold one of the permissions it uses.
 | **Groups** | Groups and their members, mapped onto groups of an identity provider or directory |
 | **Organizations** | Organisations, projects and environments |
 | **Tenancy & quotas** | Each environment's Incus project, its restrictions and limits, and quotas |
-| **Project memberships** | Who holds which role on which project |
+| **Project memberships** | Who holds which role on which project. **Download access review** gives every role in the installation as one file ([review who has access](access-and-tokens.md#review-who-has-access)) |
 | **Roles & permissions** | Predefined and custom roles |
 | **Service identities** | Identities for automation, with tokens shown once |
 | **Sign-in methods** | Identity providers, local accounts on or off, directories, API tokens on or off |

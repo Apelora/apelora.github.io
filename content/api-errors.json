@@ -1,6 +1,24 @@
 {
- "openapiSha256": "d8a0b46b542aefebfa8ae7d805fd47ceb7cff5bd8b048f823c9e2911a7b25fa6",
+ "openapiSha256": "adf1ee448577498942e5750e68fdee6d422c2a00a70836dd31596ed149573a9b",
  "operations": {
+  "access_review": {
+   "403": [
+    "forbidden",
+    "mfa_required"
+   ],
+   "503": [
+    "database_not_configured"
+   ]
+  },
+  "access_review_export": {
+   "403": [
+    "forbidden",
+    "mfa_required"
+   ],
+   "503": [
+    "database_not_configured"
+   ]
+  },
   "acknowledge_alert": {
    "400": [
     "invalid_request"
@@ -657,7 +675,8 @@
    ],
    "403": [
     "assignment_refused",
-    "forbidden"
+    "forbidden",
+    "mfa_required"
    ],
    "404": [
     "not_found"
@@ -1228,7 +1247,8 @@
     "invalid_request"
    ],
    "403": [
-    "assignment_refused"
+    "assignment_refused",
+    "mfa_required"
    ],
    "404": [
     "not_found"
@@ -2697,6 +2717,9 @@
    "403": [
     "forbidden",
     "mfa_required"
+   ],
+   "503": [
+    "database_not_configured"
    ]
   },
   "withdraw_machine_approval": {

@@ -368,6 +368,10 @@ def scenario(api, start_worker):
     @section
     def s01_public_and_signing_in():
         """public and signing in"""
+        # A new installation asks administrators for a second factor (ADR 0032). The people in these
+        # examples sign in without one, so the first administrator's API token turns the rule off.
+        for policy in call("policies", record=False, expect=200)["items"]:
+            call("delete_policy", params={"id": policy["id"]}, record=False, expect=204)
         call("sign_in_options", token=None, expect=200)
         call("whoami", token=None, expect=401, record=False, error_example=True)
         call("whoami", expect=200)
@@ -473,6 +477,8 @@ def scenario(api, start_worker):
         call("remove_group_member", params={"group": group["id"], "user": lin}, expect=204)
         call("grant_emergency_access", token="ada", body={"userId": grace, "role": "fabric-administrator", "minutes": 30,
                                                           "reason": "Restore access during the identity provider outage"}, expect=201)
+        call("access_review", expect=200)
+        call("access_review_export", media="text/csv", expect=200)
         service = call("create_service_identity", body={"name": "ci-pipeline", "kind": "automation", "expiresInDays": 90}, expect=201)
         call("service_identities", expect=200)
         call("disable_service_identity", params={"id": service["identity"]["id"]}, expect=204)

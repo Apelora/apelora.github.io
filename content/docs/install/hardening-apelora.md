@@ -122,6 +122,38 @@ Apelora opens connections to the systems below and to nothing else. Allow these 
 
 Apelora never calls home, sends telemetry or checks a licence online ([running without internet access](../architecture/DISCONNECTED.md)).
 
+### 1.4 Encrypt the disks
+
+Apelora does not encrypt its database or your volumes. Encrypted disks under them protect the data when a disk or a server is stolen, sold or sent for repair. They do not protect against somebody who is root on a running server.
+
+| Data | Where it is | What encrypts it |
+|---|---|---|
+| Settings with secrets, and the keys to Incus | `/etc/apelora` on the Apelora host | The host's disk |
+| Apelora's database: people, password hashes, the audit trail | `/var/lib/postgresql` on the database server | That server's disk |
+| Incus's database and keys, and storage pools kept in a directory or a file | `/var/lib/incus` on each member | The member's disk |
+| Storage pools with disks of their own | Those disks | Encryption under the pool, or the disks' own |
+| Shared pools on a storage array | The array | The array's own encryption |
+| Backups of Apelora's database | Your backup storage | The backup itself, once you set a key (section 9) |
+| Exports of volume backups | Your export storage | Always encrypted by the worker |
+
+1. **Choose how a server gets its key when it starts.** Do this first, because it decides how servers come back after a power cut:
+   - *A passphrase typed at the console.* The simplest and strictest. A server that restarts stays down until somebody types it.
+   - *The server's TPM, or a key server on your network.* The server starts by itself. A TPM protects a disk taken out of the server, but not a whole server that is stolen.
+2. **Encrypt when you install the server.** In the Debian 13 installer, choose **Guided - use entire disk and set up encrypted LVM**. It encrypts everything except `/boot`, swap included. A disk that is already in use cannot simply be switched over: for a member, [evacuate it and remove it from the cluster](../runbooks/member-removal.md), install it again, and [let it join](../runbooks/member-join.md).
+3. **Turn on encryption in the storage array** for the volumes behind shared pools. Do not put disk encryption of your own under a shared pool: Apelora has not been tried with it.
+4. **Keep each passphrase or recovery key in your secret store,** away from the servers. Without it the data is lost.
+5. **Check** on the Apelora host, the database server and each member. The command lists every disk, partition or volume whose data is not on an encrypted disk, swap and storage pools included. `lsblk` and `awk` come with Debian:
+
+   ```sh
+   lsblk -Ppo KNAME,PKNAME,TYPE,FSTYPE,SIZE,MOUNTPOINTS,NAME | awk -F'"' '
+     $6 == "loop" || $6 == "rom" || $2 ~ /zram/ { next }
+     { parent[$4] = 1; line[$2] = $14 " " $8 " " $10 " " $12 }
+     $6 != "crypt" && $8 != "crypto_LUKS" && ($4 == "" || plain[$4]) { plain[$2] = 1 }
+     END { for (d in plain) if (!parent[d]) print "NOT ENCRYPTED", line[d] }'
+   ```
+
+   Good: only the partitions for `/boot` and `/boot/efi`, which a server needs in clear text to start. The check sees Linux disk encryption (LUKS) only. A disk, a storage array or a ZFS pool that encrypts by itself is listed too: check those with their own tools. A storage pool that Incus keeps in a file is on the disk that holds `/var/lib/incus`.
+
 ## 2. The services' units and files
 
 ### 2.1 Keep the units as released
@@ -403,7 +435,7 @@ People sign in through your identity provider, which asks for the second factor.
 
 ### 5.2 Local accounts and directories
 
-- **Local accounts are off by default.** Turn them on only for an installation without an identity provider, or for a way back in (section 5.4). Then have every person with an administrative role turn on [two-step sign-in](signing-in.md#two-step-sign-in), which releases after `v0.1.0-alpha.24` have. Do it when the account is made: whoever signs in first with the password can turn it on. Check **Audit** for `auth.second_factor.enabled`. Apelora does not turn it on for them. After five wrong passwords in a row an account is locked for 15 minutes, and one address may try 10 times a minute.
+- **Local accounts are off by default.** Turn them on only for an installation without an identity provider, or for a way back in (section 5.4). Then have every person with an administrative role turn on [two-step sign-in](signing-in.md#two-step-sign-in), which releases after `v0.1.0-alpha.24` have. Do it when the account is made: whoever signs in first with the password can turn it on. Check **Audit** for `auth.second_factor.enabled`. Apelora does not turn it on for them, but in an installation made with a later release it refuses their changes to infrastructure and security until they do (section 6.3). After five wrong passwords in a row an account is locked for 15 minutes, and one address may try 10 times a minute.
 - **Directories are reached over TLS only.** Apelora refuses plain LDAP and always checks the directory's certificate and name. The second factor, if any, is the directory's own business: Apelora cannot see it.
 
 Check from any machine. This address is public and needs no token:
@@ -418,7 +450,7 @@ Good: your provider in `providers`, and `"localAccounts":false` unless you turne
 
 API tokens (`apl_…`) carry a platform-wide role and are not subject to approvals or multi-factor rules. Once people sign in through your provider, turn them off. Automation then uses service identities, which follow every rule.
 
-1. **Move automation to service identities.** For each script that uses an API token, create a service identity with the narrowest role at the narrowest scope ([an automation identity](access-and-tokens.md#an-automation-identity)).
+1. **Move automation to service identities.** For each script that uses an API token, create a service identity with the narrowest role at the narrowest scope ([an automation identity](access-and-tokens.md#an-automation-identity)). A service identity cannot change infrastructure while the multi-factor policy of section 6.3 covers it. For a script that must, leave that option out, or keep its API token.
 2. **List the API tokens that still work:**
 
    ```sh
@@ -465,7 +497,7 @@ If you must keep an API token for a while, give it a built-in role key (`fabric-
 When your identity provider is down, people cannot sign in. Decide now how an administrator gets in then. Two ways exist:
 
 - **Root on the Apelora host.** Remove the `APELORA_LEGACY_TOKENS=disabled` line from `control-plane.env`, restart the control plane, and make a short-lived token with `apelora-control-plane token create --role fabric-admin --expires-in-days 1` ([signing in, section 2](signing-in.md#2-the-first-api-token)). When the work is done, revoke the token, put the line back and restart. The token's creation and every request made with it are in the audit trail. This works only if the Console's API token switch is still on.
-- **One local account**, kept for emergencies, with a long password in your password safe. Turn on [two-step sign-in](signing-in.md#two-step-sign-in) for it, and keep its recovery codes in a different place from the password.
+- **One local account**, kept for emergencies, with a long password in your password safe. Turn on [two-step sign-in](signing-in.md#two-step-sign-in) for it, and keep its recovery codes in a different place from the password. While your people use a second factor through the provider, this account's own does not count for multi-factor policies. When the provider is down, restart the control plane: it then finds that the provider does not answer, and the account's second factor counts. If the provider is set in `control-plane.env`, first put a `#` before its `APELORA_OIDC_ISSUER` and `APELORA_OIDC_CLIENT_ID` lines, and take it away again when the provider is back.
 
 Write down which one you chose, and test it once.
 
@@ -474,9 +506,10 @@ Write down which one you chose, and test it once.
 ### 6.1 Least privilege
 
 1. **Keep Platform Super Admin to a few named people.** Everyone else gets a predefined role at the narrowest scope: Application Operator on a project, not Fabric Administrator on the platform ([signing in, section 3](signing-in.md#3-roles)).
-2. **Ask for the second factor on administrative roles.** When you give Platform Super Admin or Fabric Administrator, tick *Only when the person signed in with multi-factor authentication* under **Conditions** ([give a person a role](access-and-tokens.md#give-a-person-a-role)). The role then counts only after a sign-in that section 5.1 showed as multi-factor, or, where no provider reports a second factor, one with a local account and two-step sign-in.
+2. **Ask for the second factor on administrative roles.** When you give Platform Super Admin or Fabric Administrator, tick *Only when the person signed in with multi-factor authentication* under **Conditions** ([give a person a role](access-and-tokens.md#give-a-person-a-role)). The role then counts only after a sign-in that section 5.1 showed as multi-factor, or, until a Platform Super Admin has used a second factor through a provider, one with a local account and two-step sign-in.
 3. **Give roles to groups from your provider,** not to people one by one ([give a group a role](access-and-tokens.md#give-a-group-a-role)). A person who leaves the group loses its roles at their next sign-in.
 4. **Remove people who leave yourself.** Apelora does not learn that someone left. Their personal tokens and local account keep working until you choose **Users → Disable…** ([revoke access](../runbooks/access-revocation.md)).
+5. **Review the roles at fixed times,** for example every quarter, with the file that **Project memberships → Download access review** gives ([review who has access](access-and-tokens.md#review-who-has-access)).
 
 Check: **Identity & Access → Project memberships** lists who holds which role in each scope, including roles inherited from above.
 
@@ -491,10 +524,12 @@ These actions always need another person's approval, with nothing to configure: 
 
 An access policy of kind *Multi-factor sign-in* refuses an action to a person who signed in without a second factor.
 
-1. **Require it for production.** In **Identity & Access → Access policies**, choose **Create policy**, kind *Multi-factor sign-in*, and tick *production* under **Require multi-factor sign-in for**.
-2. **Require it for infrastructure and security.** In the same policy, tick **Changes to infrastructure and security (cluster, networks, storage, hardware, sign-in, people, tokens)**. It covers joining, evacuating and removing servers, fencing, sensitive cluster settings, quotas, networks, storage pools and physical machines, and every change to sign-in, policies, tokens, service identities, people, roles and emergency access. So a session without a second factor cannot remove the policy either. Reading the cluster, metrics and alerts is not covered: the metrics collector of section 10 keeps scraping.
+An installation made with a release after `v0.1.0-alpha.24` already has the policy `administrators-need-a-second-factor`, which covers infrastructure and security. Skip step 2 when **Access policies** lists it with *Enabled*. An installation that was upgraded does not have it.
 
-   Personal tokens, directory sign-ins, service identities and local accounts without two-step sign-in never count as multi-factor, so they are refused the covered actions. Local accounts with two-step sign-in count only while no provider here reports a second factor. Automation that must change infrastructure needs the policy without this option. Apelora refuses to save the policy (`409 mfa_unavailable`) while nobody here can give a second factor, through a provider or with a local account, and refuses to take the last one away while the policy is on. If nobody can give a second factor any more (the provider is down, or the one set in the environment was removed), nobody can change the policy either: use the way back in of section 5.4, since API tokens are exempt from multi-factor rules, and remove or change the policy with that token. Keep the infrastructure option on whenever you use an environment policy: without it, removing the policy does not need a second factor.
+1. **Require it for production.** In **Identity & Access → Access policies**, choose **Create policy**, kind *Multi-factor sign-in*, and tick *production* under **Require multi-factor sign-in for**.
+2. **Require it for infrastructure and security.** Unless you have that policy, tick in the same one **Changes to infrastructure and security (cluster, networks, storage, hardware, sign-in, people, tokens)**. It covers joining, evacuating and removing servers, fencing, sensitive cluster settings, quotas, networks, storage pools and physical machines, and every change to sign-in, policies, tokens, service identities, people, roles and emergency access. So a session without a second factor cannot remove the policy either. Reading the cluster, metrics and alerts is not covered: the metrics collector of section 10 keeps scraping.
+
+   Personal tokens, directory sign-ins, service identities and local accounts without two-step sign-in never count as multi-factor, so they are refused the covered actions. Local accounts with two-step sign-in count until a Platform Super Admin has signed in through a provider with a second factor. Automation that must change infrastructure needs the policy without this option. Apelora refuses to save the policy (`409 mfa_unavailable`) until somebody has signed in with a second factor through a provider or uses two-step sign-in with a local account, and refuses to take the last one away while the policy is on. If nobody can give a second factor any more (the provider is down, or the one set in the environment was removed), nobody can change the policy either: use the way back in of section 5.4, since API tokens are exempt from multi-factor rules, and remove or change the policy with that token. Keep the infrastructure option on whenever you use an environment policy: without it, removing the policy does not need a second factor.
 3. **Check:** the policies are listed with *Enabled*. A person who signs in without a second factor and tries a covered action is refused with *… needs a sign-in with multi-factor authentication*.
 
 ## 7. Terminal, PowerShell and remote desktop
@@ -704,6 +739,8 @@ Run through this list after any change to the host, and at least once a quarter.
 | Audit trail unaltered | `audit verify` of section 8 | `The audit trail matches its seals.` |
 | API tokens off | `curl -fsS https://$CONSOLE_HOST/api/v1/sign-in \| jq .apiTokens` | `false` |
 | Local accounts | same answer, `.localAccounts` | `false`, unless chosen |
+| Roles reviewed | **Access history**, action `access_review.exported` | an entry from the last quarter |
+| Disks encrypted | the check of section 1.4, on the Apelora host, the database server and each member | nothing but `/boot`, and disks that encrypt by themselves |
 | Second factor seen | the audit export of section 5.1 | `"mfa":true` |
 | Sessions | `grep -h '^APELORA_CONSOLE_ACCESS=' /etc/apelora/*.env` | `disabled`, unless needed |
 | Audit leaves the host | `journalctl -u apelora-deployment-worker --since -1h \| grep -c 'outbox: message'` | above `0` |
@@ -717,7 +754,7 @@ Run through this list after any change to the host, and at least once a quarter.
 
 Say these plainly to anyone who asks how the installation is protected.
 
-- **No second factor for local accounts** in `v0.1.0-alpha.24` and earlier. Later releases have codes from an authenticator app. Security keys are not supported, and no role requires a second factor until you set it up as in section 6.
+- **No second factor for local accounts** in `v0.1.0-alpha.24` and earlier. Later releases have codes from an authenticator app. Security keys are not supported, and an upgraded installation asks for a second factor only where you set it up as in section 6.
 - **No view of a directory's second factor.** Apelora cannot see whether a directory asked for one, so a directory sign-in never counts as multi-factor.
 - **API tokens skip approvals and multi-factor rules** while they are accepted. That is why section 5.3 turns them off.
 - **No signed upgrade bundles yet.** Releases carry checksums and build-provenance attestations, which you check as in [install Apelora, step 3](installing-apelora.md#3-get-the-programs). The release signing key is not made yet, so no bundle is signed and the upgrade commands refuse the placeholder keys. [`apelora-upgrade`](../runbooks/upgrade-apelora.md) can check the attestations instead, if you choose that.
@@ -725,7 +762,7 @@ Say these plainly to anyone who asks how the installation is protected.
 - **No secret store.** Apelora's own secrets are files on the Apelora host, protected by their owners and modes. A module's secret setting is only a reference name: Apelora never stores or delivers the secret.
 - **No tamper evidence for the audit trail** in `v0.1.0-alpha.24` and earlier. Later releases seal it (section 8). A change within the ten to twenty minutes before an entry is sealed is not found, nor is a chain written again by the database owner unless you compare it with a seal from your log collection.
 - **No retention period for the audit trail.** Entries are kept for ever. Nothing streams them to log collection other than the worker's log lines.
-- **No encryption at rest by Apelora.** The database and the volumes are as encrypted as the disks under them. Backups can be encrypted (section 9).
+- **No encryption at rest by Apelora.** The database and the volumes are as encrypted as the disks under them (section 1.4). Apelora holds no keys for them, and cannot use a separate key for each tenant. Backups can be encrypted (section 9).
 - **The OVN tunnels between servers are not encrypted.** Keep them on a private network.
 - **No automatic removal of people who leave.** See section 6.1.
 - **No warning before the PostgreSQL server's certificate expires.** Track its date yourself.
@@ -743,8 +780,8 @@ Say these plainly to anyone who asks how the installation is protected.
 | `grep -c 'legacy API tokens are disabled'` prints `0` after the restart | The line is in a file the control plane does not load, or the release is `v0.1.0-alpha.16` or earlier and the value is misspelt | Write `APELORA_LEGACY_TOKENS=disabled` in `/etc/apelora/control-plane.env` and restart |
 | `401` with *legacy API tokens are disabled; sign in with your identity provider or use a service identity* | API tokens are off, as section 5.3 intends | Use a service identity's token, or the way back in of section 5.4 |
 | The Console refuses with *nothing was changed: … so nobody could sign in* | The change would leave no way in | Set up the provider or local accounts first ([turning API tokens off](signing-in.md#8-turning-api-tokens-off)) |
-| `403` with `"code":"mfa_required"` | An access policy or a role condition needs a sign-in with a second factor, and the caller has none | Sign in through the provider with the second factor, or, where no provider reports one, with a local account that uses two-step sign-in. A service identity can never give one: leave its actions out of the policy |
-| Saving a multi-factor policy, or changing or removing a provider, answers `409` with `"code":"mfa_unavailable"` | Nobody here could give a second factor | Set up the provider of section 5.1, or two-step sign-in for a local account, first |
+| `403` with `"code":"mfa_required"` | An access policy or a role condition needs a sign-in with a second factor, and the caller has none | Sign in through the provider with the second factor, or, until a Platform Super Admin has used one through a provider, with a local account that uses two-step sign-in. A service identity can never give one: leave its actions out of the policy |
+| Saving a multi-factor policy, or changing or removing a provider, answers `409` with `"code":"mfa_unavailable"` | Nobody has given a second factor here, or nobody could afterwards | Sign in once with a second factor through the provider of section 5.1, or set up two-step sign-in for a local account, first |
 | `/metrics` from another machine answers the Console's HTML page | The proxy files are from `v0.1.0-alpha.16` or earlier, which pass only `/api/` | Install the current `api-proxy.conf` and reload NGINX (section 10) |
 | The worker stays `activating`, and its log says `Failed at step NAMESPACE` and `status=226/NAMESPACE` | The drop-in of section 2.2 names a path that does not exist on this host | `ls -l /etc/apelora/admin.key`. Correct the path in `no-admin.conf`, then `systemctl daemon-reload` and `systemctl restart apelora-deployment-worker` |
 | You are locked out of SSH after section 1.2 | `ADMIN_NET` does not include your address | From the host's console, correct `/etc/nftables.conf` and `systemctl restart nftables` |

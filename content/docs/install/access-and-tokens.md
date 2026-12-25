@@ -113,7 +113,7 @@ You must be signed in to create or replace a personal token. A personal token ca
 
 Use these to begin with, and for tools that need a platform-wide role. **Administration → API tokens → Create token** asks for a **Name**, a **Role** and **Expires after (days)** (1 to 365).
 
-- Legacy tokens are being retired. For new automation, use a service identity (above): it takes any role at any scope.
+- Legacy tokens are being retired. For new automation, use a service identity (above): it takes any role at any scope. While an access policy asks for multi-factor sign-in, it cannot do what the policy covers ([access policies](#access-policies-multi-factor-sign-in-and-extra-approvals)).
 - Through the API or the command line, name the role by its built-in role key: `fabric-administrator`, `application-operator`, `application-designer` or `auditor`. The token then holds exactly that built-in role, across the whole platform, and nothing more. Its record shows the key. For example, a `fabric-administrator` token runs the cluster but cannot manage tokens or people, and an `application-operator` token deploys and operates applications but cannot edit designs or read the cluster's servers.
 - The older names `fabric-admin`, `operator` and `studio-designer` still make a token with the older role, which reaches further. Its record shows the older name and is marked as legacy. Use `fabric-admin` only for a first administrator who must also create tokens and manage people.
 - Tokens made before 11 December 2026 keep the role they had. An `auditor` token made before then is a legacy auditor, which can also read capacity. An `auditor` token made now holds the built-in Auditor role.
@@ -164,12 +164,14 @@ A request that nobody decides ends after 24 hours. **Cancel request** withdraws 
    - *Approval*: tick the **Actions that need approval**. Only actions that Apelora asks an approval for wherever they are carried out are listed: evacuating a server (`cluster.evacuate`, also the evacuate step of a rolling upgrade), opening a terminal or a remote desktop (`instance.console`, `instance.desktop`, which need an approval in production anyway), and sending a volume backup out of the cluster or bringing an export back (`volume.export`, `volume.import`; see the [volumes runbook](../runbooks/volumes.md#make-exports-and-imports-need-a-second-persons-approval)). The API refuses a policy on any other action with `400 approval_not_enforceable`, since the approval would never be asked for.
 3. Give it a **Name** and keep **Enabled** ticked. Saving with the same name updates the policy.
 
+**A new installation has one from the start.** An installation made with a release after `v0.1.0-alpha.24` starts with the policy `administrators-need-a-second-factor`. It asks for multi-factor sign-in for changes to infrastructure and security. Change it, turn it off or delete it like any other policy. An installation that was upgraded does not get it: create it yourself with the steps above.
+
 A person who signed in without multi-factor authentication is then refused those actions. The refusal says multi-factor sign-in is required.
 
 - **Changes to infrastructure and security** are: the cluster and its servers (joining, evacuating, removing, fencing, sensitive settings, quotas), networks, storage pools and physical machines, and everything under **Identity & Access** that changes access (sign-in methods, policies, tokens, service identities, people, roles, emergency access). Reading the cluster, metrics and alerts is not covered, so a metrics collector keeps working.
 - **Service identities are covered too.** A program cannot give a second factor, so under a policy a service identity is refused what the policy covers. Otherwise a person without a second factor could act through a machine credential. Automation that must change infrastructure, or deploy to a covered environment, needs the policy to leave that out.
-- **Two sign-ins can count as multi-factor:** one through an identity provider that reports a second factor, and one with a local account that uses [two-step sign-in](signing-in.md#two-step-sign-in) (releases after `v0.1.0-alpha.24`). The local account counts only while no provider here reports a second factor. People turn two-step sign-in on themselves, so somebody with a stolen password could otherwise get around the provider. Personal tokens and directory sign-ins never count.
-- **Somebody must be able to give a second factor.** An enabled multi-factor policy is refused with `409 mfa_unavailable` while no provider reports one (its *Methods that count as multi-factor* and *Assurance levels* are both empty, or it does not answer) and no local account uses two-step sign-in. Nobody could then do what the policy covers. For the same reason, while such a policy is on, you cannot take the last of them away.
+- **Two sign-ins can count as multi-factor:** one through an identity provider that reports a second factor, and one with a local account that uses [two-step sign-in](signing-in.md#two-step-sign-in) (releases after `v0.1.0-alpha.24`). The local account counts until a Platform Super Admin has signed in through a provider with a second factor. People turn two-step sign-in on themselves, so somebody with a stolen password could otherwise get around the provider. Personal tokens and directory sign-ins never count.
+- **Somebody must be able to give a second factor.** An enabled multi-factor policy is refused with `409 mfa_unavailable` until somebody has signed in with one: through a provider that answers, or with a local account that uses two-step sign-in. A provider's settings alone do not count. While such a policy is on, you cannot take the last of these ways away, nor give that provider another issuer or take out one of its values that count as multi-factor. To do that, turn the policy off, change the provider, sign in with a second factor, and turn the policy on again. A provider that nobody has used a second factor with can be changed and removed.
 
 ## Emergency access
 
@@ -181,6 +183,33 @@ For an incident, a person can get a platform role for a short time.
 4. Choose **Grant emergency access**. The grant appears as *Emergency* in the assignments and ends by itself.
 
 Nobody can grant emergency access to themselves. Every request made under it is audited.
+
+## Review who has access
+
+Many organisations check at fixed times, for example every quarter, that people still need the roles they hold. The access review is one file with every role that is held now. It is in releases after `v0.1.0-alpha.24`. You need to read the audit trail and to see people, both at platform level: Platform Super Admin and a platform-level Auditor can.
+
+1. Open **Identity & Access → Project memberships** and choose **Download access review**. You get `apelora-access-review-<date>.csv`, which opens in a spreadsheet.
+2. Go through the rows. Each row is one way that somebody or something holds a role:
+
+   | Column | What it tells you |
+   |---|---|
+   | `holderType`, `holder`, `email` | A person (`user`), a service identity (`service`), an API token (`token`), or a group of your identity provider or directory (`group`). Apelora does not know who is in such a group: check its members there |
+   | `source` | How the person signs in: `local`, or the name or address of the directory or identity provider |
+   | `enabled` | `no`: the person or identity is disabled, or the identity has expired. A disabled one gets the role back once enabled, so revoke it if they have left. `yes` does not say that their way to sign in is on: with local accounts or API tokens turned off, those rows stay in the list |
+   | `role`, `roleType` | The role. `builtin` roles are described in [signing in, section 3](signing-in.md#3-roles). `legacy` is an older role of an API token, which can do more than the built-in role of a similar name: replace the token |
+   | `customPermissions` | For a `custom` role, everything it allows. Read this and not the name, since people here chose the name |
+   | `scopeType`, `scope`, `conditions` | Where the role counts, and when |
+   | `viaGroup` | The Apelora group they have the role through, after its organisation. Empty: the role is their own. The same role can have a row for each group |
+   | `since`, `grantedBy`, `reason` | Since when, and who gave it. Through a group, since they joined it or the group got the role, whichever is later |
+   | `expiresAt`, `emergency` | When it ends by itself, and whether it is emergency access |
+   | `lastSeenAt` | When they last used Apelora in any way, a personal token included. It does not say when they last used this role. Somebody unseen for months may not need it |
+   | `secondFactor` | For people: whether they use two-step sign-in, or have signed in through the provider with a second factor |
+   | `holderId`, `scopeId`, `viaGroupId`, `assignmentId`, `grantedByRef` | Ids, for when two people, projects or groups have the same name |
+
+3. Take away what is no longer needed, as in [the next section](#take-access-away).
+4. Download the file again and keep both with your review records. The access history shows who downloaded a review and when.
+
+The file names your people and what they may do, so store it like other personal data. An Auditor also sees in it the names of API tokens and service identities, which the Console's own pages show only to those who manage them. Personal tokens are not in the file, since a token can do no more than its person. Somebody who manages people finds them under **User sign-ins & tokens**. For a script, `GET /api/v1/identity/access-review` gives the same entries as JSON.
 
 ## Take access away
 
@@ -235,8 +264,8 @@ The API for all of this is under `/api/v1/identity/…` and `/api/v1/approvals`.
 | `403 approval_needs_a_person` | Approvals were decided with a token | Sign in as a person to approve |
 | `409 too_many_open_requests` | You have 20 requests waiting | Cancel some, or wait for them to be decided |
 | `409 already_exists` | A group, role, service identity, organisation or project with that name exists | Choose another name, or change the one that exists |
-| `403 mfa_required` | A policy, or a condition on your role, needs multi-factor sign-in for this | Sign out, and sign in again with multi-factor: through your identity provider. Where no provider reports a second factor, use a local account with [two-step sign-in](signing-in.md#two-step-sign-in) |
-| `409 mfa_unavailable` when saving a multi-factor policy, changing or removing a provider, resetting a local account, or turning two-step sign-in or local accounts off | Nobody here could sign in with multi-factor afterwards | Set up a provider whose sign-in reports a second factor, or [two-step sign-in](signing-in.md#two-step-sign-in) for another person, first |
+| `403 mfa_required` | A policy, or a condition on your role, needs multi-factor sign-in for this | Sign out, and sign in again with multi-factor: through your identity provider. Where no Platform Super Admin uses a provider with a second factor, use a local account with [two-step sign-in](signing-in.md#two-step-sign-in) |
+| `409 mfa_unavailable` when saving a multi-factor policy, changing or removing a provider, resetting a local account, or turning two-step sign-in or local accounts off | Nobody has signed in here with a second factor, or nobody could afterwards | Sign in once with a second factor through another provider, or set up [two-step sign-in](signing-in.md#two-step-sign-in) for another person, first. Or turn the policy off |
 | `403 people_only` | Only a person may do this, not a token | Sign in, or use a personal token where allowed |
 | `409 quota_exceeded` when planning a deployment | The deployment would exceed a quota | Raise the quota, or make the design smaller |
 
