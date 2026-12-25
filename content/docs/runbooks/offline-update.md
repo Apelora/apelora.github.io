@@ -2,7 +2,7 @@
 title: Update Apelora without internet access
 section: runbooks
 slug: offline-update
-order: 21
+order: 22
 label: 
 source: docs/runbooks/offline-update.md
 summary: Use this page to move an installation that has no internet access to a new Apelora release. You check a release's signed upgrade bundle that was carried in on approved media, back up the database,…
@@ -10,6 +10,8 @@ summary: Use this page to move an installation that has no internet access to a 
 Use this page to move an installation that has no internet access to a new Apelora release. You check a release's signed upgrade bundle that was carried in on approved media, back up the database, replace the programs, and check the result. If the check fails, you can go back to the previous release.
 
 Running instances are not affected by any step on this page. Incus runs them, and Apelora is not in their data path (see [The control plane or the worker is down](api-outage.md)).
+
+**From the first release after `v0.1.0-alpha.23`, one command does the steps on this page** once the signed bundle is on the host: [upgrade Apelora, without internet access](upgrade-apelora.md#without-internet-access). The rest of this page is the same by hand.
 
 Releases after `v0.1.0-alpha.12` publish one upgrade bundle per architecture, `apelora-bundle-<tag>-<arch>.tar.gz`. A maintainer signs it after the release is published and attaches the signature next to it, `apelora-bundle-<tag>-<arch>.sig`. **If the release has no bundle, or its bundle has no signature yet,** use the release archives instead:
 
@@ -185,11 +187,16 @@ If every check passes, the update is done. If one fails, roll back.
 
    > **Warning:** this replaces the database. Changes made after the backup, such as new deployments and audit entries, are lost. Record what they were first.
 
+   First check that the backup can be read. Then empty the database and restore into it:
+
    ```sh
-   pg_restore --clean --if-exists --dbname="$DATABASE_URL" "$BACKUP"
+   pg_restore --list "$BACKUP" >/dev/null && echo readable
+   psql "$DATABASE_URL" -1 -v ON_ERROR_STOP=1 -c 'DROP SCHEMA public CASCADE' \
+     -c 'CREATE SCHEMA public AUTHORIZATION pg_database_owner' -c 'GRANT USAGE ON SCHEMA public TO PUBLIC'
+   pg_restore --exit-on-error --single-transaction --dbname="$DATABASE_URL" "$BACKUP"
    ```
 
-   The backup holds the service role's rights as they were, and the restore puts them back.
+   You should see `readable` before you go on, and no error from `pg_restore`. Emptying the database matters: tables that the newer release added are not in the backup, and they would make the restore fail halfway. The backup holds the service role's rights as they were, and the restore puts them back. If `pg_restore` fails, nothing was restored: correct the cause and run that command again.
 
 3. **Put back the previous files** under `PREFIX`:
 
@@ -202,7 +209,7 @@ If every check passes, the update is done. If one fails, roll back.
 5. **If the previous release is `v0.1.0-alpha.13` or earlier,** sign the services in as the owner again. Those releases change the tables when they start, and the service role may not. In `/etc/apelora/apelora.env`, put the line `DATABASE_URL=…` from `/etc/apelora/migrate.env` in place of its own. Keep a copy of the service role's line for the next upgrade.
 6. **Start the control plane, then the worker,** and run the checks in section 6.
 
-Restore the database before you start the old programs: an older control plane refuses to start on a database that a newer one has migrated, and says so (`the database's schema is newer than this program`).
+You often need no restore: a release after `v0.1.0-alpha.16` usually works on the tables of the next one ([going back without a restore](../guides/installing-apelora.md#upgrading-apelora)). Then leave out step 2. If the control plane stops with `the database's schema is newer than this program`, stop both services and do step 2.
 
 ## If something goes wrong
 

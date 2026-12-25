@@ -90,6 +90,7 @@
       "runbooks/security-incident",
       "runbooks/tenancy-quotas",
       "runbooks/apelora-database-backup",
+      "runbooks/upgrade-apelora",
       "runbooks/offline-update",
       {
         "src": "guides/looking-after-apelora",
@@ -151,7 +152,8 @@
       "adr/0026-jobs-run-side-by-side-recovery-first",
       "adr/0027-one-plane-drives-a-cluster",
       "adr/0028-volume-exports-leave-the-cluster-encrypted",
-      "adr/0029-apelora-reaches-incus-through-every-member"
+      "adr/0029-apelora-reaches-incus-through-every-member",
+      "adr/0030-one-command-upgrades-that-go-back-by-themselves"
     ],
     "contribute": [
       "development/TEST-CLUSTER",
@@ -437,6 +439,7 @@
     "runbooks/member-maintenance": "Evacuate a server for maintenance, then restore it.",
     "runbooks/member-removal": "Remove a server that is leaving for good.",
     "runbooks/network-incident": "Application networks (OVN) misbehaving: what to check and what is known.",
+    "runbooks/upgrade-apelora": "Upgrade Apelora with one command, or let the host do it every night, and go back to the previous release.",
     "runbooks/offline-update": "Update Apelora and its images without internet access.",
     "runbooks/overview": "The runbooks, and how far each procedure has been verified.",
     "runbooks/quorum-loss": "The cluster cannot reach a majority: what it means and how to recover.",
