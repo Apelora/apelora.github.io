@@ -126,7 +126,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances&quot; \
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;jobId&quot;: &quot;12f2f59b-bbf9-4d2b-96aa-4138ebd7988f&quot;,
+  &quot;jobId&quot;: &quot;a6d03fa2-41dd-4b8e-b338-a0dffc89ab5d&quot;,
   &quot;created&quot;: true
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
@@ -150,7 +150,7 @@ curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/instances/apelora/
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;jobId&quot;: &quot;faf858e6-9aa0-45d5-ada7-48c9d5cd67a7&quot;,
+  &quot;jobId&quot;: &quot;dd7e2b32-1cdb-4b16-ba63-58756f6af345&quot;,
   &quot;created&quot;: true
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
@@ -176,7 +176,7 @@ curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/instances/apelora/
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-26T05:41:20.505315Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-26T06:44:21.396046Z&quot;
   },
   &quot;plan&quot;: {
     &quot;instance&quot;: &quot;mock-web-01&quot;,
@@ -223,7 +223,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/shop-prod/
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;jobId&quot;: &quot;39809b1a-6732-4a93-888b-f92b0b6e674e&quot;,
+  &quot;jobId&quot;: &quot;6fd34f4c-bf52-46c7-bd97-27b2c1aa378c&quot;,
   &quot;created&quot;: true
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
@@ -254,7 +254,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;jobId&quot;: &quot;0d5451cd-387b-4f78-8264-2a7ea4dc2636&quot;,
+  &quot;jobId&quot;: &quot;c0cea93e-9f10-4346-b63a-127a0acefe9c&quot;,
   &quot;created&quot;: true
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
@@ -281,7 +281,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;30983bfe-7cc6-4414-874a-ae13a954955f&quot;,
+      &quot;id&quot;: &quot;35db7706-f571-4f53-97a4-acfec2bf4278&quot;,
       &quot;kind&quot;: &quot;instance.create&quot;,
       &quot;status&quot;: &quot;pending&quot;,
       &quot;attempts&quot;: 0,
@@ -289,70 +289,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
       &quot;lastError&quot;: null,
       &quot;incusOperation&quot;: null,
       &quot;incusOperations&quot;: [],
-      &quot;requestId&quot;: &quot;23565b6e-aab5-4c60-a7c0-3471e10e3aea&quot;,
-      &quot;request&quot;: {
-        &quot;architectures&quot;: [
-          &quot;x86_64&quot;,
-          &quot;aarch64&quot;
-        ],
-        &quot;config&quot;: {
-          &quot;limits.cpu&quot;: &quot;1&quot;,
-          &quot;limits.memory&quot;: &quot;1GiB&quot;
-        },
-        &quot;kind&quot;: &quot;container&quot;,
-        &quot;name&quot;: &quot;shop-cache-01&quot;,
-        &quot;owner&quot;: {
-          &quot;application&quot;: &quot;shop&quot;,
-          &quot;module&quot;: &quot;cache-01&quot;,
-          &quot;replica&quot;: 1
-        },
-        &quot;profiles&quot;: [],
-        &quot;project&quot;: &quot;shop-prod&quot;,
-        &quot;source&quot;: {
-          &quot;alias&quot;: &quot;debian/13&quot;,
-          &quot;protocol&quot;: &quot;simplestreams&quot;,
-          &quot;server&quot;: &quot;https://images.linuxcontainers.org&quot;
-        },
-        &quot;start&quot;: true,
-        &quot;volumes&quot;: [
-          {
-            &quot;class&quot;: &quot;data-local&quot;,
-            &quot;content&quot;: &quot;filesystem&quot;,
-            &quot;name&quot;: &quot;cache&quot;,
-            &quot;path&quot;: &quot;/var/cache/shop&quot;,
-            &quot;pool&quot;: &quot;mock-local&quot;,
-            &quot;sizeMib&quot;: 2048
-          }
-        ]
-      },
-      &quot;createdAt&quot;: &quot;2026-12-26T05:41:20.239858Z&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-26T05:41:20.239858Z&quot;,
-      &quot;queuedBy&quot;: &quot;token:docs-verifier&quot;,
-      &quot;retryOf&quot;: null,
-      &quot;retriedBy&quot;: null,
-      &quot;cancelRequestedAt&quot;: null,
-      &quot;cancelRequestedBy&quot;: null,
-      &quot;actions&quot;: {
-        &quot;retry&quot;: {
-          &quot;allowed&quot;: false,
-          &quot;reason&quot;: &quot;Only failed jobs can be retried.&quot;
-        },
-        &quot;cancel&quot;: {
-          &quot;allowed&quot;: true,
-          &quot;reason&quot;: null
-        }
-      }
-    },
-    {
-      &quot;id&quot;: &quot;8ac3276d-1b7b-48b7-9215-73098fbd1fa6&quot;,
-      &quot;kind&quot;: &quot;instance.create&quot;,
-      &quot;status&quot;: &quot;pending&quot;,
-      &quot;attempts&quot;: 0,
-      &quot;maxAttempts&quot;: 5,
-      &quot;lastError&quot;: null,
-      &quot;incusOperation&quot;: null,
-      &quot;incusOperations&quot;: [],
-      &quot;requestId&quot;: &quot;23565b6e-aab5-4c60-a7c0-3471e10e3aea&quot;,
+      &quot;requestId&quot;: &quot;c48f05f9-d09d-4591-ad3c-0077524c1ec4&quot;,
       &quot;request&quot;: {
         &quot;architectures&quot;: [
           &quot;x86_64&quot;,
@@ -388,8 +325,63 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
           }
         ]
       },
-      &quot;createdAt&quot;: &quot;2026-12-26T05:41:20.239858Z&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-26T05:41:20.239858Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-26T06:44:21.256562Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-26T06:44:21.256562Z&quot;,
+      &quot;queuedBy&quot;: &quot;token:docs-verifier&quot;,
+      &quot;retryOf&quot;: null,
+      &quot;retriedBy&quot;: null,
+      &quot;cancelRequestedAt&quot;: null,
+      &quot;cancelRequestedBy&quot;: null,
+      &quot;actions&quot;: {
+        &quot;retry&quot;: {
+          &quot;allowed&quot;: false,
+          &quot;reason&quot;: &quot;Only failed jobs can be retried.&quot;
+        },
+        &quot;cancel&quot;: {
+          &quot;allowed&quot;: true,
+          &quot;reason&quot;: null
+        }
+      }
+    },
+    {
+      &quot;id&quot;: &quot;b9750f92-d78b-4d6f-8018-f3481717774a&quot;,
+      &quot;kind&quot;: &quot;instance.create&quot;,
+      &quot;status&quot;: &quot;pending&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;maxAttempts&quot;: 5,
+      &quot;lastError&quot;: null,
+      &quot;incusOperation&quot;: null,
+      &quot;incusOperations&quot;: [],
+      &quot;requestId&quot;: &quot;c48f05f9-d09d-4591-ad3c-0077524c1ec4&quot;,
+      &quot;request&quot;: {
+        &quot;architectures&quot;: [
+          &quot;x86_64&quot;,
+          &quot;aarch64&quot;
+        ],
+        &quot;config&quot;: {
+          &quot;environment.APELORA_SERVICE_CACHE_01&quot;: &quot;shop-cache-01&quot;,
+          &quot;environment.APELORA_SERVICE_DB_01&quot;: &quot;shop-db-01&quot;,
+          &quot;limits.cpu&quot;: &quot;1&quot;,
+          &quot;limits.memory&quot;: &quot;512MiB&quot;
+        },
+        &quot;kind&quot;: &quot;container&quot;,
+        &quot;name&quot;: &quot;shop-web-01&quot;,
+        &quot;owner&quot;: {
+          &quot;application&quot;: &quot;shop&quot;,
+          &quot;module&quot;: &quot;web-01&quot;,
+          &quot;replica&quot;: 1
+        },
+        &quot;profiles&quot;: [],
+        &quot;project&quot;: &quot;shop-prod&quot;,
+        &quot;source&quot;: {
+          &quot;alias&quot;: &quot;library/nginx@sha256:eb1c896deef834f4e056829fd6dadac8305501f16cc71ba65fb252c8d0aa168e&quot;,
+          &quot;protocol&quot;: &quot;oci&quot;,
+          &quot;server&quot;: &quot;https://docker.io&quot;
+        },
+        &quot;start&quot;: true
+      },
+      &quot;createdAt&quot;: &quot;2026-12-26T06:44:21.256562Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-26T06:44:21.256562Z&quot;,
       &quot;queuedBy&quot;: &quot;token:docs-verifier&quot;,
       &quot;retryOf&quot;: null,
       &quot;retriedBy&quot;: null,
@@ -417,16 +409,16 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
 <p><strong>Needs:</strong> <code>read-inventory</code>.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Job id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/jobs/8f1f7e4a-51d8-4594-a96d-e48db8bcc198&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/jobs/b9750f92-d78b-4d6f-8018-f3481717774a&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;job&quot;, { params: { id: &quot;8f1f7e4a-51d8-4594-a96d-e48db8bcc198&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;job&quot;, { params: { id: &quot;b9750f92-d78b-4d6f-8018-f3481717774a&quot; } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;id&quot;: &quot;8f1f7e4a-51d8-4594-a96d-e48db8bcc198&quot;,
+  &quot;id&quot;: &quot;b9750f92-d78b-4d6f-8018-f3481717774a&quot;,
   &quot;kind&quot;: &quot;instance.create&quot;,
   &quot;status&quot;: &quot;succeeded&quot;,
   &quot;attempts&quot;: 1,
@@ -436,7 +428,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
   &quot;incusOperations&quot;: [
     &quot;00000000-0000-4000-8000-000000000002&quot;
   ],
-  &quot;requestId&quot;: &quot;23565b6e-aab5-4c60-a7c0-3471e10e3aea&quot;,
+  &quot;requestId&quot;: &quot;c48f05f9-d09d-4591-ad3c-0077524c1ec4&quot;,
   &quot;request&quot;: {
     &quot;architectures&quot;: [
       &quot;x86_64&quot;,
@@ -464,8 +456,8 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
     },
     &quot;start&quot;: true
   },
-  &quot;createdAt&quot;: &quot;2026-12-26T05:41:20.239858Z&quot;,
-  &quot;updatedAt&quot;: &quot;2026-12-26T05:41:20.99608Z&quot;,
+  &quot;createdAt&quot;: &quot;2026-12-26T06:44:21.256562Z&quot;,
+  &quot;updatedAt&quot;: &quot;2026-12-26T06:44:21.770862Z&quot;,
   &quot;queuedBy&quot;: &quot;token:docs-verifier&quot;,
   &quot;retryOf&quot;: null,
   &quot;retriedBy&quot;: null,
@@ -491,18 +483,18 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Job id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/jobs/888c78cd-8a34-4365-9393-2389798ccf6f/cancel&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/jobs/c2c565ee-b60b-462e-9db4-a4e2d9bf1904/cancel&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;cancel_job&quot;, { params: { id: &quot;888c78cd-8a34-4365-9393-2389798ccf6f&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;cancel_job&quot;, { params: { id: &quot;c2c565ee-b60b-462e-9db4-a4e2d9bf1904&quot; } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;outcome&quot;: &quot;cancelled&quot;,
   &quot;job&quot;: {
-    &quot;id&quot;: &quot;888c78cd-8a34-4365-9393-2389798ccf6f&quot;,
+    &quot;id&quot;: &quot;c2c565ee-b60b-462e-9db4-a4e2d9bf1904&quot;,
     &quot;kind&quot;: &quot;instance.create&quot;,
     &quot;status&quot;: &quot;cancelled&quot;,
     &quot;attempts&quot;: 0,
@@ -510,7 +502,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
     &quot;lastError&quot;: null,
     &quot;incusOperation&quot;: null,
     &quot;incusOperations&quot;: [],
-    &quot;requestId&quot;: &quot;98114fa6-8858-4674-970a-956ace860618&quot;,
+    &quot;requestId&quot;: &quot;5b61ea2c-ff3e-4d9d-87c1-0a781b2a697e&quot;,
     &quot;request&quot;: {
       &quot;architectures&quot;: [
         &quot;x86_64&quot;
@@ -530,12 +522,12 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
       },
       &quot;start&quot;: true
     },
-    &quot;createdAt&quot;: &quot;2026-12-26T05:41:20.413645Z&quot;,
-    &quot;updatedAt&quot;: &quot;2026-12-26T05:41:20.423952Z&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-26T06:44:21.355469Z&quot;,
+    &quot;updatedAt&quot;: &quot;2026-12-26T06:44:21.361931Z&quot;,
     &quot;queuedBy&quot;: &quot;token:docs-verifier&quot;,
     &quot;retryOf&quot;: null,
     &quot;retriedBy&quot;: null,
-    &quot;cancelRequestedAt&quot;: &quot;2026-12-26T05:41:20.423952Z&quot;,
+    &quot;cancelRequestedAt&quot;: &quot;2026-12-26T06:44:21.361931Z&quot;,
     &quot;cancelRequestedBy&quot;: &quot;token:docs-verifier&quot;,
     &quot;actions&quot;: {
       &quot;retry&quot;: {
@@ -557,17 +549,17 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
 <p><strong>Needs:</strong> a signed-in caller; the server decides what that caller may see.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Job id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/jobs/8f1f7e4a-51d8-4594-a96d-e48db8bcc198/detail&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/jobs/b9750f92-d78b-4d6f-8018-f3481717774a/detail&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;job_detail&quot;, { params: { id: &quot;8f1f7e4a-51d8-4594-a96d-e48db8bcc198&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;job_detail&quot;, { params: { id: &quot;b9750f92-d78b-4d6f-8018-f3481717774a&quot; } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;job&quot;: {
-    &quot;id&quot;: &quot;8f1f7e4a-51d8-4594-a96d-e48db8bcc198&quot;,
+    &quot;id&quot;: &quot;b9750f92-d78b-4d6f-8018-f3481717774a&quot;,
     &quot;kind&quot;: &quot;instance.create&quot;,
     &quot;status&quot;: &quot;succeeded&quot;,
     &quot;attempts&quot;: 1,
@@ -577,7 +569,7 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
     &quot;incusOperations&quot;: [
       &quot;00000000-0000-4000-8000-000000000002&quot;
     ],
-    &quot;requestId&quot;: &quot;23565b6e-aab5-4c60-a7c0-3471e10e3aea&quot;,
+    &quot;requestId&quot;: &quot;c48f05f9-d09d-4591-ad3c-0077524c1ec4&quot;,
     &quot;request&quot;: {
       &quot;architectures&quot;: [
         &quot;x86_64&quot;,
@@ -605,8 +597,8 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
       },
       &quot;start&quot;: true
     },
-    &quot;createdAt&quot;: &quot;2026-12-26T05:41:20.239858Z&quot;,
-    &quot;updatedAt&quot;: &quot;2026-12-26T05:41:20.99608Z&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-26T06:44:21.256562Z&quot;,
+    &quot;updatedAt&quot;: &quot;2026-12-26T06:44:21.770862Z&quot;,
     &quot;queuedBy&quot;: &quot;token:docs-verifier&quot;,
     &quot;retryOf&quot;: null,
     &quot;retriedBy&quot;: null,
@@ -625,14 +617,14 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
   },
   &quot;application&quot;: &quot;shop&quot;,
   &quot;target&quot;: &quot;shop-prod/shop-web-01&quot;,
-  &quot;startedAt&quot;: &quot;2026-12-26T05:41:20.962673Z&quot;,
-  &quot;finishedAt&quot;: &quot;2026-12-26T05:41:20.99608Z&quot;,
+  &quot;startedAt&quot;: &quot;2026-12-26T06:44:21.749205Z&quot;,
+  &quot;finishedAt&quot;: &quot;2026-12-26T06:44:21.770862Z&quot;,
   &quot;attempts&quot;: [
     {
       &quot;attempt&quot;: 1,
       &quot;worker&quot;: &quot;docs-worker&quot;,
-      &quot;startedAt&quot;: &quot;2026-12-26T05:41:20.962673Z&quot;,
-      &quot;endedAt&quot;: &quot;2026-12-26T05:41:20.99608Z&quot;,
+      &quot;startedAt&quot;: &quot;2026-12-26T06:44:21.749205Z&quot;,
+      &quot;endedAt&quot;: &quot;2026-12-26T06:44:21.770862Z&quot;,
       &quot;outcome&quot;: &quot;succeeded&quot;,
       &quot;error&quot;: null,
       &quot;incusOperations&quot;: [
@@ -642,20 +634,20 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
   ],
   &quot;linked&quot;: [
     {
-      &quot;id&quot;: &quot;30983bfe-7cc6-4414-874a-ae13a954955f&quot;,
-      &quot;kind&quot;: &quot;instance.create&quot;,
-      &quot;status&quot;: &quot;succeeded&quot;,
-      &quot;relation&quot;: &quot;same-request&quot;,
-      &quot;target&quot;: &quot;shop-prod/shop-cache-01&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T05:41:20.239858Z&quot;
-    },
-    {
-      &quot;id&quot;: &quot;8ac3276d-1b7b-48b7-9215-73098fbd1fa6&quot;,
+      &quot;id&quot;: &quot;35db7706-f571-4f53-97a4-acfec2bf4278&quot;,
       &quot;kind&quot;: &quot;instance.create&quot;,
       &quot;status&quot;: &quot;succeeded&quot;,
       &quot;relation&quot;: &quot;same-request&quot;,
       &quot;target&quot;: &quot;shop-prod/shop-db-01&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T05:41:20.239858Z&quot;
+      &quot;createdAt&quot;: &quot;2026-12-26T06:44:21.256562Z&quot;
+    },
+    {
+      &quot;id&quot;: &quot;e648d7ac-fb95-4f64-b463-c95023b62868&quot;,
+      &quot;kind&quot;: &quot;instance.create&quot;,
+      &quot;status&quot;: &quot;succeeded&quot;,
+      &quot;relation&quot;: &quot;same-request&quot;,
+      &quot;target&quot;: &quot;shop-prod/shop-cache-01&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-26T06:44:21.256562Z&quot;
     }
   ],
   &quot;safePoints&quot;: &quot;Only before the instance is created. Once it exists, its volumes are attached and it is started, so a cancelled create never leaves a half-built instance.&quot;
@@ -671,17 +663,17 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/instances/apelora/to
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
 <pre data-lang="sh" tabindex="0"><code># Generate once per distinct change; keep this value when retrying.
 IDEMPOTENCY_KEY=$(uuidgen)
-curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/jobs/e553eb54-b9f0-481c-a60b-06d1e8584ba7/retry&quot; \
+curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/jobs/a7b375f7-9d6f-4b02-bb76-6987083854cb/retry&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot; \
   -H &quot;Idempotency-Key: $IDEMPOTENCY_KEY&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;retry_job&quot;, { params: { id: &quot;e553eb54-b9f0-481c-a60b-06d1e8584ba7&quot; }, idempotencyKey: newIdempotencyKey() });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;retry_job&quot;, { params: { id: &quot;a7b375f7-9d6f-4b02-bb76-6987083854cb&quot; }, idempotencyKey: newIdempotencyKey() });</code></pre>
 <p><strong>Response <code>202</code></strong> — Accepted: the work is queued; the response says how to follow it..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;jobId&quot;: &quot;0588316d-4962-42e3-b8f9-6e1f13bd90e1&quot;,
+  &quot;jobId&quot;: &quot;9bc134d2-482a-47ac-8502-cefb50e69936&quot;,
   &quot;created&quot;: true
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>

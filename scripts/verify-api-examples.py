@@ -936,7 +936,7 @@ def main():
     LOCAL[registry_dir.name] = "/etc/apelora"
     LOCAL[mirror] = "https://mirror.internal"
     # Intentionally construct a fresh environment; do not inherit a real Incus URL or identity.
-    base = {"PATH": os.environ["PATH"], "DATABASE_URL": f"postgres://apelora:apelora-dev-only@127.0.0.1:15432/{database}", "RUST_LOG": "warn",
+    base = {"PATH": os.environ["PATH"], "DATABASE_URL": f"postgres://apelora:apelora-dev-only@127.0.0.1:15432/{database}", "RUST_LOG": "warn", "APELORA_IMAGE_CHECK_HOURS": "0",
             "APELORA_BACKUP_POOL": "mock-local", "APELORA_DEPLOY_PROJECTS": "apelora,shop-prod,default", "APELORA_VOLUME_POOL": "mock-local",
             "APELORA_SECRET_KEY_FILE": sealing, "APELORA_IMAGE_MIRRORS": f"https://ghcr.io={mirror}", "APELORA_IMAGE_REGISTRIES": f"https://docker.io,https://ghcr.io,{PRIVATE['server']}", "APELORA_CA_BUNDLE": authority}
     env = {**base, "APELORA_API_ADDR": f"127.0.0.1:{port}", "APELORA_DB_BACKUP_DIR": backups_dir.name,
