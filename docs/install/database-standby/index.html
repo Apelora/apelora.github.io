@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-riitXBKGtl5y5ccA7GF6ccqJuwEVP5tm8j0ff/fbw9U='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>A standby for Apelora's database · Install and configure · Apelora</title>
+  <meta name="description" content="A second PostgreSQL server with every confirmed change, and how it takes over when the first is lost.">
+  <link rel="canonical" href="https://apelora.github.io/docs/install/database-standby/">
+  <meta name="theme-color" content="#ffffff">
+  
+  
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Apelora">
+  <meta property="og:title" content="A standby for Apelora's database · Install and configure · Apelora">
+  <meta property="og:description" content="A second PostgreSQL server with every confirmed change, and how it takes over when the first is lost.">
+  <meta property="og:url" content="https://apelora.github.io/docs/install/database-standby/">
+  <meta property="og:image" content="https://apelora.github.io/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>document.documentElement.className += " js";</script>
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Apelora, home">
+        <img src="/assets/img/logo.svg" alt="" width="32" height="32">
+        <span>Apelora</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.25 6 8l4-3.75" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/product/">Product</a>
+        <a href="/services/">Services</a>
+        <a href="/training/">Training</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/docs/" aria-current="page">Documentation</a>
+        <a class="nav-gh" href="https://github.com/Apelora/apelora-fabric" aria-label="Apelora Fabric on GitHub" title="Apelora Fabric on GitHub">
+          <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span class="nav-gh-text">GitHub</span>
+        </a>
+        <a class="btn btn-primary btn-sm nav-cta" href="/contact/?type=demo">Request a demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="docs">
+    <div class="wrap docs-wrap">
+      <button class="docs-menu-btn" type="button" aria-expanded="false" aria-controls="docs-nav" hidden>Documentation menu<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+      <div class="docs-search" role="search">
+        <label for="docs-q" class="sr-only">Search the documentation</label>
+        <input id="docs-q" type="search" role="combobox" aria-autocomplete="list" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="docs-results" aria-expanded="false" hidden>
+        <ul id="docs-results" class="docs-results" role="listbox" aria-label="Search results" hidden></ul>
+      </div>
+      <a class="dn-home" href="/docs/">Documentation home</a>
+      <details class="dn-group"><summary>Get started<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/start/what-you-need/">Before you start</a></li><li><a href="/docs/start/try-it-on-your-workstation/">Try it on your workstation</a></li><li><a href="/docs/start/your-first-application/">Your first application</a></li><li><a href="/docs/start/design-in-the-studio/">Design in the Studio</a></li><li><a href="/docs/start/deploy-and-update/">Deploy and update</a></li><li><a href="/docs/start/fabric-console/">Manage in the Fabric Console</a></li><li><a href="/docs/start/when-something-goes-wrong/">When something goes wrong</a></li></ul></details>
+      <details class="dn-group" open><summary>Install and configure<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/install/servers-and-network/">Servers and network</a></li><li><a href="/docs/install/install-incus/">Install Incus</a></li><li><a href="/docs/install/form-the-cluster/">Form the cluster</a></li><li><a href="/docs/install/incus-storage/">Storage pools</a></li><li><a href="/docs/install/ovn-networking/">OVN networking</a></li><li><a href="/docs/install/apelora-project/">Project and identities</a></li><li><a href="/docs/install/incus-troubleshooting/">Incus upgrades and troubleshooting</a></li><li><a href="/docs/install/install-on-your-servers/">Install Apelora</a></li><li><a href="/docs/install/hardening-apelora/">Harden an installation</a></li><li><a href="/docs/install/several-control-planes/">Run several control planes</a></li><li><a href="/docs/install/database-standby/" aria-current="page">A standby for the database</a></li><li><a href="/docs/install/sign-in/">Sign in</a></li><li><a href="/docs/install/access-and-tokens/">Access, roles and tokens</a></li><li><a href="/docs/install/certificates-and-names/">Certificates and names</a></li><li><a href="/docs/install/sectors/">Another cluster as a sector</a></li><li><a href="/docs/install/terminal-sessions/">Terminal access</a></li><li><a href="/docs/install/settings/">Settings reference</a></li></ul></details>
+      <details class="dn-group"><summary>Operate<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/runbooks/overview/">Runbooks: start here</a></li><li><a href="/docs/runbooks/backups-and-upgrades/">Backups and upgrades</a></li><li><a href="/docs/runbooks/member-join/">Add a server to the cluster</a></li><li><a href="/docs/runbooks/member-maintenance/">Maintenance on a server</a></li><li><a href="/docs/runbooks/member-failure/">A server fails</a></li><li><a href="/docs/runbooks/member-removal/">Remove a server from the cluster for good</a></li><li><a href="/docs/runbooks/quorum-loss/">The cluster loses quorum</a></li><li><a href="/docs/runbooks/incus-rolling-upgrade/">Reading quorum, and a rolling Incus upgrade</a></li><li><a href="/docs/runbooks/replica-unhealthy/">A replica fails its health check</a></li><li><a href="/docs/runbooks/volumes/">An application's volumes: kept, missing or to be deleted</a></li><li><a href="/docs/runbooks/storage-incident/">A storage problem: a pool filling up, a pool that is down, or backups that stop</a></li><li><a href="/docs/runbooks/network-incident/">Network incidents (OVN)</a></li><li><a href="/docs/runbooks/api-outage/">The control plane or the worker is down</a></li><li><a href="/docs/runbooks/health-page/">Reading the Health page</a></li><li><a href="/docs/runbooks/alerts/">Alerts</a></li><li><a href="/docs/runbooks/troubleshooting/">Troubleshooting with logs and the audit trail</a></li><li><a href="/docs/runbooks/certificates/">Rotate Apelora's Incus certificates</a></li><li><a href="/docs/runbooks/deploy-identity/">The deploy identity cannot see its project</a></li><li><a href="/docs/runbooks/access-revocation/">Revoke access</a></li><li><a href="/docs/runbooks/security-incident/">A security incident: a stolen credential, a misused account or a session you did not expect</a></li><li><a href="/docs/runbooks/tenancy-quotas/">Tenancy: environments' Incus projects and quotas</a></li><li><a href="/docs/runbooks/apelora-database-backup/">Back up and restore Apelora's own database</a></li><li><a href="/docs/runbooks/upgrade-apelora/">Upgrade Apelora</a></li><li><a href="/docs/runbooks/offline-update/">Update Apelora without internet access</a></li></ul></details>
+      <details class="dn-group"><summary>API<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/api/overview/">Overview</a></li><li><a href="/docs/api/automating-with-the-api/">Automating with the API</a></li><li><a href="/docs/api/system/">System</a></li><li><a href="/docs/api/inventory/">Inventory</a></li><li><a href="/docs/api/deployment/">Deployment</a></li><li><a href="/docs/api/applications/">Applications</a></li><li><a href="/docs/api/cluster/">Cluster</a></li><li><a href="/docs/api/administration/">Administration</a></li><li><a href="/docs/api/audit/">Audit</a></li><li><a href="/docs/api/identity/">Identity and access</a></li><li><a href="/docs/api/sessions/">Sessions</a></li><li><a href="/docs/api/alerts/">Alerts</a></li></ul></details>
+      <details class="dn-group"><summary>Reference<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/reference/module-catalog/">Module catalog</a></li><li><a href="/docs/reference/module-ports/">Module ports</a></li><li><a href="/docs/reference/glossary/">Glossary</a></li></ul></details>
+      <details class="dn-group"><summary>Concepts<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/concepts/platform-architecture/">Platform architecture</a></li><li><a href="/docs/concepts/component-model/">Component model</a></li><li><a href="/docs/concepts/connections-and-scale/">Connections and scale</a></li><li><a href="/docs/concepts/every-size/">One design at every size</a></li><li><a href="/docs/concepts/storage/">Storage</a></li><li><a href="/docs/concepts/access-and-roles/">Access, roles and security</a></li><li><a href="/docs/concepts/identity-and-authorization/">Identity and authorization</a></li><li><a href="/docs/concepts/monitoring/">Monitoring</a></li><li><a href="/docs/concepts/availability-and-recovery/">Availability and recovery</a></li><li><a href="/docs/concepts/disconnected/">Without internet access</a></li></ul></details>
+      <p class="dn-heading">Project and engineering</p>
+      <details class="dn-group"><summary>Project status and roadmap<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/project/current-state/">What works today</a></li><li><a href="/docs/project/testing-without-hardware/">Testing without hardware</a></li><li><a href="/docs/project/global-fabric/">The global fabric</a></li><li><a href="/docs/project/hypervisor-providers/">Runtime providers</a></li><li><a href="/docs/project/cloud-roadmap/">Roadmap to a full cloud</a></li></ul></details>
+      <details class="dn-group"><summary>Design notes<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/design/application-deployment/">Deploying an application from the Studio</a></li><li><a href="/docs/design/applications-view/">Applications view: create an application, open its canvas</a></li><li><a href="/docs/design/application-readiness/">Application-level readiness</a></li><li><a href="/docs/design/connection-rules/">Connection rules</a></li><li><a href="/docs/design/health-and-capacity/">Health and capacity</a></li><li><a href="/docs/design/alerts/">Alerts</a></li><li><a href="/docs/design/mobility-and-ha/">Moving modules and surviving failures</a></li><li><a href="/docs/design/vm-recovery-on-shared-storage/">Restarting a virtual machine</a></li><li><a href="/docs/design/node-enrolment/">Enrolling a server</a></li><li><a href="/docs/design/provisioner-maas/">Installing a server with MAAS</a></li><li><a href="/docs/design/sign-in-methods/">Sign-in methods: local accounts and a directory</a></li><li><a href="/docs/design/tenancy-isolation/">Tenancy isolation and quotas</a></li><li><a href="/docs/design/capacity-global-fabric/">Capacity: a global fabric</a></li><li><a href="/docs/design/capacity-api-load/">Capacity: the API under load</a></li><li><a href="/docs/design/studio-architecture/">Studio architecture</a></li><li><a href="/docs/design/studio-interface/">Studio interface</a></li><li><a href="/docs/design/certificates-and-names/">Certificates and names</a></li><li><a href="/docs/design/enterprise-readiness/">Enterprise readiness review</a></li></ul></details>
+      <details class="dn-group"><summary>Decisions<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/decisions/0001-incus-first/">0001 · Incus-first runtime and control-plane boundaries</a></li><li><a href="/docs/decisions/0002-bare-metal-provisioning-maas/">0002 · Bare-metal provisioning through MAAS</a></li><li><a href="/docs/decisions/0003-incus-identities-and-cluster-join/">0003 · Two Incus identities; members join with single-use tokens</a></li><li><a href="/docs/decisions/0004-service-discovery/">0004 · Service discovery: stable addresses, delivered as environment; DNS optional later</a></li><li><a href="/docs/decisions/0005-access-model/">0005 · Access model: roles bound to scopes, applications owned by projects</a></li><li><a href="/docs/decisions/0006-modules/">0006 · The parts of an application are called modules</a></li><li><a href="/docs/decisions/0007-sign-in-methods/">0007 · Sign-in methods: identity providers, local accounts and a directory</a></li><li><a href="/docs/decisions/0008-sectors/">0008 · Sectors: linking Incus clusters into one fabric</a></li><li><a href="/docs/decisions/0009-global-fabric/">0009 · A global fabric: regions, sites and sectors, with a control plane per region</a></li><li><a href="/docs/decisions/0010-disconnected-installations/">0010 · Installations without internet access (air-gapped and disconnected)</a></li><li><a href="/docs/decisions/0011-one-design-every-size/">0011 · One design at every size: same mechanisms from three servers to the global fabric</a></li><li><a href="/docs/decisions/0012-tenancy-on-incus-projects/">0012 · Environments own restricted Incus projects that Apelora prepares; quotas are Apelora's, mirrored as Incus limits</a></li><li><a href="/docs/decisions/0013-fencing-before-restart/">0013 · Fencing before a module restarts on another server</a></li><li><a href="/docs/decisions/0014-bmc-power-off-fencing/">0014 · Fencing by switching a server off through its BMC</a></li><li><a href="/docs/decisions/0015-application-lifecycle-verbs/">0015 · Application lifecycle verbs: Shut down, Stop, and Migrate</a></li><li><a href="/docs/decisions/0016-group-mappings-name-their-source/">0016 · A group mapped from outside Apelora names its source</a></li><li><a href="/docs/decisions/0017-follow-the-newest-incus-release/">0017 · Apelora follows the newest Incus release</a></li><li><a href="/docs/decisions/0018-deploying-into-a-sector/">0018 · Deploying an application into a sector</a></li><li><a href="/docs/decisions/0019-certificates-and-tls/">0019 · Certificates and TLS: issuers, an encrypted store, an edge per application, one trust bundle</a></li><li><a href="/docs/decisions/0020-names-for-published-applications/">0020 · Names for published applications: granted domains, fed to the organisation's DNS</a></li><li><a href="/docs/decisions/0021-a-replica-joins-a-service-once-another-member-reaches-it/">0021 · A replica joins a serving service address once another member reaches it</a></li><li><a href="/docs/decisions/0023-schema-changes-run-by-the-owner-services-run-least-privilege/">0023 · Schema changes are run by the database owner; the services run with least privilege</a></li><li><a href="/docs/decisions/0024-enterprise-roadmap-decisions/">0024 · Decisions on the enterprise readiness questions</a></li><li><a href="/docs/decisions/0025-schema-changes-expand-then-contract/">0025 · Schema changes expand first and contract a release later; the previous release runs on the new schema</a></li><li><a href="/docs/decisions/0026-jobs-run-side-by-side-recovery-first/">0026 · Jobs run side by side in each worker, recovery first</a></li><li><a href="/docs/decisions/0027-one-plane-drives-a-cluster/">0027 · One plane drives a cluster: a plane id and epoch recorded in Incus</a></li><li><a href="/docs/decisions/0028-volume-exports-leave-the-cluster-encrypted/">0028 · Volume backups leave the cluster as encrypted exports: a mounted directory first, then an object store</a></li><li><a href="/docs/decisions/0029-apelora-reaches-incus-through-every-member/">0029 · Apelora reaches Incus through every member, not one</a></li><li><a href="/docs/decisions/0030-one-command-upgrades-that-go-back-by-themselves/">0030 · One command upgrades Apelora, and goes back by itself</a></li><li><a href="/docs/decisions/0031-the-audit-trail-is-sealed-in-a-chain/">0031 · The audit trail is sealed in a chain of digests</a></li><li><a href="/docs/decisions/0032-a-second-factor-for-local-accounts/">0032 · A second factor for local accounts</a></li><li><a href="/docs/decisions/0033-application-secrets-are-sealed-and-arrive-as-files/">0033 · An application's secrets are sealed in the database and arrive as files before it starts</a></li><li><a href="/docs/decisions/0034-your-own-images-are-looked-up-and-pinned/">0034 · A module can run an image of your own, looked up in its registry and pinned</a></li><li><a href="/docs/decisions/0035-registry-accounts-belong-to-an-organisation/">0035 · An organisation's account at a registry is sealed in Apelora, and Incus keeps it with the image</a></li><li><a href="/docs/decisions/0036-open-sessions-are-recorded-in-the-database/">0036 · Terminal tickets and open sessions are recorded in the database</a></li><li><a href="/docs/decisions/0037-limits-on-guessing-are-counted-in-the-database/">0037 · Limits on guessing are counted in the database</a></li><li><a href="/docs/decisions/0038-the-services-follow-the-database-server-that-takes-changes/">0038 · The services follow the database server that takes changes</a></li></ul></details>
+      <details class="dn-group"><summary>Contribute<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.25 2 8 6l-3.75 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="/docs/contribute/test-cluster/">Disposable Incus test cluster</a></li><li><a href="/docs/contribute/production-like-tests/">Production-like tests</a></li><li><a href="/docs/contribute/ci/">Continuous integration</a></li><li><a href="/docs/contribute/implementation-phases/">Implementation phases</a></li><li><a href="/docs/contribute/console-plan/">Fabric Console: what is missing, and the build plan</a></li><li><a href="/docs/contribute/schema-changes/">Schema changes: expand, then contract</a></li><li><a href="/docs/contribute/mutation-testing/">Mutation testing</a></li><li><a href="/docs/contribute/upstream-incus/">Staying in sync with upstream Incus</a></li><li><a href="/docs/contribute/mcp-hosting/">MCP and tooling: what runs where</a></li></ul></details>
+    </nav>
+      <article class="docs-body">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/install/">Install and configure</a></nav>
+        <h1>A standby for Apelora's database</h1>
+        <div class="prose">
+<p>This page is for the administrator of an Apelora installation who does not want to lose Apelora with one database server. After it, a second PostgreSQL server has every change that Apelora confirmed. When the first server is lost, you tell the second one to take over, and the services follow it by themselves.</p>
+<p><strong>What it costs.</strong> A change is confirmed only once both servers have it. So while the second server is away, Apelora takes no changes: you can look at everything, but not sign in, deploy or edit. You bring the server back, or let the first one go on alone with one command.</p>
+<p><strong>A person decides.</strong> Two servers cannot tell a lost partner from a cut cable, and two servers that both take changes would drift apart. So the second one never takes over by itself.</p>
+<p>A standby is not a backup: a mistake reaches it within milliseconds. Keep <a href="/docs/runbooks/apelora-database-backup/">your backups</a>.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li><input type="checkbox" disabled aria-label="To do"> <strong>A working installation</strong>, made with <a href="/docs/install/install-on-your-servers/">install Apelora</a>, on a release newer than <code>v0.1.0-alpha.26</code>.</li><li><input type="checkbox" disabled aria-label="To do"> <strong>Two servers for PostgreSQL</strong>, on different hardware, outside the Incus cluster, with Debian 13 and the same major version of PostgreSQL. They can be the two hosts that <a href="/docs/install/several-control-planes/">run your control planes</a>. The first is the one that has Apelora's database now.</li><li><input type="checkbox" disabled aria-label="To do"> <strong>A DNS name for each</strong>, or a line for each in <code>/etc/hosts</code> on every machine named here. The examples use <code>db-a.example.internal</code> and <code>db-b.example.internal</code>.</li><li><input type="checkbox" disabled aria-label="To do"> <strong>A server certificate for each name</strong>, from one certificate authority, and that authority's certificate. The install guide says <a href="/docs/install/install-on-your-servers/#on-another-server-over-tls">what the certificate must look like</a>.</li><li><input type="checkbox" disabled aria-label="To do"> <strong>Free disk space</strong> on the second server for the whole database, and 2 GiB more on both.</li><li><input type="checkbox" disabled aria-label="To do"> <strong>A root shell</strong> on both servers and on every Apelora host.</li><li><input type="checkbox" disabled aria-label="To do"> <strong>A recent backup.</strong></li></ul>
+<h2 id="values">Values</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">In the examples</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><code>db-a.example.internal</code>, <code>10.0.10.5</code></td><td>The first server: its name and address</td></tr><tr><td><code>db-b.example.internal</code>, <code>10.0.10.6</code></td><td>The second server: its name and address</td></tr><tr><td><code>10.0.10.5</code>, <code>10.0.10.6</code></td><td>The Apelora hosts. Here they are the same two machines</td></tr><tr><td><code>17</code></td><td>PostgreSQL's major version</td></tr></tbody></table></div>
+<h2 id="1-make-both-servers-reachable-over-tls">1. Make both servers reachable over TLS</h2>
+<p>Do this on both servers. On the first one, some of it may be done already.</p>
+<ol><li><p><strong>Install PostgreSQL</strong> on the second server: <code>apt-get install -y postgresql</code>. Create nothing in it.</p></li><li><p><strong>Install the certificates.</strong> <code>server.crt</code> and <code>server.key</code> are this server's own. <code>db-ca.crt</code> is the authority's:</p>
+<pre data-lang="sh" tabindex="0"><code>install -d -m 0750 -o postgres -g postgres /etc/postgresql/tls
+install -m 0644 -o postgres -g postgres server.crt /etc/postgresql/tls/server.crt
+install -m 0600 -o postgres -g postgres server.key /etc/postgresql/tls/server.key
+install -d -m 0755 /etc/apelora
+install -m 0644 -o root -g root db-ca.crt /etc/apelora/db-ca.crt</code></pre></li></ol>
+<ol start="3"><li><p><strong>Turn TLS on, and listen on this server's own address:</strong></p>
+<pre data-lang="sh" tabindex="0"><code>ME=10.0.10.5
+cat &gt;/etc/postgresql/17/main/conf.d/apelora.conf &lt;&lt;EOF
+listen_addresses = 'localhost,$ME'
+ssl = on
+ssl_cert_file = '/etc/postgresql/tls/server.crt'
+ssl_key_file = '/etc/postgresql/tls/server.key'
+EOF</code></pre>
+<p>On the second server, set <code>ME=10.0.10.6</code>.</p></li><li><p><strong>Let the Apelora hosts in</strong>, on both servers, because each may take changes one day. PostgreSQL does not copy this file from one server to the other:</p>
+<pre data-lang="sh" tabindex="0"><code>for from in 10.0.10.5 10.0.10.6; do
+  echo &quot;hostssl    apelora    apelora,apelora_service    $from/32    scram-sha-256&quot; &gt;&gt;/etc/postgresql/17/main/pg_hba.conf
+done</code></pre></li></ol>
+<ol start="5"><li><p><strong>Open TCP 5432</strong> in each server's firewall, for the other server and the Apelora hosts only.</p></li><li><p><strong>Restart PostgreSQL.</strong> On the first server Apelora is away for a few seconds:</p>
+<pre data-lang="sh" tabindex="0"><code>systemctl restart postgresql &amp;&amp; sleep 2 &amp;&amp; ss -ltn | grep 5432</code></pre>
+<p>You should see the server's own address with port 5432.</p></li><li><p><strong>Put the script in place</strong> on both servers. It is in <code>apelora-install-files-&lt;tag&gt;.tar.gz</code>, under <code>scripts/ops/</code>:</p>
+<pre data-lang="sh" tabindex="0"><code>install -D -m 0755 scripts/ops/db-standby.sh /opt/apelora/ops/db-standby.sh</code></pre></li></ol>
+<h2 id="2-set-up-the-standby">2. Set up the standby</h2>
+<ol><li><p><strong>On the first server</strong>, let the second one copy it:</p>
+<pre data-lang="sh" tabindex="0"><code>/opt/apelora/ops/db-standby.sh allow-standby db-b.example.internal</code></pre>
+<p>You should see <code>db-b.example.internal may now copy this server.</code></p></li><li><p><strong>Copy the password file</strong> to the second server. It lets a server copy the whole database, so keep it from everybody else:</p>
+<pre data-lang="sh" tabindex="0"><code>scp -p /var/lib/postgresql/apelora-standby.pass root@db-b.example.internal:/var/lib/postgresql/
+ssh root@db-b.example.internal 'chown postgres:postgres /var/lib/postgresql/apelora-standby.pass; ls -l /var/lib/postgresql/apelora-standby.pass'</code></pre>
+<p>You should see <code>-rw------- 1 postgres postgres</code>.</p></li><li><p><strong>On the second server</strong>, copy the first one and follow it:</p>
+<pre data-lang="sh" tabindex="0"><code>/opt/apelora/ops/db-standby.sh become-standby db-a.example.internal</code></pre>
+<p>You should see <code>This server now follows db-a.example.internal.</code> If the second server has databases of its own, the script stops and changes nothing.</p></li><li><p><strong>On the first server</strong>, make a change wait until both servers have it:</p>
+<pre data-lang="sh" tabindex="0"><code>/opt/apelora/ops/db-standby.sh require-standby
+/opt/apelora/ops/db-standby.sh status</code></pre>
+<p>You should see <code>Its standby is connected</code> and <code>A change is confirmed once the standby has it</code>.</p></li></ol>
+<h2 id="3-tell-apelora-about-both-servers">3. Tell Apelora about both servers</h2>
+<p>Do this on every Apelora host.</p>
+<ol><li><p><strong>Name both servers in <code>DATABASE_URL</code></strong>, in <code>/etc/apelora/apelora.env</code> and in <code>/etc/apelora/migrate.env</code>. Keep the role, the password and the database, and change only what comes after the <code>@</code>:</p>
+<pre data-lang="text" tabindex="0"><code>@db-a.example.internal:5432,db-b.example.internal:5432/apelora?sslmode=verify-full&amp;sslrootcert=/etc/apelora/db-ca.crt&quot;</code></pre></li></ol>
+<ol start="2"><li><p><strong>Do the same for your backups</strong>, in the file that holds their <code>DATABASE_URL</code>. The backup script then reads whichever server takes changes.</p></li><li><p><strong>Restart the services</strong>, one host after the other:</p>
+<pre data-lang="sh" tabindex="0"><code>systemctl restart apelora-control-plane apelora-deployment-worker
+sleep 3
+curl -fsSk https://127.0.0.1:8080/api/v1/ready || curl -fsS http://127.0.0.1:8080/api/v1/ready; echo</code></pre>
+<p>You should see <code>{&quot;status&quot;:&quot;ready&quot;}</code>.</p></li><li><p><strong>Open the Console → Health.</strong> The database is <strong>Healthy</strong>.</p></li></ol>
+<h2 id="4-watch-it">4. Watch it</h2>
+<p>Apelora's own alerts cannot tell you that the standby is away: raising one is a change, and it waits too. Choose at least one of these:</p>
+<ul><li>Collect Apelora's metrics, and load the <a href="/docs/concepts/monitoring/#example-alert-rules-infraobservealertsyml">example rules</a>. <code>ApeloraChangesWaitForStandby</code> tells you.</li><li>Run <code>db-standby.sh status</code> on the first server every few minutes from the monitoring you have. It ends with exit status 1 when something needs you.</li></ul>
+<h2 id="5-try-it">5. Try it</h2>
+<p>Do this before you depend on it, at a quiet time. It takes about ten minutes.</p>
+<ol><li><strong>Lose the standby.</strong> On the second server: <code>systemctl stop postgresql</code>. In the Console, open <strong>Health</strong>. Within a few seconds the database is <strong>Down</strong>, because changes wait. Start it again: <code>systemctl start postgresql</code>. <strong>Health</strong> is healthy again by itself.</li><li><strong>Switch on purpose</strong>, as in <a href="#move-apelora-to-the-other-server-on-purpose">move Apelora to the other server</a>, and switch back.</li></ol>
+<h2 id="when-the-standby-is-lost">When the standby is lost</h2>
+<p><strong>Health</strong> shows the database as <strong>Down</strong>, and changes answer <code>503 changes_wait</code>. Follow <a href="/docs/runbooks/api-outage/#changes-wait-for-the-databases-standby">changes wait for the database's standby</a>.</p>
+<h2 id="when-the-first-server-is-lost">When the first server is lost</h2>
+<ol><li><p><strong>Make sure it is really gone, or stop it.</strong> If you can still reach it, run <code>systemctl stop postgresql</code> there. If you cannot, turn it off, or take its network away.</p></li><li><p><strong>On the second server</strong>, look, and then let it take over:</p>
+<pre data-lang="sh" tabindex="0"><code>/opt/apelora/ops/db-standby.sh status
+/opt/apelora/ops/db-standby.sh promote</code></pre>
+<p>It says how new its newest change is, and asks you to type <code>promote</code>. If somebody ran <code>go-on-alone</code> on the first server and never ran <code>require-standby</code> again, this server lacks what changed since. Then try to save the first server instead.</p></li><li><p><strong>Wait a few seconds.</strong> Each service stops and starts again on the second server by itself. Its log says <code>has taken over from</code>.</p></li><li><p><strong>Check.</strong> The Console works, <strong>Health</strong> shows the database as healthy, and a change goes through. Now there is no standby.</p></li></ol>
+<p>If PostgreSQL still answers on the first server, <code>promote</code> refuses. That is the protection against two servers that both take changes.</p>
+<h2 id="when-the-lost-server-comes-back">When the lost server comes back</h2>
+<p>Its data is older than the other server's. Apelora does not use it, even when it runs. Make it the new standby.</p>
+<ol><li><p><strong>On the server that came back:</strong></p>
+<pre data-lang="sh" tabindex="0"><code>/opt/apelora/ops/db-standby.sh become-standby db-b.example.internal --replace</code></pre>
+<p>It puts the old data aside, in a directory next to the new one, and copies the other server.</p></li><li><p><strong>On the server that takes changes:</strong> <code>/opt/apelora/ops/db-standby.sh require-standby</code>.</p></li><li><p><strong>Delete the old data</strong> once the pair works. The script printed the name of its directory.</p></li></ol>
+<p>The two servers have changed places. There is no need to change back.</p>
+<h2 id="move-apelora-to-the-other-server-on-purpose">Move Apelora to the other server on purpose</h2>
+<p>For example before you work on the first server.</p>
+<ol><li><strong>On the first server:</strong> <code>/opt/apelora/ops/db-standby.sh status</code> must say <code>0 bytes behind</code>. Then stop it: <code>systemctl stop postgresql</code>. It hands over its last changes while it stops.</li><li><strong>On the second server:</strong> <code>/opt/apelora/ops/db-standby.sh promote</code>. Apelora is away from step 1 until a few seconds after this.</li><li><strong>Do your work</strong> on the first server. Then follow <a href="#when-the-lost-server-comes-back">when the lost server comes back</a>.</li></ol>
+<p>To install an update of PostgreSQL within one major version, or to restart a server, update the standby first. Changes wait while it restarts. A new major version needs a standby made again from the start.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">What you see</th><th scope="col">Why</th><th scope="col">What to do</th></tr></thead><tbody><tr><td><code>PostgreSQL here listens on this server only</code></td><td>Section 1, step 3 is missing or PostgreSQL was not restarted</td><td>Do steps 3 and 6 of section 1</td></tr><tr><td><code>the name … has no address here</code></td><td>The other server's name is not in DNS or <code>/etc/hosts</code></td><td>Add it on this server</td></tr><tr><td><code>does not let this server copy it</code>, and <code>certificate verify failed</code> above it</td><td>The other server's certificate is not from the authority in <code>/etc/apelora/db-ca.crt</code>, or names another server</td><td><code>openssl verify -CAfile /etc/apelora/db-ca.crt server.crt</code> on the other server</td></tr><tr><td><code>does not let this server copy it</code>, and <code>no pg_hba.conf entry</code> above it</td><td>The other server does not expect this one, or its address changed</td><td>Run <code>allow-standby</code> there again</td></tr><tr><td><code>does not let this server copy it</code>, and <code>timeout expired</code> above it</td><td>The firewall</td><td>Open TCP 5432 between the two servers</td></tr><tr><td><code>this server was promoted after …: its data is the newer</code></td><td>The command ran on the wrong server</td><td>Run it on the other one</td></tr><tr><td>The standby is <code>NOT connected</code>, and its log says <code>requested WAL segment … has already been removed</code></td><td>It was away for too long to catch up</td><td><code>become-standby … --replace</code> on it</td></tr><tr><td>The services log <code>two database servers take changes: … stop …</code></td><td>The old first server runs again</td><td>Nothing is lost: Apelora uses the server that was promoted last. Make the other one the standby</td></tr><tr><td><code>DATABASE_URL names … which are not a server and its standby</code></td><td>The two servers hold different databases</td><td>Check the two names in <code>DATABASE_URL</code>, and <code>status</code> on both servers</td></tr></tbody></table></div>
+<p>PostgreSQL's own log is <code>/var/log/postgresql/postgresql-17-main.log</code>.</p>
+<h2 id="details">Details</h2>
+<p><strong>How the services choose.</strong> Each asks every server in <code>DATABASE_URL</code> whether it takes changes, at the start and then every five seconds. If two do, the one that was promoted last is the right one. When another server has taken over, the service stops, and systemd starts it again (<a href="/docs/decisions/0038-the-services-follow-the-database-server-that-takes-changes/">ADR 0038</a>).</p>
+<p><strong>A first server that is cut off does no harm.</strong> It can confirm nothing without its standby. The worker next to it asks the database before every change in Incus, gets no answer, and changes nothing.</p>
+<p><strong>What the script sets.</strong> The role <code>apelora_standby</code>, which may only copy the server. A line in <code>pg_hba.conf</code> for the other server's address, over TLS. <code>wal_keep_size = 2GB</code>, so that a standby can catch up after a restart. <code>synchronous_standby_names</code>, with <code>require-standby</code>.</p>
+<p><strong>Another way of running PostgreSQL.</strong> The services need only the two names. You can use a managed pair or a failover manager instead of the script, if its replication is synchronous and it makes sure that only one server takes changes.</p>
+<h2 id="before-you-rely-on-it">Before you rely on it</h2>
+<ul><li><strong>Tried on two lab machines</strong> with Debian 13, PostgreSQL 17, TLS, a control plane and a worker on each, while clients read, created applications and deployed real containers. The standby was stopped, the first machine was cut off from everything but Incus, and PostgreSQL was killed. No confirmed change was lost, and each deployment had exactly one running container.</li><li><strong>After <code>promote</code>,</strong> Apelora worked again within about 3 seconds when only PostgreSQL had stopped, and within 13 to 18 seconds when the whole machine was unreachable. The time you need to notice and decide comes on top.</li><li><strong>While the standby was stopped,</strong> every read was answered and no change was accepted.</li><li><strong>Not tried:</strong> physical servers, a database larger than a few megabytes, two servers in different buildings (each change waits for the network between them), Ubuntu, and PostgreSQL 18 with the script.</li><li><strong>One standby only.</strong> While it is away, nothing can be changed.</li></ul>
+<h2 id="further-reading">Further reading</h2>
+<ul><li><a href="/docs/install/several-control-planes/">Run several control planes</a>: the same for the API and the screens.</li><li><a href="/docs/concepts/availability-and-recovery/">Availability and recovery</a>: what Apelora survives, and how long recovery takes.</li><li>PostgreSQL's documentation on <a href="https://www.postgresql.org/docs/17/warm-standby.html" rel="noopener">standby servers</a>.</li></ul>
+        </div>
+        <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/guides/database-standby.md">docs/guides/database-standby.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/guides/database-standby.md">Suggest a change</a>.</p>
+        <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/install/several-control-planes/"><span>Previous</span>Run several control planes</a><a class="next" href="/docs/install/sign-in/"><span>Next</span>Sign in</a></nav>
+      </article>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#before-you-start">Before you start</a></li><li class="l2"><a href="#values">Values</a></li><li class="l2"><a href="#1-make-both-servers-reachable-over-tls">1. Make both servers reachable over TLS</a></li><li class="l2"><a href="#2-set-up-the-standby">2. Set up the standby</a></li><li class="l2"><a href="#3-tell-apelora-about-both-servers">3. Tell Apelora about both servers</a></li><li class="l2"><a href="#4-watch-it">4. Watch it</a></li><li class="l2"><a href="#5-try-it">5. Try it</a></li><li class="l2"><a href="#when-the-standby-is-lost">When the standby is lost</a></li><li class="l2"><a href="#when-the-first-server-is-lost">When the first server is lost</a></li><li class="l2"><a href="#when-the-lost-server-comes-back">When the lost server comes back</a></li><li class="l2"><a href="#move-apelora-to-the-other-server-on-purpose">Move Apelora to the other server on purpose</a></li><li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li class="l2"><a href="#details">Details</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li><li class="l2"><a href="#further-reading">Further reading</a></li></ul></nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot">
+        <div class="foot-brand">
+          <a class="brand" href="/" aria-label="Apelora, home"><img src="/assets/img/logo.svg" alt="" width="32" height="32"><span>Apelora</span></a>
+          <p>Design applications, control infrastructure. Open source, on your own Linux servers.</p>
+        </div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/product/">Product</a></li>
+            <li><a href="/use-cases/">Use cases</a></li>
+            <li><a href="/compare/">Compare</a></li>
+            <li><a href="/services/">Services</a></li>
+            <li><a href="/training/">Training</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/docs/">Documentation</a></li>
+            <li><a href="https://github.com/Apelora/apelora-fabric">Source code</a></li>
+            <li><a href="/docs/project/current-state/">What works today</a></li>
+            <li><a href="https://github.com/Apelora/apelora-fabric/issues">Report a problem</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Talk to us</h2>
+          <ul>
+            <li><a href="/contact/?type=demo">Request a demo</a></li>
+            <li><a href="/contact/?type=support">Ask about support</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="/legal/#licence">Licence: AGPL-3.0</a></li>
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/terms/">Terms of use</a></li>
+            <li><a href="/refunds/">Refunds and cancellation</a></li>
+            <li><a href="/cookies/">Cookie policy</a></li>
+            <li><a href="/legal/#names">Names and logos</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legalese">Apelora is an independent open-source project. Incus is a project of the Linux Containers community. Product names and logos in screenshots belong to their owners and appear only to show the modules the catalog offers; they imply no endorsement.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

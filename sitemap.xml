@@ -100,6 +100,7 @@
   <url><loc>https://apelora.github.io/docs/install/access-and-tokens/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/apelora-project/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/certificates-and-names/</loc></url>
+  <url><loc>https://apelora.github.io/docs/install/database-standby/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/form-the-cluster/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/hardening-apelora/</loc></url>
   <url><loc>https://apelora.github.io/docs/install/incus-storage/</loc></url>

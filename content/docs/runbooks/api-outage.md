@@ -58,24 +58,26 @@ A job that a stopped worker was running is safe. See Details.
 
 While it is down, both services fail every request that needs the database. Incus keeps running everything.
 
-1. **Bring PostgreSQL back.** Check the server, its disk space and its log.
-2. **If the database is lost, restore it from a backup.** Job and revision history live there. Follow [back up and restore Apelora's own database](apelora-database-backup.md).
-3. **Check.** **Health** shows the database as healthy, and queued jobs complete.
+1. **With a standby, let it take over** when the first server does not come back soon: [when the first server is lost](../guides/database-standby.md#when-the-first-server-is-lost). Nothing that Apelora confirmed is lost.
+2. **Without one, bring PostgreSQL back.** Check the server, its disk space and its log.
+3. **If the database is lost, restore it from a backup.** Job and revision history live there. Follow [back up and restore Apelora's own database](apelora-database-backup.md).
+4. **Check.** **Health** shows the database as healthy, and queued jobs complete.
 
 ## Changes wait for the database's standby
 
-This happens only when PostgreSQL has a synchronous standby. PostgreSQL confirms a change once the standby has it too, so while the standby is away nothing can be changed. **Health** shows the database as **Down** with the reason. Reading goes on. Changes and sign-ins answer `503 changes_wait`. Jobs and recovery wait. Incus keeps running everything.
+This happens only when PostgreSQL has [a standby](../guides/database-standby.md). PostgreSQL confirms a change once the standby has it too, so while the standby is away nothing can be changed. **Health** shows the database as **Down** with the reason. Reading goes on. Changes and sign-ins answer `503 changes_wait`. Jobs and recovery wait. Incus keeps running everything.
 
 1. **Look at the standby server.** Is it running, and does it reach the first server? Its PostgreSQL log says why it is not connected.
 2. **Bring it back.** Apelora notices within a few seconds, and everything that waited goes on by itself.
-3. **If it stays away, let the first server go on alone.** As the administrator of the first server's database, run these two commands:
+3. **If it stays away, let the first server go on alone.** On the first server, as `root`:
 
-   ```sql
-   ALTER SYSTEM RESET synchronous_standby_names;
-   SELECT pg_reload_conf();
+   ```sh
+   /opt/apelora/ops/db-standby.sh go-on-alone
    ```
 
-   From then on a change is on one server only. If that server is lost, the standby lacks those changes, so do not promote it. Set `synchronous_standby_names` again once the standby is back and has caught up.
+   From then on a change is on one server only. If that server is lost, the standby lacks those changes, so do not promote it. Once the standby is back and follows again, run `db-standby.sh require-standby` there.
+
+   If your PostgreSQL does not come from Debian's or Ubuntu's packages, run `ALTER SYSTEM RESET synchronous_standby_names;` and `SELECT pg_reload_conf();` as its administrator instead.
 4. **Check.** **Health** shows the database as healthy, and a change goes through.
 
 If you are not signed in, you cannot sign in to see **Health** now. The log of each service says `changes are refused until the standby is back`, and the metric `apelora_db_changes_held` is 1.

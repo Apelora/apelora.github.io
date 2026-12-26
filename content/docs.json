@@ -235,6 +235,10 @@
         "order": 8.7
       },
       {
+        "src": "guides/database-standby",
+        "order": 8.8
+      },
+      {
         "src": "guides/signing-in",
         "order": 9
       },
@@ -353,6 +357,7 @@
     "guides/sectors": "Another cluster as a sector",
     "guides/hardening-apelora": "Harden an installation",
     "guides/several-control-planes": "Run several control planes",
+    "guides/database-standby": "A standby for the database",
     "development/SCHEMA-CHANGES": "Schema changes: expand, then contract",
     "architecture/AVAILABILITY-AND-RECOVERY": "Availability and recovery"
   },
@@ -477,6 +482,8 @@
     "design/enterprise-readiness": "Apelora against what organisations expect from their application platform: the gaps, and a roadmap to enterprise use.",
     "decisions/0019-certificates-and-tls": "How certificates are issued, stored, renewed and used, for applications and for Apelora. Accepted; the trust bundle and Incus trusted by authority are built.",
     "decisions/0020-names-for-published-applications": "DNS names for published applications, under domains administrators grant. Accepted, not built yet.",
+    "install/several-control-planes": "A second host for the API and the screens, so that either host can be lost.",
+    "install/database-standby": "A second PostgreSQL server with every confirmed change, and how it takes over when the first is lost.",
     "install/sign-in": "The first API token, what each role may do, signing in to the Console and the Studio, identity providers, local accounts, directories, and every message.",
     "install/access-and-tokens": "Give people and scripts the access they need: roles and scopes, groups, custom roles, automation identities, personal tokens, approvals, policies, emergency access and quotas.",
     "install/certificates-and-names": "Apelora's own HTTPS, trusting your own certificate authority for each connection, the pinned Incus certificate, service names, and what is not built yet.",
