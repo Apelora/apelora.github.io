@@ -2,7 +2,7 @@
 title: Apelora Studio — MVP architecture (frontend only)
 section: design
 slug: studio-architecture
-order: 13
+order: 14
 label: Studio architecture
 source: docs/architecture/STUDIO-MVP.md
 summary: See also STUDIO-UI-SPEC.md for the interface specification (layout, interactions, configuration forms, designer, motion, accessibility).
