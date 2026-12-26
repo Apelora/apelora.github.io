@@ -136,7 +136,7 @@ Content-Type: `application/json`.
   "incus": {
     "connected": false
   },
-  "checkedAt": "2026-12-26T03:28:11.671265Z"
+  "checkedAt": "2026-12-26T05:41:15.924214Z"
 }
 ```
 
@@ -176,14 +176,14 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "checkedAt": "2026-12-26T03:28:42.463906Z",
+  "checkedAt": "2026-12-26T05:41:40.447587Z",
   "overall": "degraded",
   "controlPlane": {
     "state": "healthy",
     "version": "0.0.0-dev",
     "apiVersion": "v1",
-    "startedAt": "2026-12-26T03:28:18.263197Z",
-    "uptimeSecs": 24,
+    "startedAt": "2026-12-26T05:41:20.898257Z",
+    "uptimeSecs": 19,
     "auth": "tokens",
     "provider": "mock",
     "reason": null,
@@ -191,9 +191,9 @@ Content-Type: `application/json`.
   },
   "database": {
     "state": "healthy",
-    "roundTripMs": 2.3,
-    "schemaVersion": 50,
-    "expectedSchemaVersion": 50,
+    "roundTripMs": 1.7,
+    "schemaVersion": 51,
+    "expectedSchemaVersion": 51,
     "reason": null,
     "nextStep": null
   },
@@ -204,9 +204,9 @@ Content-Type: `application/json`.
         "id": "docs-worker",
         "host": "unknown",
         "version": "0.0.0-dev",
-        "startedAt": "2026-12-26T03:28:18.449348Z",
-        "lastSeen": "2026-12-26T03:28:33.458518Z",
-        "secondsSinceSeen": 9,
+        "startedAt": "2026-12-26T05:41:20.956251Z",
+        "lastSeen": "2026-12-26T05:41:35.963354Z",
+        "secondsSinceSeen": 4,
         "state": "running"
       }
     ],
@@ -309,7 +309,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T03:28:42.467751Z"
+    "observedAt": "2026-12-26T05:41:40.451465Z"
   },
   "clustered": true,
   "items": [
@@ -470,7 +470,7 @@ Content-Type: `application/json`.
         "state": "answers",
         "detail": "HTTP 200 from /v2/"
       },
-      "checkedAt": "2026-12-26T03:28:42.665362Z"
+      "checkedAt": "2026-12-26T05:41:40.61888Z"
     }
   ],
   "servers": [
@@ -747,10 +747,10 @@ Content-Type: `application/json`.
       "id": "docs-worker",
       "host": "unknown",
       "version": "0.0.0-dev",
-      "lastSeen": "2026-12-26T03:28:33.458518Z"
+      "lastSeen": "2026-12-26T05:41:35.963354Z"
     }
   ],
-  "readAt": "2026-12-26T03:28:18.263197Z"
+  "readAt": "2026-12-26T05:41:20.898257Z"
 }
 ```
 
@@ -856,7 +856,7 @@ Content-Type: `application/json`.
 ```json
 {
   "token": "<token, shown once>",
-  "expiresAt": "2026-12-26T11:28:12.619229Z",
+  "expiresAt": "2026-12-26T13:41:16.738779Z",
   "name": "Ada Lovelace"
 }
 ```
@@ -993,15 +993,15 @@ tar -tf support-bundle.tar
 **Example contents:**
 
 ```text
-apelora-support-20261226-032842/manifest.json
-apelora-support-20261226-032842/versions.json
-apelora-support-20261226-032842/settings.json
-apelora-support-20261226-032842/health.json
-apelora-support-20261226-032842/preflight.json
-apelora-support-20261226-032842/jobs-failed.json
-apelora-support-20261226-032842/metrics.txt
-apelora-support-20261226-032842/logs/README.txt
-apelora-support-20261226-032842/README.txt
+apelora-support-20261226-054140/manifest.json
+apelora-support-20261226-054140/versions.json
+apelora-support-20261226-054140/settings.json
+apelora-support-20261226-054140/health.json
+apelora-support-20261226-054140/preflight.json
+apelora-support-20261226-054140/jobs-failed.json
+apelora-support-20261226-054140/metrics.txt
+apelora-support-20261226-054140/logs/README.txt
+apelora-support-20261226-054140/README.txt
 ```
 
 **Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
@@ -1052,15 +1052,15 @@ Content-Type: `application/json`.
   "incusTestedRelease": "7.7",
   "certificates": [
     {
-      "certificate": "ca-bundle-e3a84b0d6a43",
+      "certificate": "ca-bundle-7955c5a66587",
       "title": "Trusted authority (trust bundle)",
       "usedFor": "Added to the system's trusted authorities for every outgoing connection: identity providers, directories, MAAS, BMCs, webhooks, image mirrors and traces. Trusted alone for Incus in CA mode.",
       "setting": "APELORA_CA_BUNDLE",
       "subject": "CN=Documentation run",
       "issuer": "CN=Documentation run",
       "names": [],
-      "sha256": "e3a84b0d6a43851607ed8c367ad3af01936d92792adab486a51a2d7ded64a3c2",
-      "expiresAt": "2026-12-27T03:28:10Z",
+      "sha256": "7955c5a6658748939140f214adcebe44d1f58149a94b5bf2293bd3a5e7b67c86",
+      "expiresAt": "2026-12-27T05:41:15Z",
       "daysLeft": 0,
       "state": "expiring",
       "note": null
@@ -1128,14 +1128,14 @@ Content-Type: `application/json`.
   "capabilities": [
     "organization.view",
     "organization.update",
-    "project.view",
-    "project.create"
+    "registry.manage",
+    "project.view"
   ],
   "platformPermissions": [
     "organization.view",
     "organization.update",
-    "project.view",
-    "project.create"
+    "registry.manage",
+    "project.view"
   ],
   "roles": [],
   "deployProjects": [

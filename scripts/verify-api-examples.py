@@ -76,6 +76,8 @@ PLACEHOLDERS = {
 }
 # Values that only say where this run happened (temporary directories), with what the pages show.
 LOCAL = {}
+# The account that the stand-in registry with a sign-in accepts.
+PRIVATE = {"username": "acme-puller", "password": f"docs-{uuid.uuid4().hex}"}
 EXPORT = {}  # the disposable export and import directories and key, set in main()
 # Why an operation keeps placeholder output: for the maintainers (README), never on reader pages.
 UNAVAILABLE = {
@@ -155,6 +157,8 @@ def scrub(value, key=None, by_name=True):
             value = value.replace(secret, "<token>")
         for local, shown in LOCAL.items():
             value = value.replace(local, shown)
+            # The same in a query, where it is percent-encoded.
+            value = value.replace(urllib.parse.quote(local, safe=""), urllib.parse.quote(shown, safe=""))
         return RECOVERY_CODE.sub("<recovery code, shown once>", SECRET_PATTERN.sub("<token>", value))
     return value
 
@@ -280,7 +284,7 @@ class Api:
                 refused["requestBody"] = scrub(shown, by_name=False) if shown is not None else scrub(body)
             REQUESTS.append(refused)
         if error_example and status >= 400:
-            ERRORS.append({"operationId": operation_id, "method": method.upper(), "path": path, "status": status, "body": scrub(parsed)})
+            ERRORS.append({"operationId": operation_id, "method": method.upper(), "path": scrub(path), "status": status, "body": scrub(parsed)})
         if record and status < 300 and not any(r["operationId"] == operation_id and r.get("variant") == variant and r["mediaType"] == content_type for r in RESPONSES):
             capture = {"operationId": operation_id, "method": method.upper(), "path": scrub(path), "status": status, "mediaType": content_type}
             if variant:
@@ -542,6 +546,14 @@ def scenario(api, start_worker):
         call("lookup_image", query={"server": "https://ghcr.io", "alias": "acme/shop:1.4"}, expect=200)
         call("lookup_image", query={"server": "https://registry.example.org", "alias": "acme/shop:1.4"}, expect=400)
         call("lookup_image", query={"server": "https://ghcr.io", "alias": "acme/none:1.4"}, expect=404)
+        # An organisation's account at a registry that wants a sign-in.
+        account = {"server": PRIVATE["server"], "username": PRIVATE["username"], "password": PRIVATE["password"]}
+        SECRETS.add(account["password"])
+        shown = {**account, "password": "<a token that can only read images>"}
+        call("set_registry_account", params={"org": org["id"]}, body={**account, "password": "wrong"}, expect=502, record=False, error_example=True, shown=shown)
+        set_account = call("set_registry_account", params={"org": org["id"]}, body=account, expect=200, shown=shown)
+        call("registry_accounts", params={"org": org["id"]}, expect=200)
+        call("remove_registry_account", params={"org": org["id"], "account": set_account["account"]["id"]}, query={"confirm": account["server"]}, expect=204)
         call("create_application", body={"name": "shop", "environmentId": production["id"], "description": "Storefront and order database", "icon": "cart"}, expect=201)
         call("create_application", body={"name": "blog", "environmentId": staging["id"], "description": "Company blog"}, record=False, expect=201)
         call("update_application", params={"name": "shop"}, body={"description": "Storefront, API and order database"}, expect=200)
@@ -836,7 +848,8 @@ def image_files():
 
 def start_registry(directory):
     """A stand-in image registry on loopback with a certificate made for this run, so that image
-    lookups are recorded without asking a public one. Returns its server and its authority's file."""
+    lookups are recorded without asking a public one, and a second one that wants the account in
+    PRIVATE. Returns both servers and their authority's file."""
     at = lambda name: os.path.join(directory, name)  # noqa: E731
     Path(at("leaf.cnf")).write_text("subjectAltName=IP:127.0.0.1\nbasicConstraints=critical,CA:FALSE\nextendedKeyUsage=serverAuth\n")
     Path(at("ca.cnf")).write_text("[req]\ndistinguished_name=dn\nx509_extensions=ca\nprompt=no\n[dn]\nCN=Documentation run\n"
@@ -848,8 +861,18 @@ def start_registry(directory):
         "-days", "1", "-extfile", at("leaf.cnf"), "-out", at("leaf.pem"))
     files = image_files()
 
+    account = "Basic " + base64.b64encode(f"{PRIVATE['username']}:{PRIVATE['password']}".encode()).decode()
+
     class Registry(BaseHTTPRequestHandler):
         def do_GET(self):
+            if self.server.private:
+                signed_in = self.headers.get("Authorization") == account
+                self.send_response(200 if signed_in else 401)
+                if not signed_in:
+                    self.send_header("WWW-Authenticate", 'Basic realm="registry"')
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
             media, body = files.get(self.path, ("application/json", None))
             self.send_response(404 if body is None else 200)
             self.send_header("Content-Type", media)
@@ -860,12 +883,16 @@ def start_registry(directory):
         def log_message(self, *_):
             pass
 
-    registry = ThreadingHTTPServer(("127.0.0.1", 0), Registry)
     tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     tls.load_cert_chain(at("leaf.pem"), at("leaf.key"))
-    registry.socket = tls.wrap_socket(registry.socket, server_side=True)
-    threading.Thread(target=registry.serve_forever, daemon=True).start()
-    return registry, at("ca.pem")
+    servers = []
+    for private in (False, True):
+        registry = ThreadingHTTPServer(("127.0.0.1", 0), Registry)
+        registry.private = private
+        registry.socket = tls.wrap_socket(registry.socket, server_side=True)
+        threading.Thread(target=registry.serve_forever, daemon=True).start()
+        servers.append(registry)
+    return *servers, at("ca.pem")
 
 
 def main():
@@ -902,14 +929,16 @@ def main():
     LOCAL[recipient] = "age1examplerecipient"
     # Image lookups ask a stand-in registry on this machine, set as the mirror of a public one.
     registry_dir = tempfile.TemporaryDirectory(prefix="apelora-docs-registry-")
-    registry, authority = start_registry(registry_dir.name)
+    registry, private, authority = start_registry(registry_dir.name)
+    PRIVATE["server"] = f"https://127.0.0.1:{private.server_address[1]}"
+    LOCAL[PRIVATE["server"]] = "https://images.example.com"
     mirror = f"https://127.0.0.1:{registry.server_address[1]}"
     LOCAL[registry_dir.name] = "/etc/apelora"
     LOCAL[mirror] = "https://mirror.internal"
     # Intentionally construct a fresh environment; do not inherit a real Incus URL or identity.
     base = {"PATH": os.environ["PATH"], "DATABASE_URL": f"postgres://apelora:apelora-dev-only@127.0.0.1:15432/{database}", "RUST_LOG": "warn",
             "APELORA_BACKUP_POOL": "mock-local", "APELORA_DEPLOY_PROJECTS": "apelora,shop-prod,default", "APELORA_VOLUME_POOL": "mock-local",
-            "APELORA_SECRET_KEY_FILE": sealing, "APELORA_IMAGE_MIRRORS": f"https://ghcr.io={mirror}", "APELORA_CA_BUNDLE": authority}
+            "APELORA_SECRET_KEY_FILE": sealing, "APELORA_IMAGE_MIRRORS": f"https://ghcr.io={mirror}", "APELORA_IMAGE_REGISTRIES": f"https://docker.io,https://ghcr.io,{PRIVATE['server']}", "APELORA_CA_BUNDLE": authority}
     env = {**base, "APELORA_API_ADDR": f"127.0.0.1:{port}", "APELORA_DB_BACKUP_DIR": backups_dir.name,
            "APELORA_RATE_LIMIT_WRITES_PER_MIN": "100000", "APELORA_RATE_LIMIT_WRITES_BURST": "100000",
            "APELORA_RATE_LIMIT_PUBLIC_PER_MIN": "100000", "APELORA_RATE_LIMIT_PUBLIC_BURST": "100000"}

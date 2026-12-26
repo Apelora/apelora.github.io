@@ -73,6 +73,7 @@
   <url><loc>https://apelora.github.io/docs/decisions/0032-a-second-factor-for-local-accounts/</loc></url>
   <url><loc>https://apelora.github.io/docs/decisions/0033-application-secrets-are-sealed-and-arrive-as-files/</loc></url>
   <url><loc>https://apelora.github.io/docs/decisions/0034-your-own-images-are-looked-up-and-pinned/</loc></url>
+  <url><loc>https://apelora.github.io/docs/decisions/0035-registry-accounts-belong-to-an-organisation/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/alerts/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/application-deployment/</loc></url>

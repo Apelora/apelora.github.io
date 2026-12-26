@@ -1,5 +1,5 @@
 {
- "openapiSha256": "f5d8109a5fdc051a5cea2e2f518286deb05e52fa6a252c4c338b252192e501cf",
+ "openapiSha256": "8c70eb0b6d503d4157187f550ea048af9fd1ce3f40fe8fa284f675389f28640b",
  "operations": {
   "access_review": {
    "403": [
@@ -1486,6 +1486,10 @@
    "403": [
     "forbidden",
     "mfa_required"
+   ],
+   "503": [
+    "database_not_configured",
+    "secret_store_not_configured"
    ]
   },
   "lookup_user": {
@@ -1978,6 +1982,21 @@
     "provisioner_not_configured"
    ]
   },
+  "registry_accounts": {
+   "400": [
+    "invalid_request"
+   ],
+   "403": [
+    "forbidden",
+    "mfa_required"
+   ],
+   "404": [
+    "not_found"
+   ],
+   "503": [
+    "database_not_configured"
+   ]
+  },
   "reject_approval": {
    "403": [
     "approval_needs_a_person",
@@ -2064,6 +2083,22 @@
    ],
    "503": [
     "cluster_admin_not_configured",
+    "database_not_configured"
+   ]
+  },
+  "remove_registry_account": {
+   "400": [
+    "confirmation_mismatch",
+    "invalid_request"
+   ],
+   "403": [
+    "forbidden",
+    "mfa_required"
+   ],
+   "404": [
+    "not_found"
+   ],
+   "503": [
     "database_not_configured"
    ]
   },
@@ -2466,6 +2501,26 @@
    ],
    "503": [
     "database_not_configured"
+   ]
+  },
+  "set_registry_account": {
+   "400": [
+    "invalid_request",
+    "registry_not_listed"
+   ],
+   "403": [
+    "forbidden",
+    "mfa_required"
+   ],
+   "404": [
+    "not_found"
+   ],
+   "500": [
+    "secret_not_sealed"
+   ],
+   "503": [
+    "database_not_configured",
+    "secret_store_not_configured"
    ]
   },
   "set_volume_schedules": {
