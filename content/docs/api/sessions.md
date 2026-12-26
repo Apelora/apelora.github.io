@@ -18,7 +18,7 @@ Set variables in the [API overview](/docs/api/overview/). Download [OpenAPI](/as
 | [`GET /api/v1/applications/{name}/access`](#get-apiv1applicationsnameaccess) | What the caller may open on each instance of the application now, with the reason when not. |
 | [`POST /api/v1/applications/{name}/instances/{instance}/remote-sessions`](#post-apiv1applicationsnameinstancesinstanceremote-sessions) | Opens a session: checks the caller, the instance and the approval rule, and answers with a single-use ticket for the websocket. |
 | [`GET /api/v1/remote-sessions`](#get-apiv1remote-sessions) | Open sessions the caller started, and those on applications they may operate. |
-| [`DELETE /api/v1/remote-sessions/{id}`](#delete-apiv1remote-sessionsid) | Ends a session now. |
+| [`DELETE /api/v1/remote-sessions/{id}`](#delete-apiv1remote-sessionsid) | Ends a session within about a second, whichever control plane process serves it. |
 
 ## Details
 
@@ -160,9 +160,9 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "3615d7b7-f537-4cc0-9681-41a591094618",
+  "id": "0b0f51bb-0d42-46fd-8ca7-7b6f45eb5efa",
   "ticket": "<one-time session ticket>",
-  "expiresAt": "2026-12-26T08:02:54.955307Z",
+  "expiresAt": "2026-12-26T08:31:23.206552Z",
   "connectPath": "/api/v1/remote-sessions/connect",
   "protocol": "apelora.session.v1",
   "kind": "terminal",
@@ -232,7 +232,7 @@ Content-Type: `application/json`.
 
 ### `DELETE /api/v1/remote-sessions/{id}`
 
-Ends a session now. Allowed for the person who has it and for whoever may operate its application. Anything else answers 404.
+Ends a session within about a second, whichever control plane process serves it. Allowed for the person who has it and for whoever may operate its application. Anything else answers 404.
 
 **Operation ID:** `end_remote_session`
 
@@ -247,14 +247,14 @@ Ends a session now. Allowed for the person who has it and for whoever may operat
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/remote-sessions/3615d7b7-f537-4cc0-9681-41a591094618" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/remote-sessions/0b0f51bb-0d42-46fd-8ca7-7b6f45eb5efa" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("end_remote_session", { params: { id: "3615d7b7-f537-4cc0-9681-41a591094618" } });
+await client.request("end_remote_session", { params: { id: "0b0f51bb-0d42-46fd-8ca7-7b6f45eb5efa" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
