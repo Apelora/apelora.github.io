@@ -93,16 +93,23 @@ different databases are refused at start.</li><li><strong>Once another server ha
 one. A running service asks every five seconds, and every second while its own server does not
 answer.</li><li><strong>Nothing promotes by itself.</strong> A person promotes the standby, or a failover manager that the
 administrator runs. Two servers alone cannot tell a lost partner from a cut cable.</li><li><strong>Replication is synchronous.</strong> A server that is cut off then confirms nothing, and the promoted
-one has every change that was confirmed.</li><li>A request waits for a connection for at most 10 seconds. Before, it was 30.</li></ol>
+one has every change that was confirmed.</li><li><strong>While the standby is away, changes are refused, not left waiting.</strong> Each service asks every two
+seconds whether a standby is connected and whether a commit has waited for three. Then a change is
+answered <code>503 changes_wait</code> at once, and reading uses up to four connections of its own.
+Otherwise the waiting changes would take every connection, and reading would stop too. The worker
+refuses nothing: its jobs wait.</li><li>A request waits for a connection for at most 10 seconds. Before, it was 30.</li></ol>
 <h2 id="alternatives">Alternatives</h2>
 <ul><li><strong>Point the running service at the new server.</strong> The driver has no time limit of its own. A
 connection that was busy when its server vanished keeps its place among the ten until TCP gives
-up, after many minutes. A start takes a second and is tested every day.</li><li><strong>An address that moves between the servers.</strong> Both can hold it when they lose sight of each other.</li><li><strong>A proxy in front of both.</strong> One more part to run twice, to secure and to upgrade.</li><li><strong>Asynchronous replication.</strong> Nothing waits when the standby is lost, but a promotion loses the
+up, after many minutes. A start takes a second and is tested every day.</li><li><strong>An address that moves between the servers.</strong> Both can hold it when they lose sight of each other.</li><li><strong>A proxy in front of both.</strong> One more part to run twice, to secure and to upgrade.</li><li><strong>Ending the sessions that wait, to get their connections back.</strong> The change is then on the first
+server although nobody was told, and a repeated request would find it there and confirm it.</li><li><strong>Asynchronous replication.</strong> Nothing waits when the standby is lost, but a promotion loses the
 last changes that people were told had happened. Incus would then hold instances that Apelora does
 not know.</li></ul>
 <h2 id="consequences">Consequences</h2>
-<ul><li>Terminal sessions end when the database server changes, as when a control plane stops.</li><li>While the standby is lost, changes wait. An administrator must see that, and must be able to let
-the first server go on alone. Both are still to be built.</li><li>With one server in <code>DATABASE_URL</code>, nothing changes.</li></ul>
+<ul><li>Terminal sessions end when the database server changes, as when a control plane stops.</li><li>While the standby is lost, nobody can sign in or revoke a credential either. <strong>Health</strong>, the log and
+a metric say why, and the runbook says how to let the first server go on alone.</li><li>What reading itself records does not wait: when a credential was last used, and, on the reading
+connections, who exported the audit trail. If the first server is lost before the standby is back,
+the last of those records are lost with it.</li><li>With one server in <code>DATABASE_URL</code>, nothing changes.</li></ul>
         </div>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/adr/0038-the-services-follow-the-database-server-that-takes-changes.md">docs/adr/0038-the-services-follow-the-database-server-that-takes-changes.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/adr/0038-the-services-follow-the-database-server-that-takes-changes.md">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/decisions/0037-limits-on-guessing-are-counted-in-the-database/"><span>Previous</span>0037 · Limits on guessing are counted in the database</a><a class="next" href="/docs/contribute/test-cluster/"><span>Next</span>Disposable Incus test cluster</a></nav>

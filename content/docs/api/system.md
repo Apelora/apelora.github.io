@@ -136,7 +136,7 @@ Content-Type: `application/json`.
   "incus": {
     "connected": false
   },
-  "checkedAt": "2026-12-26T09:14:04.418772Z"
+  "checkedAt": "2026-12-26T10:28:12.639731Z"
 }
 ```
 
@@ -176,14 +176,14 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "checkedAt": "2026-12-26T09:14:25.996183Z",
+  "checkedAt": "2026-12-26T10:28:34.330915Z",
   "overall": "degraded",
   "controlPlane": {
     "state": "healthy",
     "version": "0.0.0-dev",
     "apiVersion": "v1",
-    "startedAt": "2026-12-26T09:14:08.046079Z",
-    "uptimeSecs": 17,
+    "startedAt": "2026-12-26T10:28:15.902917Z",
+    "uptimeSecs": 18,
     "auth": "tokens",
     "provider": "mock",
     "reason": null,
@@ -191,7 +191,7 @@ Content-Type: `application/json`.
   },
   "database": {
     "state": "healthy",
-    "roundTripMs": 1.2,
+    "roundTripMs": 0.8,
     "schemaVersion": 55,
     "expectedSchemaVersion": 55,
     "reason": null,
@@ -204,9 +204,9 @@ Content-Type: `application/json`.
         "id": "docs-worker",
         "host": "unknown",
         "version": "0.0.0-dev",
-        "startedAt": "2026-12-26T09:14:08.114043Z",
-        "lastSeen": "2026-12-26T09:14:23.119417Z",
-        "secondsSinceSeen": 2,
+        "startedAt": "2026-12-26T10:28:15.937305Z",
+        "lastSeen": "2026-12-26T10:28:30.942361Z",
+        "secondsSinceSeen": 3,
         "state": "running"
       }
     ],
@@ -309,7 +309,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T09:14:26.000227Z"
+    "observedAt": "2026-12-26T10:28:34.333208Z"
   },
   "clustered": true,
   "items": [
@@ -470,7 +470,7 @@ Content-Type: `application/json`.
         "state": "answers",
         "detail": "HTTP 200 from /v2/"
       },
-      "checkedAt": "2026-12-26T09:14:26.098888Z"
+      "checkedAt": "2026-12-26T10:28:34.434378Z"
     }
   ],
   "servers": [
@@ -747,10 +747,10 @@ Content-Type: `application/json`.
       "id": "docs-worker",
       "host": "unknown",
       "version": "0.0.0-dev",
-      "lastSeen": "2026-12-26T09:14:23.119417Z"
+      "lastSeen": "2026-12-26T10:28:30.942361Z"
     }
   ],
-  "readAt": "2026-12-26T09:14:08.046079Z"
+  "readAt": "2026-12-26T10:28:15.902917Z"
 }
 ```
 
@@ -856,7 +856,7 @@ Content-Type: `application/json`.
 ```json
 {
   "token": "<token, shown once>",
-  "expiresAt": "2026-12-26T17:14:05.127212Z",
+  "expiresAt": "2026-12-26T18:28:13.303059Z",
   "name": "Ada Lovelace"
 }
 ```
@@ -993,15 +993,15 @@ tar -tf support-bundle.tar
 **Example contents:**
 
 ```text
-apelora-support-20261226-091426/manifest.json
-apelora-support-20261226-091426/versions.json
-apelora-support-20261226-091426/settings.json
-apelora-support-20261226-091426/health.json
-apelora-support-20261226-091426/preflight.json
-apelora-support-20261226-091426/jobs-failed.json
-apelora-support-20261226-091426/metrics.txt
-apelora-support-20261226-091426/logs/README.txt
-apelora-support-20261226-091426/README.txt
+apelora-support-20261226-102834/manifest.json
+apelora-support-20261226-102834/versions.json
+apelora-support-20261226-102834/settings.json
+apelora-support-20261226-102834/health.json
+apelora-support-20261226-102834/preflight.json
+apelora-support-20261226-102834/jobs-failed.json
+apelora-support-20261226-102834/metrics.txt
+apelora-support-20261226-102834/logs/README.txt
+apelora-support-20261226-102834/README.txt
 ```
 
 **Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
@@ -1052,15 +1052,15 @@ Content-Type: `application/json`.
   "incusTestedRelease": "7.7",
   "certificates": [
     {
-      "certificate": "ca-bundle-c7d14e467f26",
+      "certificate": "ca-bundle-ad8c8f86daaf",
       "title": "Trusted authority (trust bundle)",
       "usedFor": "Added to the system's trusted authorities for every outgoing connection: identity providers, directories, MAAS, BMCs, webhooks, image mirrors and traces. Trusted alone for Incus in CA mode.",
       "setting": "APELORA_CA_BUNDLE",
       "subject": "CN=Documentation run",
       "issuer": "CN=Documentation run",
       "names": [],
-      "sha256": "c7d14e467f26359a43311e6dee71bab56a2bbd5e532324f25c50bf0773b6e5ce",
-      "expiresAt": "2026-12-27T09:14:03Z",
+      "sha256": "ad8c8f86daaf0b46e0ec25bddd5f9098c1b7ee40885d7884503a2b167941788c",
+      "expiresAt": "2026-12-27T10:28:11Z",
       "daysLeft": 0,
       "state": "expiring",
       "note": null
@@ -1185,7 +1185,7 @@ const result = await client.request("metrics", {});
 
 Content-Type: `text/plain`.
 
-**Example response** from a test installation; your IDs, names and times differ. The first 15 of 2044 lines.
+**Example response** from a test installation; your IDs, names and times differ. The first 15 of 2047 lines.
 
 ```text
 # HELP apelora_build_info Always 1: which component, version and commit is running.
