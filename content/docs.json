@@ -160,7 +160,8 @@
       "adr/0033-application-secrets-are-sealed-and-arrive-as-files",
       "adr/0034-your-own-images-are-looked-up-and-pinned",
       "adr/0035-registry-accounts-belong-to-an-organisation",
-      "adr/0036-open-sessions-are-recorded-in-the-database"
+      "adr/0036-open-sessions-are-recorded-in-the-database",
+      "adr/0037-limits-on-guessing-are-counted-in-the-database"
     ],
     "contribute": [
       "development/TEST-CLUSTER",
@@ -227,6 +228,10 @@
       {
         "src": "guides/hardening-apelora",
         "order": 8.5
+      },
+      {
+        "src": "guides/several-control-planes",
+        "order": 8.7
       },
       {
         "src": "guides/signing-in",
@@ -346,6 +351,7 @@
     "guides/incus-troubleshooting": "Incus upgrades and troubleshooting",
     "guides/sectors": "Another cluster as a sector",
     "guides/hardening-apelora": "Harden an installation",
+    "guides/several-control-planes": "Run several control planes",
     "development/SCHEMA-CHANGES": "Schema changes: expand, then contract",
     "architecture/AVAILABILITY-AND-RECOVERY": "Availability and recovery"
   },
