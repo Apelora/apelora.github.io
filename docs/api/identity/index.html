@@ -101,15 +101,15 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;256a2a61-5f79-451c-ad55-a1b7e4583b4d&quot;,
+      &quot;id&quot;: &quot;fd5fee71-63c2-43ad-9718-0cc70a6d0518&quot;,
       &quot;action&quot;: &quot;hardware.delete&quot;,
       &quot;target&quot;: &quot;machine:rack1-07&quot;,
       &quot;requester&quot;: &quot;token:docs-verifier&quot;,
       &quot;approver&quot;: null,
       &quot;state&quot;: &quot;pending&quot;,
       &quot;reason&quot;: &quot;Retire the old storage server&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T06:44:21.064772Z&quot;,
-      &quot;expiresAt&quot;: &quot;2026-12-27T06:44:21Z&quot;
+      &quot;createdAt&quot;: &quot;2026-12-26T08:01:37.38024Z&quot;,
+      &quot;expiresAt&quot;: &quot;2026-12-27T08:01:37Z&quot;
     }
   ]
 }</code></pre>
@@ -139,15 +139,15 @@
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;id&quot;: &quot;256a2a61-5f79-451c-ad55-a1b7e4583b4d&quot;,
+  &quot;id&quot;: &quot;fd5fee71-63c2-43ad-9718-0cc70a6d0518&quot;,
   &quot;action&quot;: &quot;hardware.delete&quot;,
   &quot;target&quot;: &quot;machine:rack1-07&quot;,
   &quot;requester&quot;: &quot;token:docs-verifier&quot;,
   &quot;approver&quot;: null,
   &quot;state&quot;: &quot;pending&quot;,
   &quot;reason&quot;: &quot;Retire the old storage server&quot;,
-  &quot;createdAt&quot;: &quot;2026-12-26T06:44:21.064772Z&quot;,
-  &quot;expiresAt&quot;: &quot;2026-12-27T06:44:21Z&quot;
+  &quot;createdAt&quot;: &quot;2026-12-26T08:01:37.38024Z&quot;,
+  &quot;expiresAt&quot;: &quot;2026-12-27T08:01:37Z&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>409</code></td><td><code>too_many_open_requests</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -158,24 +158,24 @@
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Approval id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/approvals/ae28c93e-bf49-4075-857d-ad65293e17aa/approve&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/approvals/878540ff-dbb7-4943-9e66-d94b471d7a2d/approve&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;approve_approval&quot;, { params: { id: &quot;ae28c93e-bf49-4075-857d-ad65293e17aa&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;approve_approval&quot;, { params: { id: &quot;878540ff-dbb7-4943-9e66-d94b471d7a2d&quot; } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;id&quot;: &quot;ae28c93e-bf49-4075-857d-ad65293e17aa&quot;,
+  &quot;id&quot;: &quot;878540ff-dbb7-4943-9e66-d94b471d7a2d&quot;,
   &quot;action&quot;: &quot;token.create_admin&quot;,
   &quot;target&quot;: &quot;token:fabric-admin&quot;,
-  &quot;requester&quot;: &quot;user:443db988-6d60-41b1-9b10-04adfbdb7ef5&quot;,
-  &quot;approver&quot;: &quot;user:d098d952-d802-4b34-8144-e09404b9005c&quot;,
+  &quot;requester&quot;: &quot;user:35a3244d-20f1-4277-80fc-3c744c28103e&quot;,
+  &quot;approver&quot;: &quot;user:4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot;,
   &quot;state&quot;: &quot;approved&quot;,
   &quot;reason&quot;: &quot;A second administrator token for the backup site&quot;,
-  &quot;createdAt&quot;: &quot;2026-12-26T06:44:21.093774Z&quot;,
-  &quot;expiresAt&quot;: &quot;2026-12-26T07:14:21Z&quot;
+  &quot;createdAt&quot;: &quot;2026-12-26T08:01:37.410483Z&quot;,
+  &quot;expiresAt&quot;: &quot;2026-12-26T08:31:37Z&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td>—</td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>approval_needs_a_person</code>, <code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td>—</td></tr><tr><td><code>409</code></td><td>—</td></tr><tr><td><code>410</code></td><td>—</td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -186,24 +186,24 @@
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Approval id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/approvals/a1a400ff-afe2-4ee1-8b64-367453544e16/cancel&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/approvals/bd5263b8-b7b8-48bd-8f6b-d8cbfd11d1d4/cancel&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;cancel_approval&quot;, { params: { id: &quot;a1a400ff-afe2-4ee1-8b64-367453544e16&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;cancel_approval&quot;, { params: { id: &quot;bd5263b8-b7b8-48bd-8f6b-d8cbfd11d1d4&quot; } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;id&quot;: &quot;a1a400ff-afe2-4ee1-8b64-367453544e16&quot;,
+  &quot;id&quot;: &quot;bd5263b8-b7b8-48bd-8f6b-d8cbfd11d1d4&quot;,
   &quot;action&quot;: &quot;hardware.delete&quot;,
   &quot;target&quot;: &quot;machine:rack1-08&quot;,
   &quot;requester&quot;: &quot;token:docs-verifier&quot;,
   &quot;approver&quot;: null,
   &quot;state&quot;: &quot;cancelled&quot;,
   &quot;reason&quot;: &quot;Retire the spare server&quot;,
-  &quot;createdAt&quot;: &quot;2026-12-26T06:44:21.080891Z&quot;,
-  &quot;expiresAt&quot;: &quot;2026-12-27T06:44:21Z&quot;
+  &quot;createdAt&quot;: &quot;2026-12-26T08:01:37.397645Z&quot;,
+  &quot;expiresAt&quot;: &quot;2026-12-27T08:01:37Z&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td>—</td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td>—</td></tr><tr><td><code>409</code></td><td>—</td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -214,24 +214,24 @@
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Approval id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/approvals/256a2a61-5f79-451c-ad55-a1b7e4583b4d/reject&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/approvals/fd5fee71-63c2-43ad-9718-0cc70a6d0518/reject&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;reject_approval&quot;, { params: { id: &quot;256a2a61-5f79-451c-ad55-a1b7e4583b4d&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;reject_approval&quot;, { params: { id: &quot;fd5fee71-63c2-43ad-9718-0cc70a6d0518&quot; } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;id&quot;: &quot;256a2a61-5f79-451c-ad55-a1b7e4583b4d&quot;,
+  &quot;id&quot;: &quot;fd5fee71-63c2-43ad-9718-0cc70a6d0518&quot;,
   &quot;action&quot;: &quot;hardware.delete&quot;,
   &quot;target&quot;: &quot;machine:rack1-07&quot;,
   &quot;requester&quot;: &quot;token:docs-verifier&quot;,
-  &quot;approver&quot;: &quot;user:d098d952-d802-4b34-8144-e09404b9005c&quot;,
+  &quot;approver&quot;: &quot;user:4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot;,
   &quot;state&quot;: &quot;rejected&quot;,
   &quot;reason&quot;: &quot;Retire the old storage server&quot;,
-  &quot;createdAt&quot;: &quot;2026-12-26T06:44:21.064772Z&quot;,
-  &quot;expiresAt&quot;: &quot;2026-12-27T06:44:21Z&quot;
+  &quot;createdAt&quot;: &quot;2026-12-26T08:01:37.38024Z&quot;,
+  &quot;expiresAt&quot;: &quot;2026-12-27T08:01:37Z&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td>—</td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>approval_needs_a_person</code>, <code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td>—</td></tr><tr><td><code>409</code></td><td>—</td></tr><tr><td><code>410</code></td><td>—</td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -249,11 +249,11 @@
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ. Long lists are cut to their first items.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;generatedAt&quot;: &quot;2026-12-26T06:44:20.981325Z&quot;,
+  &quot;generatedAt&quot;: &quot;2026-12-26T08:01:37.265507Z&quot;,
   &quot;items&quot;: [
     {
       &quot;holderType&quot;: &quot;user&quot;,
-      &quot;holderId&quot;: &quot;d098d952-d802-4b34-8144-e09404b9005c&quot;,
+      &quot;holderId&quot;: &quot;4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot;,
       &quot;holder&quot;: &quot;ada&quot;,
       &quot;email&quot;: &quot;ada@example.org&quot;,
       &quot;source&quot;: &quot;local&quot;,
@@ -261,21 +261,21 @@
       &quot;role&quot;: &quot;Platform Super Admin&quot;,
       &quot;roleType&quot;: &quot;builtin&quot;,
       &quot;scopeType&quot;: &quot;platform&quot;,
-      &quot;assignmentId&quot;: &quot;7d5d2589-6ecd-4334-b2e0-3b2839e808b3&quot;,
+      &quot;assignmentId&quot;: &quot;b9142c4f-32ba-4811-a9b0-30c2d102d59e&quot;,
       &quot;conditions&quot;: {
         &quot;requireMfa&quot;: false
       },
       &quot;emergency&quot;: false,
-      &quot;since&quot;: &quot;2026-12-26T06:44:19.951581Z&quot;,
+      &quot;since&quot;: &quot;2026-12-26T08:01:36.222337Z&quot;,
       &quot;grantedBy&quot;: &quot;token:docs-verifier&quot;,
       &quot;grantedByRef&quot;: &quot;token:docs-verifier&quot;,
       &quot;reason&quot;: &quot;Platform administrators of this installation&quot;,
-      &quot;lastSeenAt&quot;: &quot;2026-12-26T06:44:20.966554Z&quot;,
+      &quot;lastSeenAt&quot;: &quot;2026-12-26T08:01:37.247978Z&quot;,
       &quot;secondFactor&quot;: false
     },
     {
       &quot;holderType&quot;: &quot;user&quot;,
-      &quot;holderId&quot;: &quot;443db988-6d60-41b1-9b10-04adfbdb7ef5&quot;,
+      &quot;holderId&quot;: &quot;35a3244d-20f1-4277-80fc-3c744c28103e&quot;,
       &quot;holder&quot;: &quot;grace&quot;,
       &quot;email&quot;: &quot;grace@example.org&quot;,
       &quot;source&quot;: &quot;local&quot;,
@@ -283,16 +283,16 @@
       &quot;role&quot;: &quot;Platform Super Admin&quot;,
       &quot;roleType&quot;: &quot;builtin&quot;,
       &quot;scopeType&quot;: &quot;platform&quot;,
-      &quot;assignmentId&quot;: &quot;471d9c8d-b5a4-4bfa-83e9-2d1b31073dfa&quot;,
+      &quot;assignmentId&quot;: &quot;726994fd-9395-418d-9be8-a123987e6120&quot;,
       &quot;conditions&quot;: {
         &quot;requireMfa&quot;: false
       },
       &quot;emergency&quot;: false,
-      &quot;since&quot;: &quot;2026-12-26T06:44:19.964997Z&quot;,
+      &quot;since&quot;: &quot;2026-12-26T08:01:36.233729Z&quot;,
       &quot;grantedBy&quot;: &quot;token:docs-verifier&quot;,
       &quot;grantedByRef&quot;: &quot;token:docs-verifier&quot;,
       &quot;reason&quot;: &quot;Platform administrators of this installation&quot;,
-      &quot;lastSeenAt&quot;: &quot;2026-12-26T06:44:20.481115Z&quot;,
+      &quot;lastSeenAt&quot;: &quot;2026-12-26T08:01:36.751496Z&quot;,
       &quot;secondFactor&quot;: false
     }
   ]
@@ -313,9 +313,9 @@
 <p>Content-Type: <code>text/csv</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ. The first 4 of 5 lines.</p>
 <pre data-lang="text" tabindex="0"><code>holderType,holder,email,source,enabled,role,roleType,customPermissions,scopeType,scope,viaGroup,conditions,emergency,since,grantedBy,reason,expiresAt,lastSeenAt,secondFactor,holderId,scopeId,viaGroupId,assignmentId,grantedByRef
-user,ada,ada@example.org,local,yes,Platform Super Admin,builtin,,platform,,,,no,2026-12-26T06:44:19.951581Z,token:docs-verifier,Platform administrators of this installation,,2026-12-26T06:44:20.966554Z,no,d098d952-d802-4b34-8144-e09404b9005c,,,7d5d2589-6ecd-4334-b2e0-3b2839e808b3,token:docs-verifier
-user,grace,grace@example.org,local,yes,Platform Super Admin,builtin,,platform,,,,no,2026-12-26T06:44:19.964997Z,token:docs-verifier,Platform administrators of this installation,,2026-12-26T06:44:20.481115Z,no,443db988-6d60-41b1-9b10-04adfbdb7ef5,,,471d9c8d-b5a4-4bfa-83e9-2d1b31073dfa,token:docs-verifier
-user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,,yes,2026-12-26T06:44:20.970773Z,ada,Restore access during the identity provider outage,2026-12-26T07:14:20.970211Z,2026-12-26T06:44:20.481115Z,no,443db988-6d60-41b1-9b10-04adfbdb7ef5,,,5564532d-5e12-462f-b5cc-f5c622c16244,user:d098d952-d802-4b34-8144-e09404b9005c</code></pre>
+user,ada,ada@example.org,local,yes,Platform Super Admin,builtin,,platform,,,,no,2026-12-26T08:01:36.222337Z,token:docs-verifier,Platform administrators of this installation,,2026-12-26T08:01:37.247978Z,no,4dfc5bef-e891-4efd-a7c8-23e62f67638a,,,b9142c4f-32ba-4811-a9b0-30c2d102d59e,token:docs-verifier
+user,grace,grace@example.org,local,yes,Platform Super Admin,builtin,,platform,,,,no,2026-12-26T08:01:36.233729Z,token:docs-verifier,Platform administrators of this installation,,2026-12-26T08:01:36.751496Z,no,35a3244d-20f1-4277-80fc-3c744c28103e,,,726994fd-9395-418d-9be8-a123987e6120,token:docs-verifier
+user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,,yes,2026-12-26T08:01:37.253511Z,ada,Restore access during the identity provider outage,2026-12-26T08:31:37.252549Z,2026-12-26T08:01:36.751496Z,no,35a3244d-20f1-4277-80fc-3c744c28103e,,,92ef884a-1ebb-465f-bc1e-2b9d044746fb,user:4dfc5bef-e891-4efd-a7c8-23e62f67638a</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
 <h3 id="get-apiv1identityassignments"><code>GET /api/v1/identity/assignments</code></h3>
@@ -328,30 +328,30 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>With options</strong> (<code>principalType</code>, <code>principalId</code>, <code>includeRevoked</code>):</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/identity/assignments?principalType=group&amp;principalId=013529d6-c5e8-40e4-8097-09d4fe3a3fe3&amp;includeRevoked=true&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/identity/assignments?principalType=group&amp;principalId=7e8a7c6e-8afd-4ab1-be9d-e344a12df0b5&amp;includeRevoked=true&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;assignments&quot;, { query: { principalType: &quot;group&quot;, principalId: &quot;013529d6-c5e8-40e4-8097-09d4fe3a3fe3&quot;, includeRevoked: true } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;assignments&quot;, { query: { principalType: &quot;group&quot;, principalId: &quot;7e8a7c6e-8afd-4ab1-be9d-e344a12df0b5&quot;, includeRevoked: true } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ. Long lists are cut to their first items.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;5c63b5ca-6cb0-498e-9c9b-2eca2c4f8caa&quot;,
+      &quot;id&quot;: &quot;b376db93-be5e-4fb0-9314-36934755d4e6&quot;,
       &quot;principal&quot;: {
         &quot;type&quot;: &quot;group&quot;,
-        &quot;id&quot;: &quot;013529d6-c5e8-40e4-8097-09d4fe3a3fe3&quot;
+        &quot;id&quot;: &quot;7e8a7c6e-8afd-4ab1-be9d-e344a12df0b5&quot;
       },
       &quot;role&quot;: {
         &quot;type&quot;: &quot;custom&quot;,
-        &quot;id&quot;: &quot;54e55329-74d5-4fc3-95c5-1d97581c39a6&quot;
+        &quot;id&quot;: &quot;79e6616a-34be-4d4e-b36b-30465da422d7&quot;
       },
       &quot;roleName&quot;: &quot;Release manager&quot;,
       &quot;scope&quot;: {
         &quot;type&quot;: &quot;project&quot;,
-        &quot;id&quot;: &quot;8ab907ba-4137-4263-968d-739284de191c&quot;
+        &quot;id&quot;: &quot;fb3b3372-0926-42bd-b412-ac6ca74a8486&quot;
       },
       &quot;conditions&quot;: {
         &quot;requireMfa&quot;: false,
@@ -363,14 +363,14 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
       &quot;expiresAt&quot;: null,
       &quot;reason&quot;: &quot;The shop team releases to production&quot;,
       &quot;createdBy&quot;: &quot;token:docs-verifier&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T06:44:20.929463Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-26T08:01:37.21756Z&quot;,
       &quot;revokedAt&quot;: null
     },
     {
-      &quot;id&quot;: &quot;471d9c8d-b5a4-4bfa-83e9-2d1b31073dfa&quot;,
+      &quot;id&quot;: &quot;726994fd-9395-418d-9be8-a123987e6120&quot;,
       &quot;principal&quot;: {
         &quot;type&quot;: &quot;user&quot;,
-        &quot;id&quot;: &quot;443db988-6d60-41b1-9b10-04adfbdb7ef5&quot;
+        &quot;id&quot;: &quot;35a3244d-20f1-4277-80fc-3c744c28103e&quot;
       },
       &quot;role&quot;: {
         &quot;type&quot;: &quot;builtin&quot;,
@@ -387,7 +387,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
       &quot;expiresAt&quot;: null,
       &quot;reason&quot;: &quot;Platform administrators of this installation&quot;,
       &quot;createdBy&quot;: &quot;token:docs-verifier&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T06:44:19.964997Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-26T08:01:36.233729Z&quot;,
       &quot;revokedAt&quot;: null
     }
   ]
@@ -403,15 +403,15 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <pre data-lang="json" tabindex="0"><code>{
   &quot;principal&quot;: {
     &quot;type&quot;: &quot;group&quot;,
-    &quot;id&quot;: &quot;013529d6-c5e8-40e4-8097-09d4fe3a3fe3&quot;
+    &quot;id&quot;: &quot;7e8a7c6e-8afd-4ab1-be9d-e344a12df0b5&quot;
   },
   &quot;role&quot;: {
     &quot;type&quot;: &quot;custom&quot;,
-    &quot;id&quot;: &quot;54e55329-74d5-4fc3-95c5-1d97581c39a6&quot;
+    &quot;id&quot;: &quot;79e6616a-34be-4d4e-b36b-30465da422d7&quot;
   },
   &quot;scope&quot;: {
     &quot;type&quot;: &quot;project&quot;,
-    &quot;id&quot;: &quot;8ab907ba-4137-4263-968d-739284de191c&quot;
+    &quot;id&quot;: &quot;fb3b3372-0926-42bd-b412-ac6ca74a8486&quot;
   },
   &quot;conditions&quot;: {
     &quot;environments&quot;: [
@@ -427,26 +427,26 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  --data-raw '{&quot;principal&quot;:{&quot;type&quot;:&quot;group&quot;,&quot;id&quot;:&quot;013529d6-c5e8-40e4-8097-09d4fe3a3fe3&quot;},&quot;role&quot;:{&quot;type&quot;:&quot;custom&quot;,&quot;id&quot;:&quot;54e55329-74d5-4fc3-95c5-1d97581c39a6&quot;},&quot;scope&quot;:{&quot;type&quot;:&quot;project&quot;,&quot;id&quot;:&quot;8ab907ba-4137-4263-968d-739284de191c&quot;},&quot;conditions&quot;:{&quot;environments&quot;:[&quot;production&quot;],&quot;requireMfa&quot;:false},&quot;reason&quot;:&quot;The shop team releases to production&quot;}'</code></pre>
+  --data-raw '{&quot;principal&quot;:{&quot;type&quot;:&quot;group&quot;,&quot;id&quot;:&quot;7e8a7c6e-8afd-4ab1-be9d-e344a12df0b5&quot;},&quot;role&quot;:{&quot;type&quot;:&quot;custom&quot;,&quot;id&quot;:&quot;79e6616a-34be-4d4e-b36b-30465da422d7&quot;},&quot;scope&quot;:{&quot;type&quot;:&quot;project&quot;,&quot;id&quot;:&quot;fb3b3372-0926-42bd-b412-ac6ca74a8486&quot;},&quot;conditions&quot;:{&quot;environments&quot;:[&quot;production&quot;],&quot;requireMfa&quot;:false},&quot;reason&quot;:&quot;The shop team releases to production&quot;}'</code></pre>
 <p><strong>TypeScript:</strong></p>
 <pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;create_assignment&quot;, { body /* the request body above */ });</code></pre>
 <p><strong>Response <code>201</code></strong> — Created; the response describes what was created..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;id&quot;: &quot;5c63b5ca-6cb0-498e-9c9b-2eca2c4f8caa&quot;,
+  &quot;id&quot;: &quot;b376db93-be5e-4fb0-9314-36934755d4e6&quot;,
   &quot;principal&quot;: {
     &quot;type&quot;: &quot;group&quot;,
-    &quot;id&quot;: &quot;013529d6-c5e8-40e4-8097-09d4fe3a3fe3&quot;
+    &quot;id&quot;: &quot;7e8a7c6e-8afd-4ab1-be9d-e344a12df0b5&quot;
   },
   &quot;role&quot;: {
     &quot;type&quot;: &quot;custom&quot;,
-    &quot;id&quot;: &quot;54e55329-74d5-4fc3-95c5-1d97581c39a6&quot;
+    &quot;id&quot;: &quot;79e6616a-34be-4d4e-b36b-30465da422d7&quot;
   },
   &quot;roleName&quot;: &quot;Release manager&quot;,
   &quot;scope&quot;: {
     &quot;type&quot;: &quot;project&quot;,
-    &quot;id&quot;: &quot;8ab907ba-4137-4263-968d-739284de191c&quot;
+    &quot;id&quot;: &quot;fb3b3372-0926-42bd-b412-ac6ca74a8486&quot;
   },
   &quot;conditions&quot;: {
     &quot;requireMfa&quot;: false,
@@ -458,7 +458,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
   &quot;expiresAt&quot;: null,
   &quot;reason&quot;: &quot;The shop team releases to production&quot;,
   &quot;createdBy&quot;: &quot;token:docs-verifier&quot;,
-  &quot;createdAt&quot;: &quot;2026-12-26T06:44:20.929463Z&quot;,
+  &quot;createdAt&quot;: &quot;2026-12-26T08:01:37.21756Z&quot;,
   &quot;revokedAt&quot;: null
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
@@ -470,10 +470,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>assignment</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Assignment id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/identity/assignments/5c63b5ca-6cb0-498e-9c9b-2eca2c4f8caa&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/identity/assignments/b376db93-be5e-4fb0-9314-36934755d4e6&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;revoke_assignment&quot;, { params: { assignment: &quot;5c63b5ca-6cb0-498e-9c9b-2eca2c4f8caa&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;revoke_assignment&quot;, { params: { assignment: &quot;b376db93-be5e-4fb0-9314-36934755d4e6&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>revocation_refused</code>, <code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>last_super_admin</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -486,15 +486,15 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <pre data-lang="json" tabindex="0"><code>{
   &quot;principal&quot;: {
     &quot;type&quot;: &quot;group&quot;,
-    &quot;id&quot;: &quot;013529d6-c5e8-40e4-8097-09d4fe3a3fe3&quot;
+    &quot;id&quot;: &quot;7e8a7c6e-8afd-4ab1-be9d-e344a12df0b5&quot;
   },
   &quot;role&quot;: {
     &quot;type&quot;: &quot;custom&quot;,
-    &quot;id&quot;: &quot;54e55329-74d5-4fc3-95c5-1d97581c39a6&quot;
+    &quot;id&quot;: &quot;79e6616a-34be-4d4e-b36b-30465da422d7&quot;
   },
   &quot;scope&quot;: {
     &quot;type&quot;: &quot;project&quot;,
-    &quot;id&quot;: &quot;8ab907ba-4137-4263-968d-739284de191c&quot;
+    &quot;id&quot;: &quot;fb3b3372-0926-42bd-b412-ac6ca74a8486&quot;
   },
   &quot;conditions&quot;: {
     &quot;environments&quot;: [
@@ -510,7 +510,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  --data-raw '{&quot;principal&quot;:{&quot;type&quot;:&quot;group&quot;,&quot;id&quot;:&quot;013529d6-c5e8-40e4-8097-09d4fe3a3fe3&quot;},&quot;role&quot;:{&quot;type&quot;:&quot;custom&quot;,&quot;id&quot;:&quot;54e55329-74d5-4fc3-95c5-1d97581c39a6&quot;},&quot;scope&quot;:{&quot;type&quot;:&quot;project&quot;,&quot;id&quot;:&quot;8ab907ba-4137-4263-968d-739284de191c&quot;},&quot;conditions&quot;:{&quot;environments&quot;:[&quot;production&quot;],&quot;requireMfa&quot;:false},&quot;reason&quot;:&quot;The shop team releases to production&quot;}'</code></pre>
+  --data-raw '{&quot;principal&quot;:{&quot;type&quot;:&quot;group&quot;,&quot;id&quot;:&quot;7e8a7c6e-8afd-4ab1-be9d-e344a12df0b5&quot;},&quot;role&quot;:{&quot;type&quot;:&quot;custom&quot;,&quot;id&quot;:&quot;79e6616a-34be-4d4e-b36b-30465da422d7&quot;},&quot;scope&quot;:{&quot;type&quot;:&quot;project&quot;,&quot;id&quot;:&quot;fb3b3372-0926-42bd-b412-ac6ca74a8486&quot;},&quot;conditions&quot;:{&quot;environments&quot;:[&quot;production&quot;],&quot;requireMfa&quot;:false},&quot;reason&quot;:&quot;The shop team releases to production&quot;}'</code></pre>
 <p><strong>TypeScript:</strong></p>
 <pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;preview_assignment&quot;, { body /* the request body above */ });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
@@ -550,30 +550,30 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
   &quot;items&quot;: [
     {
       &quot;id&quot;: 150,
-      &quot;at&quot;: &quot;2026-12-26T06:44:38.650253Z&quot;,
-      &quot;actor&quot;: &quot;user:d098d952-d802-4b34-8144-e09404b9005c&quot;,
+      &quot;at&quot;: &quot;2026-12-26T08:01:54.953661Z&quot;,
+      &quot;actor&quot;: &quot;user:4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot;,
       &quot;actorType&quot;: &quot;user&quot;,
       &quot;actorName&quot;: &quot;ada&quot;,
       &quot;action&quot;: &quot;session.request&quot;,
       &quot;target&quot;: &quot;instance:shop/shop-db-01&quot;,
       &quot;outcome&quot;: &quot;success&quot;,
       &quot;scope&quot;: {
-        &quot;application&quot;: &quot;d7c56c28-ef4f-4996-a831-1ab307c97ea6&quot;,
-        &quot;organization&quot;: &quot;d6f16f7b-f057-45ce-aa66-071ad7742c51&quot;,
-        &quot;project&quot;: &quot;8ab907ba-4137-4263-968d-739284de191c&quot;
+        &quot;application&quot;: &quot;511b43ae-f5f7-4693-9334-64a02697e28a&quot;,
+        &quot;organization&quot;: &quot;92e34e0d-854a-4fe3-81fd-2b43579632ee&quot;,
+        &quot;project&quot;: &quot;fb3b3372-0926-42bd-b412-ac6ca74a8486&quot;
       },
       &quot;detail&quot;: {
-        &quot;approval&quot;: &quot;6d9d6952-4421-40e1-b0d4-dc38957b7ba0&quot;,
+        &quot;approval&quot;: &quot;a22f8827-0cbe-4994-9f20-a37e57e050ec&quot;,
         &quot;kind&quot;: &quot;terminal&quot;,
         &quot;name&quot;: &quot;ada&quot;,
-        &quot;requestId&quot;: &quot;3bd8f4db-9b17-4d10-8153-bda732ba55d0&quot;,
-        &quot;session&quot;: &quot;ee6bcb63-d33a-4921-96a2-0a8cbde8a48c&quot;
+        &quot;requestId&quot;: &quot;19cc7a51-182b-452e-8154-a3539f75619f&quot;,
+        &quot;session&quot;: &quot;3615d7b7-f537-4cc0-9681-41a591094618&quot;
       }
     },
     {
       &quot;id&quot;: 149,
-      &quot;at&quot;: &quot;2026-12-26T06:44:38.639204Z&quot;,
-      &quot;actor&quot;: &quot;user:443db988-6d60-41b1-9b10-04adfbdb7ef5&quot;,
+      &quot;at&quot;: &quot;2026-12-26T08:01:54.940101Z&quot;,
+      &quot;actor&quot;: &quot;user:35a3244d-20f1-4277-80fc-3c744c28103e&quot;,
       &quot;actorType&quot;: &quot;user&quot;,
       &quot;actorName&quot;: &quot;grace&quot;,
       &quot;action&quot;: &quot;approval.grant&quot;,
@@ -583,10 +583,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
       &quot;detail&quot;: {
         &quot;action&quot;: &quot;instance.console&quot;,
         &quot;emergencyAccess&quot;: true,
-        &quot;id&quot;: &quot;6d9d6952-4421-40e1-b0d4-dc38957b7ba0&quot;,
+        &quot;id&quot;: &quot;a22f8827-0cbe-4994-9f20-a37e57e050ec&quot;,
         &quot;name&quot;: &quot;grace&quot;,
-        &quot;requestId&quot;: &quot;64f91b75-f48e-4bc6-861b-714dc90ab177&quot;,
-        &quot;requester&quot;: &quot;user:d098d952-d802-4b34-8144-e09404b9005c&quot;
+        &quot;requestId&quot;: &quot;2e86624d-4cb9-4c7f-8123-ce0b2b0f206e&quot;,
+        &quot;requester&quot;: &quot;user:4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot;
       }
     }
   ],
@@ -601,7 +601,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <p><strong>Request body</strong> (JSON):</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>minutes</code></td><td>integer</td><td>yes</td><td>5–240 minutes.</td></tr><tr><td><code>reason</code></td><td>string</td><td>yes</td><td>Why; at least 10 characters. Recorded in the audit trail.</td></tr><tr><td><code>role</code></td><td>string</td><td>yes</td><td>A predefined role key, e.g. <code>fabric-administrator</code>.</td></tr><tr><td><code>userId</code></td><td>string (uuid)</td><td>yes</td><td>The person who receives it.</td></tr></tbody></table></div>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;userId&quot;: &quot;443db988-6d60-41b1-9b10-04adfbdb7ef5&quot;,
+  &quot;userId&quot;: &quot;35a3244d-20f1-4277-80fc-3c744c28103e&quot;,
   &quot;role&quot;: &quot;fabric-administrator&quot;,
   &quot;minutes&quot;: 30,
   &quot;reason&quot;: &quot;Restore access during the identity provider outage&quot;
@@ -612,17 +612,17 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  --data-raw '{&quot;userId&quot;:&quot;443db988-6d60-41b1-9b10-04adfbdb7ef5&quot;,&quot;role&quot;:&quot;fabric-administrator&quot;,&quot;minutes&quot;:30,&quot;reason&quot;:&quot;Restore access during the identity provider outage&quot;}'</code></pre>
+  --data-raw '{&quot;userId&quot;:&quot;35a3244d-20f1-4277-80fc-3c744c28103e&quot;,&quot;role&quot;:&quot;fabric-administrator&quot;,&quot;minutes&quot;:30,&quot;reason&quot;:&quot;Restore access during the identity provider outage&quot;}'</code></pre>
 <p><strong>TypeScript:</strong></p>
 <pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;grant_emergency_access&quot;, { body /* the request body above */ });</code></pre>
 <p><strong>Response <code>201</code></strong> — Created; the response describes what was created..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;id&quot;: &quot;5564532d-5e12-462f-b5cc-f5c622c16244&quot;,
+  &quot;id&quot;: &quot;92ef884a-1ebb-465f-bc1e-2b9d044746fb&quot;,
   &quot;principal&quot;: {
     &quot;type&quot;: &quot;user&quot;,
-    &quot;id&quot;: &quot;443db988-6d60-41b1-9b10-04adfbdb7ef5&quot;
+    &quot;id&quot;: &quot;35a3244d-20f1-4277-80fc-3c744c28103e&quot;
   },
   &quot;role&quot;: {
     &quot;type&quot;: &quot;builtin&quot;,
@@ -636,10 +636,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
     &quot;requireMfa&quot;: false
   },
   &quot;kind&quot;: &quot;emergency&quot;,
-  &quot;expiresAt&quot;: &quot;2026-12-26T07:14:20.970211Z&quot;,
+  &quot;expiresAt&quot;: &quot;2026-12-26T08:31:37.252549Z&quot;,
   &quot;reason&quot;: &quot;Restore access during the identity provider outage&quot;,
-  &quot;createdBy&quot;: &quot;user:d098d952-d802-4b34-8144-e09404b9005c&quot;,
-  &quot;createdAt&quot;: &quot;2026-12-26T06:44:20.970773Z&quot;,
+  &quot;createdBy&quot;: &quot;user:4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot;,
+  &quot;createdAt&quot;: &quot;2026-12-26T08:01:37.253511Z&quot;,
   &quot;revokedAt&quot;: null
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
@@ -651,22 +651,22 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Environment id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/identity/environments/34a058d8-4a55-41a5-b356-cbe820b01028/incus-project&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/identity/environments/234f3f2d-d7ad-4753-bcc8-23a6180b542c/incus-project&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;prepare_incus_project&quot;, { params: { id: &quot;34a058d8-4a55-41a5-b356-cbe820b01028&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;prepare_incus_project&quot;, { params: { id: &quot;234f3f2d-d7ad-4753-bcc8-23a6180b542c&quot; } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;environmentId&quot;: &quot;34a058d8-4a55-41a5-b356-cbe820b01028&quot;,
+  &quot;environmentId&quot;: &quot;234f3f2d-d7ad-4753-bcc8-23a6180b542c&quot;,
   &quot;incusProject&quot;: &quot;shop-prod&quot;,
   &quot;state&quot;: &quot;created&quot;,
   &quot;detail&quot;: &quot;Incus project shop-prod created by Apelora with the baseline restrictions&quot;,
   &quot;findings&quot;: [],
   &quot;limits&quot;: {
-    &quot;environmentId&quot;: &quot;34a058d8-4a55-41a5-b356-cbe820b01028&quot;,
+    &quot;environmentId&quot;: &quot;234f3f2d-d7ad-4753-bcc8-23a6180b542c&quot;,
     &quot;environment&quot;: &quot;Production&quot;,
     &quot;incusProject&quot;: &quot;shop-prod&quot;,
     &quot;result&quot;: &quot;unchanged&quot;,
@@ -692,8 +692,8 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;013529d6-c5e8-40e4-8097-09d4fe3a3fe3&quot;,
-      &quot;organizationId&quot;: &quot;d6f16f7b-f057-45ce-aa66-071ad7742c51&quot;,
+      &quot;id&quot;: &quot;7e8a7c6e-8afd-4ab1-be9d-e344a12df0b5&quot;,
+      &quot;organizationId&quot;: &quot;92e34e0d-854a-4fe3-81fd-2b43579632ee&quot;,
       &quot;name&quot;: &quot;shop-operators&quot;,
       &quot;externalName&quot;: null,
       &quot;externalSource&quot;: null,
@@ -714,7 +714,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <pre data-lang="json" tabindex="0"><code>{
   &quot;name&quot;: &quot;shop-operators&quot;,
   &quot;description&quot;: &quot;People who run the online shop&quot;,
-  &quot;organizationId&quot;: &quot;d6f16f7b-f057-45ce-aa66-071ad7742c51&quot;
+  &quot;organizationId&quot;: &quot;92e34e0d-854a-4fe3-81fd-2b43579632ee&quot;
 }</code></pre>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
@@ -722,15 +722,15 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  --data-raw '{&quot;name&quot;:&quot;shop-operators&quot;,&quot;description&quot;:&quot;People who run the online shop&quot;,&quot;organizationId&quot;:&quot;d6f16f7b-f057-45ce-aa66-071ad7742c51&quot;}'</code></pre>
+  --data-raw '{&quot;name&quot;:&quot;shop-operators&quot;,&quot;description&quot;:&quot;People who run the online shop&quot;,&quot;organizationId&quot;:&quot;92e34e0d-854a-4fe3-81fd-2b43579632ee&quot;}'</code></pre>
 <p><strong>TypeScript:</strong></p>
 <pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;create_group&quot;, { body /* the request body above */ });</code></pre>
 <p><strong>Response <code>201</code></strong> — Created; the response describes what was created..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;id&quot;: &quot;013529d6-c5e8-40e4-8097-09d4fe3a3fe3&quot;,
-  &quot;organizationId&quot;: &quot;d6f16f7b-f057-45ce-aa66-071ad7742c51&quot;,
+  &quot;id&quot;: &quot;7e8a7c6e-8afd-4ab1-be9d-e344a12df0b5&quot;,
+  &quot;organizationId&quot;: &quot;92e34e0d-854a-4fe3-81fd-2b43579632ee&quot;,
   &quot;name&quot;: &quot;shop-operators&quot;,
   &quot;externalName&quot;: null,
   &quot;externalSource&quot;: null,
@@ -747,27 +747,27 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <p><strong>Request body</strong> (JSON):</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>name</code></td><td>string</td><td>yes</td><td>The group's name in the source's tokens; for a directory, the group's full DN.</td></tr><tr><td><code>source</code></td><td>string</td><td>yes</td><td>One of the <code>sources</code> the group list names.</td></tr></tbody></table></div>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;source&quot;: &quot;directory:5fc891df-f900-496f-9d61-a459e9aac522&quot;,
+  &quot;source&quot;: &quot;directory:e77d45e8-1fef-48b5-88bd-6bea88b52d5e&quot;,
   &quot;name&quot;: &quot;cn=admins,ou=groups,dc=acme,dc=example&quot;
 }</code></pre>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X PUT &quot;$APELORA_URL/api/v1/identity/groups/b6a4b22b-d475-4675-9da0-426613eee2f3/external&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X PUT &quot;$APELORA_URL/api/v1/identity/groups/ff3a2fa0-07f9-43d3-b234-5b9005c2b326/external&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  --data-raw '{&quot;source&quot;:&quot;directory:5fc891df-f900-496f-9d61-a459e9aac522&quot;,&quot;name&quot;:&quot;cn=admins,ou=groups,dc=acme,dc=example&quot;}'</code></pre>
+  --data-raw '{&quot;source&quot;:&quot;directory:e77d45e8-1fef-48b5-88bd-6bea88b52d5e&quot;,&quot;name&quot;:&quot;cn=admins,ou=groups,dc=acme,dc=example&quot;}'</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;set_group_external&quot;, { params: { group: &quot;b6a4b22b-d475-4675-9da0-426613eee2f3&quot; }, body /* the request body above */ });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;set_group_external&quot;, { params: { group: &quot;ff3a2fa0-07f9-43d3-b234-5b9005c2b326&quot; }, body /* the request body above */ });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;id&quot;: &quot;b6a4b22b-d475-4675-9da0-426613eee2f3&quot;,
+  &quot;id&quot;: &quot;ff3a2fa0-07f9-43d3-b234-5b9005c2b326&quot;,
   &quot;organizationId&quot;: null,
   &quot;name&quot;: &quot;head-office-admins&quot;,
   &quot;externalName&quot;: &quot;cn=admins,ou=groups,dc=acme,dc=example&quot;,
-  &quot;externalSource&quot;: &quot;directory:5fc891df-f900-496f-9d61-a459e9aac522&quot;,
+  &quot;externalSource&quot;: &quot;directory:e77d45e8-1fef-48b5-88bd-6bea88b52d5e&quot;,
   &quot;needsSource&quot;: false,
   &quot;description&quot;: &quot;Administrators from the head office directory&quot;
 }</code></pre>
@@ -779,24 +779,24 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <p><strong>Needs:</strong> <code>user.view</code> or <code>group.manage</code> on the group's organisation.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>group</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Group id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/identity/groups/013529d6-c5e8-40e4-8097-09d4fe3a3fe3/members&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/identity/groups/7e8a7c6e-8afd-4ab1-be9d-e344a12df0b5/members&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;group_members&quot;, { params: { group: &quot;013529d6-c5e8-40e4-8097-09d4fe3a3fe3&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;group_members&quot;, { params: { group: &quot;7e8a7c6e-8afd-4ab1-be9d-e344a12df0b5&quot; } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;7b737a40-f8cd-4768-93da-c7e7202ef4a4&quot;,
+      &quot;id&quot;: &quot;eb31bb65-1cc6-4735-8733-9da8e444a585&quot;,
       &quot;username&quot;: &quot;lin&quot;,
       &quot;email&quot;: &quot;lin@example.org&quot;,
       &quot;displayName&quot;: &quot;Lin Chen&quot;,
       &quot;issuer&quot;: &quot;apelora:local&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T06:44:19.538133Z&quot;,
-      &quot;lastSeenAt&quot;: &quot;2026-12-26T06:44:19.93979Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-26T08:01:35.80631Z&quot;,
+      &quot;lastSeenAt&quot;: &quot;2026-12-26T08:01:36.209024Z&quot;,
       &quot;disabled&quot;: false
     }
   ]
@@ -810,10 +810,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>group</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Group id</td></tr><tr><td><code>user</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>User id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X PUT &quot;$APELORA_URL/api/v1/identity/groups/013529d6-c5e8-40e4-8097-09d4fe3a3fe3/members/7b737a40-f8cd-4768-93da-c7e7202ef4a4&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X PUT &quot;$APELORA_URL/api/v1/identity/groups/7e8a7c6e-8afd-4ab1-be9d-e344a12df0b5/members/eb31bb65-1cc6-4735-8733-9da8e444a585&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;add_group_member&quot;, { params: { group: &quot;013529d6-c5e8-40e4-8097-09d4fe3a3fe3&quot;, user: &quot;7b737a40-f8cd-4768-93da-c7e7202ef4a4&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;add_group_member&quot;, { params: { group: &quot;7e8a7c6e-8afd-4ab1-be9d-e344a12df0b5&quot;, user: &quot;eb31bb65-1cc6-4735-8733-9da8e444a585&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td>—</td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>membership_refused</code>, <code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>last_super_admin</code>, <code>managed_by_provider</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -824,10 +824,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>group</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Group id</td></tr><tr><td><code>user</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>User id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/identity/groups/013529d6-c5e8-40e4-8097-09d4fe3a3fe3/members/7b737a40-f8cd-4768-93da-c7e7202ef4a4&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/identity/groups/7e8a7c6e-8afd-4ab1-be9d-e344a12df0b5/members/eb31bb65-1cc6-4735-8733-9da8e444a585&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;remove_group_member&quot;, { params: { group: &quot;013529d6-c5e8-40e4-8097-09d4fe3a3fe3&quot;, user: &quot;7b737a40-f8cd-4768-93da-c7e7202ef4a4&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;remove_group_member&quot;, { params: { group: &quot;7e8a7c6e-8afd-4ab1-be9d-e344a12df0b5&quot;, user: &quot;eb31bb65-1cc6-4735-8733-9da8e444a585&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td>—</td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>membership_refused</code>, <code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>last_super_admin</code>, <code>managed_by_provider</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -856,17 +856,17 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;user&quot;: {
-    &quot;id&quot;: &quot;d098d952-d802-4b34-8144-e09404b9005c&quot;,
+    &quot;id&quot;: &quot;4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot;,
     &quot;username&quot;: &quot;ada&quot;,
     &quot;email&quot;: &quot;ada@example.org&quot;,
     &quot;displayName&quot;: &quot;Ada Lovelace&quot;,
     &quot;issuer&quot;: &quot;apelora:local&quot;,
-    &quot;createdAt&quot;: &quot;2026-12-26T06:44:18.708858Z&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-26T08:01:34.976724Z&quot;,
     &quot;lastSeenAt&quot;: null,
     &quot;disabled&quot;: false
   },
   &quot;setupToken&quot;: &quot;&lt;setup token, shown once&gt;&quot;,
-  &quot;setupExpiresAt&quot;: &quot;2026-12-27T06:44:18.708858Z&quot;
+  &quot;setupExpiresAt&quot;: &quot;2026-12-27T08:01:34.976724Z&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>409</code></td><td><code>approval_invalid</code>, <code>approval_required</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -877,17 +877,17 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>User id of the local account</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/identity/local-accounts/7b737a40-f8cd-4768-93da-c7e7202ef4a4/reset&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/identity/local-accounts/eb31bb65-1cc6-4735-8733-9da8e444a585/reset&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;reset_local_account&quot;, { params: { id: &quot;7b737a40-f8cd-4768-93da-c7e7202ef4a4&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;reset_local_account&quot;, { params: { id: &quot;eb31bb65-1cc6-4735-8733-9da8e444a585&quot; } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;setupToken&quot;: &quot;&lt;setup token, shown once&gt;&quot;,
-  &quot;setupExpiresAt&quot;: &quot;2026-12-27T06:44:19.981343Z&quot;
+  &quot;setupExpiresAt&quot;: &quot;2026-12-27T08:01:36.247797Z&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>approval_invalid</code>, <code>approval_required</code>, <code>mfa_unavailable</code>, <code>self_reset</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -907,17 +907,17 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;d6f16f7b-f057-45ce-aa66-071ad7742c51&quot;,
+      &quot;id&quot;: &quot;92e34e0d-854a-4fe3-81fd-2b43579632ee&quot;,
       &quot;slug&quot;: &quot;acme&quot;,
       &quot;name&quot;: &quot;Acme Corporation&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T06:44:18.601046Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-26T08:01:34.850329Z&quot;,
       &quot;disabled&quot;: false
     },
     {
       &quot;id&quot;: &quot;00000000-0000-0000-0000-000000000001&quot;,
       &quot;slug&quot;: &quot;default&quot;,
       &quot;name&quot;: &quot;Default&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T06:44:18.146411Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-26T08:01:34.337991Z&quot;,
       &quot;disabled&quot;: false
     }
   ]
@@ -947,10 +947,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;id&quot;: &quot;d6f16f7b-f057-45ce-aa66-071ad7742c51&quot;,
+  &quot;id&quot;: &quot;92e34e0d-854a-4fe3-81fd-2b43579632ee&quot;,
   &quot;slug&quot;: &quot;acme&quot;,
   &quot;name&quot;: &quot;Acme Corporation&quot;,
-  &quot;createdAt&quot;: &quot;2026-12-26T06:44:18.601046Z&quot;,
+  &quot;createdAt&quot;: &quot;2026-12-26T08:01:34.850329Z&quot;,
   &quot;disabled&quot;: false
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
@@ -968,23 +968,23 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 }</code></pre>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/identity/organizations/d6f16f7b-f057-45ce-aa66-071ad7742c51/projects&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/identity/organizations/92e34e0d-854a-4fe3-81fd-2b43579632ee/projects&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot; \
   -H &quot;Content-Type: application/json&quot; \
   --data-raw '{&quot;slug&quot;:&quot;shop&quot;,&quot;name&quot;:&quot;Online shop&quot;}'</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;create_project&quot;, { params: { org: &quot;d6f16f7b-f057-45ce-aa66-071ad7742c51&quot; }, body: { slug: &quot;shop&quot;, name: &quot;Online shop&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;create_project&quot;, { params: { org: &quot;92e34e0d-854a-4fe3-81fd-2b43579632ee&quot; }, body: { slug: &quot;shop&quot;, name: &quot;Online shop&quot; } });</code></pre>
 <p><strong>Response <code>201</code></strong> — Created; the response describes what was created..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;id&quot;: &quot;8ab907ba-4137-4263-968d-739284de191c&quot;,
-  &quot;organizationId&quot;: &quot;d6f16f7b-f057-45ce-aa66-071ad7742c51&quot;,
+  &quot;id&quot;: &quot;fb3b3372-0926-42bd-b412-ac6ca74a8486&quot;,
+  &quot;organizationId&quot;: &quot;92e34e0d-854a-4fe3-81fd-2b43579632ee&quot;,
   &quot;organizationSlug&quot;: &quot;acme&quot;,
   &quot;slug&quot;: &quot;shop&quot;,
   &quot;name&quot;: &quot;Online shop&quot;,
-  &quot;createdAt&quot;: &quot;2026-12-26T06:44:18.607045Z&quot;
+  &quot;createdAt&quot;: &quot;2026-12-26T08:01:34.85577Z&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td>—</td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -994,11 +994,11 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <p><strong>Needs:</strong> <code>registry.manage</code> on the organisation.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>org</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Organisation id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/identity/organizations/d6f16f7b-f057-45ce-aa66-071ad7742c51/registry-accounts&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/identity/organizations/92e34e0d-854a-4fe3-81fd-2b43579632ee/registry-accounts&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;registry_accounts&quot;, { params: { org: &quot;d6f16f7b-f057-45ce-aa66-071ad7742c51&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;registry_accounts&quot;, { params: { org: &quot;92e34e0d-854a-4fe3-81fd-2b43579632ee&quot; } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
@@ -1006,10 +1006,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
   &quot;configured&quot;: true,
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;39de35cc-dc54-463b-9428-ebb9983b5ad9&quot;,
+      &quot;id&quot;: &quot;02dd7aa4-0b8c-4886-9d69-bfa5a6a00482&quot;,
       &quot;server&quot;: &quot;https://images.example.com&quot;,
       &quot;username&quot;: &quot;acme-puller&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-26T06:44:21.16698Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-26T08:01:37.496199Z&quot;,
       &quot;updatedBy&quot;: &quot;token:docs-verifier&quot;,
       &quot;updatedByName&quot;: &quot;docs-verifier&quot;
     }
@@ -1035,22 +1035,22 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 }</code></pre>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X PUT &quot;$APELORA_URL/api/v1/identity/organizations/d6f16f7b-f057-45ce-aa66-071ad7742c51/registry-accounts&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X PUT &quot;$APELORA_URL/api/v1/identity/organizations/92e34e0d-854a-4fe3-81fd-2b43579632ee/registry-accounts&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot; \
   -H &quot;Content-Type: application/json&quot; \
   --data-raw '{&quot;server&quot;:&quot;https://images.example.com&quot;,&quot;username&quot;:&quot;acme-puller&quot;,&quot;password&quot;:&quot;&lt;a token that can only read images&gt;&quot;}'</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;set_registry_account&quot;, { params: { org: &quot;d6f16f7b-f057-45ce-aa66-071ad7742c51&quot; }, body /* the request body above */ });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;set_registry_account&quot;, { params: { org: &quot;92e34e0d-854a-4fe3-81fd-2b43579632ee&quot; }, body /* the request body above */ });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;account&quot;: {
-    &quot;id&quot;: &quot;39de35cc-dc54-463b-9428-ebb9983b5ad9&quot;,
+    &quot;id&quot;: &quot;02dd7aa4-0b8c-4886-9d69-bfa5a6a00482&quot;,
     &quot;server&quot;: &quot;https://images.example.com&quot;,
     &quot;username&quot;: &quot;acme-puller&quot;,
-    &quot;updatedAt&quot;: &quot;2026-12-26T06:44:21.16698Z&quot;,
+    &quot;updatedAt&quot;: &quot;2026-12-26T08:01:37.496199Z&quot;,
     &quot;updatedBy&quot;: &quot;token:docs-verifier&quot;,
     &quot;updatedByName&quot;: &quot;docs-verifier&quot;
   },
@@ -1065,10 +1065,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>org</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Organisation id.</td></tr><tr><td><code>account</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>The account's id.</td></tr><tr><td><code>confirm</code></td><td>query</td><td>string</td><td>yes</td><td>—</td><td>The registry's address, typed again by the person removing the account.</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/identity/organizations/d6f16f7b-f057-45ce-aa66-071ad7742c51/registry-accounts/39de35cc-dc54-463b-9428-ebb9983b5ad9?confirm=https%3A%2F%2Fimages.example.com&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/identity/organizations/92e34e0d-854a-4fe3-81fd-2b43579632ee/registry-accounts/02dd7aa4-0b8c-4886-9d69-bfa5a6a00482?confirm=https%3A%2F%2Fimages.example.com&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;remove_registry_account&quot;, { params: { org: &quot;d6f16f7b-f057-45ce-aa66-071ad7742c51&quot;, account: &quot;39de35cc-dc54-463b-9428-ebb9983b5ad9&quot; }, query: { confirm: &quot;https://images.example.com&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;remove_registry_account&quot;, { params: { org: &quot;92e34e0d-854a-4fe3-81fd-2b43579632ee&quot;, account: &quot;02dd7aa4-0b8c-4886-9d69-bfa5a6a00482&quot; }, query: { confirm: &quot;https://images.example.com&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>confirmation_mismatch</code>, <code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -1117,24 +1117,24 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>With options</strong> (<code>user</code>):</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/identity/personal-tokens?user=d098d952-d802-4b34-8144-e09404b9005c&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/identity/personal-tokens?user=4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;personal_tokens&quot;, { query: { user: &quot;d098d952-d802-4b34-8144-e09404b9005c&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;personal_tokens&quot;, { query: { user: &quot;4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot; } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ. Long lists are cut to their first items.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;219b2f4c-23c5-4835-998d-7afb82032f30&quot;,
+      &quot;id&quot;: &quot;9003e2e5-627b-471b-986c-5ae75d4bf85f&quot;,
       &quot;name&quot;: &quot;backup-script&quot;,
-      &quot;userId&quot;: &quot;d098d952-d802-4b34-8144-e09404b9005c&quot;,
+      &quot;userId&quot;: &quot;4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot;,
       &quot;owner&quot;: &quot;ada&quot;,
       &quot;state&quot;: &quot;active&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T06:44:20.458873Z&quot;,
-      &quot;expiresAt&quot;: &quot;2027-01-02T06:44:20.458873Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-26T08:01:36.729681Z&quot;,
+      &quot;expiresAt&quot;: &quot;2027-01-02T08:01:36.729681Z&quot;,
       &quot;lastUsedAt&quot;: null,
       &quot;revokedAt&quot;: null,
       &quot;revokedBy&quot;: null,
@@ -1143,17 +1143,17 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
       &quot;current&quot;: false
     },
     {
-      &quot;id&quot;: &quot;09992dd7-1ba1-473f-9ca8-ab470c7b2489&quot;,
+      &quot;id&quot;: &quot;0cffc777-1f21-470f-ac69-4fed033b4c1b&quot;,
       &quot;name&quot;: &quot;laptop-cli&quot;,
-      &quot;userId&quot;: &quot;d098d952-d802-4b34-8144-e09404b9005c&quot;,
+      &quot;userId&quot;: &quot;4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot;,
       &quot;owner&quot;: &quot;ada&quot;,
       &quot;state&quot;: &quot;active&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T06:44:20.445411Z&quot;,
-      &quot;expiresAt&quot;: &quot;2027-01-25T06:44:20.445411Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-26T08:01:36.717651Z&quot;,
+      &quot;expiresAt&quot;: &quot;2027-01-25T08:01:36.717651Z&quot;,
       &quot;lastUsedAt&quot;: null,
       &quot;revokedAt&quot;: null,
       &quot;revokedBy&quot;: null,
-      &quot;rotatedFrom&quot;: &quot;6281c261-46a3-4fed-a9d4-6292749341ae&quot;,
+      &quot;rotatedFrom&quot;: &quot;5c00191c-b7e0-4799-ac19-6c4337ec01d7&quot;,
       &quot;successor&quot;: null,
       &quot;current&quot;: false
     }
@@ -1169,10 +1169,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Token id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/identity/personal-tokens/219b2f4c-23c5-4835-998d-7afb82032f30&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/identity/personal-tokens/9003e2e5-627b-471b-986c-5ae75d4bf85f&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;revoke_personal_token&quot;, { params: { id: &quot;219b2f4c-23c5-4835-998d-7afb82032f30&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;revoke_personal_token&quot;, { params: { id: &quot;9003e2e5-627b-471b-986c-5ae75d4bf85f&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td>—</td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td>—</td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -1192,7 +1192,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;919fb518-d1a5-46aa-a326-30f92ef07ef8&quot;,
+      &quot;id&quot;: &quot;e22b8022-7bf0-435d-ba94-c4000a8d77dd&quot;,
       &quot;name&quot;: &quot;approve-machine-removal&quot;,
       &quot;kind&quot;: &quot;approval&quot;,
       &quot;parameters&quot;: {
@@ -1202,7 +1202,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
       },
       &quot;enabled&quot;: true,
       &quot;updatedBy&quot;: &quot;token:docs-verifier&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-26T06:44:21.001996Z&quot;
+      &quot;updatedAt&quot;: &quot;2026-12-26T08:01:37.286618Z&quot;
     }
   ]
 }</code></pre>
@@ -1237,7 +1237,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;id&quot;: &quot;919fb518-d1a5-46aa-a326-30f92ef07ef8&quot;,
+  &quot;id&quot;: &quot;e22b8022-7bf0-435d-ba94-c4000a8d77dd&quot;,
   &quot;name&quot;: &quot;approve-machine-removal&quot;,
   &quot;kind&quot;: &quot;approval&quot;,
   &quot;parameters&quot;: {
@@ -1247,7 +1247,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
   },
   &quot;enabled&quot;: true,
   &quot;updatedBy&quot;: &quot;token:docs-verifier&quot;,
-  &quot;updatedAt&quot;: &quot;2026-12-26T06:44:21.001996Z&quot;
+  &quot;updatedAt&quot;: &quot;2026-12-26T08:01:37.286618Z&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>approval_not_enforceable</code>, <code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>mfa_unavailable</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -1258,10 +1258,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Policy id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/identity/policies/919fb518-d1a5-46aa-a326-30f92ef07ef8&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/identity/policies/e22b8022-7bf0-435d-ba94-c4000a8d77dd&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;delete_policy&quot;, { params: { id: &quot;919fb518-d1a5-46aa-a326-30f92ef07ef8&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;delete_policy&quot;, { params: { id: &quot;e22b8022-7bf0-435d-ba94-c4000a8d77dd&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td>—</td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td>—</td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -1275,23 +1275,23 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>With options</strong> (<code>organization</code>):</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/identity/projects?organization=d6f16f7b-f057-45ce-aa66-071ad7742c51&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/identity/projects?organization=92e34e0d-854a-4fe3-81fd-2b43579632ee&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;projects&quot;, { query: { organization: &quot;d6f16f7b-f057-45ce-aa66-071ad7742c51&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;projects&quot;, { query: { organization: &quot;92e34e0d-854a-4fe3-81fd-2b43579632ee&quot; } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;8ab907ba-4137-4263-968d-739284de191c&quot;,
-      &quot;organizationId&quot;: &quot;d6f16f7b-f057-45ce-aa66-071ad7742c51&quot;,
+      &quot;id&quot;: &quot;fb3b3372-0926-42bd-b412-ac6ca74a8486&quot;,
+      &quot;organizationId&quot;: &quot;92e34e0d-854a-4fe3-81fd-2b43579632ee&quot;,
       &quot;organizationSlug&quot;: &quot;acme&quot;,
       &quot;slug&quot;: &quot;shop&quot;,
       &quot;name&quot;: &quot;Online shop&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T06:44:18.607045Z&quot;
+      &quot;createdAt&quot;: &quot;2026-12-26T08:01:34.85577Z&quot;
     },
     {
       &quot;id&quot;: &quot;00000000-0000-0000-0000-000000000002&quot;,
@@ -1299,7 +1299,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
       &quot;organizationSlug&quot;: &quot;default&quot;,
       &quot;slug&quot;: &quot;default&quot;,
       &quot;name&quot;: &quot;Default&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T06:44:18.146411Z&quot;
+      &quot;createdAt&quot;: &quot;2026-12-26T08:01:34.337991Z&quot;
     }
   ]
 }</code></pre>
@@ -1311,19 +1311,19 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <p><strong>Needs:</strong> <code>project.view</code> on it.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>projectId</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Apelora project id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/identity/projects/8ab907ba-4137-4263-968d-739284de191c/environments&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/identity/projects/fb3b3372-0926-42bd-b412-ac6ca74a8486/environments&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;environments&quot;, { params: { projectId: &quot;8ab907ba-4137-4263-968d-739284de191c&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;environments&quot;, { params: { projectId: &quot;fb3b3372-0926-42bd-b412-ac6ca74a8486&quot; } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;34a058d8-4a55-41a5-b356-cbe820b01028&quot;,
-      &quot;projectId&quot;: &quot;8ab907ba-4137-4263-968d-739284de191c&quot;,
+      &quot;id&quot;: &quot;234f3f2d-d7ad-4753-bcc8-23a6180b542c&quot;,
+      &quot;projectId&quot;: &quot;fb3b3372-0926-42bd-b412-ac6ca74a8486&quot;,
       &quot;slug&quot;: &quot;production&quot;,
       &quot;name&quot;: &quot;Production&quot;,
       &quot;kind&quot;: &quot;production&quot;,
@@ -1360,8 +1360,8 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
       &quot;incusDetail&quot;: &quot;Incus project shop-prod created by Apelora with the baseline restrictions&quot;
     },
     {
-      &quot;id&quot;: &quot;af63f38b-3e3c-428a-8b16-aed56ad4f1d2&quot;,
-      &quot;projectId&quot;: &quot;8ab907ba-4137-4263-968d-739284de191c&quot;,
+      &quot;id&quot;: &quot;19f91c9a-a668-4db8-ad38-a445f4e8d94f&quot;,
+      &quot;projectId&quot;: &quot;fb3b3372-0926-42bd-b412-ac6ca74a8486&quot;,
       &quot;slug&quot;: &quot;staging&quot;,
       &quot;name&quot;: &quot;Staging&quot;,
       &quot;kind&quot;: &quot;staging&quot;,
@@ -1416,19 +1416,19 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 }</code></pre>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/identity/projects/8ab907ba-4137-4263-968d-739284de191c/environments&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/identity/projects/fb3b3372-0926-42bd-b412-ac6ca74a8486/environments&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot; \
   -H &quot;Content-Type: application/json&quot; \
   --data-raw '{&quot;slug&quot;:&quot;production&quot;,&quot;name&quot;:&quot;Production&quot;,&quot;kind&quot;:&quot;production&quot;,&quot;incusProject&quot;:&quot;shop-prod&quot;}'</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;create_environment&quot;, { params: { projectId: &quot;8ab907ba-4137-4263-968d-739284de191c&quot; }, body: { slug: &quot;production&quot;, name: &quot;Production&quot;, kind: &quot;production&quot;, incusProject: &quot;shop-prod&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;create_environment&quot;, { params: { projectId: &quot;fb3b3372-0926-42bd-b412-ac6ca74a8486&quot; }, body: { slug: &quot;production&quot;, name: &quot;Production&quot;, kind: &quot;production&quot;, incusProject: &quot;shop-prod&quot; } });</code></pre>
 <p><strong>Response <code>201</code></strong> — Created; the response describes what was created..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;id&quot;: &quot;34a058d8-4a55-41a5-b356-cbe820b01028&quot;,
-  &quot;projectId&quot;: &quot;8ab907ba-4137-4263-968d-739284de191c&quot;,
+  &quot;id&quot;: &quot;234f3f2d-d7ad-4753-bcc8-23a6180b542c&quot;,
+  &quot;projectId&quot;: &quot;fb3b3372-0926-42bd-b412-ac6ca74a8486&quot;,
   &quot;slug&quot;: &quot;production&quot;,
   &quot;name&quot;: &quot;Production&quot;,
   &quot;kind&quot;: &quot;production&quot;,
@@ -1472,17 +1472,17 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <p><strong>Needs:</strong> <code>organization.view</code> (organisation) or <code>project.view</code> (project, environment) on it, or <code>quota.manage</code>.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>scope</code></td><td>path</td><td>string</td><td>yes</td><td>—</td><td>organization, project or environment</td></tr><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Its id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/identity/quotas/project/8ab907ba-4137-4263-968d-739284de191c&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/identity/quotas/project/fb3b3372-0926-42bd-b412-ac6ca74a8486&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;quota&quot;, { params: { scope: &quot;project&quot;, id: &quot;8ab907ba-4137-4263-968d-739284de191c&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;quota&quot;, { params: { scope: &quot;project&quot;, id: &quot;fb3b3372-0926-42bd-b412-ac6ca74a8486&quot; } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;kind&quot;: &quot;project&quot;,
-  &quot;id&quot;: &quot;8ab907ba-4137-4263-968d-739284de191c&quot;,
+  &quot;id&quot;: &quot;fb3b3372-0926-42bd-b412-ac6ca74a8486&quot;,
   &quot;name&quot;: &quot;Online shop&quot;,
   &quot;quota&quot;: {
     &quot;instances&quot;: 20,
@@ -1504,7 +1504,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
   },
   &quot;usageError&quot;: null,
   &quot;updatedBy&quot;: &quot;token:docs-verifier&quot;,
-  &quot;updatedAt&quot;: &quot;2026-12-26T06:44:18.668876Z&quot;,
+  &quot;updatedAt&quot;: &quot;2026-12-26T08:01:34.928541Z&quot;,
   &quot;canSet&quot;: true
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
@@ -1524,13 +1524,13 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 }</code></pre>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X PUT &quot;$APELORA_URL/api/v1/identity/quotas/project/8ab907ba-4137-4263-968d-739284de191c&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X PUT &quot;$APELORA_URL/api/v1/identity/quotas/project/fb3b3372-0926-42bd-b412-ac6ca74a8486&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot; \
   -H &quot;Content-Type: application/json&quot; \
   --data-raw '{&quot;cpu&quot;:16,&quot;memoryGib&quot;:64,&quot;diskGib&quot;:500,&quot;instances&quot;:20}'</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;set_quota&quot;, { params: { scope: &quot;project&quot;, id: &quot;8ab907ba-4137-4263-968d-739284de191c&quot; }, body: { cpu: 16, memoryGib: 64, diskGib: 500, instances: 20 } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;set_quota&quot;, { params: { scope: &quot;project&quot;, id: &quot;fb3b3372-0926-42bd-b412-ac6ca74a8486&quot; }, body: { cpu: 16, memoryGib: 64, diskGib: 500, instances: 20 } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
@@ -1543,7 +1543,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
   },
   &quot;environments&quot;: [
     {
-      &quot;environmentId&quot;: &quot;34a058d8-4a55-41a5-b356-cbe820b01028&quot;,
+      &quot;environmentId&quot;: &quot;234f3f2d-d7ad-4753-bcc8-23a6180b542c&quot;,
       &quot;environment&quot;: &quot;Production&quot;,
       &quot;incusProject&quot;: &quot;shop-prod&quot;,
       &quot;result&quot;: &quot;applied&quot;,
@@ -1556,7 +1556,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
       &quot;detail&quot;: &quot;Incus enforces these limits&quot;
     },
     {
-      &quot;environmentId&quot;: &quot;af63f38b-3e3c-428a-8b16-aed56ad4f1d2&quot;,
+      &quot;environmentId&quot;: &quot;19f91c9a-a668-4db8-ad38-a445f4e8d94f&quot;,
       &quot;environment&quot;: &quot;Staging&quot;,
       &quot;incusProject&quot;: &quot;acme-shop-staging&quot;,
       &quot;result&quot;: &quot;applied&quot;,
@@ -1658,10 +1658,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;key&quot;: &quot;custom:54e55329-74d5-4fc3-95c5-1d97581c39a6&quot;,
+  &quot;key&quot;: &quot;custom:79e6616a-34be-4d4e-b36b-30465da422d7&quot;,
   &quot;reference&quot;: {
     &quot;type&quot;: &quot;custom&quot;,
-    &quot;id&quot;: &quot;54e55329-74d5-4fc3-95c5-1d97581c39a6&quot;
+    &quot;id&quot;: &quot;79e6616a-34be-4d4e-b36b-30465da422d7&quot;
   },
   &quot;name&quot;: &quot;Release manager&quot;,
   &quot;description&quot;: &quot;Publishes and deploys application versions&quot;,
@@ -1688,10 +1688,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>role</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Custom role id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/identity/roles/0eaa73f2-999d-492f-a2f4-a8fbc5d99000&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/identity/roles/35beb8e3-2596-491b-98de-45301eb3f08a&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;delete_role&quot;, { params: { role: &quot;0eaa73f2-999d-492f-a2f4-a8fbc5d99000&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;delete_role&quot;, { params: { role: &quot;35beb8e3-2596-491b-98de-45301eb3f08a&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td>—</td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td>—</td></tr><tr><td><code>409</code></td><td>—</td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -1711,7 +1711,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;e1c08cb1-5fe8-4ddd-b865-20e0467c9697&quot;,
+      &quot;id&quot;: &quot;76ea849a-c49b-4fcd-8ec2-7e0271b89a58&quot;,
       &quot;name&quot;: &quot;ci-pipeline&quot;,
       &quot;kind&quot;: &quot;automation&quot;,
       &quot;backend&quot;: &quot;apelora&quot;,
@@ -1719,8 +1719,8 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
       &quot;credentialRef&quot;: null,
       &quot;restrictions&quot;: {},
       &quot;createdBy&quot;: &quot;token:docs-verifier&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T06:44:20.990046Z&quot;,
-      &quot;expiresAt&quot;: &quot;2027-03-26T06:44:20.99051Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-26T08:01:37.2738Z&quot;,
+      &quot;expiresAt&quot;: &quot;2027-03-26T08:01:37.274481Z&quot;,
       &quot;disabled&quot;: false,
       &quot;lastUsedAt&quot;: null,
       &quot;apiAccess&quot;: true
@@ -1755,7 +1755,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <pre data-lang="json" tabindex="0"><code>{
   &quot;token&quot;: &quot;&lt;token, shown once&gt;&quot;,
   &quot;identity&quot;: {
-    &quot;id&quot;: &quot;e1c08cb1-5fe8-4ddd-b865-20e0467c9697&quot;,
+    &quot;id&quot;: &quot;76ea849a-c49b-4fcd-8ec2-7e0271b89a58&quot;,
     &quot;name&quot;: &quot;ci-pipeline&quot;,
     &quot;kind&quot;: &quot;automation&quot;,
     &quot;backend&quot;: &quot;apelora&quot;,
@@ -1763,8 +1763,8 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
     &quot;credentialRef&quot;: null,
     &quot;restrictions&quot;: {},
     &quot;createdBy&quot;: &quot;token:docs-verifier&quot;,
-    &quot;createdAt&quot;: &quot;2026-12-26T06:44:20.990046Z&quot;,
-    &quot;expiresAt&quot;: &quot;2027-03-26T06:44:20.99051Z&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-26T08:01:37.2738Z&quot;,
+    &quot;expiresAt&quot;: &quot;2027-03-26T08:01:37.274481Z&quot;,
     &quot;disabled&quot;: false,
     &quot;lastUsedAt&quot;: null,
     &quot;apiAccess&quot;: true
@@ -1779,10 +1779,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Service identity id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/identity/service-identities/e1c08cb1-5fe8-4ddd-b865-20e0467c9697/disable&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/identity/service-identities/76ea849a-c49b-4fcd-8ec2-7e0271b89a58/disable&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;disable_service_identity&quot;, { params: { id: &quot;e1c08cb1-5fe8-4ddd-b865-20e0467c9697&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;disable_service_identity&quot;, { params: { id: &quot;76ea849a-c49b-4fcd-8ec2-7e0271b89a58&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td>—</td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td>—</td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -1793,10 +1793,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Service identity id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/identity/service-identities/e1c08cb1-5fe8-4ddd-b865-20e0467c9697/enable&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/identity/service-identities/76ea849a-c49b-4fcd-8ec2-7e0271b89a58/enable&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;enable_service_identity&quot;, { params: { id: &quot;e1c08cb1-5fe8-4ddd-b865-20e0467c9697&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;enable_service_identity&quot;, { params: { id: &quot;76ea849a-c49b-4fcd-8ec2-7e0271b89a58&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td>—</td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td>—</td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -1900,7 +1900,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;5fc891df-f900-496f-9d61-a459e9aac522&quot;,
+      &quot;id&quot;: &quot;e77d45e8-1fef-48b5-88bd-6bea88b52d5e&quot;,
       &quot;name&quot;: &quot;Head office directory&quot;,
       &quot;url&quot;: &quot;ldaps://ldap.example.invalid&quot;,
       &quot;startTls&quot;: false,
@@ -1953,7 +1953,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;id&quot;: &quot;5fc891df-f900-496f-9d61-a459e9aac522&quot;,
+  &quot;id&quot;: &quot;e77d45e8-1fef-48b5-88bd-6bea88b52d5e&quot;,
   &quot;name&quot;: &quot;Head office directory&quot;,
   &quot;url&quot;: &quot;ldaps://ldap.example.invalid&quot;,
   &quot;startTls&quot;: false,
@@ -1996,18 +1996,18 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 }</code></pre>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X PUT &quot;$APELORA_URL/api/v1/identity/sign-in/directories/5fc891df-f900-496f-9d61-a459e9aac522&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X PUT &quot;$APELORA_URL/api/v1/identity/sign-in/directories/e77d45e8-1fef-48b5-88bd-6bea88b52d5e&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot; \
   -H &quot;Content-Type: application/json&quot; \
   --data-raw '{&quot;name&quot;:&quot;Head office directory&quot;,&quot;url&quot;:&quot;ldaps://ldap.example.invalid&quot;,&quot;bindTemplate&quot;:&quot;uid={username},ou=people,dc=acme,dc=example&quot;,&quot;baseDn&quot;:&quot;dc=acme,dc=example&quot;,&quot;groupBaseDn&quot;:&quot;ou=groups,dc=acme,dc=example&quot;,&quot;enabled&quot;:false,&quot;startTls&quot;:false,&quot;emailAttribute&quot;:&quot;mail&quot;}'</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;update_directory&quot;, { params: { id: &quot;5fc891df-f900-496f-9d61-a459e9aac522&quot; }, body /* the request body above */ });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;update_directory&quot;, { params: { id: &quot;e77d45e8-1fef-48b5-88bd-6bea88b52d5e&quot; }, body /* the request body above */ });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;id&quot;: &quot;5fc891df-f900-496f-9d61-a459e9aac522&quot;,
+  &quot;id&quot;: &quot;e77d45e8-1fef-48b5-88bd-6bea88b52d5e&quot;,
   &quot;name&quot;: &quot;Head office directory&quot;,
   &quot;url&quot;: &quot;ldaps://ldap.example.invalid&quot;,
   &quot;startTls&quot;: false,
@@ -2038,10 +2038,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Directory id</td></tr><tr><td><code>confirm</code></td><td>query</td><td>string</td><td>yes</td><td>—</td><td>The directory's name again.</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/identity/sign-in/directories/5fc891df-f900-496f-9d61-a459e9aac522?confirm=Head+office+directory&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/identity/sign-in/directories/e77d45e8-1fef-48b5-88bd-6bea88b52d5e?confirm=Head+office+directory&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;delete_directory&quot;, { params: { id: &quot;5fc891df-f900-496f-9d61-a459e9aac522&quot; }, query: { confirm: &quot;Head office directory&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;delete_directory&quot;, { params: { id: &quot;e77d45e8-1fef-48b5-88bd-6bea88b52d5e&quot; }, query: { confirm: &quot;Head office directory&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>confirmation_mismatch</code>, <code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>approval_invalid</code>, <code>approval_required</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -2142,7 +2142,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;id&quot;: &quot;38391886-0d23-4d33-8dce-45751e6ad60d&quot;,
+  &quot;id&quot;: &quot;4b9bed82-a54d-46d9-bb02-1bed17dfd906&quot;,
   &quot;source&quot;: &quot;console&quot;,
   &quot;name&quot;: &quot;Company sign-in&quot;,
   &quot;issuer&quot;: &quot;https://login.example.invalid/realms/acme&quot;,
@@ -2170,7 +2170,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
   &quot;updatedBy&quot;: &quot;token:docs-verifier&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>409</code></td><td><code>already_exists</code>, <code>approval_invalid</code>, <code>approval_required</code>, <code>conflict</code>, <code>mfa_unavailable</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>409</code></td><td><code>already_exists</code>, <code>approval_invalid</code>, <code>approval_required</code>, <code>conflict</code>, <code>mfa_unavailable</code>, <code>would_lock_out</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
 <h3 id="put-apiv1identitysign-inprovidersid"><code>PUT /api/v1/identity/sign-in/providers/{id}</code></h3>
 <p>Changes a provider saved in the Console. Needs <code>platform.security.manage</code>; audited.</p>
 <p><strong>Operation ID:</strong> <code>update_identity_provider</code></p>
@@ -2196,18 +2196,18 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 }</code></pre>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X PUT &quot;$APELORA_URL/api/v1/identity/sign-in/providers/38391886-0d23-4d33-8dce-45751e6ad60d&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X PUT &quot;$APELORA_URL/api/v1/identity/sign-in/providers/4b9bed82-a54d-46d9-bb02-1bed17dfd906&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot; \
   -H &quot;Content-Type: application/json&quot; \
   --data-raw '{&quot;name&quot;:&quot;Company sign-in&quot;,&quot;issuer&quot;:&quot;https://login.example.invalid/realms/acme&quot;,&quot;audiences&quot;:[&quot;apelora&quot;],&quot;clientId&quot;:&quot;apelora-console&quot;,&quot;scopes&quot;:[&quot;openid&quot;,&quot;profile&quot;,&quot;email&quot;,&quot;groups&quot;],&quot;groupsClaim&quot;:&quot;groups&quot;,&quot;enabled&quot;:false}'</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;update_identity_provider&quot;, { params: { id: &quot;38391886-0d23-4d33-8dce-45751e6ad60d&quot; }, body /* the request body above */ });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;update_identity_provider&quot;, { params: { id: &quot;4b9bed82-a54d-46d9-bb02-1bed17dfd906&quot; }, body /* the request body above */ });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;id&quot;: &quot;38391886-0d23-4d33-8dce-45751e6ad60d&quot;,
+  &quot;id&quot;: &quot;4b9bed82-a54d-46d9-bb02-1bed17dfd906&quot;,
   &quot;source&quot;: &quot;console&quot;,
   &quot;name&quot;: &quot;Company sign-in&quot;,
   &quot;issuer&quot;: &quot;https://login.example.invalid/realms/acme&quot;,
@@ -2244,10 +2244,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Provider id</td></tr><tr><td><code>confirm</code></td><td>query</td><td>string</td><td>yes</td><td>—</td><td>The provider's name again.</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/identity/sign-in/providers/38391886-0d23-4d33-8dce-45751e6ad60d?confirm=Company+sign-in&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/identity/sign-in/providers/4b9bed82-a54d-46d9-bb02-1bed17dfd906?confirm=Company+sign-in&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;delete_identity_provider&quot;, { params: { id: &quot;38391886-0d23-4d33-8dce-45751e6ad60d&quot; }, query: { confirm: &quot;Company sign-in&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;delete_identity_provider&quot;, { params: { id: &quot;4b9bed82-a54d-46d9-bb02-1bed17dfd906&quot; }, query: { confirm: &quot;Company sign-in&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td><code>confirmation_mismatch</code>, <code>invalid_request</code></td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>409</code></td><td><code>approval_invalid</code>, <code>approval_required</code>, <code>mfa_unavailable</code>, <code>would_lock_out</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -2261,36 +2261,36 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>With options</strong> (<code>user</code>):</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/identity/sign-ins?user=d098d952-d802-4b34-8144-e09404b9005c&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X GET &quot;$APELORA_URL/api/v1/identity/sign-ins?user=4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;sign_ins&quot;, { query: { user: &quot;d098d952-d802-4b34-8144-e09404b9005c&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;sign_ins&quot;, { query: { user: &quot;4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot; } });</code></pre>
 <p><strong>Response <code>200</code></strong> — Done; the response holds the result..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ. Long lists are cut to their first items.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;f79dd333-61e3-4a49-b95a-9867d50ebfe4&quot;,
-      &quot;userId&quot;: &quot;d098d952-d802-4b34-8144-e09404b9005c&quot;,
+      &quot;id&quot;: &quot;8bd69eb6-7579-4c59-a9b8-d0be98845a41&quot;,
+      &quot;userId&quot;: &quot;4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot;,
       &quot;person&quot;: &quot;ada&quot;,
       &quot;method&quot;: &quot;password&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T06:44:19.118343Z&quot;,
-      &quot;lastUsedAt&quot;: &quot;2026-12-26T06:44:20.396465Z&quot;,
-      &quot;expiresAt&quot;: &quot;2026-12-26T14:44:19.118343Z&quot;,
-      &quot;endsAt&quot;: &quot;2026-12-26T07:44:20.396465Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-26T08:01:35.383307Z&quot;,
+      &quot;lastUsedAt&quot;: &quot;2026-12-26T08:01:36.668546Z&quot;,
+      &quot;expiresAt&quot;: &quot;2026-12-26T16:01:35.383307Z&quot;,
+      &quot;endsAt&quot;: &quot;2026-12-26T09:01:36.668546Z&quot;,
       &quot;current&quot;: false
     },
     {
-      &quot;id&quot;: &quot;0d5c3255-55aa-4cbb-8373-b8307682d0b4&quot;,
-      &quot;userId&quot;: &quot;d098d952-d802-4b34-8144-e09404b9005c&quot;,
+      &quot;id&quot;: &quot;8d819736-1811-482f-a7c4-4c5348f1ce9d&quot;,
+      &quot;userId&quot;: &quot;4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot;,
       &quot;person&quot;: &quot;ada&quot;,
       &quot;method&quot;: &quot;password&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T06:44:20.391263Z&quot;,
-      &quot;lastUsedAt&quot;: &quot;2026-12-26T06:44:20.391263Z&quot;,
-      &quot;expiresAt&quot;: &quot;2026-12-26T14:44:20.391263Z&quot;,
-      &quot;endsAt&quot;: &quot;2026-12-26T07:44:20.391263Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-26T08:01:36.663516Z&quot;,
+      &quot;lastUsedAt&quot;: &quot;2026-12-26T08:01:36.663516Z&quot;,
+      &quot;expiresAt&quot;: &quot;2026-12-26T16:01:36.663516Z&quot;,
+      &quot;endsAt&quot;: &quot;2026-12-26T09:01:36.663516Z&quot;,
       &quot;current&quot;: false
     }
   ],
@@ -2307,10 +2307,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Session id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/identity/sign-ins/7213267c-4b07-4ef5-a1af-5ed8a149c809&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/identity/sign-ins/5d09eb74-5eb3-4332-a624-577b61448c5c&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;end_sign_in&quot;, { params: { id: &quot;7213267c-4b07-4ef5-a1af-5ed8a149c809&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;end_sign_in&quot;, { params: { id: &quot;5d09eb74-5eb3-4332-a624-577b61448c5c&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td>—</td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -2330,7 +2330,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-26T06:44:18.690699Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-26T08:01:34.951803Z&quot;
   },
   &quot;adminConfigured&quot;: true,
   &quot;baseline&quot;: {
@@ -2362,7 +2362,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
   },
   &quot;organizations&quot;: [
     {
-      &quot;id&quot;: &quot;d6f16f7b-f057-45ce-aa66-071ad7742c51&quot;,
+      &quot;id&quot;: &quot;92e34e0d-854a-4fe3-81fd-2b43579632ee&quot;,
       &quot;slug&quot;: &quot;acme&quot;,
       &quot;name&quot;: &quot;Acme Corporation&quot;,
       &quot;quota&quot;: null,
@@ -2375,7 +2375,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
       &quot;canSetQuota&quot;: true,
       &quot;projects&quot;: [
         {
-          &quot;id&quot;: &quot;8ab907ba-4137-4263-968d-739284de191c&quot;,
+          &quot;id&quot;: &quot;fb3b3372-0926-42bd-b412-ac6ca74a8486&quot;,
           &quot;slug&quot;: &quot;shop&quot;,
           &quot;name&quot;: &quot;Online shop&quot;,
           &quot;quota&quot;: {
@@ -2393,14 +2393,14 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
           &quot;canSetQuota&quot;: true,
           &quot;environments&quot;: [
             {
-              &quot;id&quot;: &quot;34a058d8-4a55-41a5-b356-cbe820b01028&quot;,
+              &quot;id&quot;: &quot;234f3f2d-d7ad-4753-bcc8-23a6180b542c&quot;,
               &quot;slug&quot;: &quot;production&quot;,
               &quot;name&quot;: &quot;Production&quot;,
               &quot;kind&quot;: &quot;production&quot;,
               &quot;incusProject&quot;: &quot;shop-prod&quot;,
               &quot;incusState&quot;: &quot;created&quot;,
               &quot;incusDetail&quot;: &quot;Incus project shop-prod created by Apelora with the baseline restrictions&quot;,
-              &quot;checkedAt&quot;: &quot;2026-12-26T06:44:18.674459Z&quot;,
+              &quot;checkedAt&quot;: &quot;2026-12-26T08:01:34.934489Z&quot;,
               &quot;quota&quot;: null,
               &quot;effective&quot;: {
                 &quot;instances&quot;: 20,
@@ -2473,14 +2473,14 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
               &quot;canPrepare&quot;: true
             },
             {
-              &quot;id&quot;: &quot;af63f38b-3e3c-428a-8b16-aed56ad4f1d2&quot;,
+              &quot;id&quot;: &quot;19f91c9a-a668-4db8-ad38-a445f4e8d94f&quot;,
               &quot;slug&quot;: &quot;staging&quot;,
               &quot;name&quot;: &quot;Staging&quot;,
               &quot;kind&quot;: &quot;staging&quot;,
               &quot;incusProject&quot;: &quot;acme-shop-staging&quot;,
               &quot;incusState&quot;: &quot;created&quot;,
               &quot;incusDetail&quot;: &quot;Incus project acme-shop-staging created by Apelora with the baseline restrictions&quot;,
-              &quot;checkedAt&quot;: &quot;2026-12-26T06:44:18.677871Z&quot;,
+              &quot;checkedAt&quot;: &quot;2026-12-26T08:01:34.938307Z&quot;,
               &quot;quota&quot;: null,
               &quot;effective&quot;: {
                 &quot;instances&quot;: 20,
@@ -2665,23 +2665,23 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;d098d952-d802-4b34-8144-e09404b9005c&quot;,
+      &quot;id&quot;: &quot;4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot;,
       &quot;username&quot;: &quot;ada&quot;,
       &quot;email&quot;: &quot;ada@example.org&quot;,
       &quot;displayName&quot;: &quot;Ada Lovelace&quot;,
       &quot;issuer&quot;: &quot;apelora:local&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T06:44:18.708858Z&quot;,
-      &quot;lastSeenAt&quot;: &quot;2026-12-26T06:44:19.118343Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-26T08:01:34.976724Z&quot;,
+      &quot;lastSeenAt&quot;: &quot;2026-12-26T08:01:35.383307Z&quot;,
       &quot;disabled&quot;: false
     },
     {
-      &quot;id&quot;: &quot;443db988-6d60-41b1-9b10-04adfbdb7ef5&quot;,
+      &quot;id&quot;: &quot;35a3244d-20f1-4277-80fc-3c744c28103e&quot;,
       &quot;username&quot;: &quot;grace&quot;,
       &quot;email&quot;: &quot;grace@example.org&quot;,
       &quot;displayName&quot;: &quot;Grace Hopper&quot;,
       &quot;issuer&quot;: &quot;apelora:local&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T06:44:19.127522Z&quot;,
-      &quot;lastSeenAt&quot;: &quot;2026-12-26T06:44:19.530741Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-26T08:01:35.392702Z&quot;,
+      &quot;lastSeenAt&quot;: &quot;2026-12-26T08:01:35.798356Z&quot;,
       &quot;disabled&quot;: false
     }
   ]
@@ -2695,10 +2695,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>user</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>User id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/identity/users/7b737a40-f8cd-4768-93da-c7e7202ef4a4/disable&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/identity/users/eb31bb65-1cc6-4735-8733-9da8e444a585/disable&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;disable_user&quot;, { params: { user: &quot;7b737a40-f8cd-4768-93da-c7e7202ef4a4&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;disable_user&quot;, { params: { user: &quot;eb31bb65-1cc6-4735-8733-9da8e444a585&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td>—</td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td>—</td></tr><tr><td><code>409</code></td><td><code>last_super_admin</code>, <code>self_lockout</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -2709,10 +2709,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>user</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>User id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/identity/users/7b737a40-f8cd-4768-93da-c7e7202ef4a4/enable&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/identity/users/eb31bb65-1cc6-4735-8733-9da8e444a585/enable&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;enable_user&quot;, { params: { user: &quot;7b737a40-f8cd-4768-93da-c7e7202ef4a4&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;enable_user&quot;, { params: { user: &quot;eb31bb65-1cc6-4735-8733-9da8e444a585&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td>—</td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td>—</td></tr><tr><td><code>409</code></td><td><code>last_super_admin</code>, <code>self_lockout</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -2733,13 +2733,13 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;d098d952-d802-4b34-8144-e09404b9005c&quot;,
+      &quot;id&quot;: &quot;4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot;,
       &quot;username&quot;: &quot;ada&quot;,
       &quot;email&quot;: &quot;ada@example.org&quot;,
       &quot;displayName&quot;: &quot;Ada Lovelace&quot;,
       &quot;issuer&quot;: &quot;apelora:local&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T06:44:18.708858Z&quot;,
-      &quot;lastSeenAt&quot;: &quot;2026-12-26T06:44:19.118343Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-26T08:01:34.976724Z&quot;,
+      &quot;lastSeenAt&quot;: &quot;2026-12-26T08:01:35.383307Z&quot;,
       &quot;disabled&quot;: false
     }
   ]
@@ -2782,7 +2782,7 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;enabled&quot;: true,
-  &quot;since&quot;: &quot;2026-12-26T06:44:39.564757Z&quot;,
+  &quot;since&quot;: &quot;2026-12-26T08:01:55.86061Z&quot;,
   &quot;recoveryCodes&quot;: 10
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
@@ -2883,25 +2883,25 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;f79dd333-61e3-4a49-b95a-9867d50ebfe4&quot;,
-      &quot;userId&quot;: &quot;d098d952-d802-4b34-8144-e09404b9005c&quot;,
+      &quot;id&quot;: &quot;8bd69eb6-7579-4c59-a9b8-d0be98845a41&quot;,
+      &quot;userId&quot;: &quot;4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot;,
       &quot;person&quot;: &quot;ada&quot;,
       &quot;method&quot;: &quot;password&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T06:44:19.118343Z&quot;,
-      &quot;lastUsedAt&quot;: &quot;2026-12-26T06:44:20.396465Z&quot;,
-      &quot;expiresAt&quot;: &quot;2026-12-26T14:44:19.118343Z&quot;,
-      &quot;endsAt&quot;: &quot;2026-12-26T07:44:20.396465Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-26T08:01:35.383307Z&quot;,
+      &quot;lastUsedAt&quot;: &quot;2026-12-26T08:01:36.668546Z&quot;,
+      &quot;expiresAt&quot;: &quot;2026-12-26T16:01:35.383307Z&quot;,
+      &quot;endsAt&quot;: &quot;2026-12-26T09:01:36.668546Z&quot;,
       &quot;current&quot;: true
     },
     {
-      &quot;id&quot;: &quot;0d5c3255-55aa-4cbb-8373-b8307682d0b4&quot;,
-      &quot;userId&quot;: &quot;d098d952-d802-4b34-8144-e09404b9005c&quot;,
+      &quot;id&quot;: &quot;8d819736-1811-482f-a7c4-4c5348f1ce9d&quot;,
+      &quot;userId&quot;: &quot;4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot;,
       &quot;person&quot;: &quot;ada&quot;,
       &quot;method&quot;: &quot;password&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T06:44:20.391263Z&quot;,
-      &quot;lastUsedAt&quot;: &quot;2026-12-26T06:44:20.391263Z&quot;,
-      &quot;expiresAt&quot;: &quot;2026-12-26T14:44:20.391263Z&quot;,
-      &quot;endsAt&quot;: &quot;2026-12-26T07:44:20.391263Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-26T08:01:36.663516Z&quot;,
+      &quot;lastUsedAt&quot;: &quot;2026-12-26T08:01:36.663516Z&quot;,
+      &quot;expiresAt&quot;: &quot;2026-12-26T16:01:36.663516Z&quot;,
+      &quot;endsAt&quot;: &quot;2026-12-26T09:01:36.663516Z&quot;,
       &quot;current&quot;: false
     }
   ],
@@ -2918,10 +2918,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Session id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/me/sign-ins/0d5c3255-55aa-4cbb-8373-b8307682d0b4&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/me/sign-ins/8d819736-1811-482f-a7c4-4c5348f1ce9d&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;end_my_sign_in&quot;, { params: { id: &quot;0d5c3255-55aa-4cbb-8373-b8307682d0b4&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;end_my_sign_in&quot;, { params: { id: &quot;8d819736-1811-482f-a7c4-4c5348f1ce9d&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td>—</td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>people_only</code>, <code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td><code>not_found</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -2941,13 +2941,13 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;6281c261-46a3-4fed-a9d4-6292749341ae&quot;,
+      &quot;id&quot;: &quot;5c00191c-b7e0-4799-ac19-6c4337ec01d7&quot;,
       &quot;name&quot;: &quot;laptop-cli&quot;,
-      &quot;userId&quot;: &quot;d098d952-d802-4b34-8144-e09404b9005c&quot;,
+      &quot;userId&quot;: &quot;4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot;,
       &quot;owner&quot;: &quot;ada&quot;,
       &quot;state&quot;: &quot;active&quot;,
-      &quot;createdAt&quot;: &quot;2026-12-26T06:44:20.429437Z&quot;,
-      &quot;expiresAt&quot;: &quot;2027-01-25T06:44:20.429437Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-26T08:01:36.703341Z&quot;,
+      &quot;expiresAt&quot;: &quot;2027-01-25T08:01:36.703341Z&quot;,
       &quot;lastUsedAt&quot;: null,
       &quot;revokedAt&quot;: null,
       &quot;revokedBy&quot;: null,
@@ -2985,13 +2985,13 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <pre data-lang="json" tabindex="0"><code>{
   &quot;token&quot;: &quot;&lt;token, shown once&gt;&quot;,
   &quot;info&quot;: {
-    &quot;id&quot;: &quot;6281c261-46a3-4fed-a9d4-6292749341ae&quot;,
+    &quot;id&quot;: &quot;5c00191c-b7e0-4799-ac19-6c4337ec01d7&quot;,
     &quot;name&quot;: &quot;laptop-cli&quot;,
-    &quot;userId&quot;: &quot;d098d952-d802-4b34-8144-e09404b9005c&quot;,
+    &quot;userId&quot;: &quot;4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot;,
     &quot;owner&quot;: &quot;ada&quot;,
     &quot;state&quot;: &quot;active&quot;,
-    &quot;createdAt&quot;: &quot;2026-12-26T06:44:20.429437Z&quot;,
-    &quot;expiresAt&quot;: &quot;2027-01-25T06:44:20.429437Z&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-26T08:01:36.703341Z&quot;,
+    &quot;expiresAt&quot;: &quot;2027-01-25T08:01:36.703341Z&quot;,
     &quot;lastUsedAt&quot;: null,
     &quot;revokedAt&quot;: null,
     &quot;revokedBy&quot;: null,
@@ -3009,10 +3009,10 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Token id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/me/tokens/09992dd7-1ba1-473f-9ca8-ab470c7b2489&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/me/tokens/0cffc777-1f21-470f-ac69-4fed033b4c1b&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;revoke_my_token&quot;, { params: { id: &quot;09992dd7-1ba1-473f-9ca8-ab470c7b2489&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;revoke_my_token&quot;, { params: { id: &quot;0cffc777-1f21-470f-ac69-4fed033b4c1b&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td>—</td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>people_only</code>, <code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td>—</td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
@@ -3029,46 +3029,46 @@ user,grace,grace@example.org,local,yes,Fabric Administrator,builtin,,platform,,,
 }</code></pre>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/me/tokens/6281c261-46a3-4fed-a9d4-6292749341ae/rotate&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/me/tokens/5c00191c-b7e0-4799-ac19-6c4337ec01d7/rotate&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot; \
   -H &quot;Accept: application/json&quot; \
   -H &quot;Content-Type: application/json&quot; \
   --data-raw '{&quot;expiresInDays&quot;:30,&quot;overlapMinutes&quot;:60}'</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;rotate_my_token&quot;, { params: { id: &quot;6281c261-46a3-4fed-a9d4-6292749341ae&quot; }, body: { expiresInDays: 30, overlapMinutes: 60 } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>const result = await client.request(&quot;rotate_my_token&quot;, { params: { id: &quot;5c00191c-b7e0-4799-ac19-6c4337ec01d7&quot; }, body: { expiresInDays: 30, overlapMinutes: 60 } });</code></pre>
 <p><strong>Response <code>201</code></strong> — Created; the response describes what was created..</p>
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;token&quot;: &quot;&lt;token, shown once&gt;&quot;,
   &quot;info&quot;: {
-    &quot;id&quot;: &quot;09992dd7-1ba1-473f-9ca8-ab470c7b2489&quot;,
+    &quot;id&quot;: &quot;0cffc777-1f21-470f-ac69-4fed033b4c1b&quot;,
     &quot;name&quot;: &quot;laptop-cli&quot;,
-    &quot;userId&quot;: &quot;d098d952-d802-4b34-8144-e09404b9005c&quot;,
+    &quot;userId&quot;: &quot;4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot;,
     &quot;owner&quot;: &quot;ada&quot;,
     &quot;state&quot;: &quot;active&quot;,
-    &quot;createdAt&quot;: &quot;2026-12-26T06:44:20.445411Z&quot;,
-    &quot;expiresAt&quot;: &quot;2027-01-25T06:44:20.445411Z&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-26T08:01:36.717651Z&quot;,
+    &quot;expiresAt&quot;: &quot;2027-01-25T08:01:36.717651Z&quot;,
     &quot;lastUsedAt&quot;: null,
     &quot;revokedAt&quot;: null,
     &quot;revokedBy&quot;: null,
-    &quot;rotatedFrom&quot;: &quot;6281c261-46a3-4fed-a9d4-6292749341ae&quot;,
+    &quot;rotatedFrom&quot;: &quot;5c00191c-b7e0-4799-ac19-6c4337ec01d7&quot;,
     &quot;successor&quot;: null,
     &quot;current&quot;: false
   },
   &quot;previous&quot;: {
-    &quot;id&quot;: &quot;6281c261-46a3-4fed-a9d4-6292749341ae&quot;,
+    &quot;id&quot;: &quot;5c00191c-b7e0-4799-ac19-6c4337ec01d7&quot;,
     &quot;name&quot;: &quot;laptop-cli&quot;,
-    &quot;userId&quot;: &quot;d098d952-d802-4b34-8144-e09404b9005c&quot;,
+    &quot;userId&quot;: &quot;4dfc5bef-e891-4efd-a7c8-23e62f67638a&quot;,
     &quot;owner&quot;: &quot;ada&quot;,
     &quot;state&quot;: &quot;rotating&quot;,
-    &quot;createdAt&quot;: &quot;2026-12-26T06:44:20.429437Z&quot;,
-    &quot;expiresAt&quot;: &quot;2026-12-26T07:44:20.445411Z&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-26T08:01:36.703341Z&quot;,
+    &quot;expiresAt&quot;: &quot;2026-12-26T09:01:36.717651Z&quot;,
     &quot;lastUsedAt&quot;: null,
     &quot;revokedAt&quot;: null,
     &quot;revokedBy&quot;: null,
     &quot;rotatedFrom&quot;: null,
-    &quot;successor&quot;: &quot;09992dd7-1ba1-473f-9ca8-ab470c7b2489&quot;,
+    &quot;successor&quot;: &quot;0cffc777-1f21-470f-ac69-4fed033b4c1b&quot;,
     &quot;current&quot;: false
   }
 }</code></pre>

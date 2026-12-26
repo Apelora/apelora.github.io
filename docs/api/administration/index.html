@@ -101,14 +101,14 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;items&quot;: [
     {
-      &quot;id&quot;: &quot;72c3a709-1ea9-4e62-a1cb-101f69de0d82&quot;,
+      &quot;id&quot;: &quot;19e0f4e2-985c-463a-b195-8a76258e2a29&quot;,
       &quot;name&quot;: &quot;docs-verifier&quot;,
       &quot;role&quot;: &quot;fabric-admin&quot;,
       &quot;legacy&quot;: true,
-      &quot;createdAt&quot;: &quot;2026-12-26T06:44:18.390096Z&quot;,
-      &quot;expiresAt&quot;: &quot;2026-12-27T06:44:18.390451Z&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-26T08:01:34.580532Z&quot;,
+      &quot;expiresAt&quot;: &quot;2026-12-27T08:01:34.581183Z&quot;,
       &quot;revokedAt&quot;: null,
-      &quot;lastUsedAt&quot;: &quot;2026-12-26T06:44:21.104034Z&quot;
+      &quot;lastUsedAt&quot;: &quot;2026-12-26T08:01:37.42033Z&quot;
     }
   ]
 }</code></pre>
@@ -149,12 +149,12 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/tokens&quot; \
 <pre data-lang="json" tabindex="0"><code>{
   &quot;token&quot;: &quot;&lt;token, shown once&gt;&quot;,
   &quot;info&quot;: {
-    &quot;id&quot;: &quot;f5eeb236-3287-4502-8d83-a2fb3283f3ac&quot;,
+    &quot;id&quot;: &quot;c82494a9-918a-4575-a1cb-66487bd9c4a0&quot;,
     &quot;name&quot;: &quot;monitoring&quot;,
     &quot;role&quot;: &quot;operator&quot;,
     &quot;legacy&quot;: true,
-    &quot;createdAt&quot;: &quot;2026-12-26T06:44:21.107597Z&quot;,
-    &quot;expiresAt&quot;: &quot;2027-03-26T06:44:21.10797Z&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-26T08:01:37.424058Z&quot;,
+    &quot;expiresAt&quot;: &quot;2027-03-26T08:01:37.424765Z&quot;,
     &quot;revokedAt&quot;: null,
     &quot;lastUsedAt&quot;: null
   }
@@ -168,10 +168,10 @@ curl --fail-with-body -sS -X POST &quot;$APELORA_URL/api/v1/tokens&quot; \
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Parameter</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>string (uuid)</td><td>yes</td><td>—</td><td>Token id</td></tr></tbody></table></div>
 <p><strong>Example request.</strong> Replace sample names, IDs and body values with resources and settings from your installation.</p>
 <p>This request can change state. Check permissions, prerequisites and any required approval before running it.</p>
-<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/tokens/f5eeb236-3287-4502-8d83-a2fb3283f3ac&quot; \
+<pre data-lang="sh" tabindex="0"><code>curl --fail-with-body -sS -X DELETE &quot;$APELORA_URL/api/v1/tokens/c82494a9-918a-4575-a1cb-66487bd9c4a0&quot; \
   -H &quot;Authorization: Bearer $APELORA_TOKEN&quot;</code></pre>
 <p><strong>TypeScript:</strong></p>
-<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;revoke_token&quot;, { params: { id: &quot;f5eeb236-3287-4502-8d83-a2fb3283f3ac&quot; } });</code></pre>
+<pre data-lang="ts" tabindex="0"><code>await client.request(&quot;revoke_token&quot;, { params: { id: &quot;c82494a9-918a-4575-a1cb-66487bd9c4a0&quot; } });</code></pre>
 <p><strong>Response <code>204</code></strong> — Done; nothing is returned., with no body.</p>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>400</code></td><td>—</td></tr><tr><td><code>401</code></td><td><code>unauthenticated</code>, <code>invalid_token</code></td></tr><tr><td><code>403</code></td><td><code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>404</code></td><td>—</td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code></td></tr></tbody></table></div>
