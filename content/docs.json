@@ -161,7 +161,8 @@
       "adr/0034-your-own-images-are-looked-up-and-pinned",
       "adr/0035-registry-accounts-belong-to-an-organisation",
       "adr/0036-open-sessions-are-recorded-in-the-database",
-      "adr/0037-limits-on-guessing-are-counted-in-the-database"
+      "adr/0037-limits-on-guessing-are-counted-in-the-database",
+      "adr/0038-the-services-follow-the-database-server-that-takes-changes"
     ],
     "contribute": [
       "development/TEST-CLUSTER",
