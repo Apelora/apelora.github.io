@@ -101,7 +101,9 @@ stays a drawing.</li><li><strong>Apelora looks the image up and pins it.</strong
 digest a name has now, and returns it with the processors, ports, volumes and user of the image.
 The class stores the digest. The tag is kept only to be shown. A design never holds a tag to
 deploy.</li><li><strong>Taking a newer image is a change to the module.</strong> Look it up again and deploy. The plan shows
-the change, and replicas are replaced one at a time as for any other change.</li><li><strong>The lookup asks only listed registries:</strong> <code>APELORA_IMAGE_REGISTRIES</code>, and the installation's
+the change, and replicas are replaced one at a time as for any other change. The Studio looks the
+tag up when somebody opens the module's properties or the deploy dialog, says when it has a newer
+build, and takes that build in one step. It never takes one by itself.</li><li><strong>The lookup asks only listed registries:</strong> <code>APELORA_IMAGE_REGISTRIES</code>, and the installation's
 image mirrors. The list decides whom the control plane contacts. It does not decide what may be
 deployed, which is what <code>APELORA_IMAGE_SERVERS</code> does. An image from a registry that is not listed
 can be used when its digest is typed.</li><li><strong>Every answer of a registry is checked.</strong> The digest is computed from what was received. Only
@@ -118,7 +120,8 @@ browser's catalog.</li></ol>
 <h2 id="consequences">Consequences</h2>
 <ul><li>An image of your own is code that nobody at Apelora has looked at. It runs in an unprivileged
 container, on the application's network, with only the connections that are drawn. The right to
-deploy an application is the right to run such code in it.</li><li>A security fix in an image arrives only when somebody looks it up again and deploys.</li><li>A registry that needs a sign-in needs an account
+deploy an application is the right to run such code in it.</li><li>A security fix in an image arrives only when somebody takes the newer build and deploys. The
+Studio's notice reaches only a person who has the design open.</li><li>A registry that needs a sign-in needs an account
 (<a href="/docs/decisions/0035-registry-accounts-belong-to-an-organisation/">ADR 0035</a>).</li><li>The control plane needs outgoing HTTPS to the listed registries for a lookup. Without it, a digest
 can be typed.</li></ul>
 <h2 id="alternatives">Alternatives</h2>
