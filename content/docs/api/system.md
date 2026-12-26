@@ -136,7 +136,7 @@ Content-Type: `application/json`.
   "incus": {
     "connected": false
   },
-  "checkedAt": "2026-12-26T01:19:47.003502Z"
+  "checkedAt": "2026-12-26T03:28:11.671265Z"
 }
 ```
 
@@ -176,14 +176,14 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "checkedAt": "2026-12-26T01:20:10.9319Z",
+  "checkedAt": "2026-12-26T03:28:42.463906Z",
   "overall": "degraded",
   "controlPlane": {
     "state": "healthy",
     "version": "0.0.0-dev",
     "apiVersion": "v1",
-    "startedAt": "2026-12-26T01:19:51.777907Z",
-    "uptimeSecs": 19,
+    "startedAt": "2026-12-26T03:28:18.263197Z",
+    "uptimeSecs": 24,
     "auth": "tokens",
     "provider": "mock",
     "reason": null,
@@ -191,7 +191,7 @@ Content-Type: `application/json`.
   },
   "database": {
     "state": "healthy",
-    "roundTripMs": 1.3,
+    "roundTripMs": 2.3,
     "schemaVersion": 50,
     "expectedSchemaVersion": 50,
     "reason": null,
@@ -204,9 +204,9 @@ Content-Type: `application/json`.
         "id": "docs-worker",
         "host": "unknown",
         "version": "0.0.0-dev",
-        "startedAt": "2026-12-26T01:19:51.877449Z",
-        "lastSeen": "2026-12-26T01:20:06.880841Z",
-        "secondsSinceSeen": 4,
+        "startedAt": "2026-12-26T03:28:18.449348Z",
+        "lastSeen": "2026-12-26T03:28:33.458518Z",
+        "secondsSinceSeen": 9,
         "state": "running"
       }
     ],
@@ -309,7 +309,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T01:20:10.936661Z"
+    "observedAt": "2026-12-26T03:28:42.467751Z"
   },
   "clustered": true,
   "items": [
@@ -462,7 +462,17 @@ Content-Type: `application/json`.
 ```json
 {
   "mode": "any",
-  "mirrors": [],
+  "mirrors": [
+    {
+      "upstream": "https://ghcr.io",
+      "mirror": "https://mirror.internal",
+      "probe": {
+        "state": "answers",
+        "detail": "HTTP 200 from /v2/"
+      },
+      "checkedAt": "2026-12-26T03:28:42.665362Z"
+    }
+  ],
   "servers": [
     {
       "server": "https://docker.io",
@@ -510,7 +520,13 @@ Content-Type: `application/json`.
       "id": "image-mirrors",
       "title": "Image mirrors",
       "status": "warn",
-      "detail": "none configured, so the catalog's 2 image servers are used directly. Fine with internet access; without it, set APELORA_IMAGE_MIRRORS and APELORA_IMAGE_SERVERS=mirrors-only"
+      "detail": "1 mirror, but other image servers are still allowed: set APELORA_IMAGE_SERVERS=mirrors-only when this installation has no internet access"
+    },
+    {
+      "id": "image-server-docker.io",
+      "title": "Images from https://docker.io",
+      "status": "warn",
+      "detail": "no mirror: NGINX, PostgreSQL, Valkey, Memcached, NATS, Prometheus, Blackbox exporter, Alertmanager, Uptime Kuma pull images from this server directly"
     }
   ],
   "overall": "warn"
@@ -731,10 +747,10 @@ Content-Type: `application/json`.
       "id": "docs-worker",
       "host": "unknown",
       "version": "0.0.0-dev",
-      "lastSeen": "2026-12-26T01:20:06.880841Z"
+      "lastSeen": "2026-12-26T03:28:33.458518Z"
     }
   ],
-  "readAt": "2026-12-26T01:19:51.777907Z"
+  "readAt": "2026-12-26T03:28:18.263197Z"
 }
 ```
 
@@ -840,7 +856,7 @@ Content-Type: `application/json`.
 ```json
 {
   "token": "<token, shown once>",
-  "expiresAt": "2026-12-26T09:19:47.884248Z",
+  "expiresAt": "2026-12-26T11:28:12.619229Z",
   "name": "Ada Lovelace"
 }
 ```
@@ -977,15 +993,15 @@ tar -tf support-bundle.tar
 **Example contents:**
 
 ```text
-apelora-support-20261226-012011/manifest.json
-apelora-support-20261226-012011/versions.json
-apelora-support-20261226-012011/settings.json
-apelora-support-20261226-012011/health.json
-apelora-support-20261226-012011/preflight.json
-apelora-support-20261226-012011/jobs-failed.json
-apelora-support-20261226-012011/metrics.txt
-apelora-support-20261226-012011/logs/README.txt
-apelora-support-20261226-012011/README.txt
+apelora-support-20261226-032842/manifest.json
+apelora-support-20261226-032842/versions.json
+apelora-support-20261226-032842/settings.json
+apelora-support-20261226-032842/health.json
+apelora-support-20261226-032842/preflight.json
+apelora-support-20261226-032842/jobs-failed.json
+apelora-support-20261226-032842/metrics.txt
+apelora-support-20261226-032842/logs/README.txt
+apelora-support-20261226-032842/README.txt
 ```
 
 **Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
@@ -1034,7 +1050,22 @@ Content-Type: `application/json`.
   "incusSeries": "7",
   "incusChannel": "stable",
   "incusTestedRelease": "7.7",
-  "certificates": [],
+  "certificates": [
+    {
+      "certificate": "ca-bundle-e3a84b0d6a43",
+      "title": "Trusted authority (trust bundle)",
+      "usedFor": "Added to the system's trusted authorities for every outgoing connection: identity providers, directories, MAAS, BMCs, webhooks, image mirrors and traces. Trusted alone for Incus in CA mode.",
+      "setting": "APELORA_CA_BUNDLE",
+      "subject": "CN=Documentation run",
+      "issuer": "CN=Documentation run",
+      "names": [],
+      "sha256": "e3a84b0d6a43851607ed8c367ad3af01936d92792adab486a51a2d7ded64a3c2",
+      "expiresAt": "2026-12-27T03:28:10Z",
+      "daysLeft": 0,
+      "state": "expiring",
+      "note": null
+    }
+  ],
   "incus": {
     "connected": false,
     "apiVersion": "1.0",

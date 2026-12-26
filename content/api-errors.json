@@ -1,5 +1,5 @@
 {
- "openapiSha256": "bd524ee330ace2748fee7b35bcae51051f85985a67fd0094f24aa89e22a90184",
+ "openapiSha256": "f5d8109a5fdc051a5cea2e2f518286deb05e52fa6a252c4c338b252192e501cf",
  "operations": {
   "access_review": {
    "403": [
@@ -1480,6 +1480,12 @@
    ],
    "503": [
     "cluster_admin_not_configured"
+   ]
+  },
+  "lookup_image": {
+   "403": [
+    "forbidden",
+    "mfa_required"
    ]
   },
   "lookup_user": {

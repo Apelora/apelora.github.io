@@ -55,7 +55,7 @@ Set these in the shell you work in. Each step repeats the ones it needs.
 
 | Variable | Example | What it is, and where it comes from |
 |---|---|---|
-| `TAG` | `v0.1.0-alpha.25` | The release to install: the newest one, as step 3 shows. |
+| `TAG` | `v0.1.0-alpha.26` | The release to install: the newest one, as step 3 shows. |
 | `ARCH` | `aarch64` | The host's processor: `uname -m` prints `x86_64` or `aarch64`. |
 | `INCUS_URL` | `https://10.0.10.11:8443,https://10.0.10.12:8443,https://10.0.10.13:8443` | The API addresses of at least two cluster members, separated by commas ([collect what Apelora needs](apelora-project.md#5-collect-what-apelora-needs)). Apelora talks to one of them at a time and moves to the next when it stops answering. |
 | `CERT_NAME` | `srv1` | The name inside `cluster.crt` (same page). |
@@ -242,7 +242,7 @@ jq -rn --arg p 'p@ss:w/rd' '$p|@uri'        # prints p%40ss%3Aw%2Frd
    echo "$TAG $ARCH"
    ```
 
-   Good, at the time of writing: `v0.1.0-alpha.25 aarch64` (or `x86_64`). With the GitHub CLI, `gh release list --repo Apelora/apelora-fabric --limit 3` shows the same. All releases, with their notes: <https://github.com/Apelora/apelora-fabric/releases>.
+   Good, at the time of writing: `v0.1.0-alpha.26 aarch64` (or `x86_64`). With the GitHub CLI, `gh release list --repo Apelora/apelora-fabric --limit 3` shows the same. All releases, with their notes: <https://github.com/Apelora/apelora-fabric/releases>.
 
 2. **Download** the two services for your processor, the two screens, the install files, and the checksum files:
 
@@ -289,7 +289,7 @@ jq -rn --arg p 'p@ss:w/rd' '$p|@uri'        # prints p%40ss%3Aw%2Frd
    /usr/local/bin/apelora-deployment-worker --version
    ```
 
-   Good: three programs, and each program's name followed by the release without its `v`, for example `apelora-control-plane 0.1.0-alpha.25`. Releases up to `v0.1.0-alpha.12` do not know `--version`: the control plane prints `Error: "unknown arguments: --version"`, and the worker prints a warning that `DATABASE_URL is not set` and stops. Both are harmless, and the `ls` line is the check for those releases.
+   Good: three programs, and each program's name followed by the release without its `v`, for example `apelora-control-plane 0.1.0-alpha.26`. Releases up to `v0.1.0-alpha.12` do not know `--version`: the control plane prints `Error: "unknown arguments: --version"`, and the worker prints a warning that `DATABASE_URL is not set` and stops. Both are harmless, and the `ls` line is the check for those releases.
 
 6. **Install the service units and web server files.** They are in `apelora-install-files-$TAG.tar.gz`, at the same paths as in the source repository. The checksums and the attestations of steps 3 and 4 cover this archive too. **If your `TAG` is `v0.1.0-alpha.12` or earlier**, there is no such archive: skip the next block and use the one for those releases below it.
 
@@ -436,6 +436,7 @@ systemd reads the files as root before it starts a service. So they belong to `r
 | `APELORA_BACKUP_POOL` | For backups | none | The pool volume backups are copied to ([a pool for backups](incus-storage.md#2-a-pool-for-backups-optional)). Both services read it: the control plane for backups people start and before a restore, the worker for scheduled backups. Without it, backups are refused. |
 | `APELORA_EXPORT_DIR` or `APELORA_EXPORT_STORE_URL`, `APELORA_EXPORT_AGE_RECIPIENTS`, `APELORA_IMPORT_DIR` | For exports of volume backups | none | The mounted directory on your organisation's storage, or the object store with object lock (with `APELORA_EXPORT_STORE_BUCKET`, the two key files and `APELORA_EXPORT_RETAIN_DAYS`), that backups are exported to, encrypted with `age` to the public keys in the recipients file, and the worker's directory of decrypted exports to import. Both services read `APELORA_EXPORT_DIR`; the other two are the worker's. The set-up, including the `age` program and the worker's `ReadWritePaths=` drop-in, is in the [volumes runbook](../runbooks/volumes.md#export-backups-to-your-organisations-storage). |
 | `APELORA_IMAGE_SERVERS` | Recommended | `any` | Where instances may get their images. With `any`, the default, image sources are **unrestricted**: a design may use any image server its module classes name, on the internet included. Set `mirrors-only`, with `APELORA_IMAGE_MIRRORS`, so that images come only from your own mirrors ([running without internet access](../architecture/DISCONNECTED.md)). Both services read it. |
+| `APELORA_IMAGE_REGISTRIES` | No | Docker Hub, `ghcr.io`, `quay.io` | The container registries in which people can look up [images of their own](deploying-applications.md#run-an-image-of-your-own), as `https://` addresses separated by commas, or `none`. For a lookup, the control plane asks only these and your mirrors, and the token services and file stores they name. The list does not limit what may be deployed: `APELORA_IMAGE_SERVERS` does. Control plane only. |
 | `APELORA_LOG_FORMAT` | No | `text` | `json` for structured logs. |
 | `APELORA_TLS_CERT`, `APELORA_TLS_KEY` | Only without the web server | none | HTTPS served by the control plane itself. |
 | `APELORA_BEHIND_PROXY`, `APELORA_TRUSTED_PROXIES` | Only when the web server is on another host | `0`, none | Declares the TLS-terminating proxy, and which proxy's `X-Forwarded-For` to believe for rate limits. |
@@ -460,7 +461,7 @@ printf '[Service]\nInaccessiblePaths=/etc/apelora/admin.key\n' >/etc/systemd/sys
    Good:
 
    ```text
-   Applied <n> migration(s), 1 to <m>. The database schema is now at migration <m> (apelora 0.1.0-alpha.25).
+   Applied <n> migration(s), 1 to <m>. The database schema is now at migration <m> (apelora 0.1.0-alpha.26).
    New installation: changes to infrastructure and security need a sign-in with a second factor (access policy administrators-need-a-second-factor). API tokens are exempt.
    Granted the services' privileges to apelora_service: read and write Apelora's tables, append to the audit trail, no schema changes.
    ```
@@ -713,7 +714,7 @@ Do this once. The bundle route needs it.
 1. **Set the values,** with the new release's tag:
 
    ```sh
-   TAG=v0.1.0-alpha.25
+   TAG=v0.1.0-alpha.26
    ARCH=$(uname -m)
    SCRIPTS=/usr/local/lib/apelora/scripts
    BUNDLE=/srv/apelora-releases/apelora-bundle-$TAG-$ARCH.tar.gz
@@ -754,7 +755,7 @@ Do this once. The bundle route needs it.
    BUNDLE=$BUNDLE PREFIX=$PREFIX BACKUP=$BACKUP "$SCRIPTS/ops/upgrade.sh"
    ```
 
-   Good: the steps in order and `version in this bundle: v0.1.0-alpha.25`.
+   Good: the steps in order and `version in this bundle: v0.1.0-alpha.26`.
 7. **Stop the worker, then the control plane:**
 
    ```sh
@@ -769,7 +770,7 @@ Do this once. The bundle route needs it.
    APPLY=1 APELORA_SIGNERS=$APELORA_SIGNERS BUNDLE=$BUNDLE PREFIX=$PREFIX BACKUP=$BACKUP "$SCRIPTS/ops/upgrade.sh"
    ```
 
-   It checks the bundle again, on its own copy, and copies nothing if that check fails. Good: `upgrade: installed v0.1.0-alpha.25 under /usr/local/share/apelora …`.
+   It checks the bundle again, on its own copy, and copies nothing if that check fails. Good: `upgrade: installed v0.1.0-alpha.26 under /usr/local/share/apelora …`.
 9. **Put the programs and the screens in place:**
 
    ```sh
@@ -830,7 +831,7 @@ Do this once. The bundle route needs it.
    echo "${TAG#v}"
    ```
 
-   Good: the same line twice, for example `0.1.0-alpha.25`. The Console shows the same version under **Administration → System**, on the **Apelora control plane** row. A release up to `v0.1.0-alpha.12` always reports `0.0.0`; for those, the `TAG` you installed is the record of the version.
+   Good: the same line twice, for example `0.1.0-alpha.26`. The Console shows the same version under **Administration → System**, on the **Apelora control plane** row. A release up to `v0.1.0-alpha.12` always reports `0.0.0`; for those, the `TAG` you installed is the record of the version.
 
 To go back: stop both, put back the previous programs and screens, restore the database from step 1's backup with the owner's connection (not needed when the previous release keeps working on the upgraded tables, see [going back without a restore](#upgrading-apelora)) ([update without internet access](../runbooks/offline-update.md), section 7), and start them. If the previous release is `v0.1.0-alpha.13` or earlier, first put the owner's `DATABASE_URL` line from `migrate.env` into `apelora.env`, as for the bundle route.
 

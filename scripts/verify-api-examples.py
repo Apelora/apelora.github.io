@@ -25,17 +25,20 @@ import os
 from pathlib import Path
 import re
 import socket
+import ssl
 import struct
 import subprocess
 import sys
 import tarfile
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
 from datetime import datetime, timedelta, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 
@@ -536,6 +539,9 @@ def scenario(api, start_worker):
     def s08_applications_draft_versions_pl():
         """applications: draft, versions, plan, deployment, operations"""
         nonlocal deployed
+        call("lookup_image", query={"server": "https://ghcr.io", "alias": "acme/shop:1.4"}, expect=200)
+        call("lookup_image", query={"server": "https://registry.example.org", "alias": "acme/shop:1.4"}, expect=400)
+        call("lookup_image", query={"server": "https://ghcr.io", "alias": "acme/none:1.4"}, expect=404)
         call("create_application", body={"name": "shop", "environmentId": production["id"], "description": "Storefront and order database", "icon": "cart"}, expect=201)
         call("create_application", body={"name": "blog", "environmentId": staging["id"], "description": "Company blog"}, record=False, expect=201)
         call("update_application", params={"name": "shop"}, body={"description": "Storefront, API and order database"}, expect=200)
@@ -803,6 +809,65 @@ def scenario(api, start_worker):
             MISMATCHES.append(f"{fn.__name__}: {type(error).__name__}: {error}")
 
 
+def image_files():
+    """An example image for two processors, as a registry stores it: its files by path."""
+    files = {}
+
+    def store(kind, value, media):
+        body = json.dumps(value).encode()
+        digest = "sha256:" + hashlib.sha256(body).hexdigest()
+        files[f"/v2/acme/shop/{kind}/{digest}"] = (media, body)
+        return {"mediaType": media, "digest": digest, "size": len(body)}
+
+    builds = []
+    for architecture in ("amd64", "arm64"):
+        config = store("blobs", {"architecture": architecture, "os": "linux", "rootfs": {"type": "layers", "diff_ids": []}, "config": {
+            "User": "1000", "Env": ["PATH=/usr/local/bin:/usr/bin:/bin", "SHOP_LOG=info"], "Entrypoint": ["/usr/local/bin/shop"], "Cmd": ["serve"],
+            "ExposedPorts": {"8080/tcp": {}}, "Volumes": {"/var/lib/shop": {}}}}, "application/vnd.oci.image.config.v1+json")
+        manifest = store("manifests", {"schemaVersion": 2, "mediaType": "application/vnd.oci.image.manifest.v1+json", "config": config, "layers": []},
+                         "application/vnd.oci.image.manifest.v1+json")
+        builds.append({**manifest, "platform": {"architecture": architecture, "os": "linux"}})
+    media = "application/vnd.oci.image.index.v1+json"
+    index = store("manifests", {"schemaVersion": 2, "mediaType": media, "manifests": builds}, media)
+    files["/v2/acme/shop/manifests/1.4"] = files[f"/v2/acme/shop/manifests/{index['digest']}"]
+    files["/v2/"] = ("application/json", b"{}")
+    return files
+
+
+def start_registry(directory):
+    """A stand-in image registry on loopback with a certificate made for this run, so that image
+    lookups are recorded without asking a public one. Returns its server and its authority's file."""
+    at = lambda name: os.path.join(directory, name)  # noqa: E731
+    Path(at("leaf.cnf")).write_text("subjectAltName=IP:127.0.0.1\nbasicConstraints=critical,CA:FALSE\nextendedKeyUsage=serverAuth\n")
+    Path(at("ca.cnf")).write_text("[req]\ndistinguished_name=dn\nx509_extensions=ca\nprompt=no\n[dn]\nCN=Documentation run\n"
+                                  "[ca]\nbasicConstraints=critical,CA:TRUE\nkeyUsage=critical,keyCertSign\n")
+    key = ("-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1", "-pkeyopt", "ec_param_enc:named_curve", "-nodes")
+    run("openssl", "req", "-x509", "-sha256", *key, "-days", "1", "-config", at("ca.cnf"), "-keyout", at("ca.key"), "-out", at("ca.pem"))
+    run("openssl", "req", "-new", *key, "-config", at("ca.cnf"), "-subj", "/CN=registry", "-keyout", at("leaf.key"), "-out", at("leaf.csr"))
+    run("openssl", "x509", "-req", "-sha256", "-in", at("leaf.csr"), "-CA", at("ca.pem"), "-CAkey", at("ca.key"), "-set_serial", "2",
+        "-days", "1", "-extfile", at("leaf.cnf"), "-out", at("leaf.pem"))
+    files = image_files()
+
+    class Registry(BaseHTTPRequestHandler):
+        def do_GET(self):
+            media, body = files.get(self.path, ("application/json", None))
+            self.send_response(404 if body is None else 200)
+            self.send_header("Content-Type", media)
+            self.send_header("Content-Length", str(len(body or b"")))
+            self.end_headers()
+            self.wfile.write(body or b"")
+
+        def log_message(self, *_):
+            pass
+
+    registry = ThreadingHTTPServer(("127.0.0.1", 0), Registry)
+    tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    tls.load_cert_chain(at("leaf.pem"), at("leaf.key"))
+    registry.socket = tls.wrap_socket(registry.socket, server_side=True)
+    threading.Thread(target=registry.serve_forever, daemon=True).start()
+    return registry, at("ca.pem")
+
+
 def main():
     assert run(str(BINARY), "openapi", cwd=REPO) == SPEC_TEXT, "Rebuild the API binary: its OpenAPI differs from the checkout"
     database = "apelora_docs_" + uuid.uuid4().hex
@@ -835,10 +900,16 @@ def main():
     LOCAL[imports_dir.name] = "/srv/apelora-imports"
     LOCAL[keys_dir.name] = "/etc/apelora"
     LOCAL[recipient] = "age1examplerecipient"
+    # Image lookups ask a stand-in registry on this machine, set as the mirror of a public one.
+    registry_dir = tempfile.TemporaryDirectory(prefix="apelora-docs-registry-")
+    registry, authority = start_registry(registry_dir.name)
+    mirror = f"https://127.0.0.1:{registry.server_address[1]}"
+    LOCAL[registry_dir.name] = "/etc/apelora"
+    LOCAL[mirror] = "https://mirror.internal"
     # Intentionally construct a fresh environment; do not inherit a real Incus URL or identity.
     base = {"PATH": os.environ["PATH"], "DATABASE_URL": f"postgres://apelora:apelora-dev-only@127.0.0.1:15432/{database}", "RUST_LOG": "warn",
             "APELORA_BACKUP_POOL": "mock-local", "APELORA_DEPLOY_PROJECTS": "apelora,shop-prod,default", "APELORA_VOLUME_POOL": "mock-local",
-            "APELORA_SECRET_KEY_FILE": sealing}
+            "APELORA_SECRET_KEY_FILE": sealing, "APELORA_IMAGE_MIRRORS": f"https://ghcr.io={mirror}", "APELORA_CA_BUNDLE": authority}
     env = {**base, "APELORA_API_ADDR": f"127.0.0.1:{port}", "APELORA_DB_BACKUP_DIR": backups_dir.name,
            "APELORA_RATE_LIMIT_WRITES_PER_MIN": "100000", "APELORA_RATE_LIMIT_WRITES_BURST": "100000",
            "APELORA_RATE_LIMIT_PUBLIC_PER_MIN": "100000", "APELORA_RATE_LIMIT_PUBLIC_BURST": "100000"}

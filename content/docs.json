@@ -156,7 +156,8 @@
       "adr/0030-one-command-upgrades-that-go-back-by-themselves",
       "adr/0031-the-audit-trail-is-sealed-in-a-chain",
       "adr/0032-a-second-factor-for-local-accounts",
-      "adr/0033-application-secrets-are-sealed-and-arrive-as-files"
+      "adr/0033-application-secrets-are-sealed-and-arrive-as-files",
+      "adr/0034-your-own-images-are-looked-up-and-pinned"
     ],
     "contribute": [
       "development/TEST-CLUSTER",
