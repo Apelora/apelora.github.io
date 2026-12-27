@@ -107,7 +107,7 @@
 <p>You see <em>Published version 1.</em> The draft is now frozen as version 1. Later edits do not change it.</p>
 <h2 id="7-deploy-it-and-read-the-plan">7. Deploy it and read the plan</h2>
 <ol><li><p>Choose <strong>Applications</strong> in the breadcrumb.</p></li><li><p>On the <code>hello-web</code> card, choose <strong>Deploy…</strong>. Keep <strong>Version 1</strong> and choose <strong>Review deployment</strong>.</p>
-<p>You see the dialog <em>Deploy version 1 of hello-web</em>. It lists <code>nginx-01</code> with <em>× 2 replicas</em>, and <code>gateway-01</code> as <em>Design only</em>. Under <strong>Setup</strong> it asks for <code>gateway-01 · Public DNS name</code> and <code>nginx-01 · Server name</code>. Leave them as they are.</p></li><li><p>Choose <strong>Preview changes</strong>.</p>
+<p>You see the dialog <em>Deploy version 1 of hello-web</em>. It lists <code>nginx-01</code> with <em>× 2 replicas</em>, and says that <code>gateway-01</code> opens the ports it is cabled to. Under <strong>Setup</strong> it asks for <code>nginx-01 · Server name</code>. Leave it as it is.</p></li><li><p>Choose <strong>Preview changes</strong>.</p>
 <p>You see two rows, <code>hello-web-nginx-01</code> and <code>hello-web-nginx-01-r2</code>. Each says <strong>Create</strong> and <em>not deployed yet</em>. Nothing has changed yet.</p></li><li><p>Choose <strong>Deploy 2 changes</strong>.</p>
 <p>You see <em>Revision 1 saved</em>. The dialog follows both jobs until they succeed. A message says <em>Deployed version 1 of hello-web</em>.</p></li><li><p>Choose <strong>Close</strong>.</p></li></ol>
 <h2 id="8-watch-it-run">8. Watch it run</h2>

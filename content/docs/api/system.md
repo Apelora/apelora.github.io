@@ -92,11 +92,11 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
-| `500` | `store_error` |
-| `503` | `database_not_configured`, `store_unavailable` |
+| `500` | `internal`, `store_error` |
+| `503` | `store_unavailable` |
 
 ### `GET /api/v1/health`
 
@@ -136,7 +136,7 @@ Content-Type: `application/json`.
   "incus": {
     "connected": false
   },
-  "checkedAt": "2026-12-26T10:28:12.639731Z"
+  "checkedAt": "2026-12-26T23:32:37.001656Z"
 }
 ```
 
@@ -176,14 +176,14 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "checkedAt": "2026-12-26T10:28:34.330915Z",
+  "checkedAt": "2026-12-26T23:33:00.975812Z",
   "overall": "degraded",
   "controlPlane": {
     "state": "healthy",
     "version": "0.0.0-dev",
     "apiVersion": "v1",
-    "startedAt": "2026-12-26T10:28:15.902917Z",
-    "uptimeSecs": 18,
+    "startedAt": "2026-12-26T23:32:40.556254Z",
+    "uptimeSecs": 20,
     "auth": "tokens",
     "provider": "mock",
     "reason": null,
@@ -191,7 +191,7 @@ Content-Type: `application/json`.
   },
   "database": {
     "state": "healthy",
-    "roundTripMs": 0.8,
+    "roundTripMs": 1.8,
     "schemaVersion": 55,
     "expectedSchemaVersion": 55,
     "reason": null,
@@ -204,9 +204,9 @@ Content-Type: `application/json`.
         "id": "docs-worker",
         "host": "unknown",
         "version": "0.0.0-dev",
-        "startedAt": "2026-12-26T10:28:15.937305Z",
-        "lastSeen": "2026-12-26T10:28:30.942361Z",
-        "secondsSinceSeen": 3,
+        "startedAt": "2026-12-26T23:32:40.602502Z",
+        "lastSeen": "2026-12-26T23:32:55.606521Z",
+        "secondsSinceSeen": 5,
         "state": "running"
       }
     ],
@@ -271,11 +271,11 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured`, `store_unavailable` |
+| `503` | `store_unavailable` |
 
 ### `GET /api/v1/health/servers`
 
@@ -309,7 +309,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T10:28:34.333208Z"
+    "observedAt": "2026-12-26T23:33:00.980974Z"
   },
   "clustered": true,
   "items": [
@@ -424,12 +424,12 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `database_not_configured`, `store_unavailable` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `store_unavailable` |
 
 ### `GET /api/v1/image-mirrors`
 
@@ -470,7 +470,7 @@ Content-Type: `application/json`.
         "state": "answers",
         "detail": "HTTP 200 from /v2/"
       },
-      "checkedAt": "2026-12-26T10:28:34.434378Z"
+      "checkedAt": "2026-12-26T23:33:01.197243Z"
     }
   ],
   "servers": [
@@ -537,11 +537,11 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured`, `store_unavailable` |
+| `503` | `store_unavailable` |
 
 ### `GET /api/v1/monitoring`
 
@@ -606,11 +606,11 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured`, `store_unavailable` |
+| `503` | `store_unavailable` |
 
 ### `GET /api/v1/ready`
 
@@ -747,10 +747,10 @@ Content-Type: `application/json`.
       "id": "docs-worker",
       "host": "unknown",
       "version": "0.0.0-dev",
-      "lastSeen": "2026-12-26T10:28:30.942361Z"
+      "lastSeen": "2026-12-26T23:32:55.606521Z"
     }
   ],
-  "readAt": "2026-12-26T10:28:15.902917Z"
+  "readAt": "2026-12-26T23:32:40.556254Z"
 }
 ```
 
@@ -758,11 +758,11 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured`, `store_unavailable` |
+| `503` | `store_unavailable` |
 
 ### `GET /api/v1/sign-in`
 
@@ -808,7 +808,7 @@ Content-Type: `application/json`.
 
 ### `POST /api/v1/sign-in/password`
 
-Public. Signs a person in with a username and password and returns an Apelora session. Every refusal answers `invalid_credentials` (unknown, wrong, locked or disabled alike), except after the right password of an account with a second factor: `second_factor_required` without a code, `invalid_code` with a wrong or used one, which counts towards the lock. Limited per client address: 10 attempts at once, then one every six seconds.
+Public. Signs a person in with a username and password and returns an Apelora session. Every refusal answers `invalid_credentials` (unknown, wrong, locked or disabled alike), except after the right password of an account with a second factor: `second_factor_required` without a code, `invalid_code` with a wrong or used one, which counts towards the lock. Limited per client address: 10 refused attempts at once, then one every six seconds.
 
 **Operation ID:** `sign_in_with_password`
 
@@ -856,7 +856,7 @@ Content-Type: `application/json`.
 ```json
 {
   "token": "<token, shown once>",
-  "expiresAt": "2026-12-26T18:28:13.303059Z",
+  "expiresAt": "2026-12-27T07:32:37.668824Z",
   "name": "Ada Lovelace"
 }
 ```
@@ -866,12 +866,12 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `directory_unavailable`, `invalid_request`, `local_accounts_disabled` |
-| `401` | `invalid_credentials`, `second_factor_required`, `unauthenticated`, `invalid_token` |
+| `401` | `invalid_code`, `invalid_credentials`, `second_factor_required`, `unauthenticated`, `invalid_token` |
 | `403` | `account_disabled` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
 | `502` | `directory_entry_unreadable`, an `incus_…` code |
-| `503` | `directory_unreachable`, `database_not_configured` |
+| `503` | `changes_wait`, `directory_unreachable`, `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/sign-in/setup`
 
@@ -919,8 +919,8 @@ await client.request("complete_password_setup", { body: { token: "<setup token f
 |---|---|
 | `400` | `invalid_request`, `setup_invalid`, `weak_password` |
 | `429` | `rate_limited` |
-| `500` | `internal` |
-| `503` | `database_not_configured` |
+| `500` | `internal`, `store_error` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/sign-out`
 
@@ -951,11 +951,11 @@ await client.request("sign_out", {});
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/support-bundle`
 
@@ -993,26 +993,26 @@ tar -tf support-bundle.tar
 **Example contents:**
 
 ```text
-apelora-support-20261226-102834/manifest.json
-apelora-support-20261226-102834/versions.json
-apelora-support-20261226-102834/settings.json
-apelora-support-20261226-102834/health.json
-apelora-support-20261226-102834/preflight.json
-apelora-support-20261226-102834/jobs-failed.json
-apelora-support-20261226-102834/metrics.txt
-apelora-support-20261226-102834/logs/README.txt
-apelora-support-20261226-102834/README.txt
+apelora-support-20261226-233301/manifest.json
+apelora-support-20261226-233301/versions.json
+apelora-support-20261226-233301/settings.json
+apelora-support-20261226-233301/health.json
+apelora-support-20261226-233301/preflight.json
+apelora-support-20261226-233301/jobs-failed.json
+apelora-support-20261226-233301/metrics.txt
+apelora-support-20261226-233301/logs/README.txt
+apelora-support-20261226-233301/README.txt
 ```
 
 **Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/system`
 
@@ -1052,15 +1052,15 @@ Content-Type: `application/json`.
   "incusTestedRelease": "7.7",
   "certificates": [
     {
-      "certificate": "ca-bundle-ad8c8f86daaf",
+      "certificate": "ca-bundle-2239e742b831",
       "title": "Trusted authority (trust bundle)",
       "usedFor": "Added to the system's trusted authorities for every outgoing connection: identity providers, directories, MAAS, BMCs, webhooks, image mirrors and traces. Trusted alone for Incus in CA mode.",
       "setting": "APELORA_CA_BUNDLE",
       "subject": "CN=Documentation run",
       "issuer": "CN=Documentation run",
       "names": [],
-      "sha256": "ad8c8f86daaf0b46e0ec25bddd5f9098c1b7ee40885d7884503a2b167941788c",
-      "expiresAt": "2026-12-27T10:28:11Z",
+      "sha256": "2239e742b83111eb5945dc8307e55cdcf2faebe59db242bf97d2a59a59f841bf",
+      "expiresAt": "2026-12-27T23:32:36Z",
       "daysLeft": 0,
       "state": "expiring",
       "note": null
@@ -1079,11 +1079,11 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `sector_not_configured`, `database_not_configured`, `store_unavailable` |
+| `503` | `store_unavailable` |
 
 ### `GET /api/v1/whoami`
 
@@ -1153,11 +1153,11 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `store_unavailable` |
 
 ### `GET /metrics`
 
@@ -1185,7 +1185,7 @@ const result = await client.request("metrics", {});
 
 Content-Type: `text/plain`.
 
-**Example response** from a test installation; your IDs, names and times differ. The first 15 of 2047 lines.
+**Example response** from a test installation; your IDs, names and times differ. The first 15 of 2077 lines.
 
 ```text
 # HELP apelora_build_info Always 1: which component, version and commit is running.
@@ -1209,9 +1209,9 @@ apelora_http_requests_total{region="default",site="default",sector="default",rou
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured`, `store_unavailable` |
+| `503` | `store_unavailable` |
 

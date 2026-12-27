@@ -913,12 +913,12 @@ How many jobs this worker runs at once in any one registered sector before it le
 
 ### `APELORA_WORKER_KIND_JOBS`
 
-How many ordinary jobs of a kind this worker runs at once. Moves, backups, restores, exports and imports copy whole instances or volumes, so by default one of each runs at a time. A kind you name replaces its default; the kinds you do not name keep theirs.
+How many ordinary jobs of a kind this worker runs at once. Moves, backups, restores, exports and imports copy whole instances or volumes, so by default one of each runs at a time. Installing packages waits for a distribution's servers, so two of those run at a time. A kind you name replaces its default; the kinds you do not name keep theirs.
 
 - **Read by:** worker
 - **Required:** No
-- **Default:** `instance.move=1,volume.backup=1,volume.restore=1,volume.export=1,volume.import=1`
-- **Allowed values:** A comma-separated list of `kind=number`. The kind is one the worker runs: `application.operation`, `instance.create`, `instance.start`, `instance.stop`, `instance.restart`, `instance.delete`, `instance.rebuild`, `instance.resize`, `instance.move`, `volume.backup`, `volume.restore`, `volume.export`, `volume.import`, `network.sync` or `network.resync`. The number is from `1` to `APELORA_WORKER_JOBS`. `instance.recover` cannot be limited.
+- **Default:** `instance.packages=2,instance.move=1,volume.backup=1,volume.restore=1,volume.export=1,volume.import=1`
+- **Allowed values:** A comma-separated list of `kind=number`. The kind is one the worker runs: `application.operation`, `instance.create`, `instance.start`, `instance.stop`, `instance.restart`, `instance.delete`, `instance.rebuild`, `instance.resize`, `instance.packages`, `instance.move`, `volume.backup`, `volume.restore`, `volume.export`, `volume.import`, `network.sync` or `network.resync`. The number is from `1` to `APELORA_WORKER_JOBS`. `instance.recover` cannot be limited.
 - **Example:** `volume.backup=2,instance.move=2`
 - **If it is wrong:** Not in that form, an unknown kind, `instance.recover`, or a number out of range: the worker refuses to start.
 - **Related:** `APELORA_WORKER_JOBS`
@@ -1398,6 +1398,18 @@ How many sessions, open or about to open, one person may have at once.
 - **Example:** `5`
 - **If it is wrong:** Outside the range or not a number: the control plane refuses to start.
 - **Related:** None
+
+### `APELORA_CONSOLE_FILE_MAX_MIB`
+
+The largest file, in MiB, that may be copied into or out of a module. `0` turns copying files off; terminals stay on. Files pass through the control plane, so the proxy in front of it must let bodies of this size through: `client_max_body_size` in `api-proxy.conf`.
+
+- **Read by:** control plane
+- **Required:** No
+- **Default:** `64`
+- **Allowed values:** A whole number from 0 to 1024.
+- **Example:** `256`
+- **If it is wrong:** Outside the range or not a number: the control plane refuses to start.
+- **Related:** `APELORA_CONSOLE_ACCESS`, `APELORA_CONSOLE_UID`
 
 ### `APELORA_CONSOLE_POWERSHELL`
 

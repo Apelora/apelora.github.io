@@ -2032,7 +2032,7 @@
             }
           },
           "409": {
-            "description": "Conflicts with the current state; the error code says how. `error.code`: `already_exists`, `confirmation_required`, `conflict`, `incus_project_exists`, `not_published`, `operation_in_progress`, `plan_conflict`, `project_mismatch`, `quota_exceeded`, `secret_not_set`, `sector_mismatch`, `sector_not_ready`, `sector_quota_unsupported`, `service_range_exhausted`.",
+            "description": "Conflicts with the current state; the error code says how. `error.code`: `already_exists`, `archived`, `confirmation_required`, `conflict`, `incus_project_exists`, `not_published`, `operation_in_progress`, `plan_conflict`, `project_mismatch`, `quota_exceeded`, `secret_not_set`, `sector_mismatch`, `sector_not_ready`, `sector_quota_unsupported`, `service_range_exhausted`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2429,6 +2429,324 @@
           },
           "503": {
             "description": "Something this needs is not configured or not reachable yet; the error code says what. `error.code`: `database_not_configured`, `store_unavailable`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/applications/{name}/instances/{instance}/file": {
+      "get": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Copies a file out of a running Linux module, read as the user a terminal session runs as. Needs\n`instance.console` on the application; in production also an approval (`Apelora-Approval:\n<id>`) of `instance.console` on `instance:<application>/<instance>`. Not for personal tokens.\nAn answer that ends before `Content-Length` bytes is incomplete.",
+        "operationId": "copy_file_out",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "description": "Application name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "instance",
+            "in": "path",
+            "description": "Instance name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "description": "Absolute path of the file inside the instance.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The file's content",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid; the error says which part. `error.code`: `invalid_request`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in: no token, or one that is unknown, expired or revoked. `error.code`: `invalid_token`, `unauthenticated`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller may not do this. `error.code`: `account_disabled`, `forbidden`, `mfa_required`, `personal_token_refused`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not visible to the caller. `error.code`: `file_not_found`, `not_found`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicts with the current state; the error code says how. `error.code`: `approval_invalid`, `approval_required`, `file_unavailable`, `instance_state_unknown`, `session_unavailable`, `too_many_sessions`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": " `error.code`: `file_too_large`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this address or caller; retry after `Retry-After` seconds. `error.code`: `rate_limited`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Apelora failed; the response's `x-request-id` finds it in the server log. `error.code`: `store_error`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "A service Apelora relies on (Incus, an identity provider, a provisioner) refused or did not answer. `error.code`: `file_copy_failed`, `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Something this needs is not configured or not reachable yet; the error code says what. `error.code`: `console_disabled`, `database_not_configured`, `file_copy_disabled`, `store_unavailable`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Copies a file into a running Linux module, written as the user a terminal session runs as. The\nbody is the file; `Content-Length` is needed. The file appears, or changes, only once all of\nit has arrived. Needs `instance.console` on the application; in production also an approval\n(`Apelora-Approval: <id>`) of `instance.console` on `instance:<application>/<instance>`. Not\nfor personal tokens.",
+        "operationId": "copy_file_in",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "description": "Application name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "instance",
+            "in": "path",
+            "description": "Instance name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "description": "Absolute path the file gets inside the instance. Its folder must exist.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "replace",
+            "in": "query",
+            "description": "Replace a file that is there already; without it such a copy is refused.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The file's content",
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Done; the response holds the result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CopiedFile"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid; the error says which part. `error.code`: `invalid_request`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in: no token, or one that is unknown, expired or revoked. `error.code`: `invalid_token`, `unauthenticated`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller may not do this. `error.code`: `account_disabled`, `forbidden`, `mfa_required`, `personal_token_refused`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not visible to the caller. `error.code`: `not_found`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicts with the current state; the error code says how. `error.code`: `approval_invalid`, `approval_required`, `file_exists`, `file_unavailable`, `instance_state_unknown`, `session_unavailable`, `too_many_sessions`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": " `error.code`: `file_too_large`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this address or caller; retry after `Retry-After` seconds. `error.code`: `rate_limited`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Apelora failed; the response's `x-request-id` finds it in the server log. `error.code`: `store_error`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "A service Apelora relies on (Incus, an identity provider, a provisioner) refused or did not answer. `error.code`: `file_copy_failed`, `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Something this needs is not configured or not reachable yet; the error code says what. `error.code`: `changes_wait`, `console_disabled`, `database_not_configured`, `file_copy_disabled`, `store_unavailable`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10868,7 +11186,7 @@
         "tags": [
           "identity"
         ],
-        "summary": "Creates a group: an organisation's (needs `group.manage` there) or a platform group (platform\n`group.manage`). Mapping a group to a group of an identity provider or directory is\nplatform-only and needs the source (`externalSource`): only that source's credentials map\nonto it, and a directory group is named by its full DN.",
+        "summary": "Creates a group: an organization's (needs `group.manage` there) or a platform group (platform\n`group.manage`). Mapping a group to a group of an identity provider or directory is\nplatform-only and needs the source (`externalSource`): only that source's credentials map\nonto it, and a directory group is named by its full DN.",
         "operationId": "create_group",
         "requestBody": {
           "content": {
@@ -11118,7 +11436,7 @@
         "tags": [
           "identity"
         ],
-        "summary": "Members of a group. Needs `user.view` or `group.manage` on the group's organisation.",
+        "summary": "Members of a group. Needs `user.view` or `group.manage` on the group's organization.",
         "operationId": "group_members",
         "parameters": [
           {
@@ -11695,7 +12013,7 @@
         "tags": [
           "identity"
         ],
-        "summary": "Organisations the caller may see. Needs `organization.view` (or a grant below that reaches them).",
+        "summary": "Organizations the caller may see. Needs `organization.view` (or a grant below that reaches them).",
         "operationId": "organizations",
         "responses": {
           "200": {
@@ -11772,7 +12090,7 @@
         "tags": [
           "identity"
         ],
-        "summary": "Creates an organisation. Needs `organization.create` (platform).",
+        "summary": "Creates an organization. Needs `organization.create` (platform).",
         "operationId": "create_organization",
         "requestBody": {
           "content": {
@@ -11881,13 +12199,13 @@
         "tags": [
           "identity"
         ],
-        "summary": "Creates a project in an organisation. Needs `project.create` on the organisation.",
+        "summary": "Creates a project in an organization. Needs `project.create` on the organization.",
         "operationId": "create_project",
         "parameters": [
           {
             "name": "org",
             "in": "path",
-            "description": "Organisation id",
+            "description": "Organization id",
             "required": true,
             "schema": {
               "type": "string",
@@ -12959,13 +13277,13 @@
         "tags": [
           "identity"
         ],
-        "summary": "Projects the caller may see, optionally of one organisation. Needs `project.view`.",
+        "summary": "Projects the caller may see, optionally of one organization. Needs `project.view`.",
         "operationId": "projects",
         "parameters": [
           {
             "name": "organization",
             "in": "query",
-            "description": "Only the projects of this organisation (its id).",
+            "description": "Only the projects of this organization (its id).",
             "required": false,
             "schema": {
               "type": [
@@ -16329,7 +16647,7 @@
         "tags": [
           "applications"
         ],
-        "summary": "Looks a container image up in its registry: the digest its name has now, and the processors,\nports, directories, user and command it was built with. Deploy the answered `alias`, which names\none build; a tag can move. Asks only the registries in `APELORA_IMAGE_REGISTRIES` and this\ninstallation's image mirrors. Signs in with the account that an organisation of the caller has\nat the registry, when there is one (`registry_accounts`); without one, an image that needs a\nsign-in is not found. Changes nothing. Needs `application.design` on any application.",
+        "summary": "Looks a container image up in its registry: the digest its name has now, and the processors,\nports, directories, user and command it was built with. Deploy the answered `alias`, which names\none build; a tag can move. Asks only the registries in `APELORA_IMAGE_REGISTRIES` and this\ninstallation's image mirrors. Signs in with the account that an organization of the caller has\nat the registry, when there is one (`registry_accounts`); without one, an image that needs a\nsign-in is not found. Changes nothing. Needs `application.design` on any application.",
         "operationId": "lookup_image",
         "parameters": [
           {
@@ -22240,7 +22558,7 @@
         "tags": [
           "system"
         ],
-        "summary": "Public. Signs a person in with a username and password and returns an Apelora session.\nEvery refusal answers `invalid_credentials` (unknown, wrong, locked or disabled alike), except\nafter the right password of an account with a second factor: `second_factor_required` without a\ncode, `invalid_code` with a wrong or used one, which counts towards the lock.\nLimited per client address: 10 attempts at once, then one every six seconds.",
+        "summary": "Public. Signs a person in with a username and password and returns an Apelora session.\nEvery refusal answers `invalid_credentials` (unknown, wrong, locked or disabled alike), except\nafter the right password of an account with a second factor: `second_factor_required` without a\ncode, `invalid_code` with a wrong or used one, which counts towards the lock.\nLimited per client address: 10 refused attempts at once, then one every six seconds.",
         "operationId": "sign_in_with_password",
         "requestBody": {
           "content": {
@@ -23367,9 +23685,16 @@
           "observed",
           "provider",
           "idleSecs",
-          "maxSecs"
+          "maxSecs",
+          "fileMaxBytes"
         ],
         "properties": {
+          "fileMaxBytes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The most bytes a file copied into or out of an instance may have. Whoever may open a\nterminal in a Linux instance may copy files; 0: copying is turned off.",
+            "minimum": 0
+          },
           "idleSecs": {
             "type": "integer",
             "format": "int64",
@@ -23600,8 +23925,10 @@
       },
       "Actions": {
         "type": "object",
-        "description": "The lifecycle actions the caller may take on the application now, each with the reason when not.",
+        "description": "What the caller may do with the application now, each with the reason when not.",
         "required": [
+          "design",
+          "deploy",
           "start",
           "stop",
           "shutdown",
@@ -23609,6 +23936,14 @@
           "migrate"
         ],
         "properties": {
+          "deploy": {
+            "$ref": "#/components/schemas/ActionState",
+            "description": "Deploy a published version."
+          },
+          "design": {
+            "$ref": "#/components/schemas/ActionState",
+            "description": "Change the draft and publish versions of it."
+          },
           "migrate": {
             "$ref": "#/components/schemas/ActionState",
             "description": "Move every instance to another server."
@@ -24597,6 +24932,7 @@
         "required": [
           "application",
           "modules",
+          "services",
           "versions",
           "operations"
         ],
@@ -24618,6 +24954,13 @@
               "$ref": "#/components/schemas/OperationDto"
             },
             "description": "The five most recent operations, newest first."
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceStatus"
+            },
+            "description": "The addresses its modules are reached at, with the ports that are open to clients outside\nthe application."
           },
           "versions": {
             "type": "array",
@@ -24959,7 +25302,7 @@
           },
           "scope": {
             "$ref": "#/components/schemas/Scope",
-            "description": "Where it applies: the platform, an organisation, a project, an application or a machine\npool. A grant reaches everything below its scope."
+            "description": "Where it applies: the platform, an organization, a project, an application or a machine\npool. A grant reaches everything below its scope."
           }
         }
       },
@@ -25728,7 +26071,7 @@
       },
       "Class": {
         "type": "string",
-        "description": "What kind of power a permission is. Only `Tenant` permissions can be granted below the\nplatform level, so an organisation or project role can never reach physical servers,\nthe Incus cluster or the platform's own security settings.",
+        "description": "What kind of power a permission is. Only `Tenant` permissions can be granted below the\nplatform level, so an organization or project role can never reach physical servers,\nthe Incus cluster or the platform's own security settings.",
         "enum": [
           "tenant",
           "infrastructure",
@@ -26435,6 +26778,36 @@
           "transport": {
             "type": "string",
             "description": "`tcp` or `udp`."
+          }
+        }
+      },
+      "CopiedFile": {
+        "type": "object",
+        "description": "A file that was copied into an instance.",
+        "required": [
+          "instance",
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "bytes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many bytes were copied.",
+            "minimum": 0
+          },
+          "instance": {
+            "type": "string",
+            "description": "The instance's name in Incus."
+          },
+          "path": {
+            "type": "string",
+            "description": "The file's path in it."
+          },
+          "sha256": {
+            "type": "string",
+            "description": "The SHA-256 of the bytes, in hexadecimal."
           }
         }
       },
@@ -29894,6 +30267,13 @@
               }
             ]
           },
+          "packages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Extra packages, by name, that Apelora installs inside the running instance with its\ndistribution's package manager. System containers and virtual machines only. Packages\nare only added: one left out later stays until the instance is rebuilt."
+          },
           "profiles": {
             "type": "array",
             "items": {
@@ -30370,7 +30750,7 @@
           },
           "kind": {
             "type": "string",
-            "description": "`instance.create`, `instance.start`, `instance.stop`, `instance.restart`,\n`instance.delete`, `instance.rebuild`, `instance.resize`, `instance.move`,\n`instance.recover`, `volume.backup`, `volume.restore`, `network.sync`, `network.resync` or\n`application.operation`."
+            "description": "`instance.create`, `instance.start`, `instance.stop`, `instance.restart`,\n`instance.delete`, `instance.rebuild`, `instance.resize`, `instance.packages`,\n`instance.move`, `instance.recover`, `volume.backup`, `volume.restore`, `network.sync`, `network.resync` or\n`application.operation`."
           },
           "lastError": {
             "type": [
@@ -32475,7 +32855,7 @@
       },
       "NewEnvironment": {
         "type": "object",
-        "description": "A new environment. Its Incus project name is derived from the organisation, project and\nenvironment unless `incusProject` names one.",
+        "description": "A new environment. Its Incus project name is derived from the organization, project and\nenvironment unless `incusProject` names one.",
         "required": [
           "slug",
           "name",
@@ -32538,13 +32918,13 @@
               "null"
             ],
             "format": "uuid",
-            "description": "The organisation the group belongs to; omit for a platform group, which needs `group.manage`\non the platform."
+            "description": "The organization the group belongs to; omit for a platform group, which needs `group.manage`\non the platform."
           }
         }
       },
       "NewOrganization": {
         "type": "object",
-        "description": "A new organisation.",
+        "description": "A new organization.",
         "required": [
           "slug",
           "name"
@@ -32562,7 +32942,7 @@
       },
       "NewProject": {
         "type": "object",
-        "description": "A new project in an organisation.",
+        "description": "A new project in an organization.",
         "required": [
           "slug",
           "name"
@@ -32820,6 +33200,13 @@
             "type": "string",
             "description": "Who asked for it (`user:…`, `service:…` or `token:…`)."
           },
+          "requestedByName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name of that person or service identity; absent for a token and for one that is gone."
+          },
           "startedAt": {
             "type": [
               "string",
@@ -32924,7 +33311,7 @@
       },
       "OrganizationDto": {
         "type": "object",
-        "description": "An organisation: the top of the tenancy tree. It owns projects.",
+        "description": "An organization: the top of the tenancy tree. It owns projects.",
         "required": [
           "id",
           "slug",
@@ -32940,26 +33327,26 @@
           },
           "disabled": {
             "type": "boolean",
-            "description": "True when the organisation has been disabled."
+            "description": "True when the organization has been disabled."
           },
           "id": {
             "type": "string",
             "format": "uuid",
-            "description": "The organisation's id."
+            "description": "The organization's id."
           },
           "name": {
             "type": "string",
-            "description": "The organisation's display name."
+            "description": "The organization's display name."
           },
           "slug": {
             "type": "string",
-            "description": "The organisation's short name, unique on the platform."
+            "description": "The organization's short name, unique on the platform."
           }
         }
       },
       "OrganizationList": {
         "type": "object",
-        "description": "Organisations the caller may see.",
+        "description": "Organizations the caller may see.",
         "required": [
           "items"
         ],
@@ -32969,7 +33356,7 @@
             "items": {
               "$ref": "#/components/schemas/OrganizationDto"
             },
-            "description": "One entry per organisation."
+            "description": "One entry per organization."
           }
         }
       },
@@ -33243,7 +33630,7 @@
           },
           "class": {
             "$ref": "#/components/schemas/Class",
-            "description": "`tenant` (applications, projects, organisations), `infrastructure` (cluster, networks,\nstorage, hardware) or `security` (identity, credentials, policy)."
+            "description": "`tenant` (applications, projects, organizations), `infrastructure` (cluster, networks,\nstorage, hardware) or `security` (identity, credentials, policy)."
           },
           "description": {
             "type": "string",
@@ -33496,11 +33883,12 @@
       },
       "PlanAction": {
         "type": "string",
-        "description": "What applying the plan does to one instance: `create`, `keep`, `resize`, `replace`, `rebuild`,\n`remove` or `conflict`.",
+        "description": "What applying the plan does to one instance: `create`, `keep`, `resize`, `install`, `replace`,\n`rebuild`, `remove` or `conflict`.",
         "enum": [
           "create",
           "keep",
           "resize",
+          "install",
           "replace",
           "rebuild",
           "remove",
@@ -33543,6 +33931,13 @@
               "type": "string"
             },
             "description": "What the running instance was built from that the design now asks differently:\n`image`, `settings` or `storage`. A stateless replica is replaced (`replace`); a singleton\nor stateful module is kept as it is (updating those is not built yet)."
+          },
+          "packages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "For `install`, and a `resize` that also installs: the packages the instance lacks."
           },
           "reason": {
             "type": "string",
@@ -33863,15 +34258,15 @@
           "organizationId": {
             "type": "string",
             "format": "uuid",
-            "description": "The id of the organisation that owns it."
+            "description": "The id of the organization that owns it."
           },
           "organizationSlug": {
             "type": "string",
-            "description": "The short name of that organisation."
+            "description": "The short name of that organization."
           },
           "slug": {
             "type": "string",
-            "description": "The project's short name, unique in its organisation."
+            "description": "The project's short name, unique in its organization."
           }
         }
       },
@@ -35458,7 +35853,7 @@
           },
           {
             "type": "object",
-            "description": "One organisation and everything in it.",
+            "description": "One organization and everything in it.",
             "required": [
               "id",
               "type"
@@ -35467,7 +35862,7 @@
               "id": {
                 "type": "string",
                 "format": "uuid",
-                "description": "The organisation's id."
+                "description": "The organization's id."
               },
               "type": {
                 "type": "string",
@@ -35540,7 +35935,7 @@
             }
           }
         ],
-        "description": "Where a role assignment applies, chosen by `type`. A grant at a scope reaches everything below\nit: the platform covers every organisation, an organisation its projects, a project its\napplications."
+        "description": "Where a role assignment applies, chosen by `type`. A grant at a scope reaches everything below\nit: the platform covers every organization, an organization its projects, a project its\napplications."
       },
       "SecondFactorProof": {
         "type": "object",
@@ -36138,7 +36533,8 @@
         "required": [
           "module",
           "project",
-          "address"
+          "address",
+          "publishedPorts"
         ],
         "properties": {
           "address": {
@@ -36152,6 +36548,13 @@
           "project": {
             "type": "string",
             "description": "The Incus project the module runs in."
+          },
+          "publishedPorts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NetPort"
+            },
+            "description": "The ports clients outside the application reach at this address (in the Studio: connected\nfrom a gateway); empty for an address that only the application's own modules use."
           }
         }
       },
@@ -37768,6 +38171,13 @@
           "createdBy": {
             "type": "string",
             "description": "Who created it (`user:…`, `service:…` or `token:…`)."
+          },
+          "createdByName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name of that person or service identity; absent for a token and for one that is gone."
           },
           "draftVersion": {
             "type": [

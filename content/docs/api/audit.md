@@ -73,48 +73,55 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": 150,
-      "at": "2026-12-26T10:28:32.823839Z",
-      "actor": "user:ef61e189-6c46-4d75-84d6-7d8baac60412",
+      "id": 160,
+      "at": "2026-12-26T23:32:58.608351Z",
+      "actor": "user:e04f8992-1623-4b5c-bd2f-d4c9e243e49d",
       "actorType": "user",
       "actorName": "ada",
-      "action": "session.request",
+      "action": "file.copy",
       "target": "instance:shop/shop-db-01",
       "outcome": "success",
       "scope": {
-        "application": "3ba442df-0c34-4af9-a9e6-5179f6929034",
-        "organization": "8d155eaa-ae40-47ee-902e-3ac83cc85e23",
-        "project": "3747c853-7b63-4fa0-bf0d-b4ca465d3f1b"
+        "application": "4ddcf16b-021e-4204-b968-887fa3893002",
+        "organization": "223da484-5a9b-4f0e-9825-cf080fdf53cc",
+        "project": "db3d3d94-fca0-4839-abd3-7dfc88451886"
       },
       "detail": {
-        "approval": "9d04dcd6-a1e8-4ffa-b8ba-155ebe5eb3db",
-        "kind": "terminal",
+        "bytes": 15,
+        "copy": "7cae877f-bd77-4b1d-9b83-21b5bfd4cd38",
+        "direction": "out",
         "name": "ada",
-        "requestId": "a1cb9fd0-0d79-4bf3-9f6c-926a814eac93",
-        "session": "53be8906-4f02-4a50-9232-0bf17546f02d"
+        "path": "/tmp/settings.conf",
+        "sha256": "321a6a55cc06fca17edce749ce0c09e02b2c8c4a14099c158918eacb9182e1e7"
       }
     },
     {
-      "id": 149,
-      "at": "2026-12-26T10:28:32.802846Z",
-      "actor": "user:1a8b138a-ab9b-4cd3-8e69-aa6050705a94",
+      "id": 159,
+      "at": "2026-12-26T23:32:58.600653Z",
+      "actor": "user:e04f8992-1623-4b5c-bd2f-d4c9e243e49d",
       "actorType": "user",
-      "actorName": "grace",
-      "action": "approval.grant",
+      "actorName": "ada",
+      "action": "file.request",
       "target": "instance:shop/shop-db-01",
       "outcome": "success",
-      "scope": null,
+      "scope": {
+        "application": "4ddcf16b-021e-4204-b968-887fa3893002",
+        "organization": "223da484-5a9b-4f0e-9825-cf080fdf53cc",
+        "project": "db3d3d94-fca0-4839-abd3-7dfc88451886"
+      },
       "detail": {
-        "action": "instance.console",
-        "emergencyAccess": true,
-        "id": "9d04dcd6-a1e8-4ffa-b8ba-155ebe5eb3db",
-        "name": "grace",
-        "requestId": "a7160f59-24d1-42b8-8852-742cadc1e77d",
-        "requester": "user:ef61e189-6c46-4d75-84d6-7d8baac60412"
+        "approval": "5db901de-3442-4cb0-b06d-76651ace4ea2",
+        "copy": "7cae877f-bd77-4b1d-9b83-21b5bfd4cd38",
+        "direction": "out",
+        "name": "ada",
+        "path": "/tmp/settings.conf",
+        "provider": "mock",
+        "requestId": "3355f432-b38c-4c77-9911-a7f306899b56",
+        "runsAs": 1000
       }
     }
   ],
-  "next": "51"
+  "next": "61"
 }
 ```
 
@@ -123,11 +130,11 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/audit/export`
 
@@ -170,7 +177,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/audit/export?format=jsonl"
 **With options** (`action`, `from`):
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/audit/export?format=csv&action=token.&from=2026-12-25T10%3A28%3A32Z" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/audit/export?format=csv&action=token.&from=2026-12-25T23%3A32%3A58Z" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: text/csv"
 ```
@@ -185,23 +192,23 @@ const result = await client.request("audit_export", { query: { format: "csv" } }
 
 Content-Type: `text/csv`.
 
-**Example response** from a test installation; your IDs, names and times differ. The first 4 of 152 lines.
+**Example response** from a test installation; your IDs, names and times differ. The first 4 of 162 lines.
 
 ```text
 id,at,actor,actorName,actorType,action,target,outcome,requestId,scope,detail
-151,2026-12-26T10:28:32.924019Z,token:docs-verifier,docs-verifier,token,audit.exported,audit,success,2eb6b044-6994-4456-ab3c-0dadaae741ef,,"{""filters"":{},""format"":""csv"",""name"":""docs-verifier"",""requestId"":""2eb6b044-6994-4456-ab3c-0dadaae741ef"",""role"":""fabric-admin""}"
-150,2026-12-26T10:28:32.823839Z,user:ef61e189-6c46-4d75-84d6-7d8baac60412,ada,user,session.request,instance:shop/shop-db-01,success,a1cb9fd0-0d79-4bf3-9f6c-926a814eac93,"{""application"":""3ba442df-0c34-4af9-a9e6-5179f6929034"",""organization"":""8d155eaa-ae40-47ee-902e-3ac83cc85e23"",""project"":""3747c853-7b63-4fa0-bf0d-b4ca465d3f1b""}","{""approval"":""9d04dcd6-a1e8-4ffa-b8ba-155ebe5eb3db"",""kind"":""terminal"",""name"":""ada"",""requestId"":""a1cb9fd0-0d79-4bf3-9f6c-926a814eac93"",""session"":""53be8906-4f02-4a50-9232-0bf17546f02d""}"
-149,2026-12-26T10:28:32.802846Z,user:1a8b138a-ab9b-4cd3-8e69-aa6050705a94,grace,user,approval.grant,instance:shop/shop-db-01,success,a7160f59-24d1-42b8-8852-742cadc1e77d,,"{""action"":""instance.console"",""emergencyAccess"":true,""id"":""9d04dcd6-a1e8-4ffa-b8ba-155ebe5eb3db"",""name"":""grace"",""requestId"":""a7160f59-24d1-42b8-8852-742cadc1e77d"",""requester"":""user:ef61e189-6c46-4d75-84d6-7d8baac60412""}"
+161,2026-12-26T23:32:58.804446Z,token:docs-verifier,docs-verifier,token,audit.exported,audit,success,bc7c3e1c-c407-4ae3-961f-53befd42484d,,"{""filters"":{},""format"":""csv"",""name"":""docs-verifier"",""requestId"":""bc7c3e1c-c407-4ae3-961f-53befd42484d"",""role"":""fabric-admin""}"
+160,2026-12-26T23:32:58.608351Z,user:e04f8992-1623-4b5c-bd2f-d4c9e243e49d,ada,user,file.copy,instance:shop/shop-db-01,success,,"{""application"":""4ddcf16b-021e-4204-b968-887fa3893002"",""organization"":""223da484-5a9b-4f0e-9825-cf080fdf53cc"",""project"":""db3d3d94-fca0-4839-abd3-7dfc88451886""}","{""bytes"":15,""copy"":""7cae877f-bd77-4b1d-9b83-21b5bfd4cd38"",""direction"":""out"",""name"":""ada"",""path"":""/tmp/settings.conf"",""sha256"":""321a6a55cc06fca17edce749ce0c09e02b2c8c4a14099c158918eacb9182e1e7""}"
+159,2026-12-26T23:32:58.600653Z,user:e04f8992-1623-4b5c-bd2f-d4c9e243e49d,ada,user,file.request,instance:shop/shop-db-01,success,3355f432-b38c-4c77-9911-a7f306899b56,"{""application"":""4ddcf16b-021e-4204-b968-887fa3893002"",""organization"":""223da484-5a9b-4f0e-9825-cf080fdf53cc"",""project"":""db3d3d94-fca0-4839-abd3-7dfc88451886""}","{""approval"":""5db901de-3442-4cb0-b06d-76651ace4ea2"",""copy"":""7cae877f-bd77-4b1d-9b83-21b5bfd4cd38"",""direction"":""out"",""name"":""ada"",""path"":""/tmp/settings.conf"",""provider"":""mock"",""requestId"":""3355f432-b38c-4c77-9911-a7f306899b56"",""runsAs"":1000}"
 ```
 
 Content-Type: `application/x-ndjson`.
 
-**Example response** from a test installation; your IDs, names and times differ. The first 3 of 152 lines.
+**Example response** from a test installation; your IDs, names and times differ. The first 3 of 162 lines.
 
 ```text
-{"id":152,"at":"2026-12-26T10:28:32.935762Z","actor":"token:docs-verifier","actorType":"token","actorName":"docs-verifier","action":"audit.exported","target":"audit","outcome":"success","scope":null,"detail":{"filters":{},"format":"jsonl","name":"docs-verifier","requestId":"90fb07d7-c33c-424c-8c71-f273e7565f4d","role":"fabric-admin"}}
-{"id":151,"at":"2026-12-26T10:28:32.924019Z","actor":"token:docs-verifier","actorType":"token","actorName":"docs-verifier","action":"audit.exported","target":"audit","outcome":"success","scope":null,"detail":{"filters":{},"format":"csv","name":"docs-verifier","requestId":"2eb6b044-6994-4456-ab3c-0dadaae741ef","role":"fabric-admin"}}
-{"id":150,"at":"2026-12-26T10:28:32.823839Z","actor":"user:ef61e189-6c46-4d75-84d6-7d8baac60412","actorType":"user","actorName":"ada","action":"session.request","target":"instance:shop/shop-db-01","outcome":"success","scope":{"application":"3ba442df-0c34-4af9-a9e6-5179f6929034","organization":"8d155eaa-ae40-47ee-902e-3ac83cc85e23","project":"3747c853-7b63-4fa0-bf0d-b4ca465d3f1b"},"detail":{"approval":"9d04dcd6-a1e8-4ffa-b8ba-155ebe5eb3db","kind":"terminal","name":"ada","requestId":"a1cb9fd0-0d79-4bf3-9f6c-926a814eac93","session":"53be8906-4f02-4a50-9232-0bf17546f02d"}}
+{"id":162,"at":"2026-12-26T23:32:58.822139Z","actor":"token:docs-verifier","actorType":"token","actorName":"docs-verifier","action":"audit.exported","target":"audit","outcome":"success","scope":null,"detail":{"filters":{},"format":"jsonl","name":"docs-verifier","requestId":"e9d6a98c-fb45-4d1f-9d75-a467805b4f9f","role":"fabric-admin"}}
+{"id":161,"at":"2026-12-26T23:32:58.804446Z","actor":"token:docs-verifier","actorType":"token","actorName":"docs-verifier","action":"audit.exported","target":"audit","outcome":"success","scope":null,"detail":{"filters":{},"format":"csv","name":"docs-verifier","requestId":"bc7c3e1c-c407-4ae3-961f-53befd42484d","role":"fabric-admin"}}
+{"id":160,"at":"2026-12-26T23:32:58.608351Z","actor":"user:e04f8992-1623-4b5c-bd2f-d4c9e243e49d","actorType":"user","actorName":"ada","action":"file.copy","target":"instance:shop/shop-db-01","outcome":"success","scope":{"application":"4ddcf16b-021e-4204-b968-887fa3893002","organization":"223da484-5a9b-4f0e-9825-cf080fdf53cc","project":"db3d3d94-fca0-4839-abd3-7dfc88451886"},"detail":{"bytes":15,"copy":"7cae877f-bd77-4b1d-9b83-21b5bfd4cd38","direction":"out","name":"ada","path":"/tmp/settings.conf","sha256":"321a6a55cc06fca17edce749ce0c09e02b2c8c4a14099c158918eacb9182e1e7"}}
 ```
 
 **Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
@@ -209,9 +216,9 @@ Content-Type: `application/x-ndjson`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 

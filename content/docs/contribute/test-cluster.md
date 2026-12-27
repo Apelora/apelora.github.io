@@ -153,7 +153,7 @@ Run an S3-compatible server with object lock in a container, serving https on `1
 
 **Two databases on two hosts.** `bash scripts/test-cluster/two-databases.sh` prints its plan. With `APPLY=1` it installs PostgreSQL with TLS, a control plane and a worker on the third and fourth members, and sets the standby up with `scripts/ops/db-standby.sh`, as the guide [a standby for Apelora's database](../guides/database-standby.md) says. Clients on the second member read, create applications and deploy real instances while the standby is lost, the first host is cut off (but still reaches Incus) and PostgreSQL is killed. It fails when a confirmed change is missing, an instance is there twice or not at all, or the host that was cut off finished a job. It removes everything, and takes about nine minutes. Run it after a change to `db-standby.sh`, `crates/persistence/src/servers.rs` or `standby.rs`, or the guide. `KEEP_LOGS=1` keeps the services' logs.
 
-**Check the installed release.** From the workstation, run `bash scripts/test-cluster/install-units.sh --check`. This reads the running services and both sites without installing anything. Both services should report `active as apelora` at the selected release. Both sites should report `the API is connected to Incus`. A failure names the service or site to check. The default is `v0.1.0-alpha.27`. Set `APELORA_INSTALL_TAG` to check another release.
+**Check the installed release.** From the workstation, run `bash scripts/test-cluster/install-units.sh --check`. This reads the running services and both sites without installing anything. Both services should report `active as apelora` at the selected release. Both sites should report `the API is connected to Incus`. A failure names the service or site to check. The default is `v0.1.0-alpha.28`. Set `APELORA_INSTALL_TAG` to check another release.
 
 **Install on the disposable member.** Run `bash scripts/test-cluster/install-units.sh` for the plan. With `APPLY=1` it replaces the programs and configuration on `apelora-incus`, restarts both units and checks the result. It checks the archive checksums and verifies the build attestations against the tag and release workflow. The binaries, Studio, Console, systemd units and NGINX files all come from that release. Use a release with an install-files archive and a recent GitHub CLI with `gh attestation verify --source-ref`.
 
@@ -234,7 +234,7 @@ DRILL_PHASES="apelora incus" bash scripts/test-cluster/upgrade-drill.sh run   # 
 
 - It works on the installation that `install-units.sh` makes on the first lab member: published release archives, systemd units, PostgreSQL on that member. **`run` drops that member's database `apelora` and makes it again.**
 - A client in the cluster sends five requests a second to a service address for the whole run, so each step is counted in failed requests.
-- The Apelora phase (T9) installs `DRILL_FROM` (default `v0.1.0-alpha.26`), deploys three applications, takes a backup, upgrades to `DRILL_TO` (default `v0.1.0-alpha.27`) by the guide's route by hand, scales a module with the new release, goes back without a restore, goes back with a restore, and upgrades again.
+- The Apelora phase (T9) installs `DRILL_FROM` (default `v0.1.0-alpha.27`), deploys three applications, takes a backup, upgrades to `DRILL_TO` (default `v0.1.0-alpha.28`) by the guide's route by hand, scales a module with the new release, goes back without a restore, goes back with a restore, and upgrades again.
 - The command phase starts from a new installation of `DRILL_FROM` too. It upgrades with `apelora-upgrade apply`, scales a module, goes back with `apelora-upgrade rollback`, scales again and upgrades once more ([runbook](../runbooks/upgrade-apelora.md)). The first lab member needs GitHub CLI 2.49 or later.
 - The Incus phase (T8) runs `upgrade-incus.sh` under the same traffic and reads `GET /api/v1/cluster/members` every 20 s. It measures an upgrade only when the `stable` channel holds a release newer than the lab's, so it can be run once per Incus release.
 - It removes its applications and its token at the end, and leaves the installation on the last release it installed. Results and dates are in [current state](../architecture/current-state.md).
@@ -289,6 +289,49 @@ DATABASE_URL=… bash scripts/test-cluster/private-registry.sh
 ```
 
 The test creates an instance without the account and checks the error. It creates and updates one with the account, and looks for the password in the answers of Incus's API and in Apelora's jobs. An application without the account is then refused the cached image. At the end the script prints what Incus's database and log hold: the database always has the account while the image is kept. The log has it only after a slow download, which you get with `REGISTRY_DELAY=80` in front (about seven minutes). The VMs reach this computer as `host.lima.internal`, port 15443 (`APELORA_TEST_REGISTRY_PORT`).
+
+### Lab runs beside an installation
+
+Several scripts here start a worker of their own: `connected-member`, `demo`, `dns`, `drill-worker-restart`, `ha-drill`, `ipv6`, `measure`, `plane-restore-drill`, `two-databases` and `ui-e2e`. Such a run takes the record that says which Apelora drives the cluster ([ADR 0027](../adr/0027-one-plane-drives-a-cluster.md)). A worker installed on the lab then changes nothing any more.
+
+The scripts refuse to start while an installed worker runs. To run one anyway:
+
+1. Stop the installed worker on the machine that the message names: `systemctl stop apelora-deployment-worker`.
+2. Run the script.
+3. Give the record back to the installation. On its machine, as root:
+
+   ```sh
+   set -a; . /etc/apelora/apelora.env; set +a
+   setpriv --reuid=apelora --regid=apelora --init-groups \
+     /usr/local/bin/apelora-control-plane plane advance --take-over
+   ```
+
+4. Start the worker: `systemctl start apelora-deployment-worker`.
+
+`LAB_TAKE_PLANE=1` skips the check, for a lab whose installation may stand still.
+
+### Use every module
+
+`module-uses.sh` deploys one application with every deployable module of the catalog and uses each of them as people do. It goes through an installed Apelora, with the images, commands and addresses that the Studio makes. A new deployable module makes it fail until the module has a place in `module-uses/design.ts`.
+
+```sh
+export MODULE_USES_PROJECT=<Incus project of the environment>
+export MODULE_USES_ENVIRONMENT=<id of the environment>   # only for the first run
+bash scripts/test-cluster/module-uses.sh plan     # the modules and connections, nothing changed
+bash scripts/test-cluster/module-uses.sh run      # deploy, check, shut down, start, check again
+bash scripts/test-cluster/module-uses.sh remove   # delete the instances; the volumes stay
+```
+
+The VM that runs Apelora needs an API token that may deploy, in `/root/module-uses/token`. The script makes the database's password there and never prints it.
+
+The checks, each printed as `PASS` or `FAIL`:
+
+- Every Linux system installs a package from its own distribution and serves a page on a port that was added to it.
+- One module uses all the others over its connections: the databases and message servers with their own protocols, the exporter, the web pages.
+- Prometheus reads what is connected to it, and its alert reaches a receiver through Alertmanager.
+- The published addresses answer from outside. The script asks from the server that holds the gateway of the application's network, with a route that it removes again.
+- What no connection or internet setting allows is refused.
+- After a shutdown and a start of every module, the same again, with the data that was written before.
 
 ### Lose a server
 

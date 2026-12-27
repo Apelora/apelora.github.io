@@ -119,7 +119,7 @@ EOF</code></pre>
 sed -i &quot;s/^    server 127\.0\.0\.1:8080;/    server $HOST_A:8080;\n    server $HOST_B:8080;/; s/^#proxy_ssl/proxy_ssl/&quot; apelora.conf
 sed -i 's|proxy_pass http://apelora_api|proxy_pass https://apelora_api|' api-proxy.conf
 grep -n &quot;server $HOST_A\|server $HOST_B\|^proxy_ssl&quot; apelora.conf; grep -c 'https://apelora_api' api-proxy.conf</code></pre>
-<p>You should see the two <code>server</code> lines, four lines that start with <code>proxy_ssl</code>, and <code>3</code>.</p></li></ol>
+<p>You should see the two <code>server</code> lines, four lines that start with <code>proxy_ssl</code>, and <code>4</code>.</p></li></ol>
 <h2 id="2-open-the-ports-between-the-two-hosts">2. Open the ports between the two hosts</h2>
 <p>Each host must reach the other on TCP 8080, and with the protocol that moves the shared address (VRRP, IP protocol 112). Nobody else may reach port 8080.</p>
 <ol><li><p><strong>Add two lines to <code>/etc/nftables.conf</code></strong> on each host, above its line <code>drop</code>. This is the firewall from <a href="/docs/install/hardening-apelora/">harden an installation</a>. On the first host, <code>&lt;other host&gt;</code> is the second one's address. On the second host, it is the first one's:</p>

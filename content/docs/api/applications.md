@@ -103,22 +103,22 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "96bb8199-6ff5-489c-832a-a9d0feebe8b5",
+      "id": "78255f0f-927c-4fee-84ea-4d097c520a88",
       "name": "blog",
       "latestRevision": null,
-      "createdAt": "2026-12-26T10:28:15.455927Z",
-      "updatedAt": "2026-12-26T10:28:15.455927Z",
+      "createdAt": "2026-12-26T23:32:40.043152Z",
+      "updatedAt": "2026-12-26T23:32:40.043152Z",
       "description": "Company blog",
       "icon": "box",
       "project": {
-        "id": "3747c853-7b63-4fa0-bf0d-b4ca465d3f1b",
+        "id": "db3d3d94-fca0-4839-abd3-7dfc88451886",
         "slug": "shop",
         "name": "Online shop",
-        "organizationId": "8d155eaa-ae40-47ee-902e-3ac83cc85e23",
+        "organizationId": "223da484-5a9b-4f0e-9825-cf080fdf53cc",
         "organizationSlug": "acme"
       },
       "environment": {
-        "id": "cdf77a52-509d-4a3f-a682-f696faa3c833",
+        "id": "5912c14b-6e3b-44a4-9590-7c8bea42886a",
         "slug": "staging",
         "name": "Staging",
         "kind": "staging",
@@ -135,7 +135,7 @@ Content-Type: `application/json`.
       },
       "deployment": {
         "status": "not-deployed",
-        "observedAt": "2026-12-26T10:28:15.535976Z",
+        "observedAt": "2026-12-26T23:32:40.146866Z",
         "stale": false,
         "source": "mock",
         "deployedVersion": null,
@@ -151,6 +151,14 @@ Content-Type: `application/json`.
         "operation": null
       },
       "actions": {
+        "design": {
+          "allowed": true,
+          "reason": null
+        },
+        "deploy": {
+          "allowed": true,
+          "reason": null
+        },
         "start": {
           "allowed": false,
           "reason": "deploy a published version first"
@@ -174,22 +182,22 @@ Content-Type: `application/json`.
       }
     },
     {
-      "id": "3ba442df-0c34-4af9-a9e6-5179f6929034",
+      "id": "4ddcf16b-021e-4204-b968-887fa3893002",
       "name": "shop",
       "latestRevision": 1,
-      "createdAt": "2026-12-26T10:28:15.442979Z",
-      "updatedAt": "2026-12-26T10:28:15.477396Z",
+      "createdAt": "2026-12-26T23:32:40.029818Z",
+      "updatedAt": "2026-12-26T23:32:40.065659Z",
       "description": "Storefront, API and order database",
       "icon": "cart",
       "project": {
-        "id": "3747c853-7b63-4fa0-bf0d-b4ca465d3f1b",
+        "id": "db3d3d94-fca0-4839-abd3-7dfc88451886",
         "slug": "shop",
         "name": "Online shop",
-        "organizationId": "8d155eaa-ae40-47ee-902e-3ac83cc85e23",
+        "organizationId": "223da484-5a9b-4f0e-9825-cf080fdf53cc",
         "organizationSlug": "acme"
       },
       "environment": {
-        "id": "f938e3a4-44b3-4ab9-a4b2-bea7e3e8243b",
+        "id": "88098f3d-2ad0-4b67-a393-f60741d67d4e",
         "slug": "production",
         "name": "Production",
         "kind": "production",
@@ -202,11 +210,11 @@ Content-Type: `application/json`.
         "validationErrors": 0,
         "publishedVersion": 1,
         "hasUnpublishedChanges": false,
-        "updatedAt": "2026-12-26T10:28:15.477396Z"
+        "updatedAt": "2026-12-26T23:32:40.065659Z"
       },
       "deployment": {
         "status": "degraded",
-        "observedAt": "2026-12-26T10:28:15.535976Z",
+        "observedAt": "2026-12-26T23:32:40.146866Z",
         "stale": false,
         "source": "mock",
         "deployedVersion": 1,
@@ -218,10 +226,18 @@ Content-Type: `application/json`.
           "unhealthy": 0
         },
         "images": [],
-        "lastActivityAt": "2026-12-26T10:28:15.524071Z",
+        "lastActivityAt": "2026-12-26T23:32:40.130376Z",
         "operation": null
       },
       "actions": {
+        "design": {
+          "allowed": true,
+          "reason": null
+        },
+        "deploy": {
+          "allowed": true,
+          "reason": null
+        },
         "start": {
           "allowed": true,
           "reason": null
@@ -245,7 +261,7 @@ Content-Type: `application/json`.
       }
     }
   ],
-  "observedAt": "2026-12-26T10:28:15.535976Z",
+  "observedAt": "2026-12-26T23:32:40.146866Z",
   "stale": false
 }
 ```
@@ -254,12 +270,12 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `400` | `unknown_sector` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `400` | `invalid_request` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `sector_not_configured`, `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/applications`
 
@@ -282,7 +298,7 @@ Creates an application in an environment, optionally with its first draft. Needs
 ```json
 {
   "name": "shop",
-  "environmentId": "f938e3a4-44b3-4ab9-a4b2-bea7e3e8243b",
+  "environmentId": "88098f3d-2ad0-4b67-a393-f60741d67d4e",
   "description": "Storefront and order database",
   "icon": "cart"
 }
@@ -297,7 +313,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \
-  --data-raw '{"name":"shop","environmentId":"f938e3a4-44b3-4ab9-a4b2-bea7e3e8243b","description":"Storefront and order database","icon":"cart"}'
+  --data-raw '{"name":"shop","environmentId":"88098f3d-2ad0-4b67-a393-f60741d67d4e","description":"Storefront and order database","icon":"cart"}'
 ```
 
 **TypeScript:**
@@ -314,22 +330,22 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "3ba442df-0c34-4af9-a9e6-5179f6929034",
+  "id": "4ddcf16b-021e-4204-b968-887fa3893002",
   "name": "shop",
   "latestRevision": null,
-  "createdAt": "2026-12-26T10:28:15.442979Z",
-  "updatedAt": "2026-12-26T10:28:15.442979Z",
+  "createdAt": "2026-12-26T23:32:40.029818Z",
+  "updatedAt": "2026-12-26T23:32:40.029818Z",
   "description": "Storefront and order database",
   "icon": "cart",
   "project": {
-    "id": "3747c853-7b63-4fa0-bf0d-b4ca465d3f1b",
+    "id": "db3d3d94-fca0-4839-abd3-7dfc88451886",
     "slug": "shop",
     "name": "Online shop",
-    "organizationId": "8d155eaa-ae40-47ee-902e-3ac83cc85e23",
+    "organizationId": "223da484-5a9b-4f0e-9825-cf080fdf53cc",
     "organizationSlug": "acme"
   },
   "environment": {
-    "id": "f938e3a4-44b3-4ab9-a4b2-bea7e3e8243b",
+    "id": "88098f3d-2ad0-4b67-a393-f60741d67d4e",
     "slug": "production",
     "name": "Production",
     "kind": "production",
@@ -346,7 +362,7 @@ Content-Type: `application/json`.
   },
   "deployment": {
     "status": "not-deployed",
-    "observedAt": "2026-12-26T10:28:15.449129Z",
+    "observedAt": "2026-12-26T23:32:40.035874Z",
     "stale": false,
     "source": "mock",
     "deployedVersion": null,
@@ -362,6 +378,14 @@ Content-Type: `application/json`.
     "operation": null
   },
   "actions": {
+    "design": {
+      "allowed": true,
+      "reason": null
+    },
+    "deploy": {
+      "allowed": true,
+      "reason": null
+    },
     "start": {
       "allowed": false,
       "reason": "deploy a published version first"
@@ -390,14 +414,14 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `400` | `invalid_request`, `unknown_sector` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `400` | `invalid_request` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
-| `409` | `draft_conflict` |
+| `409` | `already_exists`, `conflict`, `draft_conflict` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `sector_not_configured`, `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/applications/{name}`
 
@@ -434,22 +458,22 @@ Content-Type: `application/json`.
 ```json
 {
   "application": {
-    "id": "3ba442df-0c34-4af9-a9e6-5179f6929034",
+    "id": "4ddcf16b-021e-4204-b968-887fa3893002",
     "name": "shop",
     "latestRevision": 1,
-    "createdAt": "2026-12-26T10:28:15.442979Z",
-    "updatedAt": "2026-12-26T10:28:15.477396Z",
+    "createdAt": "2026-12-26T23:32:40.029818Z",
+    "updatedAt": "2026-12-26T23:32:40.065659Z",
     "description": "Storefront, API and order database",
     "icon": "cart",
     "project": {
-      "id": "3747c853-7b63-4fa0-bf0d-b4ca465d3f1b",
+      "id": "db3d3d94-fca0-4839-abd3-7dfc88451886",
       "slug": "shop",
       "name": "Online shop",
-      "organizationId": "8d155eaa-ae40-47ee-902e-3ac83cc85e23",
+      "organizationId": "223da484-5a9b-4f0e-9825-cf080fdf53cc",
       "organizationSlug": "acme"
     },
     "environment": {
-      "id": "f938e3a4-44b3-4ab9-a4b2-bea7e3e8243b",
+      "id": "88098f3d-2ad0-4b67-a393-f60741d67d4e",
       "slug": "production",
       "name": "Production",
       "kind": "production",
@@ -462,11 +486,11 @@ Content-Type: `application/json`.
       "validationErrors": 0,
       "publishedVersion": 1,
       "hasUnpublishedChanges": false,
-      "updatedAt": "2026-12-26T10:28:15.477396Z"
+      "updatedAt": "2026-12-26T23:32:40.065659Z"
     },
     "deployment": {
       "status": "degraded",
-      "observedAt": "2026-12-26T10:28:15.555775Z",
+      "observedAt": "2026-12-26T23:32:40.17617Z",
       "stale": false,
       "source": "mock",
       "deployedVersion": 1,
@@ -478,10 +502,18 @@ Content-Type: `application/json`.
         "unhealthy": 0
       },
       "images": [],
-      "lastActivityAt": "2026-12-26T10:28:15.524071Z",
+      "lastActivityAt": "2026-12-26T23:32:40.130376Z",
       "operation": null
     },
     "actions": {
+      "design": {
+        "allowed": true,
+        "reason": null
+      },
+      "deploy": {
+        "allowed": true,
+        "reason": null
+      },
       "start": {
         "allowed": true,
         "reason": null
@@ -518,6 +550,7 @@ Content-Type: `application/json`.
       "instances": []
     }
   ],
+  "services": [],
   "versions": [
     {
       "revision": 1,
@@ -525,7 +558,8 @@ Content-Type: `application/json`.
       "label": "First release",
       "draftVersion": 1,
       "createdBy": "token:docs-verifier",
-      "createdAt": "2026-12-26T10:28:15.489963Z"
+      "createdByName": null,
+      "createdAt": "2026-12-26T23:32:40.08011Z"
     }
   ],
   "operations": []
@@ -536,13 +570,13 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `400` | `invalid_request`, `unknown_sector` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `400` | `invalid_request` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `sector_not_configured`, `database_not_configured` |
+| `503` | `sector_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `PATCH /api/v1/applications/{name}`
 
@@ -595,22 +629,22 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "3ba442df-0c34-4af9-a9e6-5179f6929034",
+  "id": "4ddcf16b-021e-4204-b968-887fa3893002",
   "name": "shop",
   "latestRevision": null,
-  "createdAt": "2026-12-26T10:28:15.442979Z",
-  "updatedAt": "2026-12-26T10:28:15.466599Z",
+  "createdAt": "2026-12-26T23:32:40.029818Z",
+  "updatedAt": "2026-12-26T23:32:40.053818Z",
   "description": "Storefront, API and order database",
   "icon": "cart",
   "project": {
-    "id": "3747c853-7b63-4fa0-bf0d-b4ca465d3f1b",
+    "id": "db3d3d94-fca0-4839-abd3-7dfc88451886",
     "slug": "shop",
     "name": "Online shop",
-    "organizationId": "8d155eaa-ae40-47ee-902e-3ac83cc85e23",
+    "organizationId": "223da484-5a9b-4f0e-9825-cf080fdf53cc",
     "organizationSlug": "acme"
   },
   "environment": {
-    "id": "f938e3a4-44b3-4ab9-a4b2-bea7e3e8243b",
+    "id": "88098f3d-2ad0-4b67-a393-f60741d67d4e",
     "slug": "production",
     "name": "Production",
     "kind": "production",
@@ -627,7 +661,7 @@ Content-Type: `application/json`.
   },
   "deployment": {
     "status": "not-deployed",
-    "observedAt": "2026-12-26T10:28:15.469784Z",
+    "observedAt": "2026-12-26T23:32:40.057227Z",
     "stale": false,
     "source": "mock",
     "deployedVersion": null,
@@ -643,6 +677,14 @@ Content-Type: `application/json`.
     "operation": null
   },
   "actions": {
+    "design": {
+      "allowed": true,
+      "reason": null
+    },
+    "deploy": {
+      "allowed": true,
+      "reason": null
+    },
     "start": {
       "allowed": false,
       "reason": "deploy a published version first"
@@ -671,13 +713,13 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `400` | `invalid_request`, `unknown_sector` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `400` | `invalid_request` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `sector_not_configured`, `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/applications/{name}/archive`
 
@@ -713,13 +755,13 @@ await client.request("archive_application", { params: { name: "blog" } });
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `still_running` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/applications/{name}/deployments`
 
@@ -957,7 +999,7 @@ Content-Type: `application/json`.
       "scopes": [
         {
           "kind": "project",
-          "id": "3747c853-7b63-4fa0-bf0d-b4ca465d3f1b",
+          "id": "db3d3d94-fca0-4839-abd3-7dfc88451886",
           "name": "Online shop",
           "dimensions": [
             {
@@ -984,13 +1026,13 @@ Content-Type: `application/json`.
       "module": "web-01",
       "instance": "shop-web-01",
       "action": "create",
-      "jobId": "6069e65d-256c-4711-a1ad-d79dea093130"
+      "jobId": "46326a0c-8b26-424e-a7ba-f134f533be64"
     },
     {
       "module": "db-01",
       "instance": "shop-db-01",
       "action": "create",
-      "jobId": "7bed19ab-a61e-4713-bbb4-d9c141bec126"
+      "jobId": "16ec78c0-15bf-4366-8958-1be2791e68c4"
     }
   ],
   "networkJob": null
@@ -1002,14 +1044,14 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request`, `sector_unsupported`, `unknown_sector` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `project_not_allowed`, `sector_not_admitted`, `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `project_not_allowed`, `sector_not_admitted`, `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
-| `409` | `confirmation_required`, `incus_project_exists`, `not_published`, `operation_in_progress`, `plan_conflict`, `project_mismatch`, `quota_exceeded`, `secret_not_set`, `sector_mismatch`, `sector_not_ready`, `sector_quota_unsupported`, `service_range_exhausted` |
+| `409` | `already_exists`, `archived`, `confirmation_required`, `conflict`, `incus_project_exists`, `not_published`, `operation_in_progress`, `plan_conflict`, `project_mismatch`, `quota_exceeded`, `secret_not_set`, `sector_mismatch`, `sector_not_ready`, `sector_quota_unsupported`, `service_range_exhausted` |
 | `429` | `rate_limited` |
-| `500` | `invalid_place`, `store_error` |
-| `502` | `incus_unreachable` |
-| `503` | `incus_project_not_ready`, `quota_unverifiable`, `sector_not_configured`, `database_not_configured` |
+| `500` | `store_error` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `incus_project_not_ready`, `quota_unverifiable`, `sector_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/applications/{name}/draft`
 
@@ -1060,7 +1102,7 @@ Content-Type: `application/json`.
   },
   "validationErrors": [],
   "updatedBy": "token:docs-verifier",
-  "updatedAt": "2026-12-26T10:28:15.477396Z"
+  "updatedAt": "2026-12-26T23:32:40.065659Z"
 }
 ```
 
@@ -1069,12 +1111,12 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `no_draft`, `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `PUT /api/v1/applications/{name}/draft`
 
@@ -1153,7 +1195,7 @@ Content-Type: `application/json`.
   },
   "validationErrors": [],
   "updatedBy": "token:docs-verifier",
-  "updatedAt": "2026-12-26T10:28:15.477396Z"
+  "updatedAt": "2026-12-26T23:32:40.065659Z"
 }
 ```
 
@@ -1162,13 +1204,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
-| `409` | — |
+| `409` | `draft_conflict` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/applications/{name}/events`
 
@@ -1207,7 +1249,7 @@ Content-Type: `application/json`.
   "items": [
     {
       "id": 87,
-      "at": "2026-12-26T10:28:15.588568Z",
+      "at": "2026-12-26T23:32:40.217379Z",
       "actor": "token:docs-verifier",
       "actorType": "token",
       "actorName": "docs-verifier",
@@ -1215,21 +1257,21 @@ Content-Type: `application/json`.
       "target": "application:shop/secret:payment-api-key",
       "outcome": "success",
       "scope": {
-        "application": "3ba442df-0c34-4af9-a9e6-5179f6929034",
-        "organization": "8d155eaa-ae40-47ee-902e-3ac83cc85e23",
-        "project": "3747c853-7b63-4fa0-bf0d-b4ca465d3f1b"
+        "application": "4ddcf16b-021e-4204-b968-887fa3893002",
+        "organization": "223da484-5a9b-4f0e-9825-cf080fdf53cc",
+        "project": "db3d3d94-fca0-4839-abd3-7dfc88451886"
       },
       "detail": {
         "application": "shop",
         "name": "docs-verifier",
-        "requestId": "b71ddbc9-d859-4142-bfb9-09572ca5be67",
+        "requestId": "860c35d6-fb08-4890-b672-b6a00947e003",
         "role": "fabric-admin",
         "secret": "payment-api-key"
       }
     },
     {
       "id": 86,
-      "at": "2026-12-26T10:28:15.574397Z",
+      "at": "2026-12-26T23:32:40.197792Z",
       "actor": "token:docs-verifier",
       "actorType": "token",
       "actorName": "docs-verifier",
@@ -1237,15 +1279,15 @@ Content-Type: `application/json`.
       "target": "application:shop/secret:db-password",
       "outcome": "success",
       "scope": {
-        "application": "3ba442df-0c34-4af9-a9e6-5179f6929034",
-        "organization": "8d155eaa-ae40-47ee-902e-3ac83cc85e23",
-        "project": "3747c853-7b63-4fa0-bf0d-b4ca465d3f1b"
+        "application": "4ddcf16b-021e-4204-b968-887fa3893002",
+        "organization": "223da484-5a9b-4f0e-9825-cf080fdf53cc",
+        "project": "db3d3d94-fca0-4839-abd3-7dfc88451886"
       },
       "detail": {
         "application": "shop",
         "generated": true,
         "name": "docs-verifier",
-        "requestId": "007027b4-903f-44db-acef-294890f983b4",
+        "requestId": "48a92d46-3c08-4dd6-b69e-3cca4267cca7",
         "role": "fabric-admin",
         "secret": "db-password",
         "version": 1
@@ -1261,12 +1303,12 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/applications/{name}/migration`
 
@@ -1305,7 +1347,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T10:28:16.541239Z"
+    "observedAt": "2026-12-26T23:32:41.318988Z"
   },
   "target": "mock-member-02",
   "items": [
@@ -1352,14 +1394,14 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `project_not_allowed`, `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `project_not_allowed`, `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `not_deployed`, `sector_operation_unsupported` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/applications/{name}/operations`
 
@@ -1404,12 +1446,12 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/applications/{name}/operations`
 
@@ -1469,11 +1511,12 @@ Content-Type: `application/json`.
 ```json
 {
   "operation": {
-    "id": "402f76dc-7e7d-47e2-8049-a1475fc63e84",
+    "id": "9dbb80cb-93d3-4121-a8f7-6c267e495b9e",
     "kind": "stop",
     "state": "pending",
     "requestedBy": "token:docs-verifier",
-    "createdAt": "2026-12-26T10:28:19.362987Z",
+    "requestedByName": null,
+    "createdAt": "2026-12-26T23:32:44.316964Z",
     "startedAt": null,
     "finishedAt": null,
     "error": null,
@@ -1520,15 +1563,15 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `400` | `invalid_request`, `unknown_sector` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `project_not_allowed`, `forbidden`, `mfa_required` |
+| `400` | `invalid_request` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `project_not_allowed`, `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `action_not_available`, `already_running`, `already_stopped`, `confirmation_required`, `member_unreachable`, `migration_blocked`, `not_deployed`, `nothing_deployed`, `nothing_to_do`, `operation_in_progress`, `sector_operation_unsupported` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
 | `502` | `incus_unreachable` |
-| `503` | `sector_not_configured`, `database_not_configured` |
+| `503` | `changes_wait`, `sector_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/applications/{name}/operations/{id}`
 
@@ -1546,7 +1589,7 @@ One operation with the progress of each phase and instance. Needs `application.v
 **Example request.** Replace sample names, IDs and body values with resources and settings from your installation.
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/operations/402f76dc-7e7d-47e2-8049-a1475fc63e84" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/operations/9dbb80cb-93d3-4121-a8f7-6c267e495b9e" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -1554,7 +1597,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/operatio
 **TypeScript:**
 
 ```ts
-const result = await client.request("application_operation", { params: { name: "shop", id: "402f76dc-7e7d-47e2-8049-a1475fc63e84" } });
+const result = await client.request("application_operation", { params: { name: "shop", id: "9dbb80cb-93d3-4121-a8f7-6c267e495b9e" } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -1565,13 +1608,14 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "402f76dc-7e7d-47e2-8049-a1475fc63e84",
+  "id": "9dbb80cb-93d3-4121-a8f7-6c267e495b9e",
   "kind": "stop",
   "state": "succeeded",
   "requestedBy": "token:docs-verifier",
-  "createdAt": "2026-12-26T10:28:19.362987Z",
-  "startedAt": "2026-12-26T10:28:19.376121Z",
-  "finishedAt": "2026-12-26T10:28:25.455404Z",
+  "requestedByName": null,
+  "createdAt": "2026-12-26T23:32:44.316964Z",
+  "startedAt": "2026-12-26T23:32:44.33229Z",
+  "finishedAt": "2026-12-26T23:32:50.408946Z",
   "error": null,
   "phases": [
     {
@@ -1615,12 +1659,12 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/applications/{name}/plan`
 
@@ -1832,7 +1876,7 @@ Content-Type: `application/json`.
     "scopes": [
       {
         "kind": "project",
-        "id": "3747c853-7b63-4fa0-bf0d-b4ca465d3f1b",
+        "id": "db3d3d94-fca0-4839-abd3-7dfc88451886",
         "name": "Online shop",
         "dimensions": [
           {
@@ -1861,13 +1905,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request`, `sector_unsupported`, `unknown_sector` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `project_not_allowed`, `sector_not_admitted`, `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `project_not_allowed`, `sector_not_admitted`, `account_disabled`, `forbidden`, `mfa_required` |
 | `409` | `project_mismatch`, `secret_not_set`, `sector_mismatch`, `sector_not_ready`, `sector_quota_unsupported` |
 | `429` | `rate_limited` |
-| `500` | `invalid_place`, `store_error` |
-| `502` | `incus_unreachable` |
-| `503` | `quota_unverifiable`, `sector_not_configured`, `database_not_configured` |
+| `500` | `store_error` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `quota_unverifiable`, `sector_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/applications/{name}/restore`
 
@@ -1903,13 +1947,13 @@ await client.request("restore_application", { params: { name: "blog" } });
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `still_running` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/applications/{name}/secrets`
 
@@ -1950,16 +1994,16 @@ Content-Type: `application/json`.
     {
       "name": "db-password",
       "version": 1,
-      "createdAt": "2026-12-26T10:28:15.574397Z",
-      "updatedAt": "2026-12-26T10:28:15.574397Z",
+      "createdAt": "2026-12-26T23:32:40.197792Z",
+      "updatedAt": "2026-12-26T23:32:40.197792Z",
       "updatedBy": "token:docs-verifier",
       "updatedByName": "docs-verifier"
     },
     {
       "name": "payment-api-key",
       "version": 1,
-      "createdAt": "2026-12-26T10:28:15.568179Z",
-      "updatedAt": "2026-12-26T10:28:15.568179Z",
+      "createdAt": "2026-12-26T23:32:40.19104Z",
+      "updatedAt": "2026-12-26T23:32:40.19104Z",
       "updatedBy": "token:docs-verifier",
       "updatedByName": "docs-verifier"
     }
@@ -1972,12 +2016,12 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `PUT /api/v1/applications/{name}/secrets/{secret}`
 
@@ -2032,8 +2076,8 @@ Content-Type: `application/json`.
 {
   "name": "payment-api-key",
   "version": 1,
-  "createdAt": "2026-12-26T10:28:15.568179Z",
-  "updatedAt": "2026-12-26T10:28:15.568179Z",
+  "createdAt": "2026-12-26T23:32:40.19104Z",
+  "updatedAt": "2026-12-26T23:32:40.19104Z",
   "updatedBy": "token:docs-verifier",
   "updatedByName": "docs-verifier"
 }
@@ -2044,12 +2088,12 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `secret_not_sealed`, `store_error` |
-| `503` | `secret_store_not_configured`, `database_not_configured` |
+| `503` | `changes_wait`, `secret_store_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `DELETE /api/v1/applications/{name}/secrets/{secret}`
 
@@ -2087,12 +2131,12 @@ await client.request("remove_application_secret", { params: { name: "shop", secr
 | Status | Codes |
 |---|---|
 | `400` | `confirmation_mismatch`, `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/applications/{name}/secrets/{secret}/generate`
 
@@ -2147,8 +2191,8 @@ Content-Type: `application/json`.
 {
   "name": "db-password",
   "version": 1,
-  "createdAt": "2026-12-26T10:28:15.574397Z",
-  "updatedAt": "2026-12-26T10:28:15.574397Z",
+  "createdAt": "2026-12-26T23:32:40.197792Z",
+  "updatedAt": "2026-12-26T23:32:40.197792Z",
   "updatedBy": "token:docs-verifier",
   "updatedByName": "docs-verifier"
 }
@@ -2159,13 +2203,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `secret_exists` |
 | `429` | `rate_limited` |
 | `500` | `secret_not_sealed`, `store_error` |
-| `503` | `secret_store_not_configured`, `database_not_configured` |
+| `503` | `changes_wait`, `secret_store_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/applications/{name}/sectors`
 
@@ -2219,12 +2263,12 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `409` | `project_mismatch` |
 | `429` | `rate_limited` |
 | `500` | `invalid_place`, `store_error` |
-| `503` | `database_not_configured`, `store_unavailable` |
+| `503` | `store_unavailable` |
 
 ### `GET /api/v1/applications/{name}/status`
 
@@ -2271,7 +2315,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T10:28:16.555015Z"
+    "observedAt": "2026-12-26T23:32:41.384628Z"
   },
   "items": [
     {
@@ -2297,14 +2341,14 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `400` | `invalid_request`, `unknown_sector` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `400` | `invalid_request` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
-| `500` | `invalid_place`, `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `sector_not_configured`, `database_not_configured`, `store_unavailable` |
+| `500` | `store_error` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `sector_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/applications/{name}/versions`
 
@@ -2347,7 +2391,8 @@ Content-Type: `application/json`.
       "label": "First release",
       "draftVersion": 1,
       "createdBy": "token:docs-verifier",
-      "createdAt": "2026-12-26T10:28:15.489963Z"
+      "createdByName": null,
+      "createdAt": "2026-12-26T23:32:40.08011Z"
     }
   ]
 }
@@ -2358,12 +2403,12 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/applications/{name}/versions`
 
@@ -2420,7 +2465,8 @@ Content-Type: `application/json`.
   "label": "First release",
   "draftVersion": 1,
   "createdBy": "token:docs-verifier",
-  "createdAt": "2026-12-26T10:28:15.489963Z"
+  "createdByName": null,
+  "createdAt": "2026-12-26T23:32:40.08011Z"
 }
 ```
 
@@ -2429,14 +2475,14 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `no_draft`, `not_found` |
 | `409` | `already_published` |
 | `422` | `draft_invalid` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/applications/{name}/versions/{revision}`
 
@@ -2494,12 +2540,12 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/applications/{name}/volumes`
 
@@ -2537,7 +2583,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T10:28:16.569473Z"
+    "observedAt": "2026-12-26T23:32:41.454047Z"
   },
   "items": [
     {
@@ -2554,7 +2600,7 @@ Content-Type: `application/json`.
       "usedBy": [
         "shop-cache-01"
       ],
-      "createdAt": "2026-12-26T10:28:15.989402Z"
+      "createdAt": "2026-12-26T23:32:40.643576Z"
     },
     {
       "module": "db-01",
@@ -2570,7 +2616,7 @@ Content-Type: `application/json`.
       "usedBy": [
         "shop-db-01"
       ],
-      "createdAt": "2026-12-26T10:28:15.985949Z"
+      "createdAt": "2026-12-26T23:32:40.636157Z"
     }
   ]
 }
@@ -2581,13 +2627,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `PATCH /api/v1/applications/{name}/volumes/{volume}`
 
@@ -2638,13 +2684,13 @@ await client.request("grow_application_volume", { params: { name: "shop", volume
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `DELETE /api/v1/applications/{name}/volumes/{volume}`
 
@@ -2682,14 +2728,14 @@ await client.request("delete_application_volume", { params: { name: "shop", volu
 | Status | Codes |
 |---|---|
 | `400` | `confirmation_mismatch`, `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `volume_in_use` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/applications/{name}/volumes/{volume}/backups`
 
@@ -2728,7 +2774,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T10:28:18.265962Z"
+    "observedAt": "2026-12-26T23:32:43.193759Z"
   },
   "backupPool": "mock-local",
   "schedules": {
@@ -2747,22 +2793,22 @@ Content-Type: `application/json`.
   },
   "items": [
     {
-      "name": "shop-db-01-data-bk-20261226102816",
+      "name": "shop-db-01-data-bk-20261226233241",
       "pool": "mock-local",
       "member": "mock-member-02",
       "sizeMib": 20480,
-      "takenAt": "2026-12-26T10:28:16.615355Z",
+      "takenAt": "2026-12-26T23:32:41.542518Z",
       "scheduled": false,
       "beforeRestore": null,
       "importedFrom": null,
       "present": true
     },
     {
-      "name": "shop-db-01-data-bk-20261226102817",
+      "name": "shop-db-01-data-bk-20261226233242",
       "pool": "mock-local",
       "member": "mock-member-02",
       "sizeMib": 20480,
-      "takenAt": "2026-12-26T10:28:17.743137Z",
+      "takenAt": "2026-12-26T23:32:42.656055Z",
       "scheduled": false,
       "beforeRestore": null,
       "importedFrom": null,
@@ -2777,12 +2823,12 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/applications/{name}/volumes/{volume}/backups`
 
@@ -2825,7 +2871,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "jobId": "5e588e8b-ac9c-49df-8f7a-211da943200c",
+  "jobId": "4af17cf9-a96b-4226-a9e7-ada74f1dd4a9",
   "created": true
 }
 ```
@@ -2835,13 +2881,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `backup_pool_missing` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `DELETE /api/v1/applications/{name}/volumes/{volume}/backups/{backup}`
 
@@ -2863,14 +2909,14 @@ Deletes one backup copy. The volume it was taken from is left as it is. The back
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261226102817?confirm=shop-db-01-data-bk-20261226102817" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261226233242?confirm=shop-db-01-data-bk-20261226233242" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("delete_volume_backup", { params: { name: "shop", volume: "shop-db-01-data", backup: "shop-db-01-data-bk-20261226102817" }, query: { confirm: "shop-db-01-data-bk-20261226102817" } });
+await client.request("delete_volume_backup", { params: { name: "shop", volume: "shop-db-01-data", backup: "shop-db-01-data-bk-20261226233242" }, query: { confirm: "shop-db-01-data-bk-20261226233242" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -2880,14 +2926,14 @@ await client.request("delete_volume_backup", { params: { name: "shop", volume: "
 | Status | Codes |
 |---|---|
 | `400` | `confirmation_mismatch`, `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/applications/{name}/volumes/{volume}/backups/{backup}/export`
 
@@ -2911,7 +2957,7 @@ This request can change state. Check permissions, prerequisites and any required
 ```sh
 # Generate once per distinct change; keep this value when retrying.
 IDEMPOTENCY_KEY=$(uuidgen)
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261226102816/export" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261226233241/export" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Idempotency-Key: $IDEMPOTENCY_KEY"
@@ -2920,7 +2966,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/volumes
 **TypeScript:**
 
 ```ts
-const result = await client.request("export_volume_backup", { params: { name: "shop", volume: "shop-db-01-data", backup: "shop-db-01-data-bk-20261226102816" }, idempotencyKey: newIdempotencyKey() });
+const result = await client.request("export_volume_backup", { params: { name: "shop", volume: "shop-db-01-data", backup: "shop-db-01-data-bk-20261226233241" }, idempotencyKey: newIdempotencyKey() });
 ```
 
 **Response `202`** — Accepted: the work is queued; the response says how to follow it..
@@ -2931,7 +2977,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "jobId": "1308f51a-6716-4d3a-9172-8f9d439e4f0e",
+  "jobId": "b3d0bb5c-08bb-4dcc-8dcb-009140df5eae",
   "created": true
 }
 ```
@@ -2941,13 +2987,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `export_not_configured` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/applications/{name}/volumes/{volume}/backups/{backup}/restoration`
 
@@ -2967,7 +3013,7 @@ Dry run of restoring the volume from one of its backups: what is replaced (data 
 **Example request.** Replace sample names, IDs and body values with resources and settings from your installation.
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261226102816/restoration" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261226233241/restoration" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -2975,7 +3021,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/volumes/
 **With options** (`safetyBackup`):
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261226102816/restoration?safetyBackup=false" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261226233241/restoration?safetyBackup=false" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -2983,7 +3029,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/volumes/
 **TypeScript:**
 
 ```ts
-const result = await client.request("preview_volume_restore", { params: { name: "shop", volume: "shop-db-01-data", backup: "shop-db-01-data-bk-20261226102816" }, query: { safetyBackup: false } });
+const result = await client.request("preview_volume_restore", { params: { name: "shop", volume: "shop-db-01-data", backup: "shop-db-01-data-bk-20261226233241" }, query: { safetyBackup: false } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -2996,7 +3042,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T10:28:19.343812Z"
+    "observedAt": "2026-12-26T23:32:44.290773Z"
   },
   "plan": {
     "volume": "shop-db-01-data",
@@ -3004,12 +3050,12 @@ Content-Type: `application/json`.
     "member": "mock-member-01",
     "recreates": false,
     "sizeMib": 20480,
-    "backup": "shop-db-01-data-bk-20261226102816",
+    "backup": "shop-db-01-data-bk-20261226233241",
     "backupPool": "mock-local",
     "backupMember": "mock-member-02",
-    "backupTakenAt": "2026-12-26T10:28:16.615355Z",
+    "backupTakenAt": "2026-12-26T23:32:41.542518Z",
     "snapshotsDeleted": [
-      "snap-20261226-102816"
+      "snap-20261226-233241"
     ],
     "usedBy": [
       "shop-db-01"
@@ -3023,7 +3069,7 @@ Content-Type: `application/json`.
     ],
     "steps": [
       "Copy the volume as it is now into pool mock-local (a safety backup, listed with the others)",
-      "Copy backup shop-db-01-data-bk-20261226102816 over volume shop-db-01-data on mock-member-01",
+      "Copy backup shop-db-01-data-bk-20261226233241 over volume shop-db-01-data on mock-member-01",
       "Incus deletes the volume's 1 snapshot while copying",
       "Leave shop-db-01 stopped: start it again once the data is checked"
     ]
@@ -3036,13 +3082,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/applications/{name}/volumes/{volume}/backups/{backup}/restore`
 
@@ -3080,7 +3126,7 @@ This request can change state. Check permissions, prerequisites and any required
 ```sh
 # Generate once per distinct change; keep this value when retrying.
 IDEMPOTENCY_KEY=$(uuidgen)
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261226102816/restore" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261226233241/restore" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Idempotency-Key: $IDEMPOTENCY_KEY" \
@@ -3091,7 +3137,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/volumes
 **TypeScript:**
 
 ```ts
-const result = await client.request("restore_volume_backup", { params: { name: "shop", volume: "shop-db-01-data", backup: "shop-db-01-data-bk-20261226102816" }, body: { confirm: "shop-db-01-data", safetyBackup: true }, idempotencyKey: newIdempotencyKey() });
+const result = await client.request("restore_volume_backup", { params: { name: "shop", volume: "shop-db-01-data", backup: "shop-db-01-data-bk-20261226233241" }, body: { confirm: "shop-db-01-data", safetyBackup: true }, idempotencyKey: newIdempotencyKey() });
 ```
 
 **Response `202`** — Accepted: the work is queued; the response says how to follow it..
@@ -3102,7 +3148,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "jobId": "1aa6838b-4d2e-4da5-9689-d7a90c307896",
+  "jobId": "10440775-082f-441c-b1aa-4adce0d71477",
   "created": true
 }
 ```
@@ -3112,14 +3158,14 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `confirmation_mismatch`, `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `restore_blocked` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/applications/{name}/volumes/{volume}/exports`
 
@@ -3160,16 +3206,16 @@ Content-Type: `application/json`.
   "target": "directory",
   "items": [
     {
-      "id": "1308f51a-6716-4d3a-9172-8f9d439e4f0e",
-      "backup": "shop-db-01-data-bk-20261226102816",
-      "backupTakenAt": "2026-12-26T10:28:16.615355Z",
-      "exportedAt": "2026-12-26T10:28:18.310109Z",
+      "id": "b3d0bb5c-08bb-4dcc-8dcb-009140df5eae",
+      "backup": "shop-db-01-data-bk-20261226233241",
+      "backupTakenAt": "2026-12-26T23:32:41.542518Z",
+      "exportedAt": "2026-12-26T23:32:43.260801Z",
       "target": "directory",
-      "file": "shop/shop-db-01-data/shop-db-01-data-bk-20261226102816.1308f51a.tar.gz.age",
+      "file": "shop/shop-db-01-data/shop-db-01-data-bk-20261226233241.b3d0bb5c.tar.gz.age",
       "archiveBytes": 36,
       "archiveSha256": "e35888a6d175d37db9b337abd5ac0df7c351d7edb7880ebf5638cf44740b0fb7",
       "encryptedBytes": 1695,
-      "encryptedSha256": "48635af9bc3e5a3e8ce083130f0e1d86d72e391d034efbe56962924a2d9fef62",
+      "encryptedSha256": "0c2536fd674c4146321957db2ac1f87a72738097d19bc1ed46beec8c75a7e960",
       "recipients": [
         "age1examplerecipient"
       ],
@@ -3185,12 +3231,12 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/applications/{name}/volumes/{volume}/exports/{export}/import`
 
@@ -3215,7 +3261,7 @@ Brings an export back into the cluster as a new backup of the volume. Before thi
 
 ```json
 {
-  "confirm": "shop-db-01-data-bk-20261226102816.1308f51a.tar.gz.age"
+  "confirm": "shop-db-01-data-bk-20261226233241.b3d0bb5c.tar.gz.age"
 }
 ```
 
@@ -3226,18 +3272,18 @@ This request can change state. Check permissions, prerequisites and any required
 ```sh
 # Generate once per distinct change; keep this value when retrying.
 IDEMPOTENCY_KEY=$(uuidgen)
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/exports/1308f51a-6716-4d3a-9172-8f9d439e4f0e/import" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/exports/b3d0bb5c-08bb-4dcc-8dcb-009140df5eae/import" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Idempotency-Key: $IDEMPOTENCY_KEY" \
   -H "Content-Type: application/json" \
-  --data-raw '{"confirm":"shop-db-01-data-bk-20261226102816.1308f51a.tar.gz.age"}'
+  --data-raw '{"confirm":"shop-db-01-data-bk-20261226233241.b3d0bb5c.tar.gz.age"}'
 ```
 
 **TypeScript:**
 
 ```ts
-const result = await client.request("import_volume_export", { params: { name: "shop", volume: "shop-db-01-data", export: "1308f51a-6716-4d3a-9172-8f9d439e4f0e" }, body: { confirm: "shop-db-01-data-bk-20261226102816.1308f51a.tar.gz.age" }, idempotencyKey: newIdempotencyKey() });
+const result = await client.request("import_volume_export", { params: { name: "shop", volume: "shop-db-01-data", export: "b3d0bb5c-08bb-4dcc-8dcb-009140df5eae" }, body: { confirm: "shop-db-01-data-bk-20261226233241.b3d0bb5c.tar.gz.age" }, idempotencyKey: newIdempotencyKey() });
 ```
 
 **Response `202`** — Accepted: the work is queued; the response says how to follow it..
@@ -3248,7 +3294,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "jobId": "0befd0ce-163a-4bf5-b6d2-c44cd5896250",
+  "jobId": "84fa7959-8f46-4100-9cac-cebddbcde11e",
   "created": true
 }
 ```
@@ -3258,13 +3304,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `confirmation_mismatch`, `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `backup_pool_missing` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `PUT /api/v1/applications/{name}/volumes/{volume}/schedules`
 
@@ -3327,13 +3373,13 @@ await client.request("set_volume_schedules", { params: { name: "shop", volume: "
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `backup_pool_missing` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/applications/{name}/volumes/{volume}/snapshots`
 
@@ -3372,7 +3418,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T10:28:16.578958Z"
+    "observedAt": "2026-12-26T23:32:41.478817Z"
   },
   "items": []
 }
@@ -3383,13 +3429,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/applications/{name}/volumes/{volume}/snapshots`
 
@@ -3428,7 +3474,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "name": "snap-20261226-102816",
+  "name": "snap-20261226-233241",
   "consistency": "crash-consistent"
 }
 ```
@@ -3438,14 +3484,14 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `snapshots_not_allowed`, `volume_missing` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `DELETE /api/v1/applications/{name}/volumes/{volume}/snapshots/{snapshot}`
 
@@ -3466,14 +3512,14 @@ Deletes one snapshot of the volume. Needs `application.delete`; audited.
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/snapshots/snap-20261226-102816" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/snapshots/snap-20261226-233241" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("delete_volume_snapshot", { params: { name: "shop", volume: "shop-db-01-data", snapshot: "snap-20261226-102816" } });
+await client.request("delete_volume_snapshot", { params: { name: "shop", volume: "shop-db-01-data", snapshot: "snap-20261226-233241" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -3483,13 +3529,13 @@ await client.request("delete_volume_snapshot", { params: { name: "shop", volume:
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/applications/{name}/volumes/{volume}/snapshots/{snapshot}/restore`
 
@@ -3513,7 +3559,7 @@ Puts the volume back to a snapshot: everything written since is lost. The snapsh
 
 ```json
 {
-  "confirm": "snap-20261226-102816"
+  "confirm": "snap-20261226-233241"
 }
 ```
 
@@ -3522,16 +3568,16 @@ Puts the volume back to a snapshot: everything written since is lost. The snapsh
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/snapshots/snap-20261226-102816/restore" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/snapshots/snap-20261226-233241/restore" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Content-Type: application/json" \
-  --data-raw '{"confirm":"snap-20261226-102816"}'
+  --data-raw '{"confirm":"snap-20261226-233241"}'
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("restore_volume_snapshot", { params: { name: "shop", volume: "shop-db-01-data", snapshot: "snap-20261226-102816" }, body: { confirm: "snap-20261226-102816" } });
+await client.request("restore_volume_snapshot", { params: { name: "shop", volume: "shop-db-01-data", snapshot: "snap-20261226-233241" }, body: { confirm: "snap-20261226-233241" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -3541,18 +3587,18 @@ await client.request("restore_volume_snapshot", { params: { name: "shop", volume
 | Status | Codes |
 |---|---|
 | `400` | `confirmation_mismatch`, `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `volume_in_use`, `volume_missing` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/images/lookup`
 
-Looks a container image up in its registry: the digest its name has now, and the processors, ports, directories, user and command it was built with. Deploy the answered `alias`, which names one build; a tag can move. Asks only the registries in `APELORA_IMAGE_REGISTRIES` and this installation's image mirrors. Signs in with the account that an organisation of the caller has at the registry, when there is one (`registry_accounts`); without one, an image that needs a sign-in is not found. Changes nothing. Needs `application.design` on any application.
+Looks a container image up in its registry: the digest its name has now, and the processors, ports, directories, user and command it was built with. Deploy the answered `alias`, which names one build; a tag can move. Asks only the registries in `APELORA_IMAGE_REGISTRIES` and this installation's image mirrors. Signs in with the account that an organization of the caller has at the registry, when there is one (`registry_accounts`); without one, an image that needs a sign-in is not found. Changes nothing. Needs `application.design` on any application.
 
 **Operation ID:** `lookup_image`
 
@@ -3617,12 +3663,12 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `400` | `registry_not_listed` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `400` | `invalid_request`, `registry_not_listed` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden` |
 | `404` | `image_not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `secret_store_not_configured`, `database_not_configured` |
+| `502` | `image_unusable`, `registry_account_refused`, `registry_unreachable`, an `incus_…` code |
+| `503` | `secret_store_not_configured`, `store_unavailable` |
 

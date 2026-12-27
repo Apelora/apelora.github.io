@@ -65,7 +65,7 @@ Content-Type: `application/json`.
       "id": 3,
       "rule": "certificate-expiry-urgent",
       "title": "A certificate expires within a week",
-      "subject": "ca-bundle-ad8c8f86daaf",
+      "subject": "ca-bundle-2239e742b831",
       "severity": "critical",
       "state": "firing",
       "summary": "Trusted authority (trust bundle) (CN=Documentation run) expires in 0 days",
@@ -73,9 +73,9 @@ Content-Type: `application/json`.
       "threshold": 7,
       "comparison": "at-most",
       "unit": "days left",
-      "startedAt": "2026-12-26T10:28:15.937282Z",
-      "firedAt": "2026-12-26T10:28:15.937282Z",
-      "lastSeenAt": "2026-12-26T10:28:31.068802Z",
+      "startedAt": "2026-12-26T23:32:40.596963Z",
+      "firedAt": "2026-12-26T23:32:40.596963Z",
+      "lastSeenAt": "2026-12-26T23:32:55.736886Z",
       "resolvedAt": null,
       "clearingSince": null,
       "acknowledged": null,
@@ -86,7 +86,7 @@ Content-Type: `application/json`.
       "id": 2,
       "rule": "certificate-expiry",
       "title": "A certificate expires soon",
-      "subject": "ca-bundle-ad8c8f86daaf",
+      "subject": "ca-bundle-2239e742b831",
       "severity": "warning",
       "state": "firing",
       "summary": "Trusted authority (trust bundle) (CN=Documentation run) expires in 0 days",
@@ -94,9 +94,9 @@ Content-Type: `application/json`.
       "threshold": 30,
       "comparison": "at-most",
       "unit": "days left",
-      "startedAt": "2026-12-26T10:28:15.937282Z",
-      "firedAt": "2026-12-26T10:28:15.937282Z",
-      "lastSeenAt": "2026-12-26T10:28:31.068802Z",
+      "startedAt": "2026-12-26T23:32:40.596963Z",
+      "firedAt": "2026-12-26T23:32:40.596963Z",
+      "lastSeenAt": "2026-12-26T23:32:55.736886Z",
       "resolvedAt": null,
       "clearingSince": null,
       "acknowledged": null,
@@ -112,10 +112,10 @@ Content-Type: `application/json`.
     "needsAttention": 3
   },
   "evaluator": {
-    "lastPassAt": "2026-12-26T10:28:31.068802Z",
+    "lastPassAt": "2026-12-26T23:32:55.736886Z",
     "everySecs": 5,
     "worker": "docs-worker",
-    "durationSecs": 0.026101167,
+    "durationSecs": 0.047730958,
     "stale": false,
     "message": "Evaluated every 5 s by docs-worker."
   },
@@ -136,11 +136,11 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/alerts/{id}/acknowledge`
 
@@ -195,7 +195,7 @@ Content-Type: `application/json`.
   "id": 3,
   "rule": "certificate-expiry-urgent",
   "title": "A certificate expires within a week",
-  "subject": "ca-bundle-ad8c8f86daaf",
+  "subject": "ca-bundle-2239e742b831",
   "severity": "critical",
   "state": "firing",
   "summary": "Trusted authority (trust bundle) (CN=Documentation run) expires in 0 days",
@@ -203,15 +203,15 @@ Content-Type: `application/json`.
   "threshold": 7,
   "comparison": "at-most",
   "unit": "days left",
-  "startedAt": "2026-12-26T10:28:15.937282Z",
-  "firedAt": "2026-12-26T10:28:15.937282Z",
-  "lastSeenAt": "2026-12-26T10:28:31.068802Z",
+  "startedAt": "2026-12-26T23:32:40.596963Z",
+  "firedAt": "2026-12-26T23:32:40.596963Z",
+  "lastSeenAt": "2026-12-26T23:32:55.736886Z",
   "resolvedAt": null,
   "clearingSince": null,
   "acknowledged": {
     "by": "token:docs-verifier",
     "byName": "docs-verifier",
-    "at": "2026-12-26T10:28:32.749269Z",
+    "at": "2026-12-26T23:32:57.985289Z",
     "note": "Looking into the failed job"
   },
   "silencedBy": null,
@@ -224,13 +224,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `already_acknowledged`, `not_firing` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/alerts/channels`
 
@@ -264,7 +264,7 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "0f07e3e4-b394-44dc-b66d-8e6cf7615db1",
+      "id": "3262cac1-c667-4141-af5e-822039b29820",
       "name": "On-call webhook",
       "kind": "webhook",
       "host": "hooks.example.invalid",
@@ -278,9 +278,9 @@ Content-Type: `application/json`.
         "lastError": null,
         "lastDeliveredAt": null
       },
-      "createdAt": "2026-12-26T10:28:15.759586Z",
+      "createdAt": "2026-12-26T23:32:40.406409Z",
       "createdBy": "token:docs-verifier",
-      "updatedAt": "2026-12-26T10:28:15.763868Z"
+      "updatedAt": "2026-12-26T23:32:40.410978Z"
     }
   ],
   "secretPrefix": "APELORA_ALERT_SECRET_",
@@ -301,11 +301,11 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/alerts/channels`
 
@@ -361,7 +361,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "0f07e3e4-b394-44dc-b66d-8e6cf7615db1",
+  "id": "3262cac1-c667-4141-af5e-822039b29820",
   "name": "On-call webhook",
   "kind": "webhook",
   "host": "hooks.example.invalid",
@@ -375,9 +375,9 @@ Content-Type: `application/json`.
     "lastError": null,
     "lastDeliveredAt": null
   },
-  "createdAt": "2026-12-26T10:28:15.759586Z",
+  "createdAt": "2026-12-26T23:32:40.406409Z",
   "createdBy": "token:docs-verifier",
-  "updatedAt": "2026-12-26T10:28:15.759586Z"
+  "updatedAt": "2026-12-26T23:32:40.406409Z"
 }
 ```
 
@@ -386,12 +386,12 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
-| `409` | — |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
+| `409` | `already_exists` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `PUT /api/v1/alerts/channels/{id}`
 
@@ -430,7 +430,7 @@ Changes a webhook channel. Needs `alert.configure`; audited as `alert.channel.up
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/alerts/channels/0f07e3e4-b394-44dc-b66d-8e6cf7615db1" \
+curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/alerts/channels/3262cac1-c667-4141-af5e-822039b29820" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \
@@ -440,7 +440,7 @@ curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/alerts/channels/0f07e3e4-b
 **TypeScript:**
 
 ```ts
-const result = await client.request("update_alert_channel", { params: { id: "0f07e3e4-b394-44dc-b66d-8e6cf7615db1" }, body /* the request body above */ });
+const result = await client.request("update_alert_channel", { params: { id: "3262cac1-c667-4141-af5e-822039b29820" }, body /* the request body above */ });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -451,7 +451,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "0f07e3e4-b394-44dc-b66d-8e6cf7615db1",
+  "id": "3262cac1-c667-4141-af5e-822039b29820",
   "name": "On-call webhook",
   "kind": "webhook",
   "host": "hooks.example.invalid",
@@ -465,9 +465,9 @@ Content-Type: `application/json`.
     "lastError": null,
     "lastDeliveredAt": null
   },
-  "createdAt": "2026-12-26T10:28:15.759586Z",
+  "createdAt": "2026-12-26T23:32:40.406409Z",
   "createdBy": "token:docs-verifier",
-  "updatedAt": "2026-12-26T10:28:15.763868Z"
+  "updatedAt": "2026-12-26T23:32:40.410978Z"
 }
 ```
 
@@ -476,13 +476,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
-| `409` | — |
+| `409` | `already_exists` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `DELETE /api/v1/alerts/channels/{id}`
 
@@ -501,14 +501,14 @@ Deletes a webhook channel; messages still waiting for it are dropped by the rela
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/alerts/channels/0f07e3e4-b394-44dc-b66d-8e6cf7615db1" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/alerts/channels/3262cac1-c667-4141-af5e-822039b29820" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("delete_alert_channel", { params: { id: "0f07e3e4-b394-44dc-b66d-8e6cf7615db1" } });
+await client.request("delete_alert_channel", { params: { id: "3262cac1-c667-4141-af5e-822039b29820" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -517,13 +517,13 @@ await client.request("delete_alert_channel", { params: { id: "0f07e3e4-b394-44dc
 
 | Status | Codes |
 |---|---|
-| `400` | — |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `400` | `invalid_request` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/alerts/channels/{id}/test`
 
@@ -542,7 +542,7 @@ Queues a test notification for one channel through the same outbox path as real 
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/alerts/channels/0f07e3e4-b394-44dc-b66d-8e6cf7615db1/test" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/alerts/channels/3262cac1-c667-4141-af5e-822039b29820/test" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -550,7 +550,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/alerts/channels/0f07e3e4-
 **TypeScript:**
 
 ```ts
-const result = await client.request("test_alert_channel", { params: { id: "0f07e3e4-b394-44dc-b66d-8e6cf7615db1" } });
+const result = await client.request("test_alert_channel", { params: { id: "3262cac1-c667-4141-af5e-822039b29820" } });
 ```
 
 **Response `202`** — Accepted: the work is queued; the response says how to follow it..
@@ -569,14 +569,14 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `400` | — |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `400` | `invalid_request` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `channel_disabled` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/alerts/history`
 
@@ -633,11 +633,11 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/alerts/rules`
 
@@ -695,7 +695,7 @@ Content-Type: `application/json`.
       "sourceState": "ok",
       "firing": 1,
       "runbook": "alerts.md#jobs-are-failing",
-      "updatedAt": "2026-12-26T10:28:15.778701Z",
+      "updatedAt": "2026-12-26T23:32:40.431474Z",
       "updatedBy": "token:docs-verifier"
     },
     {
@@ -744,11 +744,11 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `PUT /api/v1/alerts/rules/{rule}`
 
@@ -830,7 +830,7 @@ Content-Type: `application/json`.
   "sourceState": "unknown",
   "firing": 0,
   "runbook": "alerts.md#jobs-are-failing",
-  "updatedAt": "2026-12-26T10:28:15.778701Z",
+  "updatedAt": "2026-12-26T23:32:40.431474Z",
   "updatedBy": "token:docs-verifier"
 }
 ```
@@ -840,12 +840,12 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/alerts/silences`
 
@@ -898,12 +898,12 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "51407d82-8cf8-4e82-9fb9-d935ef4a927a",
+  "id": "891d5f0d-5825-4d43-bcac-bf0b1e3e159f",
   "rule": "backup-age",
   "ruleTitle": "A backup is overdue",
   "subject": null,
-  "startsAt": "2026-12-26T10:28:15.787264Z",
-  "endsAt": "2026-12-26T12:28:15.787264Z",
+  "startsAt": "2026-12-26T23:32:40.440563Z",
+  "endsAt": "2026-12-27T01:32:40.440563Z",
   "note": "Backup pool maintenance tonight",
   "createdBy": "token:docs-verifier",
   "createdByName": "docs-verifier"
@@ -915,11 +915,11 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `DELETE /api/v1/alerts/silences/{id}`
 
@@ -938,14 +938,14 @@ Ends a silence now. Needs `alert.respond`; audited as `alert.silence.end`. 404 w
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/alerts/silences/51407d82-8cf8-4e82-9fb9-d935ef4a927a" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/alerts/silences/891d5f0d-5825-4d43-bcac-bf0b1e3e159f" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("end_alert_silence", { params: { id: "51407d82-8cf8-4e82-9fb9-d935ef4a927a" } });
+await client.request("end_alert_silence", { params: { id: "891d5f0d-5825-4d43-bcac-bf0b1e3e159f" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -954,11 +954,11 @@ await client.request("end_alert_silence", { params: { id: "51407d82-8cf8-4e82-9f
 
 | Status | Codes |
 |---|---|
-| `400` | — |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `400` | `invalid_request` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 

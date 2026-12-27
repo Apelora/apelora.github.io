@@ -129,7 +129,7 @@ systemctl list-timers apelora-upgrade.timer</code></pre>
 <h2 id="go-back">Go back</h2>
 <pre data-lang="sh" tabindex="0"><code>apelora-upgrade rollback</code></pre>
 <p>You should see <code>done: &lt;previous tag&gt; runs</code>. The command puts back the programs, screens and configuration files from before the last upgrade. The database stays as it is, so nothing is lost. The timer does not install the release you left again.</p>
-<p>This undoes the last upgrade that the command made. If you installed a release by hand since then, do not use it: the release it kept is an older one. Releases after <code>v0.1.0-alpha.27</code> refuse in that case. <code>v0.1.0-alpha.27</code> and earlier put the older release back without asking.</p>
+<p>This undoes the last upgrade that the command made. If you installed a release by hand since then, do not use it: the release it kept is an older one. From <code>v0.1.0-alpha.28</code>, the command refuses in that case. Earlier releases put the older one back without asking.</p>
 <h2 id="without-internet-access">Without internet access</h2>
 <ol><li><p><strong>Carry in the release's files</strong> as in <a href="/docs/runbooks/offline-update/">update without internet access</a>: the bundle, its <code>.sig</code> and <code>SHA256SUMS-services-&lt;arch&gt;</code>.</p></li><li><p><strong>Upgrade from that directory:</strong></p>
 <pre data-lang="sh" tabindex="0"><code>apelora-upgrade apply &lt;tag&gt; --from /srv/apelora-releases --trust signature</code></pre></li></ol>

@@ -135,9 +135,9 @@ Web servers (4) · Language runtimes (5) · Linux systems (8)
 | **Debian** (`debian`) | `net` network (1) | — | 1 / 512 | agent (optional) · 9100 `/metrics`, off by default | Version, Hostname, Extra packages |
 | **Ubuntu** (`ubuntu`) | `net` network (1) | — | 1 / 512 | agent (optional) · 9100 `/metrics`, off by default | Version, Hostname, Extra packages |
 | **Alpine Linux** (`alpine`) | `net` network (1) | — | 1 / 256 | agent (optional) · 9100 `/metrics`, off by default | Version, Hostname, Extra packages |
-| **Rocky Linux** (`rocky`) | `net` network (1) | — | 1 / 512 | agent (optional) · 44322 `/metrics`, off by default | Version, Hostname |
-| **AlmaLinux** (`almalinux`) | `net` network (1) | — | 1 / 512 | agent (optional) · 44322 `/metrics`, off by default | Version, Hostname |
-| **Fedora** (`fedora`) | `net` network (1) | — | 1 / 512 | agent (optional) · 44322 `/metrics`, off by default, **unverified** | Version, Hostname |
+| **Rocky Linux** (`rocky`) | `net` network (1) | — | 1 / 512 | agent (optional) · 44322 `/metrics`, off by default | Version, Hostname, Extra packages |
+| **AlmaLinux** (`almalinux`) | `net` network (1) | — | 1 / 512 | agent (optional) · 44322 `/metrics`, off by default | Version, Hostname, Extra packages |
+| **Fedora** (`fedora`) | `net` network (1) | — | 1 / 512 | agent (optional) · 44322 `/metrics`, off by default, **unverified** | Version, Hostname, Extra packages |
 | **openSUSE** (`opensuse`) | `net` network (1) | — | 1 / 512 | agent (optional) · 9100 `/metrics`, off by default, **unverified** | Version, Hostname, Extra packages |
 
 ## Data
@@ -242,7 +242,7 @@ Metrics (5) · Logs (4) · Traces (3) · Dashboards (3) · Alerting & uptime (2)
 
 | Module | Inputs (left) | Outputs (right) | vCPU / MiB | Metrics | Settings |
 |---|---|---|---|---|---|
-| **Prometheus** (`prometheus`) | `scrape` metrics, `api` http, `net` network (1) | `alerts` http, `mon` metrics | 1 / 1024 | built in · 9090 `/metrics` | Scrape interval (s), Retention (days) |
+| **Prometheus** (`prometheus`) | `scrape` metrics, `api` http 9090, `net` network (1) | `alerts` http, `mon` metrics | 1 / 1024 | built in · 9090 `/metrics` | Scrape interval (s), Retention (days) |
 | **VictoriaMetrics** (`victoriametrics`) | `scrape` metrics, `api` http, `net` network (1) | `mon` metrics | 1 / 1024 | built in · 8428 `/metrics` | Retention (months), Scrape interval (s) |
 | **Node exporter** (`node-exporter`) | `net` network (1) | `mon` metrics | 1 / 64 | built in · 9100 `/metrics` | Extra collectors, Service states |
 | **Blackbox exporter** (`blackbox-exporter`) | `net` network (1) | `probe` http, `mon` metrics | 1 / 64 | built in · 9115 `/metrics` | Check, Timeout (s) |
@@ -277,8 +277,8 @@ Metrics (5) · Logs (4) · Traces (3) · Dashboards (3) · Alerting & uptime (2)
 
 | Module | Inputs (left) | Outputs (right) | vCPU / MiB | Metrics | Settings |
 |---|---|---|---|---|---|
-| **Alertmanager** (`alertmanager`) | `api` http*, `net` network (1) | `notify` http, `mail` smtp (1), `mon` metrics | 1 / 256 | built in · 9093 `/metrics` | Wait before the first notification (s), Repeat interval (h) |
-| **Uptime Kuma** (`uptime-kuma`) | `ui` http*, `net` network (1) | `probe` http, `mail` smtp (1), `mon` metrics | 1 / 512 | built in · 3001 `/metrics`, off by default | Check interval (s), Retries before down |
+| **Alertmanager** (`alertmanager`) | `api` http 9093*, `net` network (1) | `notify` http, `mail` smtp (1), `mon` metrics | 1 / 256 | built in · 9093 `/metrics` | Wait before the first notification (s), Repeat interval (h) |
+| **Uptime Kuma** (`uptime-kuma`) | `ui` http 3001*, `net` network (1) | `probe` http, `mail` smtp (1), `mon` metrics | 1 / 512 | built in · 3001 `/metrics`, off by default | Check interval (s), Retries before down |
 
 ## Security & identity
 

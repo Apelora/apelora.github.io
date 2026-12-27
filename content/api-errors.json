@@ -1,5 +1,5 @@
 {
- "openapiSha256": "f0d210d859849292408f2e48f49be753564c6b2f6f5a70cc2ac447ef6cba46ce",
+ "openapiSha256": "e67d30ba9add356df9c984ffa383fd0d1dfd9b7c410bc431431c500fa50cf55f",
  "operations": {
   "access_review": {
    "403": [
@@ -640,6 +640,15 @@
     "database_not_configured"
    ]
   },
+  "copy_file_in": {
+   "400": [
+    "invalid_request"
+   ],
+   "502": [
+    "file_copy_failed"
+   ]
+  },
+  "copy_file_out": {},
   "create_alert_channel": {
    "400": [
     "invalid_request"
@@ -1079,6 +1088,7 @@
     "not_found"
    ],
    "409": [
+    "archived",
     "confirmation_required",
     "incus_project_exists",
     "not_published",
@@ -2559,8 +2569,7 @@
     "local_accounts_disabled"
    ],
    "401": [
-    "invalid_credentials",
-    "second_factor_required"
+    "invalid_credentials"
    ],
    "403": [
     "account_disabled"

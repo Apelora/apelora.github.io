@@ -143,6 +143,13 @@ test("errors list the codes the handler returns and the codes observed, never un
   assert.match(md, /\/docs\/api\/overview\/#error-codes/);
 });
 
+test("an operation's error codes come from the document when it names them", () => {
+  const responses = { 204: { description: "Done" }, 409: { description: "Conflict. `error.code`: `file_exists`, `too_many`." } };
+  const md = apiPages(document({ responses }), {}, {}, { errorCodes: { things: { 409: ["guessed"] } } })[0].md;
+  assert.match(md, /\| `409` \| `file_exists`, `too_many` \|/);
+  assert.doesNotMatch(md, /guessed/);
+});
+
 test("error codes are found through helpers, closures and imports, and only in our crate", () => {
   const repo = mkdtempSync(join(tmpdir(), "apelora-errors-"));
   try {

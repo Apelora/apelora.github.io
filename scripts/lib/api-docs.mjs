@@ -243,6 +243,7 @@ export function apiPages(api, tagInfo = {}, verified = {}, options = {}) {
     if (q.length) url += `?${q.join("&")}`;
     if (captured?.path && !isExport) url = captured.path;
     const body = resolve(op.requestBody)?.content?.["application/json"]?.schema;
+    const file = !!resolve(op.requestBody)?.content?.["application/octet-stream"];
     const bodyExample = body ? captured?.requestBody ?? requestExample(body) : null;
     const idem = headerParams.some((p) => p.name.toLowerCase() === "idempotency-key");
     const optional = [...queryParams.filter((p) => !p.required && !(isExport && p.name === "format")), ...headerParams.filter((p) => p.name.toLowerCase() !== "idempotency-key")];
@@ -264,6 +265,7 @@ export function apiPages(api, tagInfo = {}, verified = {}, options = {}) {
     if (body) {
       md += `**Request body** (JSON):\n\n${fieldRows(body)}\n\`\`\`json\n${json(bodyExample)}\n\`\`\`\n\n`;
     }
+    if (file) md += "**Request body:** the file's content, as it is (`application/octet-stream`).\n\n";
     const codes = Object.keys(op.responses ?? {});
     const successes = codes.filter((c) => c.startsWith("2"));
     const mediaTypes = [...new Set(successes.flatMap((c) => Object.keys(resolve(op.responses[c])?.content ?? {})))];
@@ -276,7 +278,9 @@ export function apiPages(api, tagInfo = {}, verified = {}, options = {}) {
       if (idem) curl.push(`  -H "Idempotency-Key: $IDEMPOTENCY_KEY"`);
       for (const h of headers) curl.push(`  -H "${h}"`);
       if (body) curl.push(`  -H "Content-Type: application/json"`, `  --data-raw '${JSON.stringify(payload).replace(/'/g, "'\\''")}'`);
-      if (media && /application\/(x-tar|zip|octet-stream)/.test(media)) curl.push(`  --output support-bundle.${media === "application/x-tar" ? "tar" : media === "application/zip" ? "zip" : "bin"}`);
+      if (file) curl.push(`  -H "Content-Type: application/octet-stream"`, "  --upload-file settings.conf");
+      if (media === "application/octet-stream") curl.push("  --output settings.conf");
+      else if (media && /application\/(x-tar|zip)/.test(media)) curl.push(`  --output support-bundle.${media === "application/x-tar" ? "tar" : "zip"}`);
       const approval = headers.some((h) => h.includes("$APPROVAL_ID")) ? "# APPROVAL_ID: the id of the approval another person granted (POST /api/v1/approvals).\n" : "";
       return `\`\`\`sh\n${approval}${idem ? '# Generate once per distinct change; keep this value when retrying.\nIDEMPOTENCY_KEY=$(uuidgen)\n' : ""}${curl.join(" \\\n")}\n\`\`\`\n\n`;
     };
@@ -357,7 +361,9 @@ export function apiPages(api, tagInfo = {}, verified = {}, options = {}) {
       md += "**Errors.** The body is `{\"error\": {\"code\": …, \"message\": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.\n\n";
       md += "| Status | Codes |\n|---|---|\n";
       md += errors.map((status) => {
-        const list = new Set([...(found[status] ?? []), ...observed.filter((c) => String(c.status) === status).map((c) => c.errorCode)]);
+        // The document names an operation's codes after "`error.code`:"; the handlers are read for older documents.
+        const named = resolve(op.responses[status])?.description?.split("`error.code`:")[1]?.match(/`[a-z_]+`/g)?.map((c) => c.slice(1, -1));
+        const list = new Set([...(named ?? found[status] ?? []), ...observed.filter((c) => String(c.status) === status).map((c) => c.errorCode)]);
         const specific = [...list].filter((c) => !(SHARED_CODES[status] ?? []).includes(c)).sort();
         const shared = [...list].filter((c) => (SHARED_CODES[status] ?? []).includes(c)).sort();
         const text = [...specific, ...shared].map(code);

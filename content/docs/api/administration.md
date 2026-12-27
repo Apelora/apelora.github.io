@@ -53,14 +53,14 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "ff6269a9-bb03-4233-8376-289d638bb910",
+      "id": "d731b492-2853-4a92-abae-84b65d8cd51b",
       "name": "docs-verifier",
       "role": "fabric-admin",
       "legacy": true,
-      "createdAt": "2026-12-26T10:28:12.428275Z",
-      "expiresAt": "2026-12-27T10:28:12.428342Z",
+      "createdAt": "2026-12-26T23:32:36.757389Z",
+      "expiresAt": "2026-12-27T23:32:36.753791Z",
       "revokedAt": null,
-      "lastUsedAt": "2026-12-26T10:28:15.348738Z"
+      "lastUsedAt": "2026-12-26T23:32:39.945118Z"
     }
   ]
 }
@@ -70,11 +70,11 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/tokens`
 
@@ -144,12 +144,12 @@ Content-Type: `application/json`.
 {
   "token": "<token, shown once>",
   "info": {
-    "id": "ef28d396-cf0f-45bf-bf9c-b8254a6db828",
+    "id": "24afd471-4393-4506-aff5-e5691c1c85f1",
     "name": "monitoring",
     "role": "operator",
     "legacy": true,
-    "createdAt": "2026-12-26T10:28:15.353067Z",
-    "expiresAt": "2027-03-26T10:28:15.352941Z",
+    "createdAt": "2026-12-26T23:32:39.948674Z",
+    "expiresAt": "2027-03-26T23:32:39.948578Z",
     "revokedAt": null,
     "lastUsedAt": null
   }
@@ -161,12 +161,12 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `approval_unavailable`, `token_exceeds_caller`, `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `approval_unavailable`, `personal_token_refused`, `token_exceeds_caller`, `account_disabled`, `forbidden`, `mfa_required` |
 | `409` | `approval_invalid`, `approval_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `DELETE /api/v1/tokens/{id}`
 
@@ -185,14 +185,14 @@ Revokes an API token; it stops working at once. Needs `manage-tokens`.
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/tokens/ef28d396-cf0f-45bf-bf9c-b8254a6db828" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/tokens/24afd471-4393-4506-aff5-e5691c1c85f1" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("revoke_token", { params: { id: "ef28d396-cf0f-45bf-bf9c-b8254a6db828" } });
+await client.request("revoke_token", { params: { id: "24afd471-4393-4506-aff5-e5691c1c85f1" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -201,11 +201,11 @@ await client.request("revoke_token", { params: { id: "ef28d396-cf0f-45bf-bf9c-b8
 
 | Status | Codes |
 |---|---|
-| `400` | — |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
-| `404` | — |
+| `400` | `invalid_request` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden` |
+| `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 

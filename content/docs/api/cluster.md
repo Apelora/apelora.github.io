@@ -81,7 +81,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T10:28:34.315388Z"
+    "observedAt": "2026-12-26T23:33:00.930357Z"
   },
   "items": [
     {
@@ -101,12 +101,12 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `database_not_configured`, `store_unavailable` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `store_unavailable` |
 
 ### `GET /api/v1/cluster/join-tokens`
 
@@ -140,12 +140,12 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T10:28:15.719326Z"
+    "observedAt": "2026-12-26T23:32:40.363841Z"
   },
   "items": [
     {
       "memberName": "rack2-01",
-      "expiresAt": "2026-12-26T11:28:15.717102Z"
+      "expiresAt": "2026-12-27T00:32:40.361306Z"
     }
   ]
 }
@@ -155,12 +155,12 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `cluster_admin_not_configured`, `database_not_configured`, `store_unavailable` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `cluster_admin_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/cluster/join-tokens`
 
@@ -209,7 +209,7 @@ Content-Type: `application/json`.
 ```json
 {
   "memberName": "rack2-01",
-  "expiresAt": "2026-12-26T11:28:15.717102Z",
+  "expiresAt": "2026-12-27T00:32:40.361306Z",
   "token": "<token, shown once>",
   "warnings": []
 }
@@ -220,13 +220,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `personal_token_refused`, `account_disabled`, `forbidden`, `mfa_required` |
 | `409` | `approval_invalid`, `approval_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `cluster_admin_not_configured`, `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `cluster_admin_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `DELETE /api/v1/cluster/join-tokens/{member}`
 
@@ -262,13 +262,13 @@ await client.request("revoke_join_token", { params: { member: "rack2-01" } });
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `cluster_admin_not_configured`, `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `cluster_admin_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/cluster/members`
 
@@ -302,7 +302,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T10:28:15.684395Z"
+    "observedAt": "2026-12-26T23:32:40.319485Z"
   },
   "clustered": true,
   "items": [
@@ -413,12 +413,12 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden` |
 | `429` | `rate_limited` |
 | `500` | `invalid_place`, `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/cluster/members/{member}/evacuate`
 
@@ -483,14 +483,14 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `confirmation_mismatch`, `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `evacuation_blocked` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `cluster_admin_not_configured`, `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `cluster_admin_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/cluster/members/{member}/evacuation`
 
@@ -528,7 +528,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T10:28:15.688765Z"
+    "observedAt": "2026-12-26T23:32:40.324452Z"
   },
   "plan": {
     "member": "mock-member-03",
@@ -557,13 +557,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `database_not_configured`, `store_unavailable` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `store_unavailable` |
 
 ### `POST /api/v1/cluster/members/{member}/fencing`
 
@@ -674,14 +674,14 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `confirmation_mismatch`, `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `member_not_offline` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/cluster/members/{member}/removal`
 
@@ -719,7 +719,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T10:28:15.697856Z"
+    "observedAt": "2026-12-26T23:32:40.33506Z"
   },
   "plan": {
     "member": "mock-member-03",
@@ -746,13 +746,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `database_not_configured`, `store_unavailable` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `store_unavailable` |
 
 ### `POST /api/v1/cluster/members/{member}/remove`
 
@@ -804,14 +804,14 @@ await client.request("remove_member", { params: { member: "mock-member-03" }, bo
 | Status | Codes |
 |---|---|
 | `400` | `confirmation_mismatch`, `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `removal_blocked` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `cluster_admin_not_configured`, `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `cluster_admin_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/cluster/members/{member}/restore`
 
@@ -876,13 +876,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `confirmation_mismatch`, `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
-| `404` | — |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
+| `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `cluster_admin_not_configured`, `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `cluster_admin_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/cluster/recovery`
 
@@ -916,7 +916,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T10:28:15.730846Z"
+    "observedAt": "2026-12-26T23:32:40.373189Z"
   },
   "items": []
 }
@@ -926,12 +926,12 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `database_not_configured`, `store_unavailable` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `store_unavailable` |
 
 ### `GET /api/v1/cluster/settings`
 
@@ -965,7 +965,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T10:28:15.728668Z"
+    "observedAt": "2026-12-26T23:32:40.370841Z"
   },
   "identity": "admin",
   "items": [
@@ -993,12 +993,12 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `cluster_admin_not_configured`, `database_not_configured`, `store_unavailable` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `cluster_admin_not_configured`, `store_unavailable` |
 
 ### `PATCH /api/v1/cluster/settings`
 
@@ -1072,13 +1072,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request`, `invalid_setting` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `409` | `approval_invalid`, `approval_required`, `nothing_to_change` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `cluster_admin_not_configured`, `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `cluster_admin_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/cluster/upgrade`
 
@@ -1162,14 +1162,14 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `confirmation_mismatch`, `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `evacuation_blocked`, `no_upgrade`, `not_upgraded`, `upgrade_blocked`, `upgrade_in_progress`, `upgrade_step` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `cluster_admin_not_configured`, `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `cluster_admin_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/machines`
 
@@ -1203,7 +1203,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T10:28:34.451901Z"
+    "observedAt": "2026-12-26T23:33:01.242032Z"
   },
   "items": [
     {
@@ -1222,12 +1222,12 @@ Content-Type: `application/json`.
       "nextStep": "None.",
       "warnings": [],
       "registeredBy": "token:docs-verifier",
-      "registeredAt": "2026-12-26T10:28:15.735853Z",
+      "registeredAt": "2026-12-26T23:32:40.379088Z",
       "approvedBy": null,
       "approvedAt": null,
       "approvalExpiresAt": null,
       "admittedBy": "token:docs-verifier",
-      "admittedAt": "2026-12-26T10:28:15.743319Z"
+      "admittedAt": "2026-12-26T23:32:40.387326Z"
     }
   ]
 }
@@ -1237,12 +1237,12 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `cluster_admin_not_configured`, `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `cluster_admin_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/machines`
 
@@ -1310,7 +1310,7 @@ Content-Type: `application/json`.
   "nextStep": "Install Incus on the server, then approve it.",
   "warnings": [],
   "registeredBy": "token:docs-verifier",
-  "registeredAt": "2026-12-26T10:28:15.732137Z",
+  "registeredAt": "2026-12-26T23:32:40.37481Z",
   "approvedBy": null,
   "approvedAt": null,
   "approvalExpiresAt": null,
@@ -1324,13 +1324,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request`, `unknown_machine` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
-| `409` | — |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
+| `409` | `already_exists` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
 | `502` | `provisioner_unavailable`, an `incus_…` code |
-| `503` | `cluster_admin_not_configured`, `provisioner_not_configured`, `database_not_configured` |
+| `503` | `changes_wait`, `cluster_admin_not_configured`, `provisioner_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `DELETE /api/v1/machines/{name}`
 
@@ -1366,14 +1366,14 @@ await client.request("remove_machine", { params: { name: "rack2-01" } });
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
-| `404` | — |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
+| `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `still_a_member` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `cluster_admin_not_configured`, `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `cluster_admin_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/machines/{name}/admission`
 
@@ -1411,7 +1411,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T10:28:15.740255Z"
+    "observedAt": "2026-12-26T23:32:40.383934Z"
   },
   "name": "mock-member-03",
   "admissible": true,
@@ -1437,14 +1437,14 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
-| `404` | — |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
+| `404` | `not_found` |
 | `409` | `not_a_member` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `cluster_admin_not_configured`, `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `cluster_admin_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/machines/{name}/admit`
 
@@ -1484,7 +1484,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T10:28:15.743398Z"
+    "observedAt": "2026-12-26T23:32:40.387287Z"
   },
   "name": "mock-member-03",
   "admissible": true,
@@ -1510,14 +1510,14 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
-| `404` | — |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
+| `404` | `not_found` |
 | `409` | `admission_blocked`, `not_a_member` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `cluster_admin_not_configured`, `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `cluster_admin_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `DELETE /api/v1/machines/{name}/approval`
 
@@ -1553,13 +1553,13 @@ await client.request("withdraw_machine_approval", { params: { name: "rack2-01" }
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
-| `404` | — |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
+| `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `cluster_admin_not_configured`, `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `cluster_admin_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/machines/{name}/approve`
 
@@ -1598,7 +1598,7 @@ Content-Type: `application/json`.
 ```json
 {
   "name": "rack2-01",
-  "expiresAt": "2026-12-26T11:28:15.748422Z",
+  "expiresAt": "2026-12-27T00:32:40.393563Z",
   "token": "<token, shown once>",
   "enrolCommand": "sudo bash scripts/enrol/enrol-member.sh --name rack2-01 --address <this server's cluster address> --pool-size <size of the local loop pool, such as 20GiB>",
   "warnings": []
@@ -1610,14 +1610,14 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
-| `404` | — |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
+| `404` | `not_found` |
 | `409` | `already_a_member`, `approval_invalid`, `approval_pending`, `approval_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `cluster_admin_not_configured`, `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `cluster_admin_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/provisioners/maas/machines`
 
@@ -1651,7 +1651,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T10:28:34.474517Z"
+    "observedAt": "2026-12-26T23:33:01.291682Z"
   },
   "configured": false,
   "items": []
@@ -1662,12 +1662,12 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
 | `502` | `provisioner_unavailable`, an `incus_…` code |
-| `503` | `database_not_configured`, `store_unavailable` |
+| `503` | `store_unavailable` |
 
 ### `POST /api/v1/provisioners/maas/machines/{systemId}/commission`
 
@@ -1730,13 +1730,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `confirmation_mismatch`, `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
 | `502` | `provisioner_unavailable`, an `incus_…` code |
-| `503` | `provisioner_not_configured`, `database_not_configured` |
+| `503` | `changes_wait`, `provisioner_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/provisioners/maas/machines/{systemId}/deploy`
 
@@ -1803,14 +1803,14 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `confirmation_mismatch`, `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `still_a_member` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
 | `502` | `provisioner_unavailable`, an `incus_…` code |
-| `503` | `cluster_admin_not_configured`, `provisioner_not_configured`, `database_not_configured` |
+| `503` | `changes_wait`, `cluster_admin_not_configured`, `provisioner_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/provisioners/maas/machines/{systemId}/release`
 
@@ -1875,14 +1875,14 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `confirmation_mismatch`, `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `still_a_member` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
 | `502` | `provisioner_unavailable`, an `incus_…` code |
-| `503` | `cluster_admin_not_configured`, `provisioner_not_configured`, `database_not_configured` |
+| `503` | `changes_wait`, `cluster_admin_not_configured`, `provisioner_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/provisioners/maas/machines/{systemId}/test`
 
@@ -1949,14 +1949,14 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `confirmation_mismatch`, `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `machine_in_use` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
 | `502` | `provisioner_unavailable`, an `incus_…` code |
-| `503` | `provisioner_not_configured`, `database_not_configured` |
+| `503` | `changes_wait`, `provisioner_not_configured`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/sectors`
 
@@ -1990,7 +1990,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T10:28:15.709056Z"
+    "observedAt": "2026-12-26T23:32:40.347688Z"
   },
   "items": [
     {
@@ -2018,7 +2018,7 @@ Content-Type: `application/json`.
         "APELORA_SECTOR_SITE_B_SERVER_CERT"
       ],
       "addedBy": "token:docs-verifier",
-      "addedAt": "2026-12-26 10:28:15.699392 +00:00:00",
+      "addedAt": "2026-12-26 23:32:40.336544 +00:00:00",
       "projects": [
         {
           "name": "shop-prod",
@@ -2036,11 +2036,11 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `invalid_place`, `store_error` |
-| `503` | `database_not_configured`, `store_unavailable` |
+| `503` | `store_unavailable` |
 
 ### `POST /api/v1/sectors`
 
@@ -2107,7 +2107,7 @@ Content-Type: `application/json`.
     "APELORA_SECTOR_SITE_B_SERVER_CERT"
   ],
   "addedBy": "token:docs-verifier",
-  "addedAt": "2026-12-26 10:28:15.699392 +00:00:00",
+  "addedAt": "2026-12-26 23:32:40.336544 +00:00:00",
   "projects": []
 }
 ```
@@ -2117,12 +2117,12 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request`, `invalid_sector` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `409` | `already_exists` |
 | `429` | `rate_limited` |
-| `500` | `invalid_place`, `internal` |
-| `503` | `database_not_configured` |
+| `500` | `invalid_place`, `internal`, `store_error` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `PATCH /api/v1/sectors/{name}`
 
@@ -2189,7 +2189,7 @@ Content-Type: `application/json`.
     "APELORA_SECTOR_SITE_B_SERVER_CERT"
   ],
   "addedBy": "token:docs-verifier",
-  "addedAt": "2026-12-26 10:28:15.699392 +00:00:00",
+  "addedAt": "2026-12-26 23:32:40.336544 +00:00:00",
   "projects": [
     {
       "name": "shop-prod",
@@ -2205,12 +2205,12 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request`, `invalid_sector` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `invalid_place`, `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `DELETE /api/v1/sectors/{name}`
 
@@ -2246,12 +2246,12 @@ await client.request("remove_sector", { params: { name: "site-b" }, query: { con
 
 | Status | Codes |
 |---|---|
-| `400` | `confirmation_mismatch` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `400` | `confirmation_mismatch`, `invalid_request` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `sector_in_use` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 

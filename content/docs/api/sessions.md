@@ -7,7 +7,7 @@ label: Sessions
 source: packages/api-client/openapi.json
 summary: Terminal sessions into modules.
 ---
-Terminal sessions into running modules. This page lists 4 operations.
+Terminal sessions into running modules. This page lists 6 operations.
 
 Set variables in the [API overview](/docs/api/overview/). Download [OpenAPI](/assets/api/openapi.json).
 
@@ -16,6 +16,8 @@ Set variables in the [API overview](/docs/api/overview/). Download [OpenAPI](/as
 | Operation | What it does |
 |---|---|
 | [`GET /api/v1/applications/{name}/access`](#get-apiv1applicationsnameaccess) | What the caller may open on each instance of the application now, with the reason when not. |
+| [`GET /api/v1/applications/{name}/instances/{instance}/file`](#get-apiv1applicationsnameinstancesinstancefile) | Copies a file out of a running Linux module, read as the user a terminal session runs as. |
+| [`PUT /api/v1/applications/{name}/instances/{instance}/file`](#put-apiv1applicationsnameinstancesinstancefile) | Copies a file into a running Linux module, written as the user a terminal session runs as. |
 | [`POST /api/v1/applications/{name}/instances/{instance}/remote-sessions`](#post-apiv1applicationsnameinstancesinstanceremote-sessions) | Opens a session: checks the caller, the instance and the approval rule, and answers with a single-use ticket for the websocket. |
 | [`GET /api/v1/remote-sessions`](#get-apiv1remote-sessions) | Open sessions the caller started, and those on applications they may operate. |
 | [`DELETE /api/v1/remote-sessions/{id}`](#delete-apiv1remote-sessionsid) | Ends a session within about a second, whichever control plane process serves it. |
@@ -89,7 +91,8 @@ Content-Type: `application/json`.
   "observed": true,
   "provider": "mock",
   "idleSecs": 900,
-  "maxSecs": 3600
+  "maxSecs": 3600,
+  "fileMaxBytes": 67108864
 }
 ```
 
@@ -98,12 +101,141 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
+
+### `GET /api/v1/applications/{name}/instances/{instance}/file`
+
+Copies a file out of a running Linux module, read as the user a terminal session runs as. Needs `instance.console` on the application; in production also an approval (`Apelora-Approval: <id>`) of `instance.console` on `instance:<application>/<instance>`. Not for personal tokens. An answer that ends before `Content-Length` bytes is incomplete.
+
+**Operation ID:** `copy_file_out`
+
+**Needs:** `instance.console` on the application; in production also an approval (`Apelora-Approval: <id>`) of `instance.console` on `instance:<application>/<instance>`.
+
+| Parameter | In | Type | Required | Default | Meaning |
+|---|---|---|---|---|---|
+| `name` | path | string | yes | — | Application name |
+| `instance` | path | string | yes | — | Instance name |
+| `path` | query | string | yes | — | Absolute path of the file inside the instance. |
+
+**Example request.** Replace sample names, IDs and body values with resources and settings from your installation.
+
+```sh
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/instances/shop-db-01/file?path=%2Ftmp%2Fsettings.conf" \
+  -H "Authorization: Bearer $APELORA_TOKEN" \
+  -H "Accept: application/octet-stream" \
+  --output settings.conf
+```
+
+**TypeScript:**
+
+```ts
+const result = await client.request("copy_file_out", { params: { name: "shop", instance: "shop-db-01" }, query: { path: "/tmp/settings.conf" } });
+```
+
+**Response `200`** — The file's content.
+
+Content-Type: `application/octet-stream`.
+
+**Example response** from a test installation; your IDs, names and times differ.
+
+```text
+pool_size = 20
+```
+
+**Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
+
+| Status | Codes |
+|---|---|
+| `400` | `invalid_request` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `personal_token_refused`, `account_disabled`, `forbidden`, `mfa_required` |
+| `404` | `file_not_found`, `not_found` |
+| `409` | `approval_invalid`, `approval_required`, `file_unavailable`, `instance_state_unknown`, `session_unavailable`, `too_many_sessions` |
+| `413` | `file_too_large` |
+| `429` | `rate_limited` |
+| `500` | `store_error` |
+| `502` | `file_copy_failed`, `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `console_disabled`, `file_copy_disabled`, `database_not_configured`, `store_unavailable` |
+
+### `PUT /api/v1/applications/{name}/instances/{instance}/file`
+
+Copies a file into a running Linux module, written as the user a terminal session runs as. The body is the file; `Content-Length` is needed. The file appears, or changes, only once all of it has arrived. Needs `instance.console` on the application; in production also an approval (`Apelora-Approval: <id>`) of `instance.console` on `instance:<application>/<instance>`. Not for personal tokens.
+
+**Operation ID:** `copy_file_in`
+
+**Needs:** `instance.console` on the application; in production also an approval (`Apelora-Approval: <id>`) of `instance.console` on `instance:<application>/<instance>`.
+
+| Parameter | In | Type | Required | Default | Meaning |
+|---|---|---|---|---|---|
+| `name` | path | string | yes | — | Application name |
+| `instance` | path | string | yes | — | Instance name |
+| `path` | query | string | yes | — | Absolute path the file gets inside the instance. Its folder must exist. |
+| `replace` | query | boolean | no | — | Replace a file that is there already; without it such a copy is refused. |
+
+**Request body:** the file's content, as it is (`application/octet-stream`).
+
+**Example request.** Replace sample names, IDs and body values with resources and settings from your installation.
+
+This request can change state. Check permissions, prerequisites and any required approval before running it.
+
+```sh
+curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/applications/shop/instances/shop-db-01/file?path=%2Ftmp%2Fsettings.conf" \
+  -H "Authorization: Bearer $APELORA_TOKEN" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/octet-stream" \
+  --upload-file settings.conf
+```
+
+**With options** (`replace`):
+
+```sh
+curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/applications/shop/instances/shop-db-01/file?path=%2Ftmp%2Fsettings.conf&replace=false" \
+  -H "Authorization: Bearer $APELORA_TOKEN" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/octet-stream" \
+  --upload-file settings.conf
+```
+
+**TypeScript:**
+
+```ts
+const result = await client.request("copy_file_in", { params: { name: "shop", instance: "shop-db-01" }, query: { path: "/tmp/settings.conf", replace: false } });
+```
+
+**Response `200`** — Done; the response holds the result..
+
+Content-Type: `application/json`.
+
+**Example response** from a test installation; your IDs, names and times differ.
+
+```json
+{
+  "instance": "shop-db-01",
+  "path": "/tmp/settings.conf",
+  "bytes": 15,
+  "sha256": "321a6a55cc06fca17edce749ce0c09e02b2c8c4a14099c158918eacb9182e1e7"
+}
+```
+
+**Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.
+
+| Status | Codes |
+|---|---|
+| `400` | `invalid_request` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `personal_token_refused`, `account_disabled`, `forbidden`, `mfa_required` |
+| `404` | `not_found` |
+| `409` | `approval_invalid`, `approval_required`, `file_exists`, `file_unavailable`, `instance_state_unknown`, `session_unavailable`, `too_many_sessions` |
+| `413` | `file_too_large` |
+| `429` | `rate_limited` |
+| `500` | `store_error` |
+| `502` | `file_copy_failed`, `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `console_disabled`, `file_copy_disabled`, `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/applications/{name}/instances/{instance}/remote-sessions`
 
@@ -160,9 +292,9 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "53be8906-4f02-4a50-9232-0bf17546f02d",
+  "id": "78079ff4-be54-44c1-be16-976dd39c1e9c",
   "ticket": "<one-time session ticket>",
-  "expiresAt": "2026-12-26T10:29:32.817321Z",
+  "expiresAt": "2026-12-26T23:33:58.207501Z",
   "connectPath": "/api/v1/remote-sessions/connect",
   "protocol": "apelora.session.v1",
   "kind": "terminal",
@@ -178,13 +310,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `personal_token_refused`, `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `approval_invalid`, `approval_required`, `instance_state_unknown`, `session_unavailable`, `too_many_sessions` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `console_disabled`, `no_randomness`, `database_not_configured` |
+| `503` | `changes_wait`, `console_disabled`, `no_randomness`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/remote-sessions`
 
@@ -224,11 +356,11 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured`, `store_unavailable` |
+| `503` | `store_unavailable` |
 
 ### `DELETE /api/v1/remote-sessions/{id}`
 
@@ -247,14 +379,14 @@ Ends a session within about a second, whichever control plane process serves it.
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/remote-sessions/53be8906-4f02-4a50-9232-0bf17546f02d" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/remote-sessions/78079ff4-be54-44c1-be16-976dd39c1e9c" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("end_remote_session", { params: { id: "53be8906-4f02-4a50-9232-0bf17546f02d" } });
+await client.request("end_remote_session", { params: { id: "78079ff4-be54-44c1-be16-976dd39c1e9c" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -263,11 +395,11 @@ await client.request("end_remote_session", { params: { id: "53be8906-4f02-4a50-9
 
 | Status | Codes |
 |---|---|
-| `400` | — |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `400` | `invalid_request` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 

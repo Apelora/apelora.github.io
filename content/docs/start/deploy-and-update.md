@@ -68,10 +68,10 @@ The dialog shows:
 - the **Sector**, only when there is a choice: the Incus cluster the application runs in. It lists this installation's own cluster and each other one, registered under Servers → Sectors in the Fabric Console, that admits the project ([another Incus cluster as a sector](sectors.md)). The first deployment fixes it; later deployments show it greyed out with *Stays where it was first deployed.* In another sector, volumes, quotas, moving replicas between servers, automatic replica recovery and enforced connections are not available yet.
 - **Setup**: the fields asked at deploy time, one row per module and field. They are names, public addresses and the names of secrets. A field appears only when its module deploys and uses it.
 - **Secrets**: the passwords and keys the modules need, only when a module needs one. Each is **Set** or **Not set**.
-- every module. Those that deploy show their CPU, memory, replicas, volumes and image. The others are marked *Design only:* with the reason.
+- every module. Those that deploy show their CPU, memory, replicas, volumes and image. A gateway or a network says what it does instead, because it runs nothing itself. The others are marked *Design only:* with the reason.
 
 <p align="center">
-  <img src="../screenshots/39-studio-deploy-dialog-1440x900.png" alt="The deploy dialog for version 1 of commerce-stack: application name, project apelora, a Setup section with nginx-01 · Server name, nginx-02 · Server name and postgresql-01 · Password secret reference, a Secrets section where db-password for postgresql-01 is Not set with the buttons Generate and Enter a value…, then a list: nginx-01, nginx-02 and postgresql-01 with their CPU, memory and image, and gateway-01 and other modules marked Design only because their class has no runtime." width="720">
+  <img src="../screenshots/39-studio-deploy-dialog-1440x900.png" alt="The deploy dialog for version 1 of commerce-stack: application name, project apelora, a Setup section with nginx-01 · Server name, nginx-02 · Server name and postgresql-01 · Password secret reference, a Secrets section where db-password for postgresql-01 is Not set with the buttons Generate and Enter a value…, then a list: nginx-01, nginx-02 and postgresql-01 with their CPU, memory and image, gateway-01 with the note that it opens the ports it is cabled to and runs nothing itself, and haproxy-01 and nodejs-01 marked Design only because their class has no runtime." width="720">
 </p>
 
 *What will deploy, what is asked now, and what is design only. Sample data.*
@@ -132,6 +132,46 @@ The recent events are what happened to the application: creation, saves, version
 
 *Green circle: running. Dashed border: design only, so nothing runs for it. The live view never changes the design. Sample data.*
 
+### Open it to your network
+
+A gateway cabled to a module gives that module a public address: a *service address* that stays the same when replicas are replaced. The application's **Overview** tab lists it under **Addresses**, and so does the gateway's **Properties** window. For a web port it is a link.
+
+The address works from another computer once your network knows the way to it. The service addresses come from a range the administrator set aside, `APELORA_SERVICE_ADDRESSES` ([installing Apelora](installing-apelora.md)):
+
+1. Ask the person who runs the network to route that range to the uplink network of the Incus servers.
+2. Point a DNS name at the address, if people should use a name.
+3. Open the address. If nothing answers, check the route first: the module's own status is on the **Monitoring** tab.
+
+When an installation has no range of service addresses, the plan says *not published*, and the application is reachable from inside only.
+
+### Send requests through NGINX
+
+NGINX passes requests to the modules cabled to its output `up`:
+
+- One module or several: requests are shared between them, and between the replicas of each. **Upstream balancing** on the **Configuration** tab chooses how.
+- No cable: NGINX answers with its own page.
+- It listens on the number of every HTTP input it has. To serve another port, add an HTTP input on the **Ports** tab and give it a number.
+- **Server name**, **Worker processes**, **Connections per worker**, **Gzip responses**, **Max request body** and **Requests per second per client** take effect at the next deployment. HTTPS, HTTP/2 and the response cache are kept in the design only, so NGINX serves plain HTTP.
+
+### Watch modules with Prometheus and Alertmanager
+
+Prometheus and Alertmanager set themselves up from their cables, at each deployment:
+
+| Cable | What happens |
+|---|---|
+| A module's `mon` output to Prometheus's `scrape` input | Prometheus reads that module's metrics. The job has the module's name |
+| Prometheus's `alerts` output to Alertmanager's `api` input | Prometheus sends its alerts there |
+| Alertmanager's `notify` output to a module | Alertmanager posts each alert to that module, on the number of the port the cable ends at |
+
+- Prometheus has one alert rule, `MetricsNotAnswering`. It fires when a cabled module has served no metrics for a minute: the module is down, or its metrics are off.
+- To change the rules or add targets, use [an image of your own](#run-an-image-of-your-own) that holds your configuration.
+- Alertmanager sends alerts to its `notify` cables only. Without one, it shows them on its own page.
+- Both keep their data in a volume.
+
+To open the page of one of these modules from your network, cable a gateway to it ([open it to your network](#open-it-to-your-network)). Each listens on its own number: Prometheus on 9090, Alertmanager on 9093 and Uptime Kuma on 3001. The address in the browser needs the number, for example `http://198.51.100.10:3001`. Prometheus and Alertmanager ask for no password, so open them only to a network you trust. The first person who opens Uptime Kuma makes its account, so open it yourself right after you deploy it.
+
+A program on a Linux module gets no such help: it reads the address of each module it is cabled to from its environment ([cables and what they become](studio.md#cables-and-what-they-become)).
+
 ## Update a running application
 
 1. Edit the draft.
@@ -141,6 +181,8 @@ The recent events are what happened to the application: creation, saves, version
 | What you changed | What happens |
 |---|---|
 | CPU or memory | The instance is resized in place (**Resize**). Disk size is separate: grow a volume in the Fabric Console ([volumes](../runbooks/volumes.md)) |
+| **Extra packages**, a name added | It is installed while the module runs (**Install packages**) |
+| **Extra packages**, a name taken out | Nothing. The package stays, and the plan says so. Remove it in a terminal, as root |
 | Image or settings of a stateless module | Its replicas are replaced one at a time (**Replace**). See [rolling replacement](#rolling-replacement) |
 | Image or settings of a single-instance or stateful module | It is rebuilt in place after you confirm (**Rebuild**). Its clients lose service while it is rebuilt. From `v0.1.0-alpha.27`, a new image is downloaded before that, while the module still runs |
 | A module's volumes | Not applied to a running instance. The plan keeps the instance and says so. To apply the change, move the data to a new module |
@@ -341,10 +383,12 @@ The [module catalog](../architecture/CATALOG.md) lists every module and which on
 | *Set the secret … first: …* | A module needs a secret that has no value | Under **Secrets** in the dialog, choose **Generate** or **Enter a value…** |
 | *Apelora does not look images up in this registry…* | The registry is not on this installation's list | Enter the image with its digest (`name@sha256:…`), or ask an administrator to add the registry to `APELORA_IMAGE_REGISTRIES` |
 | *The registry has no image with this name and tag that Apelora may read…* | The name or the tag is misspelt, or the image needs a sign-in | Check the spelling. For an image that needs a sign-in, add an [account for the registry](#use-an-image-that-needs-a-sign-in) |
-| *The registry refuses your organisation's account…* | The password is wrong or has ended, or the account may not read this image | Check the account at the registry. Then choose **Replace…** beside it in the Fabric Console |
+| *The registry refuses your organization's account…* | The password is wrong or has ended, or the account may not read this image | Check the account at the registry. Then choose **Replace…** beside it in the Fabric Console |
 | *the registry wants a sign-in, or refuses the account it was given…* in a job | The same, found when Incus asked for the image | The same. Then deploy again |
 | *This image is not built for x86-64 or ARM64 Linux…* | No server can run it | Use a build for one of them |
 | *The update of … stopped: the new image of … cannot be had, and the instance keeps running as it is…* | Incus could not download the image: the registry does not answer, or the image is gone from it | The module runs as before. Check the image with **Look up**, then deploy again |
+| *extra packages of … cannot be downloaded: Internet access is None…* in the plan | The module may not reach the distribution's servers | Set **Internet access** to **Web and DNS** on its General tab, publish and deploy again |
+| A job fails with lines from `apt-get`, `dnf`, `apk` or `zypper` | A name does not exist in that distribution, or its servers did not answer | The module runs, without the new packages. Correct the name or the access, then deploy again |
 | A module of your own image stops right after it starts | The program ended, often because it cannot write to its storage or misses a variable | Read its console log. Check **User number**, **Variables** and **Command** on the **Image** tab |
 | *This installation cannot keep secrets yet…* | The control plane has no key file for secrets | An administrator makes it ([hardening guide, section 2.4](hardening-apelora.md#24-the-key-for-the-secrets-of-applications)) |
 | A **Conflict** row | An instance with that name exists, and this application did not create it | Rename the module, or create the application under another name |
@@ -387,6 +431,7 @@ Roles and scopes are explained in [access, roles and security](../architecture/A
 | **Keep** | It exists as designed and is left as it is |
 | **Keep · outdated** | It exists, but differs from the design in something deploying does not change: its volumes. A warning says so |
 | **Resize** | Its CPU or memory limits differ. They are changed in place, without stopping it |
+| **Install packages** | The design lists packages that the running instance does not have yet. They are installed in place ([extra packages](studio.md#extra-packages)) |
 | **Replace** | A stateless replica runs another image or other settings. A new replica starts beside it, and the old one is removed once the new one is healthy |
 | **Rebuild** | A single-instance or stateful module runs another image or other settings. It is stopped, rebuilt with the design's image and settings, and started again. Its name, server, address and volumes are kept. An instance whose creation stopped halfway is also shown as **Rebuild**: it is given its missing volumes or secrets, then started |
 | **Left running** / **Remove** | The instance is no longer in the design. It is left running unless you tick *Also delete the instances no longer in the design* |
@@ -410,5 +455,7 @@ Roles and scopes are explained in [access, roles and security](../architecture/A
 - This has been run only against a simulated cluster: a rolling update that stops on a failing replica.
 - An image of your own has been run on a real test cluster: looked up, deployed with storage as an ordinary user, reached on its own port, and replaced by a newer image with its data kept. One image from one public registry was used. Try yours on a test application first.
 - Resizing a virtual machine has not been tried.
+- NGINX, Valkey, Memcached, NATS, PostgreSQL, Prometheus, Alertmanager, Blackbox exporter, Uptime Kuma, the name resolver and every Linux system have been used in one application on a real test cluster, over their cables and through their public addresses.
+- Extra packages have been added to running modules of every Linux system in the catalog, and to a virtual machine, on a real test cluster. Installing them again after a rebuild has been run only against a simulated cluster.
 - The Migrate dialog and its dry run have been tried only against a simulated cluster. The migrations themselves were run on a real one. Try a migration on a test application before you rely on it, especially for virtual machines.
 - The capacity check is advice. Incus reserves nothing for limits, and root disks are not counted.

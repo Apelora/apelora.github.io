@@ -107,7 +107,7 @@
   participant D as Directory (LDAP over TLS)
   participant DB as PostgreSQL
   B-&gt;&gt;C: POST /api/v1/sign-in/password (username, password, optional directory)
-  Note over C: 10 attempts per client address, then one every 6 s
+  Note over C: 10 refused attempts per client address, then one every 6 s
   alt local account
     C-&gt;&gt;DB: read the login by username
     C-&gt;&gt;C: Argon2id check (a dummy hash for unknown names)
@@ -124,7 +124,7 @@
 <h3 id="browser">Browser</h3>
 <ul><li>Sign-in page: when local accounts or a directory are on, a username and password form (with a choice between &quot;Apelora account&quot; and each directory only when there is more than one), next to the provider buttons and the API-token link.</li><li><code>#/set-password?token=…</code> (the token stays in the URL fragment, never sent to a server log): new password twice, the rule, then back to sign-in.</li><li>Users page: <em>Create local account…</em> and, for local accounts, <em>Reset password…</em>, each showing the setup link once.</li><li>Header: the person's name with <em>Change password</em> and <em>Two-step sign-in</em> (local accounts) and <em>Sign out</em>.</li><li>Identity &amp; Access → Sign-in: sections for local accounts (on/off) and directories (add, check, edit, turn off, remove), next to identity providers and API tokens.</li></ul>
 <h2 id="3-deep-dive-the-risky-parts">3. Deep dive: the risky parts</h2>
-<p><strong>Brute force.</strong> Per account: five failures lock for 15 minutes (<code>locked_until</code>), success resets the counter. Per client address: 10 attempts at once and then one every 6 seconds, counted over all processes (ADR 0037; 429 <code>rate_limited</code> with <code>Retry-After</code>); behind a proxy listed in <code>APELORA_TRUSTED_PROXIES</code> the address is the one it forwarded for, and IPv6 clients count per /64. Unknown usernames verify against a fixed dummy hash so the timing does not reveal accounts.</p>
+<p><strong>Brute force.</strong> Per account: five failures lock for 15 minutes (<code>locked_until</code>), success resets the counter. Per client address: 10 refused attempts at once and then one every 6 seconds (an attempt with the right password, setup link or code is given back, so people behind one address do not block each other), counted over all processes (ADR 0037; 429 <code>rate_limited</code> with <code>Retry-After</code>); behind a proxy listed in <code>APELORA_TRUSTED_PROXIES</code> the address is the one it forwarded for, and IPv6 clients count per /64. Unknown usernames verify against a fixed dummy hash so the timing does not reveal accounts.</p>
 <p><strong>Hashing cost.</strong> Argon2id in <code>spawn_blocking</code>; about 50 ms per attempt on the lab hardware.</p>
 <p><strong>Directory TLS.</strong> <code>ldaps://</code> or <code>ldap://</code> with StartTLS required; plain LDAP is refused at save time. The CA certificate (PEM) is optional (system roots otherwise); certificate and host name are always verified. Usernames are escaped for DN and filter syntax (RFC 4514 / RFC 4515) before they reach the directory.</p>
 <h2 id="4-wrap-up">4. Wrap-up</h2>

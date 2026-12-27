@@ -57,6 +57,7 @@ Queues creation of an instance. Needs `deploy`. Apelora marks it as its own; onl
 | `owner.application` | string | yes | The application's name. |
 | `owner.module` | string | yes | The module's id in the design. |
 | `owner.replica` | integer | no | The replica number, from 1. |
+| `packages` | list of string | no | Extra packages, by name, that Apelora installs inside the running instance with its distribution's package manager. System containers and virtual machines only. Packages are only added: one left out later stays until the instance is rebuilt. |
 | `profiles` | list of string | no | Profiles to apply, in order; empty applies the project's `default` profile. A caller may name only `default`. |
 | `project` | string | yes | The Incus project to create it in. |
 | `rootPool` | string or null | no | The pool of the root disk when it is not the one the project's profile gives: the shared pool for a module that restarts on another member after a failure. Set by the control plane from the module's volume classes, never by a caller. |
@@ -131,7 +132,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "jobId": "e4eb8ad6-4e29-4532-a72e-380b6bd06a38",
+  "jobId": "9ef42b7d-6ace-4436-acdd-cac0f28382c0",
   "created": true
 }
 ```
@@ -141,13 +142,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `project_not_allowed`, `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `project_not_allowed`, `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `image_architecture_mismatch`, `incus_project_exists`, `quota_exceeded` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `incus_project_not_ready`, `quota_unverifiable`, `database_not_configured` |
+| `503` | `changes_wait`, `incus_project_not_ready`, `quota_unverifiable`, `database_not_configured`, `store_unavailable` |
 
 ### `DELETE /api/v1/instances/{project}/{name}`
 
@@ -190,7 +191,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "jobId": "8297bb72-df25-4a8b-8e87-5578a85c497d",
+  "jobId": "ef7382af-9ee2-44fe-a9fe-6dfe46ed7fe5",
   "created": true
 }
 ```
@@ -200,11 +201,11 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `project_not_allowed`, `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `project_not_allowed`, `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/instances/{project}/{name}/move`
 
@@ -253,7 +254,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T10:28:15.6572Z"
+    "observedAt": "2026-12-26T23:32:40.29112Z"
   },
   "plan": {
     "instance": "mock-web-01",
@@ -277,13 +278,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `project_not_allowed`, `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `project_not_allowed`, `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/instances/{project}/{name}/move`
 
@@ -344,7 +345,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "jobId": "70ce55b3-7c52-407b-958b-c979201a1a27",
+  "jobId": "3456a18f-16c7-444b-b8db-63fd57fce25d",
   "created": true
 }
 ```
@@ -354,14 +355,14 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `confirmation_mismatch`, `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `project_not_allowed`, `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `project_not_allowed`, `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `move_blocked` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `502` | an `incus_…` code |
-| `503` | `database_not_configured` |
+| `502` | `incus_api_error`, `incus_authentication`, `incus_bad_response`, `incus_not_found`, `incus_unreachable`, `incus_unsupported_capability` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/instances/{project}/{name}/state`
 
@@ -418,7 +419,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "jobId": "0ed31a96-502d-4cf0-b7b8-a4f8cacf0604",
+  "jobId": "0e0e41d1-b786-4354-a175-cb7ba72627b1",
   "created": true
 }
 ```
@@ -428,11 +429,11 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `project_not_allowed`, `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `project_not_allowed`, `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/jobs`
 
@@ -484,7 +485,7 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "6069e65d-256c-4711-a1ad-d79dea093130",
+      "id": "16ec78c0-15bf-4366-8958-1be2791e68c4",
       "kind": "instance.create",
       "status": "pending",
       "attempts": 0,
@@ -492,62 +493,7 @@ Content-Type: `application/json`.
       "lastError": null,
       "incusOperation": null,
       "incusOperations": [],
-      "requestId": "395e2a81-7ec9-4426-97fd-af525408a0be",
-      "request": {
-        "architectures": [
-          "x86_64",
-          "aarch64"
-        ],
-        "config": {
-          "environment.APELORA_SERVICE_CACHE_01": "shop-cache-01",
-          "environment.APELORA_SERVICE_DB_01": "shop-db-01",
-          "limits.cpu": "1",
-          "limits.memory": "512MiB"
-        },
-        "kind": "container",
-        "name": "shop-web-01",
-        "owner": {
-          "application": "shop",
-          "module": "web-01",
-          "replica": 1
-        },
-        "profiles": [],
-        "project": "shop-prod",
-        "source": {
-          "alias": "library/nginx@sha256:eb1c896deef834f4e056829fd6dadac8305501f16cc71ba65fb252c8d0aa168e",
-          "protocol": "oci",
-          "server": "https://docker.io"
-        },
-        "start": true
-      },
-      "createdAt": "2026-12-26T10:28:15.524071Z",
-      "updatedAt": "2026-12-26T10:28:15.524071Z",
-      "queuedBy": "token:docs-verifier",
-      "retryOf": null,
-      "retriedBy": null,
-      "cancelRequestedAt": null,
-      "cancelRequestedBy": null,
-      "actions": {
-        "retry": {
-          "allowed": false,
-          "reason": "Only failed jobs can be retried."
-        },
-        "cancel": {
-          "allowed": true,
-          "reason": null
-        }
-      }
-    },
-    {
-      "id": "7bed19ab-a61e-4713-bbb4-d9c141bec126",
-      "kind": "instance.create",
-      "status": "pending",
-      "attempts": 0,
-      "maxAttempts": 5,
-      "lastError": null,
-      "incusOperation": null,
-      "incusOperations": [],
-      "requestId": "395e2a81-7ec9-4426-97fd-af525408a0be",
+      "requestId": "12ea069e-bf1f-4d4a-b375-3199cee45045",
       "request": {
         "architectures": [
           "x86_64",
@@ -583,8 +529,63 @@ Content-Type: `application/json`.
           }
         ]
       },
-      "createdAt": "2026-12-26T10:28:15.524071Z",
-      "updatedAt": "2026-12-26T10:28:15.524071Z",
+      "createdAt": "2026-12-26T23:32:40.130376Z",
+      "updatedAt": "2026-12-26T23:32:40.130376Z",
+      "queuedBy": "token:docs-verifier",
+      "retryOf": null,
+      "retriedBy": null,
+      "cancelRequestedAt": null,
+      "cancelRequestedBy": null,
+      "actions": {
+        "retry": {
+          "allowed": false,
+          "reason": "Only failed jobs can be retried."
+        },
+        "cancel": {
+          "allowed": true,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "46326a0c-8b26-424e-a7ba-f134f533be64",
+      "kind": "instance.create",
+      "status": "pending",
+      "attempts": 0,
+      "maxAttempts": 5,
+      "lastError": null,
+      "incusOperation": null,
+      "incusOperations": [],
+      "requestId": "12ea069e-bf1f-4d4a-b375-3199cee45045",
+      "request": {
+        "architectures": [
+          "x86_64",
+          "aarch64"
+        ],
+        "config": {
+          "environment.APELORA_SERVICE_CACHE_01": "shop-cache-01",
+          "environment.APELORA_SERVICE_DB_01": "shop-db-01",
+          "limits.cpu": "1",
+          "limits.memory": "512MiB"
+        },
+        "kind": "container",
+        "name": "shop-web-01",
+        "owner": {
+          "application": "shop",
+          "module": "web-01",
+          "replica": 1
+        },
+        "profiles": [],
+        "project": "shop-prod",
+        "source": {
+          "alias": "library/nginx@sha256:eb1c896deef834f4e056829fd6dadac8305501f16cc71ba65fb252c8d0aa168e",
+          "protocol": "oci",
+          "server": "https://docker.io"
+        },
+        "start": true
+      },
+      "createdAt": "2026-12-26T23:32:40.130376Z",
+      "updatedAt": "2026-12-26T23:32:40.130376Z",
       "queuedBy": "token:docs-verifier",
       "retryOf": null,
       "retriedBy": null,
@@ -611,11 +612,11 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/jobs/{id}`
 
@@ -632,7 +633,7 @@ A queued job and its progress. Needs `read-inventory`.
 **Example request.** Replace sample names, IDs and body values with resources and settings from your installation.
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/jobs/6069e65d-256c-4711-a1ad-d79dea093130" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/jobs/46326a0c-8b26-424e-a7ba-f134f533be64" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -640,7 +641,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/jobs/6069e65d-256c-4711-a1
 **TypeScript:**
 
 ```ts
-const result = await client.request("job", { params: { id: "6069e65d-256c-4711-a1ad-d79dea093130" } });
+const result = await client.request("job", { params: { id: "46326a0c-8b26-424e-a7ba-f134f533be64" } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -651,7 +652,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "6069e65d-256c-4711-a1ad-d79dea093130",
+  "id": "46326a0c-8b26-424e-a7ba-f134f533be64",
   "kind": "instance.create",
   "status": "succeeded",
   "attempts": 1,
@@ -661,7 +662,7 @@ Content-Type: `application/json`.
   "incusOperations": [
     "00000000-0000-4000-8000-000000000002"
   ],
-  "requestId": "395e2a81-7ec9-4426-97fd-af525408a0be",
+  "requestId": "12ea069e-bf1f-4d4a-b375-3199cee45045",
   "request": {
     "architectures": [
       "x86_64",
@@ -689,8 +690,8 @@ Content-Type: `application/json`.
     },
     "start": true
   },
-  "createdAt": "2026-12-26T10:28:15.524071Z",
-  "updatedAt": "2026-12-26T10:28:15.971698Z",
+  "createdAt": "2026-12-26T23:32:40.130376Z",
+  "updatedAt": "2026-12-26T23:32:40.623296Z",
   "queuedBy": "token:docs-verifier",
   "retryOf": null,
   "retriedBy": null,
@@ -713,13 +714,13 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `400` | — |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `400` | `invalid_request` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/jobs/{id}/cancel`
 
@@ -738,7 +739,7 @@ Cancels a job. A waiting job with nothing in flight is cancelled at once (`cance
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/jobs/652a5170-2006-42c9-8831-afbea6e97fb4/cancel" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/jobs/6ed4fd70-7c2f-44ec-8199-883252fcabf0/cancel" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -746,7 +747,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/jobs/652a5170-2006-42c9-8
 **TypeScript:**
 
 ```ts
-const result = await client.request("cancel_job", { params: { id: "652a5170-2006-42c9-8831-afbea6e97fb4" } });
+const result = await client.request("cancel_job", { params: { id: "6ed4fd70-7c2f-44ec-8199-883252fcabf0" } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -759,7 +760,7 @@ Content-Type: `application/json`.
 {
   "outcome": "cancelled",
   "job": {
-    "id": "652a5170-2006-42c9-8831-afbea6e97fb4",
+    "id": "6ed4fd70-7c2f-44ec-8199-883252fcabf0",
     "kind": "instance.create",
     "status": "cancelled",
     "attempts": 0,
@@ -767,7 +768,7 @@ Content-Type: `application/json`.
     "lastError": null,
     "incusOperation": null,
     "incusOperations": [],
-    "requestId": "bf5eaa12-d005-4a29-883f-11cd419f2893",
+    "requestId": "87cb8c6b-08de-4a1e-8477-618430770b28",
     "request": {
       "architectures": [
         "x86_64"
@@ -787,12 +788,12 @@ Content-Type: `application/json`.
       },
       "start": true
     },
-    "createdAt": "2026-12-26T10:28:15.620443Z",
-    "updatedAt": "2026-12-26T10:28:15.626404Z",
+    "createdAt": "2026-12-26T23:32:40.251377Z",
+    "updatedAt": "2026-12-26T23:32:40.258353Z",
     "queuedBy": "token:docs-verifier",
     "retryOf": null,
     "retriedBy": null,
-    "cancelRequestedAt": "2026-12-26T10:28:15.626404Z",
+    "cancelRequestedAt": "2026-12-26T23:32:40.258353Z",
     "cancelRequestedBy": "token:docs-verifier",
     "actions": {
       "retry": {
@@ -813,13 +814,13 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `project_not_allowed`, `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `project_not_allowed`, `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `job_finished` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 
 ### `GET /api/v1/jobs/{id}/detail`
 
@@ -836,7 +837,7 @@ A job with its attempts (worker, timings, outcome, error and the Incus operation
 **Example request.** Replace sample names, IDs and body values with resources and settings from your installation.
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/jobs/6069e65d-256c-4711-a1ad-d79dea093130/detail" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/jobs/46326a0c-8b26-424e-a7ba-f134f533be64/detail" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -844,7 +845,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/jobs/6069e65d-256c-4711-a1
 **TypeScript:**
 
 ```ts
-const result = await client.request("job_detail", { params: { id: "6069e65d-256c-4711-a1ad-d79dea093130" } });
+const result = await client.request("job_detail", { params: { id: "46326a0c-8b26-424e-a7ba-f134f533be64" } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -856,7 +857,7 @@ Content-Type: `application/json`.
 ```json
 {
   "job": {
-    "id": "6069e65d-256c-4711-a1ad-d79dea093130",
+    "id": "46326a0c-8b26-424e-a7ba-f134f533be64",
     "kind": "instance.create",
     "status": "succeeded",
     "attempts": 1,
@@ -866,7 +867,7 @@ Content-Type: `application/json`.
     "incusOperations": [
       "00000000-0000-4000-8000-000000000002"
     ],
-    "requestId": "395e2a81-7ec9-4426-97fd-af525408a0be",
+    "requestId": "12ea069e-bf1f-4d4a-b375-3199cee45045",
     "request": {
       "architectures": [
         "x86_64",
@@ -894,8 +895,8 @@ Content-Type: `application/json`.
       },
       "start": true
     },
-    "createdAt": "2026-12-26T10:28:15.524071Z",
-    "updatedAt": "2026-12-26T10:28:15.971698Z",
+    "createdAt": "2026-12-26T23:32:40.130376Z",
+    "updatedAt": "2026-12-26T23:32:40.623296Z",
     "queuedBy": "token:docs-verifier",
     "retryOf": null,
     "retriedBy": null,
@@ -914,14 +915,14 @@ Content-Type: `application/json`.
   },
   "application": "shop",
   "target": "shop-prod/shop-web-01",
-  "startedAt": "2026-12-26T10:28:15.950283Z",
-  "finishedAt": "2026-12-26T10:28:15.971698Z",
+  "startedAt": "2026-12-26T23:32:40.601471Z",
+  "finishedAt": "2026-12-26T23:32:40.623296Z",
   "attempts": [
     {
       "attempt": 1,
       "worker": "docs-worker",
-      "startedAt": "2026-12-26T10:28:15.950283Z",
-      "endedAt": "2026-12-26T10:28:15.971698Z",
+      "startedAt": "2026-12-26T23:32:40.601471Z",
+      "endedAt": "2026-12-26T23:32:40.623296Z",
       "outcome": "succeeded",
       "error": null,
       "incusOperations": [
@@ -931,23 +932,23 @@ Content-Type: `application/json`.
   ],
   "linked": [
     {
-      "id": "7bed19ab-a61e-4713-bbb4-d9c141bec126",
+      "id": "16ec78c0-15bf-4366-8958-1be2791e68c4",
       "kind": "instance.create",
       "status": "succeeded",
       "relation": "same-request",
       "target": "shop-prod/shop-db-01",
-      "createdAt": "2026-12-26T10:28:15.524071Z"
+      "createdAt": "2026-12-26T23:32:40.130376Z"
     },
     {
-      "id": "ef026b9a-af06-492a-af42-3bdcc5c383da",
+      "id": "5a18c684-8542-4046-8f45-5d383a11d996",
       "kind": "instance.create",
       "status": "succeeded",
       "relation": "same-request",
       "target": "shop-prod/shop-cache-01",
-      "createdAt": "2026-12-26T10:28:15.524071Z"
+      "createdAt": "2026-12-26T23:32:40.130376Z"
     }
   ],
-  "safePoints": "Only before the instance is created. Once it exists, its volumes are attached and it is started, so a cancelled create never leaves a half-built instance."
+  "safePoints": "Only before the instance is created. Once it exists, its volumes are attached and it is started, so a cancelled create never leaves a half-built instance. Its extra packages may be left out: the next deployment installs them."
 }
 ```
 
@@ -955,13 +956,13 @@ Content-Type: `application/json`.
 
 | Status | Codes |
 |---|---|
-| `400` | — |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `forbidden`, `mfa_required` |
+| `400` | `invalid_request` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `database_not_configured`, `store_unavailable` |
 
 ### `POST /api/v1/jobs/{id}/retry`
 
@@ -983,7 +984,7 @@ This request can change state. Check permissions, prerequisites and any required
 ```sh
 # Generate once per distinct change; keep this value when retrying.
 IDEMPOTENCY_KEY=$(uuidgen)
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/jobs/f52c66d9-63f0-48aa-81e5-b12e33cfcf63/retry" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/jobs/fe0d46d9-8ee1-4fbc-910f-d6d502690c35/retry" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Idempotency-Key: $IDEMPOTENCY_KEY"
@@ -992,7 +993,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/jobs/f52c66d9-63f0-48aa-8
 **TypeScript:**
 
 ```ts
-const result = await client.request("retry_job", { params: { id: "f52c66d9-63f0-48aa-81e5-b12e33cfcf63" }, idempotencyKey: newIdempotencyKey() });
+const result = await client.request("retry_job", { params: { id: "fe0d46d9-8ee1-4fbc-910f-d6d502690c35" }, idempotencyKey: newIdempotencyKey() });
 ```
 
 **Response `202`** — Accepted: the work is queued; the response says how to follow it..
@@ -1003,7 +1004,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "jobId": "2ed34377-4427-4c1a-b0f5-959c6c7f66ca",
+  "jobId": "3ccefdf9-c38c-434b-a31a-5624cd69e760",
   "created": true
 }
 ```
@@ -1013,11 +1014,11 @@ Content-Type: `application/json`.
 | Status | Codes |
 |---|---|
 | `400` | `invalid_request` |
-| `401` | `unauthenticated`, `invalid_token` |
-| `403` | `project_not_allowed`, `forbidden`, `mfa_required` |
+| `401` | `invalid_token`, `unauthenticated` |
+| `403` | `project_not_allowed`, `account_disabled`, `forbidden`, `mfa_required` |
 | `404` | `not_found` |
 | `409` | `already_retried`, `approval_invalid`, `approval_required`, `not_failed`, `not_retryable`, `superseded` |
 | `429` | `rate_limited` |
 | `500` | `store_error` |
-| `503` | `database_not_configured` |
+| `503` | `changes_wait`, `database_not_configured`, `store_unavailable` |
 

@@ -237,10 +237,11 @@ class Api:
         self.tokens = {}
 
     def call(self, operation_id, *, params=None, query=None, body=None, media=None, token="admin", headers=None,
-             expect=None, record=True, variant=None, shown=None, error_example=False, quiet=False):
+             expect=None, record=True, variant=None, shown=None, error_example=False, quiet=False, content=None):
         """One request. Records the first success per operation and variant ("options" for the
         example with query parameters), with credentials replaced. `shown` is the request body
-        the page shows when the one sent carries something that must not be published."""
+        the page shows when the one sent carries something that must not be published. `content` is
+        a file sent as it is, in place of a JSON body."""
         method, path, op = OPS[operation_id]
         for key, value in (params or {}).items():
             path = path.replace("{" + key + "}", urllib.parse.quote(str(value), safe=""))
@@ -256,7 +257,10 @@ class Api:
         if body is not None:
             sent["Content-Type"] = "application/json"
             validate(body, op["requestBody"]["content"]["application/json"]["schema"])
-        req = urllib.request.Request(self.url + path, data=json.dumps(body).encode() if body is not None else None, headers=sent, method=method.upper())
+        if content is not None:
+            assert "application/octet-stream" in op["requestBody"]["content"]
+            sent["Content-Type"] = "application/octet-stream"
+        req = urllib.request.Request(self.url + path, data=content if content is not None else json.dumps(body).encode() if body is not None else None, headers=sent, method=method.upper())
         try:
             res = urllib.request.urlopen(req, timeout=30)
         except urllib.error.HTTPError as error:
@@ -760,6 +764,12 @@ def scenario(api, start_worker):
         call("approve_approval", token="grace", params={"id": asked["id"]}, record=False, expect=200)
         opened = call("open_remote_session", token="ada", params={"name": "shop", "instance": "shop-db-01"}, body={"kind": "terminal", "cols": 120, "rows": 32},
                       headers={"apelora-approval": asked["id"]}, expect=201)
+        # A file goes in and comes out again under the same rule, with an approval for each copy.
+        for operation, extra in (("copy_file_in", {"content": b"pool_size = 20\n"}), ("copy_file_out", {})):
+            asked = call("request_approval", token="ada", body={"action": "instance.console", "target": "instance:shop/shop-db-01", "reason": "Try another pool size"}, record=False, expect=201)
+            call("approve_approval", token="grace", params={"id": asked["id"]}, record=False, expect=200)
+            call(operation, token="ada", params={"name": "shop", "instance": "shop-db-01"}, query={"path": "/tmp/settings.conf"},
+                 headers={"apelora-approval": asked["id"]}, expect=200, **extra)
         # Only a connected session can be ended: this one was opened, never connected.
         call("end_remote_session", token="ada", params={"id": opened["id"]}, expect=404)
         call("application_operation", params={"name": "shop", "id": str(uuid.uuid4())}, expect=404)
