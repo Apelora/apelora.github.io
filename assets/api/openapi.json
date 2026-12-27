@@ -25134,6 +25134,16 @@
             },
             "description": "One entry per instance, by module."
           },
+          "moduleNames": {
+            "type": "object",
+            "description": "The names given to modules in the newest version, by module id. A module is left out when\nits name is its id, or when another module has the same name.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
           "sector": {
             "type": [
               "string",
@@ -32224,6 +32234,16 @@
             "type": "boolean",
             "description": "Connections are enforced on the application's own OVN network."
           },
+          "moduleNames": {
+            "type": "object",
+            "description": "The names people gave modules in the newest version, by module id. A module is left out\nwhen its name is its id, or when another module has the same name.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
           "modules": {
             "type": "array",
             "items": {
@@ -37332,6 +37352,13 @@
           "module": {
             "type": "string",
             "description": "The module it belongs to."
+          },
+          "moduleName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name people gave the module, when it says more than its id."
           },
           "name": {
             "type": "string",
