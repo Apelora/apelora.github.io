@@ -153,7 +153,7 @@ Run an S3-compatible server with object lock in a container, serving https on `1
 
 **Two databases on two hosts.** `bash scripts/test-cluster/two-databases.sh` prints its plan. With `APPLY=1` it installs PostgreSQL with TLS, a control plane and a worker on the third and fourth members, and sets the standby up with `scripts/ops/db-standby.sh`, as the guide [a standby for Apelora's database](../guides/database-standby.md) says. Clients on the second member read, create applications and deploy real instances while the standby is lost, the first host is cut off (but still reaches Incus) and PostgreSQL is killed. It fails when a confirmed change is missing, an instance is there twice or not at all, or the host that was cut off finished a job. It removes everything, and takes about nine minutes. Run it after a change to `db-standby.sh`, `crates/persistence/src/servers.rs` or `standby.rs`, or the guide. `KEEP_LOGS=1` keeps the services' logs.
 
-**Check the installed release.** From the workstation, run `bash scripts/test-cluster/install-units.sh --check`. This reads the running services and both sites without installing anything. Both services should report `active as apelora` at the selected release. Both sites should report `the API is connected to Incus`. A failure names the service or site to check. The default is `v0.1.0-alpha.30`. Set `APELORA_INSTALL_TAG` to check another release.
+**Check the installed release.** From the workstation, run `bash scripts/test-cluster/install-units.sh --check`. This reads the running services and both sites without installing anything. Both services should report `active as apelora` at the selected release. Both sites should report `the API is connected to Incus`. A failure names the service or site to check. The default is `v0.1.0-alpha.31`. Set `APELORA_INSTALL_TAG` to check another release.
 
 **Install on the disposable member.** Run `bash scripts/test-cluster/install-units.sh` for the plan. With `APPLY=1` it replaces the programs and configuration on `apelora-incus`, restarts both units and checks the result. It checks the archive checksums and verifies the build attestations against the tag and release workflow. The binaries, Studio, Console, systemd units and NGINX files all come from that release. Use a release with an install-files archive and a recent GitHub CLI with `gh attestation verify --source-ref`.
 
@@ -234,7 +234,7 @@ DRILL_PHASES="apelora incus" bash scripts/test-cluster/upgrade-drill.sh run   # 
 
 - It works on the installation that `install-units.sh` makes on the first lab member: published release archives, systemd units, PostgreSQL on that member. **`run` drops that member's database `apelora` and makes it again.**
 - A client in the cluster sends five requests a second to a service address for the whole run, so each step is counted in failed requests.
-- The Apelora phase (T9) installs `DRILL_FROM` (default `v0.1.0-alpha.29`), deploys three applications, takes a backup, upgrades to `DRILL_TO` (default `v0.1.0-alpha.30`) by the guide's route by hand, scales a module with the new release, goes back without a restore, goes back with a restore, and upgrades again.
+- The Apelora phase (T9) installs `DRILL_FROM` (default `v0.1.0-alpha.30`), deploys three applications, takes a backup, upgrades to `DRILL_TO` (default `v0.1.0-alpha.31`) by the guide's route by hand, scales a module with the new release, goes back without a restore, goes back with a restore, and upgrades again.
 - The command phase starts from a new installation of `DRILL_FROM` too. It upgrades with `apelora-upgrade apply`, scales a module, goes back with `apelora-upgrade rollback`, scales again and upgrades once more ([runbook](../runbooks/upgrade-apelora.md)). The first lab member needs GitHub CLI 2.49 or later.
 - The Incus phase (T8) runs `upgrade-incus.sh` under the same traffic and reads `GET /api/v1/cluster/members` every 20 s. It measures an upgrade only when the `stable` channel holds a release newer than the lab's, so it can be run once per Incus release.
 - It removes its applications and its token at the end, and leaves the installation on the last release it installed. Results and dates are in [current state](../architecture/current-state.md).
@@ -353,6 +353,25 @@ scripts/test-cluster/lost-server.sh rejoin --apply # only the last step, when a 
 ```
 
 The test puts the newest PostgreSQL of the catalog on `apelora-nic-2` and backs it up while clients write. The script then switches that VM off and removes the member by force. The test checks that Apelora refuses to create the module without its data, restores the backup on `apelora-nic-1`, deploys and reads every table and index. To join `apelora-nic-2` again, the script deletes everything in its `/var/lib/incus`.
+
+### Keep applications under traffic for days
+
+`soak.py` sends steady traffic to every HTTP service that the lab's applications publish, injects a failure at a fixed interval, and says what people would have noticed. It is test T10 of the [production-like tests](PRODUCTION-LIKE-TESTS.md).
+
+**You need** an installed Apelora on `apelora-incus`, applications that run and publish a service, and an API token that may deploy in `/root/module-uses/token` on that VM (another file: `SOAK_TOKEN_FILE`). The computer has to stay awake and on mains power, and must not restart for an update.
+
+```sh
+python3 scripts/test-cluster/soak.py plan      # what would run; changes nothing
+python3 scripts/test-cluster/soak.py start --apply --hours 2 --every 20 --first 10 --scale 0.2 --app web-start   # a rehearsal
+python3 scripts/test-cluster/soak.py start --apply --app web-start   # 72 hours, a failure every 6 hours
+python3 scripts/test-cluster/soak.py status    # how it is doing
+python3 scripts/test-cluster/soak.py report    # judge it, also while it runs
+python3 scripts/test-cluster/soak.py stop      # undo what is injected, stop the traffic, keep the results
+```
+
+Name with `--app` an application that has several copies of a module: it is restarted so that the worker has a job to be killed in. The failures come in turn: a server off, the worker killed during a job, PostgreSQL restarted, 200 ms of delay to the other servers, and the shared storage cut off from one server. The VM that runs Apelora is never switched off. A failure is skipped, and the report says so, while the lab has not recovered from the one before.
+
+A gap of more than four minutes in the samples means that the computer slept; such a run is void. The results stay in `~/.cache/apelora/soak/<start>`.
 
 ### A cluster with two architectures
 

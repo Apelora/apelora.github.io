@@ -1,5 +1,5 @@
 {
- "openapiSha256": "6e1706fa57fe819e51ae7291313170ed296b5be1836c2e533b66b46fa6c823a2",
+ "openapiSha256": "ca7550c06a329485e28178a4db11dbbcb57fe09815b52eea208ffd242391d689",
  "operations": {
   "access_review": {
    "403": [
@@ -1091,6 +1091,7 @@
     "archived",
     "confirmation_required",
     "incus_project_exists",
+    "network_not_allowed",
     "not_published",
     "operation_in_progress",
     "plan_conflict",

@@ -145,7 +145,7 @@
   &quot;incus&quot;: {
     &quot;connected&quot;: false
   },
-  &quot;checkedAt&quot;: &quot;2026-12-27T04:08:12.877581Z&quot;
+  &quot;checkedAt&quot;: &quot;2026-12-27T05:57:37.630564Z&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr></tbody></table></div>
@@ -163,14 +163,14 @@
 <p>Content-Type: <code>application/json</code>.</p>
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
-  &quot;checkedAt&quot;: &quot;2026-12-27T04:08:43.012115Z&quot;,
+  &quot;checkedAt&quot;: &quot;2026-12-27T05:58:02.223853Z&quot;,
   &quot;overall&quot;: &quot;degraded&quot;,
   &quot;controlPlane&quot;: {
     &quot;state&quot;: &quot;healthy&quot;,
     &quot;version&quot;: &quot;0.0.0-dev&quot;,
     &quot;apiVersion&quot;: &quot;v1&quot;,
-    &quot;startedAt&quot;: &quot;2026-12-27T04:08:21.019403Z&quot;,
-    &quot;uptimeSecs&quot;: 21,
+    &quot;startedAt&quot;: &quot;2026-12-27T05:57:42.563669Z&quot;,
+    &quot;uptimeSecs&quot;: 19,
     &quot;auth&quot;: &quot;tokens&quot;,
     &quot;provider&quot;: &quot;mock&quot;,
     &quot;reason&quot;: null,
@@ -178,7 +178,7 @@
   },
   &quot;database&quot;: {
     &quot;state&quot;: &quot;healthy&quot;,
-    &quot;roundTripMs&quot;: 2.2,
+    &quot;roundTripMs&quot;: 1.9,
     &quot;schemaVersion&quot;: 55,
     &quot;expectedSchemaVersion&quot;: 55,
     &quot;reason&quot;: null,
@@ -191,9 +191,9 @@
         &quot;id&quot;: &quot;docs-worker&quot;,
         &quot;host&quot;: &quot;unknown&quot;,
         &quot;version&quot;: &quot;0.0.0-dev&quot;,
-        &quot;startedAt&quot;: &quot;2026-12-27T04:08:21.149578Z&quot;,
-        &quot;lastSeen&quot;: &quot;2026-12-27T04:08:36.163718Z&quot;,
-        &quot;secondsSinceSeen&quot;: 6,
+        &quot;startedAt&quot;: &quot;2026-12-27T05:57:42.623278Z&quot;,
+        &quot;lastSeen&quot;: &quot;2026-12-27T05:57:57.627858Z&quot;,
+        &quot;secondsSinceSeen&quot;: 4,
         &quot;state&quot;: &quot;running&quot;
       }
     ],
@@ -270,7 +270,7 @@
 <pre data-lang="json" tabindex="0"><code>{
   &quot;source&quot;: {
     &quot;provider&quot;: &quot;mock&quot;,
-    &quot;observedAt&quot;: &quot;2026-12-27T04:08:43.016799Z&quot;
+    &quot;observedAt&quot;: &quot;2026-12-27T05:58:02.227674Z&quot;
   },
   &quot;clustered&quot;: true,
   &quot;items&quot;: [
@@ -404,7 +404,7 @@
         &quot;state&quot;: &quot;answers&quot;,
         &quot;detail&quot;: &quot;HTTP 200 from /v2/&quot;
       },
-      &quot;checkedAt&quot;: &quot;2026-12-27T04:08:43.361416Z&quot;
+      &quot;checkedAt&quot;: &quot;2026-12-27T05:58:02.372471Z&quot;
     }
   ],
   &quot;servers&quot;: [
@@ -606,10 +606,10 @@
       &quot;id&quot;: &quot;docs-worker&quot;,
       &quot;host&quot;: &quot;unknown&quot;,
       &quot;version&quot;: &quot;0.0.0-dev&quot;,
-      &quot;lastSeen&quot;: &quot;2026-12-27T04:08:36.163718Z&quot;
+      &quot;lastSeen&quot;: &quot;2026-12-27T05:57:57.627858Z&quot;
     }
   ],
-  &quot;readAt&quot;: &quot;2026-12-27T04:08:21.019403Z&quot;
+  &quot;readAt&quot;: &quot;2026-12-27T05:57:42.563669Z&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>401</code></td><td><code>invalid_token</code>, <code>unauthenticated</code></td></tr><tr><td><code>403</code></td><td><code>account_disabled</code>, <code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>store_unavailable</code></td></tr></tbody></table></div>
@@ -656,7 +656,7 @@
 <p><strong>Example response</strong> from a test installation; your IDs, names and times differ.</p>
 <pre data-lang="json" tabindex="0"><code>{
   &quot;token&quot;: &quot;&lt;token, shown once&gt;&quot;,
-  &quot;expiresAt&quot;: &quot;2026-12-27T12:08:14.13703Z&quot;,
+  &quot;expiresAt&quot;: &quot;2026-12-27T13:57:38.569716Z&quot;,
   &quot;name&quot;: &quot;Ada Lovelace&quot;
 }</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
@@ -710,15 +710,15 @@
 <p>Binary download; the command saves the response to a file. For a tar bundle, list the files after a successful download:</p>
 <pre data-lang="sh" tabindex="0"><code>tar -tf support-bundle.tar</code></pre>
 <p><strong>Example contents:</strong></p>
-<pre data-lang="text" tabindex="0"><code>apelora-support-20261227-040843/manifest.json
-apelora-support-20261227-040843/versions.json
-apelora-support-20261227-040843/settings.json
-apelora-support-20261227-040843/health.json
-apelora-support-20261227-040843/preflight.json
-apelora-support-20261227-040843/jobs-failed.json
-apelora-support-20261227-040843/metrics.txt
-apelora-support-20261227-040843/logs/README.txt
-apelora-support-20261227-040843/README.txt</code></pre>
+<pre data-lang="text" tabindex="0"><code>apelora-support-20261227-055802/manifest.json
+apelora-support-20261227-055802/versions.json
+apelora-support-20261227-055802/settings.json
+apelora-support-20261227-055802/health.json
+apelora-support-20261227-055802/preflight.json
+apelora-support-20261227-055802/jobs-failed.json
+apelora-support-20261227-055802/metrics.txt
+apelora-support-20261227-055802/logs/README.txt
+apelora-support-20261227-055802/README.txt</code></pre>
 <p><strong>Errors.</strong> The body is <code>{&quot;error&quot;: {&quot;code&quot;: …, &quot;message&quot;: …}}</code>; see <a href="/docs/api/overview/#error-codes">error codes</a> for the codes every operation shares.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Status</th><th scope="col">Codes</th></tr></thead><tbody><tr><td><code>401</code></td><td><code>invalid_token</code>, <code>unauthenticated</code></td></tr><tr><td><code>403</code></td><td><code>account_disabled</code>, <code>forbidden</code>, <code>mfa_required</code></td></tr><tr><td><code>429</code></td><td><code>rate_limited</code></td></tr><tr><td><code>500</code></td><td><code>store_error</code></td></tr><tr><td><code>503</code></td><td><code>database_not_configured</code>, <code>store_unavailable</code></td></tr></tbody></table></div>
 <h3 id="get-apiv1system"><code>GET /api/v1/system</code></h3>
@@ -743,15 +743,15 @@ apelora-support-20261227-040843/README.txt</code></pre>
   &quot;incusTestedRelease&quot;: &quot;7.7&quot;,
   &quot;certificates&quot;: [
     {
-      &quot;certificate&quot;: &quot;ca-bundle-e31ad99590ef&quot;,
+      &quot;certificate&quot;: &quot;ca-bundle-961ff022ee90&quot;,
       &quot;title&quot;: &quot;Trusted authority (trust bundle)&quot;,
       &quot;usedFor&quot;: &quot;Added to the system's trusted authorities for every outgoing connection: identity providers, directories, MAAS, BMCs, webhooks, image mirrors and traces. Trusted alone for Incus in CA mode.&quot;,
       &quot;setting&quot;: &quot;APELORA_CA_BUNDLE&quot;,
       &quot;subject&quot;: &quot;CN=Documentation run&quot;,
       &quot;issuer&quot;: &quot;CN=Documentation run&quot;,
       &quot;names&quot;: [],
-      &quot;sha256&quot;: &quot;e31ad99590ef083b2f5dfdba566c68c36b6f65754a2bb27a8628ef2af9638f16&quot;,
-      &quot;expiresAt&quot;: &quot;2026-12-28T04:08:11Z&quot;,
+      &quot;sha256&quot;: &quot;961ff022ee90026a52c7fd4e02dc17ca8b20e8cacaecfce8b65048971c0e7dcb&quot;,
+      &quot;expiresAt&quot;: &quot;2026-12-28T05:57:36Z&quot;,
       &quot;daysLeft&quot;: 0,
       &quot;state&quot;: &quot;expiring&quot;,
       &quot;note&quot;: null

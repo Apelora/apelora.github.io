@@ -167,7 +167,7 @@
 <p>A field asked at deploy time reaches the instance as <code>SETUP_&lt;FIELD&gt;</code>. A module that uses a secret gets it as a file in <code>/etc/apelora/secrets</code>. Where a module's image uses no secret, only the name reaches it, as <code>SECRET_&lt;FIELD&gt;</code>.</p>
 <h3 id="when-connections-are-not-enforced">When connections are not enforced</h3>
 <p>The deploy review says when the installation cannot enforce what the cables say:</p>
-<ul><li><em>connections are not enforced: the control plane has no network uplink (APELORA_NETWORK_UPLINK); instances share the project's network</em></li><li>for a gateway: <em>not published: … (publishing needs enforced connections and APELORA_SERVICE_ADDRESSES)</em></li></ul>
+<ul><li><em>connections are not enforced: the control plane has no network uplink (APELORA_NETWORK_UPLINK); instances share the project's network</em></li><li><em>this cannot be deployed: the Incus project … may not use the network …</em>: whoever runs Apelora allows the network in that project (<a href="/docs/install/servers-and-network/#an-example-plan">changing the uplink</a>). Nothing is deployed until then.</li><li>for a gateway: <em>not published: … (publishing needs enforced connections and APELORA_SERVICE_ADDRESSES)</em></li></ul>
 <p>The shared pool for <strong>On the shared pool: restarts on another server</strong> is set with <code>APELORA_SHARED_POOL</code>.</p>
 <p>These settings are described in the <a href="/docs/install/settings/">settings reference</a>. Ports and protocols are listed in <a href="/docs/reference/module-ports/">module ports</a>.</p>
 <h2 id="before-you-rely-on-it">Before you rely on it</h2>
