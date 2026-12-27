@@ -110,17 +110,18 @@ Content-Type: `application/json`.
 
 ### `GET /api/v1/applications/{name}/instances/{instance}/file`
 
-Copies a file out of a running Linux module, read as the user a terminal session runs as. Needs `instance.console` on the application; in production also an approval (`Apelora-Approval: <id>`) of `instance.console` on `instance:<application>/<instance>`. Not for personal tokens. An answer that ends before `Content-Length` bytes is incomplete.
+Copies a file out of a running Linux module, read as the user a terminal session runs as. Needs `instance.console` on the application; in production also an approval (`Apelora-Approval: <id>`) of `instance.console` on `instance:<application>/<instance>`; with `asRoot`, both are for `instance.root`. Not for personal tokens. An answer that ends before `Content-Length` bytes is incomplete.
 
 **Operation ID:** `copy_file_out`
 
-**Needs:** `instance.console` on the application; in production also an approval (`Apelora-Approval: <id>`) of `instance.console` on `instance:<application>/<instance>`.
+**Needs:** `instance.console` on the application; in production also an approval (`Apelora-Approval: <id>`) of `instance.console` on `instance:<application>/<instance>`; with `asRoot`, both are for `instance.root`.
 
 | Parameter | In | Type | Required | Default | Meaning |
 |---|---|---|---|---|---|
 | `name` | path | string | yes | — | Application name |
 | `instance` | path | string | yes | — | Instance name |
 | `path` | query | string | yes | — | Absolute path of the file inside the instance. |
+| `asRoot` | query | boolean | no | — | Read it as the module's root user, which needs `instance.root`. |
 
 **Example request.** Replace sample names, IDs and body values with resources and settings from your installation.
 
@@ -133,10 +134,21 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/instance
   --output settings.conf
 ```
 
+**With options** (`path`, `asRoot`):
+
+```sh
+# APPROVAL_ID: the id of the approval another person granted (POST /api/v1/approvals).
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/instances/shop-db-01/file?path=%2Fetc%2Fshop.conf&asRoot=true" \
+  -H "Authorization: Bearer $APELORA_TOKEN" \
+  -H "Accept: application/octet-stream" \
+  -H "Apelora-Approval: $APPROVAL_ID" \
+  --output settings.conf
+```
+
 **TypeScript:**
 
 ```ts
-const result = await client.request("copy_file_out", { params: { name: "shop", instance: "shop-db-01" }, query: { path: "/tmp/settings.conf" }, approvalId });
+const result = await client.request("copy_file_out", { params: { name: "shop", instance: "shop-db-01" }, query: { path: "/etc/shop.conf", asRoot: true }, approvalId });
 ```
 
 **Response `200`** — The file's content.
@@ -166,11 +178,11 @@ pool_size = 20
 
 ### `PUT /api/v1/applications/{name}/instances/{instance}/file`
 
-Copies a file into a running Linux module, written as the user a terminal session runs as. The body is the file; `Content-Length` is needed. The file appears, or changes, only once all of it has arrived. Needs `instance.console` on the application; in production also an approval (`Apelora-Approval: <id>`) of `instance.console` on `instance:<application>/<instance>`. Not for personal tokens.
+Copies a file into a running Linux module, written as the user a terminal session runs as. The body is the file; `Content-Length` is needed. The file appears, or changes, only once all of it has arrived. Needs `instance.console` on the application; in production also an approval (`Apelora-Approval: <id>`) of `instance.console` on `instance:<application>/<instance>`; with `asRoot`, both are for `instance.root`. Not for personal tokens.
 
 **Operation ID:** `copy_file_in`
 
-**Needs:** `instance.console` on the application; in production also an approval (`Apelora-Approval: <id>`) of `instance.console` on `instance:<application>/<instance>`.
+**Needs:** `instance.console` on the application; in production also an approval (`Apelora-Approval: <id>`) of `instance.console` on `instance:<application>/<instance>`; with `asRoot`, both are for `instance.root`.
 
 | Parameter | In | Type | Required | Default | Meaning |
 |---|---|---|---|---|---|
@@ -178,6 +190,7 @@ Copies a file into a running Linux module, written as the user a terminal sessio
 | `instance` | path | string | yes | — | Instance name |
 | `path` | query | string | yes | — | Absolute path the file gets inside the instance. Its folder must exist. |
 | `replace` | query | boolean | no | — | Replace a file that is there already; without it such a copy is refused. |
+| `asRoot` | query | boolean | no | — | Write it as the module's root user, which needs `instance.root`. A new file belongs to root; a replaced one keeps its owner. |
 
 **Request body:** the file's content, as it is (`application/octet-stream`).
 
@@ -195,12 +208,14 @@ curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/applications/shop/instance
   --upload-file settings.conf
 ```
 
-**With options** (`replace`):
+**With options** (`path`, `replace`, `asRoot`):
 
 ```sh
-curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/applications/shop/instances/shop-db-01/file?path=%2Ftmp%2Fsettings.conf&replace=false" \
+# APPROVAL_ID: the id of the approval another person granted (POST /api/v1/approvals).
+curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/applications/shop/instances/shop-db-01/file?path=%2Fetc%2Fshop.conf&replace=true&asRoot=true" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
+  -H "Apelora-Approval: $APPROVAL_ID" \
   -H "Content-Type: application/octet-stream" \
   --upload-file settings.conf
 ```
@@ -208,7 +223,7 @@ curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/applications/shop/instance
 **TypeScript:**
 
 ```ts
-const result = await client.request("copy_file_in", { params: { name: "shop", instance: "shop-db-01" }, query: { path: "/tmp/settings.conf", replace: false }, body: new Blob(["pool_size = 20\n"]), approvalId });
+const result = await client.request("copy_file_in", { params: { name: "shop", instance: "shop-db-01" }, query: { path: "/etc/shop.conf", replace: true, asRoot: true }, body: new Blob(["pool_size = 20\n"]), approvalId });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -243,11 +258,11 @@ Content-Type: `application/json`.
 
 ### `POST /api/v1/applications/{name}/instances/{instance}/remote-sessions`
 
-Opens a session: checks the caller, the instance and the approval rule, and answers with a single-use ticket for the websocket. Needs `instance.console` (terminal, PowerShell) or `instance.desktop` (RDP) on the application; in production also an approval (`Apelora-Approval: <id>`) of `instance.console` on `instance:<application>/<instance>`.
+Opens a session: checks the caller, the instance and the approval rule, and answers with a single-use ticket for the websocket. Needs `instance.console` (terminal, PowerShell), `instance.root` (terminal as root) or `instance.desktop` (RDP) on the application; in production also an approval (`Apelora-Approval: <id>`) of that permission on `instance:<application>/<instance>`.
 
 **Operation ID:** `open_remote_session`
 
-**Needs:** `instance.console` (terminal, PowerShell) or `instance.desktop` (RDP) on the application; in production also an approval (`Apelora-Approval: <id>`) of `instance.console` on `instance:<application>/<instance>`.
+**Needs:** `instance.console` (terminal, PowerShell), `instance.root` (terminal as root) or `instance.desktop` (RDP) on the application; in production also an approval (`Apelora-Approval: <id>`) of that permission on `instance:<application>/<instance>`.
 
 | Parameter | In | Type | Required | Default | Meaning |
 |---|---|---|---|---|---|
@@ -259,7 +274,7 @@ Opens a session: checks the caller, the instance and the approval rule, and answ
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `cols` | integer | no | The terminal's width in characters; 80 when omitted. |
-| `kind` | one of `terminal`, `valkey-cli`, `psql`, `mysql`, `powershell`, `rdp` | yes | One of the session kinds returned by the application access list. |
+| `kind` | one of `terminal`, `root-terminal`, `valkey-cli`, `psql`, `mysql`, `powershell`, `rdp` | yes | One of the session kinds returned by the application access list. |
 | `rows` | integer | no | The terminal's height in lines; 24 when omitted. |
 
 ```json
@@ -298,9 +313,9 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "138e3cce-8029-4ba0-b012-174a22a883df",
+  "id": "a9fa9c6e-79c8-45c0-b8ce-c29410ac26e0",
   "ticket": "<one-time session ticket>",
-  "expiresAt": "2026-12-27T02:17:00.590945Z",
+  "expiresAt": "2026-12-27T04:09:39.697252Z",
   "connectPath": "/api/v1/remote-sessions/connect",
   "protocol": "apelora.session.v1",
   "kind": "terminal",
@@ -385,14 +400,14 @@ Ends a session within about a second, whichever control plane process serves it.
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/remote-sessions/138e3cce-8029-4ba0-b012-174a22a883df" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/remote-sessions/a9fa9c6e-79c8-45c0-b8ce-c29410ac26e0" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("end_remote_session", { params: { id: "138e3cce-8029-4ba0-b012-174a22a883df" } });
+await client.request("end_remote_session", { params: { id: "a9fa9c6e-79c8-45c0-b8ce-c29410ac26e0" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.

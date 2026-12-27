@@ -73,55 +73,56 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": 160,
-      "at": "2026-12-27T02:16:00.679572Z",
-      "actor": "user:872b676f-cae4-4b66-92b0-b103281ac2ff",
+      "id": 170,
+      "at": "2026-12-27T04:08:40.510031Z",
+      "actor": "user:5bb576ff-04bc-4f33-9339-9217eeed842f",
       "actorType": "user",
       "actorName": "ada",
       "action": "file.copy",
       "target": "instance:shop/shop-db-01",
       "outcome": "success",
       "scope": {
-        "application": "c0f9b18a-5360-4b17-b82f-d56a2328ebdf",
-        "organization": "5c9740af-39c2-492f-96ab-b1d41c9d3cac",
-        "project": "986e679c-fb78-4052-a552-ca9a96b3900a"
+        "application": "34bdd5a8-ccc2-4771-99aa-bc716d1bb83f",
+        "organization": "4b516019-5f59-484b-ac81-98f2011710f1",
+        "project": "9154aa07-c2c7-4dcf-9e4c-f4462ee3690b"
       },
       "detail": {
         "bytes": 15,
-        "copy": "7ea56990-9eb2-4522-a9eb-9a9b9e1763ad",
+        "copy": "c5055a68-5897-407d-80fa-26f869a94495",
         "direction": "out",
         "name": "ada",
-        "path": "/tmp/settings.conf",
-        "sha256": "321a6a55cc06fca17edce749ce0c09e02b2c8c4a14099c158918eacb9182e1e7"
+        "path": "/etc/shop.conf",
+        "runsAs": 0,
+        "sha256": "429fc4887f9b8b82ce44445ddbaba5e85d5feca582bfe0865c41139b78494f28"
       }
     },
     {
-      "id": 159,
-      "at": "2026-12-27T02:16:00.677822Z",
-      "actor": "user:872b676f-cae4-4b66-92b0-b103281ac2ff",
+      "id": 169,
+      "at": "2026-12-27T04:08:40.499485Z",
+      "actor": "user:5bb576ff-04bc-4f33-9339-9217eeed842f",
       "actorType": "user",
       "actorName": "ada",
       "action": "file.request",
       "target": "instance:shop/shop-db-01",
       "outcome": "success",
       "scope": {
-        "application": "c0f9b18a-5360-4b17-b82f-d56a2328ebdf",
-        "organization": "5c9740af-39c2-492f-96ab-b1d41c9d3cac",
-        "project": "986e679c-fb78-4052-a552-ca9a96b3900a"
+        "application": "34bdd5a8-ccc2-4771-99aa-bc716d1bb83f",
+        "organization": "4b516019-5f59-484b-ac81-98f2011710f1",
+        "project": "9154aa07-c2c7-4dcf-9e4c-f4462ee3690b"
       },
       "detail": {
-        "approval": "dd1cdd8e-9e77-49b7-9b7a-18a720fe0dfe",
-        "copy": "7ea56990-9eb2-4522-a9eb-9a9b9e1763ad",
+        "approval": "94e69ff6-9f4f-45e6-bcb2-1a405dbb2718",
+        "copy": "c5055a68-5897-407d-80fa-26f869a94495",
         "direction": "out",
         "name": "ada",
-        "path": "/tmp/settings.conf",
+        "path": "/etc/shop.conf",
         "provider": "mock",
-        "requestId": "74dd2c94-780d-46c7-9ff6-7de5616b5283",
-        "runsAs": 1000
+        "requestId": "d0e9387b-8146-49b1-a125-2ef01bd14025",
+        "runsAs": 0
       }
     }
   ],
-  "next": "61"
+  "next": "71"
 }
 ```
 
@@ -177,7 +178,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/audit/export?format=jsonl"
 **With options** (`action`, `from`):
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/audit/export?format=csv&action=token.&from=2026-12-26T02%3A16%3A00Z" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/audit/export?format=csv&action=token.&from=2026-12-26T04%3A08%3A40Z" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: text/csv"
 ```
@@ -192,23 +193,23 @@ const result = await client.request("audit_export", { query: { format: "csv" } }
 
 Content-Type: `text/csv`.
 
-**Example response** from a test installation; your IDs, names and times differ. The first 4 of 162 lines.
+**Example response** from a test installation; your IDs, names and times differ. The first 4 of 172 lines.
 
 ```text
 id,at,actor,actorName,actorType,action,target,outcome,requestId,scope,detail
-161,2026-12-27T02:16:00.769463Z,token:docs-verifier,docs-verifier,token,audit.exported,audit,success,65e1f1ba-46e5-49f7-ae2e-538c13a114af,,"{""filters"":{},""format"":""csv"",""name"":""docs-verifier"",""requestId"":""65e1f1ba-46e5-49f7-ae2e-538c13a114af"",""role"":""fabric-admin""}"
-160,2026-12-27T02:16:00.679572Z,user:872b676f-cae4-4b66-92b0-b103281ac2ff,ada,user,file.copy,instance:shop/shop-db-01,success,,"{""application"":""c0f9b18a-5360-4b17-b82f-d56a2328ebdf"",""organization"":""5c9740af-39c2-492f-96ab-b1d41c9d3cac"",""project"":""986e679c-fb78-4052-a552-ca9a96b3900a""}","{""bytes"":15,""copy"":""7ea56990-9eb2-4522-a9eb-9a9b9e1763ad"",""direction"":""out"",""name"":""ada"",""path"":""/tmp/settings.conf"",""sha256"":""321a6a55cc06fca17edce749ce0c09e02b2c8c4a14099c158918eacb9182e1e7""}"
-159,2026-12-27T02:16:00.677822Z,user:872b676f-cae4-4b66-92b0-b103281ac2ff,ada,user,file.request,instance:shop/shop-db-01,success,74dd2c94-780d-46c7-9ff6-7de5616b5283,"{""application"":""c0f9b18a-5360-4b17-b82f-d56a2328ebdf"",""organization"":""5c9740af-39c2-492f-96ab-b1d41c9d3cac"",""project"":""986e679c-fb78-4052-a552-ca9a96b3900a""}","{""approval"":""dd1cdd8e-9e77-49b7-9b7a-18a720fe0dfe"",""copy"":""7ea56990-9eb2-4522-a9eb-9a9b9e1763ad"",""direction"":""out"",""name"":""ada"",""path"":""/tmp/settings.conf"",""provider"":""mock"",""requestId"":""74dd2c94-780d-46c7-9ff6-7de5616b5283"",""runsAs"":1000}"
+171,2026-12-27T04:08:40.752985Z,token:docs-verifier,docs-verifier,token,audit.exported,audit,success,a8c220bc-fb14-407d-8bc6-dce83b8f19e1,,"{""filters"":{},""format"":""csv"",""name"":""docs-verifier"",""requestId"":""a8c220bc-fb14-407d-8bc6-dce83b8f19e1"",""role"":""fabric-admin""}"
+170,2026-12-27T04:08:40.510031Z,user:5bb576ff-04bc-4f33-9339-9217eeed842f,ada,user,file.copy,instance:shop/shop-db-01,success,,"{""application"":""34bdd5a8-ccc2-4771-99aa-bc716d1bb83f"",""organization"":""4b516019-5f59-484b-ac81-98f2011710f1"",""project"":""9154aa07-c2c7-4dcf-9e4c-f4462ee3690b""}","{""bytes"":15,""copy"":""c5055a68-5897-407d-80fa-26f869a94495"",""direction"":""out"",""name"":""ada"",""path"":""/etc/shop.conf"",""runsAs"":0,""sha256"":""429fc4887f9b8b82ce44445ddbaba5e85d5feca582bfe0865c41139b78494f28""}"
+169,2026-12-27T04:08:40.499485Z,user:5bb576ff-04bc-4f33-9339-9217eeed842f,ada,user,file.request,instance:shop/shop-db-01,success,d0e9387b-8146-49b1-a125-2ef01bd14025,"{""application"":""34bdd5a8-ccc2-4771-99aa-bc716d1bb83f"",""organization"":""4b516019-5f59-484b-ac81-98f2011710f1"",""project"":""9154aa07-c2c7-4dcf-9e4c-f4462ee3690b""}","{""approval"":""94e69ff6-9f4f-45e6-bcb2-1a405dbb2718"",""copy"":""c5055a68-5897-407d-80fa-26f869a94495"",""direction"":""out"",""name"":""ada"",""path"":""/etc/shop.conf"",""provider"":""mock"",""requestId"":""d0e9387b-8146-49b1-a125-2ef01bd14025"",""runsAs"":0}"
 ```
 
 Content-Type: `application/x-ndjson`.
 
-**Example response** from a test installation; your IDs, names and times differ. The first 3 of 162 lines.
+**Example response** from a test installation; your IDs, names and times differ. The first 3 of 172 lines.
 
 ```text
-{"id":162,"at":"2026-12-27T02:16:00.780778Z","actor":"token:docs-verifier","actorType":"token","actorName":"docs-verifier","action":"audit.exported","target":"audit","outcome":"success","scope":null,"detail":{"filters":{},"format":"jsonl","name":"docs-verifier","requestId":"bc33fe72-c7be-4068-bf51-f47e7e68a567","role":"fabric-admin"}}
-{"id":161,"at":"2026-12-27T02:16:00.769463Z","actor":"token:docs-verifier","actorType":"token","actorName":"docs-verifier","action":"audit.exported","target":"audit","outcome":"success","scope":null,"detail":{"filters":{},"format":"csv","name":"docs-verifier","requestId":"65e1f1ba-46e5-49f7-ae2e-538c13a114af","role":"fabric-admin"}}
-{"id":160,"at":"2026-12-27T02:16:00.679572Z","actor":"user:872b676f-cae4-4b66-92b0-b103281ac2ff","actorType":"user","actorName":"ada","action":"file.copy","target":"instance:shop/shop-db-01","outcome":"success","scope":{"application":"c0f9b18a-5360-4b17-b82f-d56a2328ebdf","organization":"5c9740af-39c2-492f-96ab-b1d41c9d3cac","project":"986e679c-fb78-4052-a552-ca9a96b3900a"},"detail":{"bytes":15,"copy":"7ea56990-9eb2-4522-a9eb-9a9b9e1763ad","direction":"out","name":"ada","path":"/tmp/settings.conf","sha256":"321a6a55cc06fca17edce749ce0c09e02b2c8c4a14099c158918eacb9182e1e7"}}
+{"id":172,"at":"2026-12-27T04:08:40.782769Z","actor":"token:docs-verifier","actorType":"token","actorName":"docs-verifier","action":"audit.exported","target":"audit","outcome":"success","scope":null,"detail":{"filters":{},"format":"jsonl","name":"docs-verifier","requestId":"a7773c90-f598-41b3-9de4-cc72c0b341fd","role":"fabric-admin"}}
+{"id":171,"at":"2026-12-27T04:08:40.752985Z","actor":"token:docs-verifier","actorType":"token","actorName":"docs-verifier","action":"audit.exported","target":"audit","outcome":"success","scope":null,"detail":{"filters":{},"format":"csv","name":"docs-verifier","requestId":"a8c220bc-fb14-407d-8bc6-dce83b8f19e1","role":"fabric-admin"}}
+{"id":170,"at":"2026-12-27T04:08:40.510031Z","actor":"user:5bb576ff-04bc-4f33-9339-9217eeed842f","actorType":"user","actorName":"ada","action":"file.copy","target":"instance:shop/shop-db-01","outcome":"success","scope":{"application":"34bdd5a8-ccc2-4771-99aa-bc716d1bb83f","organization":"4b516019-5f59-484b-ac81-98f2011710f1","project":"9154aa07-c2c7-4dcf-9e4c-f4462ee3690b"},"detail":{"bytes":15,"copy":"c5055a68-5897-407d-80fa-26f869a94495","direction":"out","name":"ada","path":"/etc/shop.conf","runsAs":0,"sha256":"429fc4887f9b8b82ce44445ddbaba5e85d5feca582bfe0865c41139b78494f28"}}
 ```
 
 **Errors.** The body is `{"error": {"code": …, "message": …}}`; see [error codes](/docs/api/overview/#error-codes) for the codes every operation shares.

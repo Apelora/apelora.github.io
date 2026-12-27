@@ -425,7 +425,7 @@
 <p>Turns every kind of session off or on: terminal, PowerShell and remote desktop.</p>
 <ul><li><strong>Read by:</strong> control plane</li><li><strong>Required:</strong> No</li><li><strong>Default:</strong> <code>enabled</code></li><li><strong>Allowed values:</strong> <code>enabled</code>; <code>disabled</code> or <code>off</code>.</li><li><strong>Example:</strong> <code>disabled</code></li><li><strong>If it is wrong:</strong> Another value, such as <code>on</code>: the control plane refuses to start. Off: opening a session answers <code>503 console_disabled</code>.</li><li><strong>Related:</strong> <code>APELORA_CONSOLE_POWERSHELL</code>, <code>APELORA_RDP_GATEWAY</code></li></ul>
 <h3 id="apelora_console_uid"><code>APELORA_CONSOLE_UID</code></h3>
-<p>The user a Linux terminal session runs as inside the instance.</p>
+<p>The user a Linux terminal session runs as inside the instance. A terminal as root, which needs a permission of its own (<code>instance.root</code>), always runs as user 0.</p>
 <ul><li><strong>Read by:</strong> control plane</li><li><strong>Required:</strong> No</li><li><strong>Default:</strong> <code>1000</code></li><li><strong>Allowed values:</strong> A user id from 0 to 4000000000.</li><li><strong>Example:</strong> <code>1001</code></li><li><strong>If it is wrong:</strong> Outside the range: the control plane refuses to start. <code>0</code> runs sessions as root, with a warning.</li><li><strong>Related:</strong> <code>APELORA_CONSOLE_GID</code></li></ul>
 <h3 id="apelora_console_gid"><code>APELORA_CONSOLE_GID</code></h3>
 <p>The group a Linux terminal session runs as inside the instance.</p>

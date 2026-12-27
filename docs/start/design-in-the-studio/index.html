@@ -135,7 +135,7 @@
 <h4 id="extra-packages">Extra packages</h4>
 <p>The Linux modules have the field <strong>Extra packages</strong>: Linux base, Debian, Ubuntu, Alpine, Rocky Linux, AlmaLinux, Fedora and openSUSE. Apelora installs what you list with the module's own package manager.</p>
 <ol><li>Type the package names with spaces between them, for example <code>htop curl</code>. Use the names of that distribution.</li><li>On the <strong>General</strong> tab, set <strong>Internet access</strong> to <strong>Web and DNS</strong>. Without it the packages cannot be downloaded, and the field says so.</li><li>Publish and deploy.</li></ol>
-<p>You can add a name later. The next deployment installs it while the module keeps running. If you take a name out, the package stays installed: remove it yourself in a terminal, as root.</p>
+<p>You can add a name later. The next deployment installs it while the module keeps running. If you take a name out, the package stays installed: remove it yourself in a <a href="/docs/install/terminal-sessions/#work-as-root">terminal as root</a>.</p>
 <h4 id="secrets-for-your-own-programs">Secrets for your own programs</h4>
 <p>The Linux container modules also have the field <strong>Secrets</strong>. Name the application's secrets that programs in the module need, with spaces between them, for example <code>db-password</code>. Each arrives as a file in <code>/etc/apelora/secrets</code>, which root can read (<a href="/docs/start/deploy-and-update/#secrets">secrets</a>). When you add a name to a module that runs, the next deployment restarts it. Its disk is kept.</p>
 <h3 id="ports-and-issues">Ports and Issues</h3>

@@ -161,7 +161,7 @@ A request that nobody decides ends after 24 hours. **Cancel request** withdraws 
 1. Open **Identity & Access → Access policies** and choose **Create policy**.
 2. Choose the **Kind**:
    - *Multi-factor sign-in*: tick the environment kinds, and optionally **Changes to infrastructure and security (cluster, networks, storage, hardware, sign-in, people, tokens)**, under **Require multi-factor sign-in for**.
-   - *Approval*: tick the **Actions that need approval**. Only actions that Apelora asks an approval for wherever they are carried out are listed: evacuating a server (`cluster.evacuate`, also the evacuate step of a rolling upgrade), opening a terminal or a remote desktop (`instance.console`, `instance.desktop`, which need an approval in production anyway), and sending a volume backup out of the cluster or bringing an export back (`volume.export`, `volume.import`; see the [volumes runbook](../runbooks/volumes.md#make-exports-and-imports-need-a-second-persons-approval)). The API refuses a policy on any other action with `400 approval_not_enforceable`, since the approval would never be asked for.
+   - *Approval*: tick the **Actions that need approval**. Only actions that Apelora asks an approval for wherever they are carried out are listed: evacuating a server (`cluster.evacuate`, also the evacuate step of a rolling upgrade), opening a terminal, a terminal as root or a remote desktop (`instance.console`, `instance.root`, `instance.desktop`, which need an approval in production anyway), and sending a volume backup out of the cluster or bringing an export back (`volume.export`, `volume.import`; see the [volumes runbook](../runbooks/volumes.md#make-exports-and-imports-need-a-second-persons-approval)). The API refuses a policy on any other action with `400 approval_not_enforceable`, since the approval would never be asked for.
 3. Give it a **Name** and keep **Enabled** ticked. Saving with the same name updates the policy.
 
 **A new installation has one from the start.** An installation made with `v0.1.0-alpha.25` or later starts with the policy `administrators-need-a-second-factor`. It asks for multi-factor sign-in for changes to infrastructure and security. Change it, turn it off or delete it like any other policy. An installation that was upgraded does not get it: create it yourself with the steps above.
@@ -243,7 +243,7 @@ A deployment that would go over a quota is refused when it is planned, before an
 | Token lifetime | 1 to 365 days. Automation and API tokens default to 90 |
 | Personal token rotation overlap | Now, 10 minutes, 1 hour or 1 day |
 | A pending approval request | Ends after 24 hours |
-| An approved request | Valid 30 minutes, used once |
+| An approved request | Valid 30 minutes, used once. A file copy that is refused before it starts does not use it up |
 | Waiting requests per person | At most 20 |
 | Emergency access | 5 to 240 minutes |
 | Turning legacy tokens off | **Identity & Access → Sign-in methods**, or `APELORA_LEGACY_TOKENS=disabled` |

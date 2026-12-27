@@ -112,6 +112,11 @@ test("optional query parameters get a second request, defaults, allowed values a
   assert.match(recorded, /\*\*With options\*\* \(`status`\)/);
   assert.match(recorded, /things\?status=failed"/);
   assert.doesNotMatch(page({}), /With options/);
+  // Where the plain request needs an approval, the one with options needs it too.
+  const headers = ["Apelora-Approval"];
+  const plain = { operationId: "things", status: 200, mediaType: "application/json", path: "/api/v1/things", headers, body: { ok: true } };
+  const guarded = apiPages(document({ parameters }), {}, { responses: [plain] })[0].md;
+  assert.equal(guarded.match(/-H "Apelora-Approval: \$APPROVAL_ID"/g)?.length, 2);
 });
 
 test("request bodies list nested fields, variants and defaults; the TypeScript call carries the body", () => {

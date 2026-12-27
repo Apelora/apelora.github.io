@@ -225,7 +225,7 @@ def check_curl_examples(env, url, api):
                     approval = {}
                     if "$APPROVAL_ID" in command:
                         assert operation_id[1] == "copy_file_out", f"{operation_id[1]}: ask for its approval here"
-                        approval["APPROVAL_ID"] = api.approved("instance.console", "instance:shop/shop-db-01", "Read the pool size")
+                        approval["APPROVAL_ID"] = api.approved("instance.root" if "asRoot=true" in command else "instance.console", "instance:shop/shop-db-01", "Read the pool size")
                     output = run("bash", "-c", command, cwd=downloads, env={**env, "APELORA_URL": url, "APELORA_TOKEN": token, **approval})
                     media = re.search(r'Accept: ([^"\n]+)', command)
                     if media and media[1] == "application/json":
@@ -780,6 +780,11 @@ def scenario(api, start_worker):
             call("approve_approval", token="grace", params={"id": asked["id"]}, record=False, expect=200)
             call(operation, token="ada", params={"name": "shop", "instance": "shop-db-01"}, query={"path": "/tmp/settings.conf"},
                  headers={"apelora-approval": asked["id"]}, expect=200, **extra)
+        # The same as root, which has a permission and an approval of its own.
+        for operation, more, extra in (("copy_file_in", {"replace": True}, {"content": b"pool_size = 30\n"}), ("copy_file_out", {}, {})):
+            root = api.approved("instance.root", "instance:shop/shop-db-01", "Change the database's settings")
+            call(operation, token="ada", params={"name": "shop", "instance": "shop-db-01"}, query={"path": "/etc/shop.conf", **more, "asRoot": True},
+                 headers={"apelora-approval": root}, variant="options", expect=200, **extra)
         # Only a connected session can be ended: this one was opened, never connected.
         call("end_remote_session", token="ada", params={"id": opened["id"]}, expect=404)
         call("application_operation", params={"name": "shop", "id": str(uuid.uuid4())}, expect=404)

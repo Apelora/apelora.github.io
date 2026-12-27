@@ -306,6 +306,8 @@ export function apiPages(api, tagInfo = {}, verified = {}, options = {}) {
       const names = [...used.filter((n) => !(isExport && n === "format")), ...headers.map((h) => h.name)];
       const media = isExport ? (withOptions?.mediaType ?? "text/csv") : mediaTypes[0] ?? null;
       const headerLines = headers.map((h) => `${h.name}: ${h.name === "Apelora-Approval" ? "$APPROVAL_ID" : "<value>"}`);
+      // An approval that the plain request needs is needed with options too.
+      if (approved && !headers.some((h) => h.name.toLowerCase() === "apelora-approval")) headerLines.push("Apelora-Approval: $APPROVAL_ID");
       md += `**With options** (${names.map(code).join(", ")}):\n\n${command(media, address, headerLines, withOptions?.requestBody ?? bodyExample)}`;
       if (queryParams.find((p) => p.name === "after") && !isExport) md += "**Next page:** repeat the request with `after` set to the response's `next`. The last page has no `next`.\n\n";
     }
