@@ -98,7 +98,13 @@ guesses through N processes gets at most one guess more in each of the others th
 seconds. Before, it was ten in any minute. The rate over time is the same. A person waits
 seconds, not up to a minute.</li><li>The table is unlogged. A crash of the database empties it, which gives minutes of allowance back.
 Every ten minutes a process deletes the rows that are full again.</li><li>When an attempt to sign in cannot be counted, it is refused. A refused credential that cannot be
-counted for all is counted in the process, with a warning.</li></ol>
+counted for all is counted in the process, with a warning.</li><li><strong>The same refused token again is not another guess</strong> (amended 2026-12-27). Each process counts it
+at most once a minute for its address. A page left open and a script with an expired token
+repeat themselves; before, either of them shut out everybody else at the same address.</li><li><strong>A proxy on the control plane's own host is believed without a setting</strong> (amended 2026-12-27).
+That is the installation the guides describe. Before, all its browsers were one address,
+so one visitor could use up the allowance of all. Who can connect from that host can claim any
+address, and so avoid the limits per address; the lock of an account after five wrong passwords
+holds all the same. <code>APELORA_TRUSTED_PROXIES</code> replaces this default; empty believes nobody.</li></ol>
 <h2 id="alternatives">Alternatives</h2>
 <ul><li><strong>Divide each limit by the number of processes.</strong> It needs a count of the running processes. A
 browser that keeps its connection to one process gets only its share, so people are refused early.</li><li><strong>Count every request in the database.</strong> It adds a write to every request, to protect the thing
