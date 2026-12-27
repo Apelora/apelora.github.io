@@ -14,7 +14,7 @@ The reasons are in [tenancy isolation](../design/tenancy-isolation.md) (the proj
 ```sh
 PROJECT=apelora              # the project; Apelora's APELORA_DEPLOY_PROJECTS names it
 UPLINK=uplink                # from the OVN page (incusbr0 on a trial bridge)
-SERVICE_RANGE=10.0.30.0/28   # from the OVN page
+SERVICE_RANGE=10.0.20.160/28 # from the OVN page
 ```
 
 ## 1. Create the project
@@ -72,7 +72,7 @@ Apelora can also create a project per environment itself, with the admin identit
 Incus decides which member a new instance goes to. Apelora ships a small placement script that puts replicas of one module on different members: `infra/incus/placement.star`. Install it on any member:
 
 ```sh
-TAG=v0.1.0-alpha.28        # the Apelora release you will install (see install Apelora)
+TAG=v0.1.0-alpha.29        # the Apelora release you will install (see install Apelora)
 curl -fsSLo /root/placement.star "https://raw.githubusercontent.com/Apelora/apelora-fabric/$TAG/infra/incus/placement.star"
 incus config set "instances.placement.scriptlet=$(cat /root/placement.star)"
 incus config get instances.placement.scriptlet | head -3

@@ -103,22 +103,22 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "78255f0f-927c-4fee-84ea-4d097c520a88",
+      "id": "1cfc2612-3521-44b9-8610-06dda25124b7",
       "name": "blog",
       "latestRevision": null,
-      "createdAt": "2026-12-26T23:32:40.043152Z",
-      "updatedAt": "2026-12-26T23:32:40.043152Z",
+      "createdAt": "2026-12-27T02:15:42.93401Z",
+      "updatedAt": "2026-12-27T02:15:42.93401Z",
       "description": "Company blog",
       "icon": "box",
       "project": {
-        "id": "db3d3d94-fca0-4839-abd3-7dfc88451886",
+        "id": "986e679c-fb78-4052-a552-ca9a96b3900a",
         "slug": "shop",
         "name": "Online shop",
-        "organizationId": "223da484-5a9b-4f0e-9825-cf080fdf53cc",
+        "organizationId": "5c9740af-39c2-492f-96ab-b1d41c9d3cac",
         "organizationSlug": "acme"
       },
       "environment": {
-        "id": "5912c14b-6e3b-44a4-9590-7c8bea42886a",
+        "id": "8e0cbe04-eff9-4fe6-b6e1-d6b611969c18",
         "slug": "staging",
         "name": "Staging",
         "kind": "staging",
@@ -135,7 +135,7 @@ Content-Type: `application/json`.
       },
       "deployment": {
         "status": "not-deployed",
-        "observedAt": "2026-12-26T23:32:40.146866Z",
+        "observedAt": "2026-12-27T02:15:43.044364Z",
         "stale": false,
         "source": "mock",
         "deployedVersion": null,
@@ -182,22 +182,22 @@ Content-Type: `application/json`.
       }
     },
     {
-      "id": "4ddcf16b-021e-4204-b968-887fa3893002",
+      "id": "c0f9b18a-5360-4b17-b82f-d56a2328ebdf",
       "name": "shop",
       "latestRevision": 1,
-      "createdAt": "2026-12-26T23:32:40.029818Z",
-      "updatedAt": "2026-12-26T23:32:40.065659Z",
+      "createdAt": "2026-12-27T02:15:42.912549Z",
+      "updatedAt": "2026-12-27T02:15:42.971497Z",
       "description": "Storefront, API and order database",
       "icon": "cart",
       "project": {
-        "id": "db3d3d94-fca0-4839-abd3-7dfc88451886",
+        "id": "986e679c-fb78-4052-a552-ca9a96b3900a",
         "slug": "shop",
         "name": "Online shop",
-        "organizationId": "223da484-5a9b-4f0e-9825-cf080fdf53cc",
+        "organizationId": "5c9740af-39c2-492f-96ab-b1d41c9d3cac",
         "organizationSlug": "acme"
       },
       "environment": {
-        "id": "88098f3d-2ad0-4b67-a393-f60741d67d4e",
+        "id": "57fa034f-a6e0-4aea-8d7c-d1e6fbaeca83",
         "slug": "production",
         "name": "Production",
         "kind": "production",
@@ -210,11 +210,11 @@ Content-Type: `application/json`.
         "validationErrors": 0,
         "publishedVersion": 1,
         "hasUnpublishedChanges": false,
-        "updatedAt": "2026-12-26T23:32:40.065659Z"
+        "updatedAt": "2026-12-27T02:15:42.971497Z"
       },
       "deployment": {
         "status": "degraded",
-        "observedAt": "2026-12-26T23:32:40.146866Z",
+        "observedAt": "2026-12-27T02:15:43.044364Z",
         "stale": false,
         "source": "mock",
         "deployedVersion": 1,
@@ -226,7 +226,7 @@ Content-Type: `application/json`.
           "unhealthy": 0
         },
         "images": [],
-        "lastActivityAt": "2026-12-26T23:32:40.130376Z",
+        "lastActivityAt": "2026-12-27T02:15:43.030202Z",
         "operation": null
       },
       "actions": {
@@ -261,7 +261,7 @@ Content-Type: `application/json`.
       }
     }
   ],
-  "observedAt": "2026-12-26T23:32:40.146866Z",
+  "observedAt": "2026-12-27T02:15:43.044364Z",
   "stale": false
 }
 ```
@@ -298,7 +298,7 @@ Creates an application in an environment, optionally with its first draft. Needs
 ```json
 {
   "name": "shop",
-  "environmentId": "88098f3d-2ad0-4b67-a393-f60741d67d4e",
+  "environmentId": "57fa034f-a6e0-4aea-8d7c-d1e6fbaeca83",
   "description": "Storefront and order database",
   "icon": "cart"
 }
@@ -313,7 +313,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \
-  --data-raw '{"name":"shop","environmentId":"88098f3d-2ad0-4b67-a393-f60741d67d4e","description":"Storefront and order database","icon":"cart"}'
+  --data-raw '{"name":"shop","environmentId":"57fa034f-a6e0-4aea-8d7c-d1e6fbaeca83","description":"Storefront and order database","icon":"cart"}'
 ```
 
 **TypeScript:**
@@ -330,22 +330,22 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "4ddcf16b-021e-4204-b968-887fa3893002",
+  "id": "c0f9b18a-5360-4b17-b82f-d56a2328ebdf",
   "name": "shop",
   "latestRevision": null,
-  "createdAt": "2026-12-26T23:32:40.029818Z",
-  "updatedAt": "2026-12-26T23:32:40.029818Z",
+  "createdAt": "2026-12-27T02:15:42.912549Z",
+  "updatedAt": "2026-12-27T02:15:42.912549Z",
   "description": "Storefront and order database",
   "icon": "cart",
   "project": {
-    "id": "db3d3d94-fca0-4839-abd3-7dfc88451886",
+    "id": "986e679c-fb78-4052-a552-ca9a96b3900a",
     "slug": "shop",
     "name": "Online shop",
-    "organizationId": "223da484-5a9b-4f0e-9825-cf080fdf53cc",
+    "organizationId": "5c9740af-39c2-492f-96ab-b1d41c9d3cac",
     "organizationSlug": "acme"
   },
   "environment": {
-    "id": "88098f3d-2ad0-4b67-a393-f60741d67d4e",
+    "id": "57fa034f-a6e0-4aea-8d7c-d1e6fbaeca83",
     "slug": "production",
     "name": "Production",
     "kind": "production",
@@ -362,7 +362,7 @@ Content-Type: `application/json`.
   },
   "deployment": {
     "status": "not-deployed",
-    "observedAt": "2026-12-26T23:32:40.035874Z",
+    "observedAt": "2026-12-27T02:15:42.920762Z",
     "stale": false,
     "source": "mock",
     "deployedVersion": null,
@@ -458,22 +458,22 @@ Content-Type: `application/json`.
 ```json
 {
   "application": {
-    "id": "4ddcf16b-021e-4204-b968-887fa3893002",
+    "id": "c0f9b18a-5360-4b17-b82f-d56a2328ebdf",
     "name": "shop",
     "latestRevision": 1,
-    "createdAt": "2026-12-26T23:32:40.029818Z",
-    "updatedAt": "2026-12-26T23:32:40.065659Z",
+    "createdAt": "2026-12-27T02:15:42.912549Z",
+    "updatedAt": "2026-12-27T02:15:42.971497Z",
     "description": "Storefront, API and order database",
     "icon": "cart",
     "project": {
-      "id": "db3d3d94-fca0-4839-abd3-7dfc88451886",
+      "id": "986e679c-fb78-4052-a552-ca9a96b3900a",
       "slug": "shop",
       "name": "Online shop",
-      "organizationId": "223da484-5a9b-4f0e-9825-cf080fdf53cc",
+      "organizationId": "5c9740af-39c2-492f-96ab-b1d41c9d3cac",
       "organizationSlug": "acme"
     },
     "environment": {
-      "id": "88098f3d-2ad0-4b67-a393-f60741d67d4e",
+      "id": "57fa034f-a6e0-4aea-8d7c-d1e6fbaeca83",
       "slug": "production",
       "name": "Production",
       "kind": "production",
@@ -486,11 +486,11 @@ Content-Type: `application/json`.
       "validationErrors": 0,
       "publishedVersion": 1,
       "hasUnpublishedChanges": false,
-      "updatedAt": "2026-12-26T23:32:40.065659Z"
+      "updatedAt": "2026-12-27T02:15:42.971497Z"
     },
     "deployment": {
       "status": "degraded",
-      "observedAt": "2026-12-26T23:32:40.17617Z",
+      "observedAt": "2026-12-27T02:15:43.067095Z",
       "stale": false,
       "source": "mock",
       "deployedVersion": 1,
@@ -502,7 +502,7 @@ Content-Type: `application/json`.
         "unhealthy": 0
       },
       "images": [],
-      "lastActivityAt": "2026-12-26T23:32:40.130376Z",
+      "lastActivityAt": "2026-12-27T02:15:43.030202Z",
       "operation": null
     },
     "actions": {
@@ -539,12 +539,14 @@ Content-Type: `application/json`.
   "modules": [
     {
       "module": "web-01",
+      "name": "web-01",
       "replicas": 1,
       "availability": "stateless",
       "instances": []
     },
     {
       "module": "db-01",
+      "name": "db-01",
       "replicas": 1,
       "availability": "stateful",
       "instances": []
@@ -559,7 +561,7 @@ Content-Type: `application/json`.
       "draftVersion": 1,
       "createdBy": "token:docs-verifier",
       "createdByName": null,
-      "createdAt": "2026-12-26T23:32:40.08011Z"
+      "createdAt": "2026-12-27T02:15:42.987119Z"
     }
   ],
   "operations": []
@@ -629,22 +631,22 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "4ddcf16b-021e-4204-b968-887fa3893002",
+  "id": "c0f9b18a-5360-4b17-b82f-d56a2328ebdf",
   "name": "shop",
   "latestRevision": null,
-  "createdAt": "2026-12-26T23:32:40.029818Z",
-  "updatedAt": "2026-12-26T23:32:40.053818Z",
+  "createdAt": "2026-12-27T02:15:42.912549Z",
+  "updatedAt": "2026-12-27T02:15:42.954574Z",
   "description": "Storefront, API and order database",
   "icon": "cart",
   "project": {
-    "id": "db3d3d94-fca0-4839-abd3-7dfc88451886",
+    "id": "986e679c-fb78-4052-a552-ca9a96b3900a",
     "slug": "shop",
     "name": "Online shop",
-    "organizationId": "223da484-5a9b-4f0e-9825-cf080fdf53cc",
+    "organizationId": "5c9740af-39c2-492f-96ab-b1d41c9d3cac",
     "organizationSlug": "acme"
   },
   "environment": {
-    "id": "88098f3d-2ad0-4b67-a393-f60741d67d4e",
+    "id": "57fa034f-a6e0-4aea-8d7c-d1e6fbaeca83",
     "slug": "production",
     "name": "Production",
     "kind": "production",
@@ -661,7 +663,7 @@ Content-Type: `application/json`.
   },
   "deployment": {
     "status": "not-deployed",
-    "observedAt": "2026-12-26T23:32:40.057227Z",
+    "observedAt": "2026-12-27T02:15:42.960288Z",
     "stale": false,
     "source": "mock",
     "deployedVersion": null,
@@ -999,7 +1001,7 @@ Content-Type: `application/json`.
       "scopes": [
         {
           "kind": "project",
-          "id": "db3d3d94-fca0-4839-abd3-7dfc88451886",
+          "id": "986e679c-fb78-4052-a552-ca9a96b3900a",
           "name": "Online shop",
           "dimensions": [
             {
@@ -1026,13 +1028,13 @@ Content-Type: `application/json`.
       "module": "web-01",
       "instance": "shop-web-01",
       "action": "create",
-      "jobId": "46326a0c-8b26-424e-a7ba-f134f533be64"
+      "jobId": "a28f5a11-bca2-4a7c-9eb7-19ecfa862a32"
     },
     {
       "module": "db-01",
       "instance": "shop-db-01",
       "action": "create",
-      "jobId": "16ec78c0-15bf-4366-8958-1be2791e68c4"
+      "jobId": "4cc0cfee-e98f-4082-b4dc-65a4accf81ff"
     }
   ],
   "networkJob": null
@@ -1102,7 +1104,7 @@ Content-Type: `application/json`.
   },
   "validationErrors": [],
   "updatedBy": "token:docs-verifier",
-  "updatedAt": "2026-12-26T23:32:40.065659Z"
+  "updatedAt": "2026-12-27T02:15:42.971497Z"
 }
 ```
 
@@ -1195,7 +1197,7 @@ Content-Type: `application/json`.
   },
   "validationErrors": [],
   "updatedBy": "token:docs-verifier",
-  "updatedAt": "2026-12-26T23:32:40.065659Z"
+  "updatedAt": "2026-12-27T02:15:42.971497Z"
 }
 ```
 
@@ -1249,7 +1251,7 @@ Content-Type: `application/json`.
   "items": [
     {
       "id": 87,
-      "at": "2026-12-26T23:32:40.217379Z",
+      "at": "2026-12-27T02:15:43.109389Z",
       "actor": "token:docs-verifier",
       "actorType": "token",
       "actorName": "docs-verifier",
@@ -1257,21 +1259,21 @@ Content-Type: `application/json`.
       "target": "application:shop/secret:payment-api-key",
       "outcome": "success",
       "scope": {
-        "application": "4ddcf16b-021e-4204-b968-887fa3893002",
-        "organization": "223da484-5a9b-4f0e-9825-cf080fdf53cc",
-        "project": "db3d3d94-fca0-4839-abd3-7dfc88451886"
+        "application": "c0f9b18a-5360-4b17-b82f-d56a2328ebdf",
+        "organization": "5c9740af-39c2-492f-96ab-b1d41c9d3cac",
+        "project": "986e679c-fb78-4052-a552-ca9a96b3900a"
       },
       "detail": {
         "application": "shop",
         "name": "docs-verifier",
-        "requestId": "860c35d6-fb08-4890-b672-b6a00947e003",
+        "requestId": "08917be2-125d-494d-af88-b5b9436ff910",
         "role": "fabric-admin",
         "secret": "payment-api-key"
       }
     },
     {
       "id": 86,
-      "at": "2026-12-26T23:32:40.197792Z",
+      "at": "2026-12-27T02:15:43.091839Z",
       "actor": "token:docs-verifier",
       "actorType": "token",
       "actorName": "docs-verifier",
@@ -1279,15 +1281,15 @@ Content-Type: `application/json`.
       "target": "application:shop/secret:db-password",
       "outcome": "success",
       "scope": {
-        "application": "4ddcf16b-021e-4204-b968-887fa3893002",
-        "organization": "223da484-5a9b-4f0e-9825-cf080fdf53cc",
-        "project": "db3d3d94-fca0-4839-abd3-7dfc88451886"
+        "application": "c0f9b18a-5360-4b17-b82f-d56a2328ebdf",
+        "organization": "5c9740af-39c2-492f-96ab-b1d41c9d3cac",
+        "project": "986e679c-fb78-4052-a552-ca9a96b3900a"
       },
       "detail": {
         "application": "shop",
         "generated": true,
         "name": "docs-verifier",
-        "requestId": "48a92d46-3c08-4dd6-b69e-3cca4267cca7",
+        "requestId": "c7ce0c4a-dc91-4c51-8dd2-4e0e99e5ab7e",
         "role": "fabric-admin",
         "secret": "db-password",
         "version": 1
@@ -1347,7 +1349,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T23:32:41.318988Z"
+    "observedAt": "2026-12-27T02:15:44.191309Z"
   },
   "target": "mock-member-02",
   "items": [
@@ -1511,12 +1513,12 @@ Content-Type: `application/json`.
 ```json
 {
   "operation": {
-    "id": "9dbb80cb-93d3-4121-a8f7-6c267e495b9e",
+    "id": "e2ebfd99-25b7-4cff-b5fe-a2a3866ee060",
     "kind": "stop",
     "state": "pending",
     "requestedBy": "token:docs-verifier",
     "requestedByName": null,
-    "createdAt": "2026-12-26T23:32:44.316964Z",
+    "createdAt": "2026-12-27T02:15:47.060255Z",
     "startedAt": null,
     "finishedAt": null,
     "error": null,
@@ -1589,7 +1591,7 @@ One operation with the progress of each phase and instance. Needs `application.v
 **Example request.** Replace sample names, IDs and body values with resources and settings from your installation.
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/operations/9dbb80cb-93d3-4121-a8f7-6c267e495b9e" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/operations/e2ebfd99-25b7-4cff-b5fe-a2a3866ee060" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -1597,7 +1599,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/operatio
 **TypeScript:**
 
 ```ts
-const result = await client.request("application_operation", { params: { name: "shop", id: "9dbb80cb-93d3-4121-a8f7-6c267e495b9e" } });
+const result = await client.request("application_operation", { params: { name: "shop", id: "e2ebfd99-25b7-4cff-b5fe-a2a3866ee060" } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -1608,14 +1610,14 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "9dbb80cb-93d3-4121-a8f7-6c267e495b9e",
+  "id": "e2ebfd99-25b7-4cff-b5fe-a2a3866ee060",
   "kind": "stop",
   "state": "succeeded",
   "requestedBy": "token:docs-verifier",
   "requestedByName": null,
-  "createdAt": "2026-12-26T23:32:44.316964Z",
-  "startedAt": "2026-12-26T23:32:44.33229Z",
-  "finishedAt": "2026-12-26T23:32:50.408946Z",
+  "createdAt": "2026-12-27T02:15:47.060255Z",
+  "startedAt": "2026-12-27T02:15:47.079136Z",
+  "finishedAt": "2026-12-27T02:15:53.165968Z",
   "error": null,
   "phases": [
     {
@@ -1876,7 +1878,7 @@ Content-Type: `application/json`.
     "scopes": [
       {
         "kind": "project",
-        "id": "db3d3d94-fca0-4839-abd3-7dfc88451886",
+        "id": "986e679c-fb78-4052-a552-ca9a96b3900a",
         "name": "Online shop",
         "dimensions": [
           {
@@ -1994,16 +1996,16 @@ Content-Type: `application/json`.
     {
       "name": "db-password",
       "version": 1,
-      "createdAt": "2026-12-26T23:32:40.197792Z",
-      "updatedAt": "2026-12-26T23:32:40.197792Z",
+      "createdAt": "2026-12-27T02:15:43.091839Z",
+      "updatedAt": "2026-12-27T02:15:43.091839Z",
       "updatedBy": "token:docs-verifier",
       "updatedByName": "docs-verifier"
     },
     {
       "name": "payment-api-key",
       "version": 1,
-      "createdAt": "2026-12-26T23:32:40.19104Z",
-      "updatedAt": "2026-12-26T23:32:40.19104Z",
+      "createdAt": "2026-12-27T02:15:43.084447Z",
+      "updatedAt": "2026-12-27T02:15:43.084447Z",
       "updatedBy": "token:docs-verifier",
       "updatedByName": "docs-verifier"
     }
@@ -2076,8 +2078,8 @@ Content-Type: `application/json`.
 {
   "name": "payment-api-key",
   "version": 1,
-  "createdAt": "2026-12-26T23:32:40.19104Z",
-  "updatedAt": "2026-12-26T23:32:40.19104Z",
+  "createdAt": "2026-12-27T02:15:43.084447Z",
+  "updatedAt": "2026-12-27T02:15:43.084447Z",
   "updatedBy": "token:docs-verifier",
   "updatedByName": "docs-verifier"
 }
@@ -2191,8 +2193,8 @@ Content-Type: `application/json`.
 {
   "name": "db-password",
   "version": 1,
-  "createdAt": "2026-12-26T23:32:40.197792Z",
-  "updatedAt": "2026-12-26T23:32:40.197792Z",
+  "createdAt": "2026-12-27T02:15:43.091839Z",
+  "updatedAt": "2026-12-27T02:15:43.091839Z",
   "updatedBy": "token:docs-verifier",
   "updatedByName": "docs-verifier"
 }
@@ -2315,7 +2317,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T23:32:41.384628Z"
+    "observedAt": "2026-12-27T02:15:44.208963Z"
   },
   "items": [
     {
@@ -2392,7 +2394,7 @@ Content-Type: `application/json`.
       "draftVersion": 1,
       "createdBy": "token:docs-verifier",
       "createdByName": null,
-      "createdAt": "2026-12-26T23:32:40.08011Z"
+      "createdAt": "2026-12-27T02:15:42.987119Z"
     }
   ]
 }
@@ -2466,7 +2468,7 @@ Content-Type: `application/json`.
   "draftVersion": 1,
   "createdBy": "token:docs-verifier",
   "createdByName": null,
-  "createdAt": "2026-12-26T23:32:40.08011Z"
+  "createdAt": "2026-12-27T02:15:42.987119Z"
 }
 ```
 
@@ -2583,7 +2585,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T23:32:41.454047Z"
+    "observedAt": "2026-12-27T02:15:44.229923Z"
   },
   "items": [
     {
@@ -2600,7 +2602,7 @@ Content-Type: `application/json`.
       "usedBy": [
         "shop-cache-01"
       ],
-      "createdAt": "2026-12-26T23:32:40.643576Z"
+      "createdAt": "2026-12-27T02:15:43.606323Z"
     },
     {
       "module": "db-01",
@@ -2616,7 +2618,7 @@ Content-Type: `application/json`.
       "usedBy": [
         "shop-db-01"
       ],
-      "createdAt": "2026-12-26T23:32:40.636157Z"
+      "createdAt": "2026-12-27T02:15:43.594273Z"
     }
   ]
 }
@@ -2774,7 +2776,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T23:32:43.193759Z"
+    "observedAt": "2026-12-27T02:15:45.939742Z"
   },
   "backupPool": "mock-local",
   "schedules": {
@@ -2793,22 +2795,22 @@ Content-Type: `application/json`.
   },
   "items": [
     {
-      "name": "shop-db-01-data-bk-20261226233241",
+      "name": "shop-db-01-data-bk-20261227021544",
       "pool": "mock-local",
       "member": "mock-member-02",
       "sizeMib": 20480,
-      "takenAt": "2026-12-26T23:32:41.542518Z",
+      "takenAt": "2026-12-27T02:15:44.284565Z",
       "scheduled": false,
       "beforeRestore": null,
       "importedFrom": null,
       "present": true
     },
     {
-      "name": "shop-db-01-data-bk-20261226233242",
+      "name": "shop-db-01-data-bk-20261227021545",
       "pool": "mock-local",
       "member": "mock-member-02",
       "sizeMib": 20480,
-      "takenAt": "2026-12-26T23:32:42.656055Z",
+      "takenAt": "2026-12-27T02:15:45.407024Z",
       "scheduled": false,
       "beforeRestore": null,
       "importedFrom": null,
@@ -2871,7 +2873,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "jobId": "4af17cf9-a96b-4226-a9e7-ada74f1dd4a9",
+  "jobId": "82918ee3-c242-4df9-a6cd-e76546728a55",
   "created": true
 }
 ```
@@ -2909,14 +2911,14 @@ Deletes one backup copy. The volume it was taken from is left as it is. The back
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261226233242?confirm=shop-db-01-data-bk-20261226233242" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261227021545?confirm=shop-db-01-data-bk-20261227021545" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("delete_volume_backup", { params: { name: "shop", volume: "shop-db-01-data", backup: "shop-db-01-data-bk-20261226233242" }, query: { confirm: "shop-db-01-data-bk-20261226233242" } });
+await client.request("delete_volume_backup", { params: { name: "shop", volume: "shop-db-01-data", backup: "shop-db-01-data-bk-20261227021545" }, query: { confirm: "shop-db-01-data-bk-20261227021545" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -2957,7 +2959,7 @@ This request can change state. Check permissions, prerequisites and any required
 ```sh
 # Generate once per distinct change; keep this value when retrying.
 IDEMPOTENCY_KEY=$(uuidgen)
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261226233241/export" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261227021544/export" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Idempotency-Key: $IDEMPOTENCY_KEY"
@@ -2966,7 +2968,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/volumes
 **TypeScript:**
 
 ```ts
-const result = await client.request("export_volume_backup", { params: { name: "shop", volume: "shop-db-01-data", backup: "shop-db-01-data-bk-20261226233241" }, idempotencyKey: newIdempotencyKey() });
+const result = await client.request("export_volume_backup", { params: { name: "shop", volume: "shop-db-01-data", backup: "shop-db-01-data-bk-20261227021544" }, idempotencyKey: newIdempotencyKey() });
 ```
 
 **Response `202`** — Accepted: the work is queued; the response says how to follow it..
@@ -2977,7 +2979,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "jobId": "b3d0bb5c-08bb-4dcc-8dcb-009140df5eae",
+  "jobId": "e85da360-dfa1-4841-8bef-8c5561d21734",
   "created": true
 }
 ```
@@ -3013,7 +3015,7 @@ Dry run of restoring the volume from one of its backups: what is replaced (data 
 **Example request.** Replace sample names, IDs and body values with resources and settings from your installation.
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261226233241/restoration" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261227021544/restoration" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -3021,7 +3023,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/volumes/
 **With options** (`safetyBackup`):
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261226233241/restoration?safetyBackup=false" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261227021544/restoration?safetyBackup=false" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -3029,7 +3031,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/volumes/
 **TypeScript:**
 
 ```ts
-const result = await client.request("preview_volume_restore", { params: { name: "shop", volume: "shop-db-01-data", backup: "shop-db-01-data-bk-20261226233241" }, query: { safetyBackup: false } });
+const result = await client.request("preview_volume_restore", { params: { name: "shop", volume: "shop-db-01-data", backup: "shop-db-01-data-bk-20261227021544" }, query: { safetyBackup: false } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -3042,7 +3044,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T23:32:44.290773Z"
+    "observedAt": "2026-12-27T02:15:47.038369Z"
   },
   "plan": {
     "volume": "shop-db-01-data",
@@ -3050,12 +3052,12 @@ Content-Type: `application/json`.
     "member": "mock-member-01",
     "recreates": false,
     "sizeMib": 20480,
-    "backup": "shop-db-01-data-bk-20261226233241",
+    "backup": "shop-db-01-data-bk-20261227021544",
     "backupPool": "mock-local",
     "backupMember": "mock-member-02",
-    "backupTakenAt": "2026-12-26T23:32:41.542518Z",
+    "backupTakenAt": "2026-12-27T02:15:44.284565Z",
     "snapshotsDeleted": [
-      "snap-20261226-233241"
+      "snap-20261227-021544"
     ],
     "usedBy": [
       "shop-db-01"
@@ -3069,7 +3071,7 @@ Content-Type: `application/json`.
     ],
     "steps": [
       "Copy the volume as it is now into pool mock-local (a safety backup, listed with the others)",
-      "Copy backup shop-db-01-data-bk-20261226233241 over volume shop-db-01-data on mock-member-01",
+      "Copy backup shop-db-01-data-bk-20261227021544 over volume shop-db-01-data on mock-member-01",
       "Incus deletes the volume's 1 snapshot while copying",
       "Leave shop-db-01 stopped: start it again once the data is checked"
     ]
@@ -3126,7 +3128,7 @@ This request can change state. Check permissions, prerequisites and any required
 ```sh
 # Generate once per distinct change; keep this value when retrying.
 IDEMPOTENCY_KEY=$(uuidgen)
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261226233241/restore" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/backups/shop-db-01-data-bk-20261227021544/restore" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Idempotency-Key: $IDEMPOTENCY_KEY" \
@@ -3137,7 +3139,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/volumes
 **TypeScript:**
 
 ```ts
-const result = await client.request("restore_volume_backup", { params: { name: "shop", volume: "shop-db-01-data", backup: "shop-db-01-data-bk-20261226233241" }, body: { confirm: "shop-db-01-data", safetyBackup: true }, idempotencyKey: newIdempotencyKey() });
+const result = await client.request("restore_volume_backup", { params: { name: "shop", volume: "shop-db-01-data", backup: "shop-db-01-data-bk-20261227021544" }, body: { confirm: "shop-db-01-data", safetyBackup: true }, idempotencyKey: newIdempotencyKey() });
 ```
 
 **Response `202`** — Accepted: the work is queued; the response says how to follow it..
@@ -3148,7 +3150,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "jobId": "10440775-082f-441c-b1aa-4adce0d71477",
+  "jobId": "0bf0b5df-6cea-47d3-b2dc-cdad8e43741e",
   "created": true
 }
 ```
@@ -3206,16 +3208,16 @@ Content-Type: `application/json`.
   "target": "directory",
   "items": [
     {
-      "id": "b3d0bb5c-08bb-4dcc-8dcb-009140df5eae",
-      "backup": "shop-db-01-data-bk-20261226233241",
-      "backupTakenAt": "2026-12-26T23:32:41.542518Z",
-      "exportedAt": "2026-12-26T23:32:43.260801Z",
+      "id": "e85da360-dfa1-4841-8bef-8c5561d21734",
+      "backup": "shop-db-01-data-bk-20261227021544",
+      "backupTakenAt": "2026-12-27T02:15:44.284565Z",
+      "exportedAt": "2026-12-27T02:15:46.009162Z",
       "target": "directory",
-      "file": "shop/shop-db-01-data/shop-db-01-data-bk-20261226233241.b3d0bb5c.tar.gz.age",
+      "file": "shop/shop-db-01-data/shop-db-01-data-bk-20261227021544.e85da360.tar.gz.age",
       "archiveBytes": 36,
       "archiveSha256": "e35888a6d175d37db9b337abd5ac0df7c351d7edb7880ebf5638cf44740b0fb7",
       "encryptedBytes": 1695,
-      "encryptedSha256": "0c2536fd674c4146321957db2ac1f87a72738097d19bc1ed46beec8c75a7e960",
+      "encryptedSha256": "994409531e0165f6461545d11d02d5b5057f855a5c8ed66e2f60ced894a00069",
       "recipients": [
         "age1examplerecipient"
       ],
@@ -3261,7 +3263,7 @@ Brings an export back into the cluster as a new backup of the volume. Before thi
 
 ```json
 {
-  "confirm": "shop-db-01-data-bk-20261226233241.b3d0bb5c.tar.gz.age"
+  "confirm": "shop-db-01-data-bk-20261227021544.e85da360.tar.gz.age"
 }
 ```
 
@@ -3272,18 +3274,18 @@ This request can change state. Check permissions, prerequisites and any required
 ```sh
 # Generate once per distinct change; keep this value when retrying.
 IDEMPOTENCY_KEY=$(uuidgen)
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/exports/b3d0bb5c-08bb-4dcc-8dcb-009140df5eae/import" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/exports/e85da360-dfa1-4841-8bef-8c5561d21734/import" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Idempotency-Key: $IDEMPOTENCY_KEY" \
   -H "Content-Type: application/json" \
-  --data-raw '{"confirm":"shop-db-01-data-bk-20261226233241.b3d0bb5c.tar.gz.age"}'
+  --data-raw '{"confirm":"shop-db-01-data-bk-20261227021544.e85da360.tar.gz.age"}'
 ```
 
 **TypeScript:**
 
 ```ts
-const result = await client.request("import_volume_export", { params: { name: "shop", volume: "shop-db-01-data", export: "b3d0bb5c-08bb-4dcc-8dcb-009140df5eae" }, body: { confirm: "shop-db-01-data-bk-20261226233241.b3d0bb5c.tar.gz.age" }, idempotencyKey: newIdempotencyKey() });
+const result = await client.request("import_volume_export", { params: { name: "shop", volume: "shop-db-01-data", export: "e85da360-dfa1-4841-8bef-8c5561d21734" }, body: { confirm: "shop-db-01-data-bk-20261227021544.e85da360.tar.gz.age" }, idempotencyKey: newIdempotencyKey() });
 ```
 
 **Response `202`** — Accepted: the work is queued; the response says how to follow it..
@@ -3294,7 +3296,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "jobId": "84fa7959-8f46-4100-9cac-cebddbcde11e",
+  "jobId": "b4e9c108-60e1-450b-8e8c-c9b73db7c25d",
   "created": true
 }
 ```
@@ -3418,7 +3420,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-26T23:32:41.478817Z"
+    "observedAt": "2026-12-27T02:15:44.241782Z"
   },
   "items": []
 }
@@ -3474,7 +3476,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "name": "snap-20261226-233241",
+  "name": "snap-20261227-021544",
   "consistency": "crash-consistent"
 }
 ```
@@ -3512,14 +3514,14 @@ Deletes one snapshot of the volume. Needs `application.delete`; audited.
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/snapshots/snap-20261226-233241" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/snapshots/snap-20261227-021544" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("delete_volume_snapshot", { params: { name: "shop", volume: "shop-db-01-data", snapshot: "snap-20261226-233241" } });
+await client.request("delete_volume_snapshot", { params: { name: "shop", volume: "shop-db-01-data", snapshot: "snap-20261227-021544" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -3559,7 +3561,7 @@ Puts the volume back to a snapshot: everything written since is lost. The snapsh
 
 ```json
 {
-  "confirm": "snap-20261226-233241"
+  "confirm": "snap-20261227-021544"
 }
 ```
 
@@ -3568,16 +3570,16 @@ Puts the volume back to a snapshot: everything written since is lost. The snapsh
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/snapshots/snap-20261226-233241/restore" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/volumes/shop-db-01-data/snapshots/snap-20261227-021544/restore" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Content-Type: application/json" \
-  --data-raw '{"confirm":"snap-20261226-233241"}'
+  --data-raw '{"confirm":"snap-20261227-021544"}'
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("restore_volume_snapshot", { params: { name: "shop", volume: "shop-db-01-data", snapshot: "snap-20261226-233241" }, body: { confirm: "snap-20261226-233241" } });
+await client.request("restore_volume_snapshot", { params: { name: "shop", volume: "shop-db-01-data", snapshot: "snap-20261227-021544" }, body: { confirm: "snap-20261227-021544" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.

@@ -133,11 +133,19 @@ instance runs. The program would start first and fail.</li><li><strong>Seal with
 control plane is taken over. It needs a second kind of key to make, keep and renew. The control plane
 never opens one now, so this can come later without changing the API.</li><li><strong>An outside secret manager from the start.</strong> Every installation would need one more system. It stays
 possible behind the same API (review item C5).</li></ul>
+<h2 id="amendment-1-secrets-for-programs-people-install">Amendment 1: secrets for programs people install</h2>
+<p>The first version gave secrets only to catalog images that read them. A Linux module has no such
+image: its program is put there by its owner, and it could not sign in to a database whose password
+was generated, because nobody can read that password.</p>
+<ol><li><strong>A Linux container class has a setting that lists names</strong> (<code>runtime.secretNames</code> names it). Each
+name becomes a file of the same name in <code>/etc/apelora/secrets</code>, owned by root, mode 0400.</li><li><strong>The value typed there is never repeated</strong> in an error: somebody may have typed the secret.</li><li><strong>A change of the list restarts the module and keeps its disk</strong>, by the same steps as a new value.
+Writing the files while it runs was not chosen: a program that read the old value goes on with it,
+and one rule for every module is easier to know.</li><li><strong>Virtual machines still have none</strong> (decision 9).</li></ol>
         </div>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/adr/0033-application-secrets-are-sealed-and-arrive-as-files.md">docs/adr/0033-application-secrets-are-sealed-and-arrive-as-files.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/adr/0033-application-secrets-are-sealed-and-arrive-as-files.md">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/decisions/0032-a-second-factor-for-local-accounts/"><span>Previous</span>0032 · A second factor for local accounts</a><a class="next" href="/docs/decisions/0034-your-own-images-are-looked-up-and-pinned/"><span>Next</span>0034 · A module can run an image of your own, looked up in its registry and pinned</a></nav>
       </article>
-      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#context">Context</a></li><li class="l2"><a href="#decision">Decision</a></li><li class="l2"><a href="#consequences">Consequences</a></li><li class="l2"><a href="#alternatives">Alternatives</a></li></ul></nav>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#context">Context</a></li><li class="l2"><a href="#decision">Decision</a></li><li class="l2"><a href="#consequences">Consequences</a></li><li class="l2"><a href="#alternatives">Alternatives</a></li><li class="l2"><a href="#amendment-1-secrets-for-programs-people-install">Amendment 1: secrets for programs people install</a></li></ul></nav>
     </div>
   </main>
   <footer class="site-footer">

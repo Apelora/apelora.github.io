@@ -90,7 +90,8 @@
 <ol><li>Choose <strong>New application</strong>.</li><li>Type <code>hello-web</code> as the <strong>Name</strong>. Use lowercase letters, digits and hyphens. The name cannot change later, because the instances are named after it.</li><li>Under <strong>Where it lives</strong>, choose the project and environment to deploy into. A new installation has one: <code>default / Default · Default</code>.</li><li>Under <strong>Start from</strong>, choose <strong>A blank canvas</strong>.</li><li>Choose <strong>Create application</strong>.</li></ol>
 <p>You see the Designer open on an empty canvas. The breadcrumb says <em>Applications / hello-web / Designer</em>, with <strong>All changes saved</strong>.</p>
 <p>If <strong>New application</strong> is greyed out, the chip still says <strong>Looking for the control plane…</strong>: wait until it says <strong>Control plane · <em>your name</strong></em>. The Studio creates nothing until it knows where the application will be kept.</p>
-<p>If <strong>Where it lives</strong> is empty, you have no environment you may create applications in. Ask an administrator.</p>
+<p>If the page says <strong>You may not create applications</strong>, your role lets you see or operate applications but not create them. Ask an administrator for the Application Designer role.</p>
+<p><strong>Where it lives</strong> lists only the environments you may create applications in. If it is empty, ask an administrator.</p>
 <h2 id="3-add-nginx">3. Add NGINX</h2>
 <ol><li>Type <code>nginx</code> in <strong>Search modules</strong>, in the catalog on the left.</li><li>Drag the <strong>NGINX</strong> tile onto the canvas, or click it.</li></ol>
 <p>You see a module named <code>nginx-01</code>. It has an input <code>in</code> on the left and outputs on the right. The validation chip at the bottom left reports one error: <em>nginx-01: required input &quot;in&quot; is not connected.</em> Something must send NGINX its requests.</p>

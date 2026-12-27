@@ -269,7 +269,9 @@ export function apiPages(api, tagInfo = {}, verified = {}, options = {}) {
     const codes = Object.keys(op.responses ?? {});
     const successes = codes.filter((c) => c.startsWith("2"));
     const mediaTypes = [...new Set(successes.flatMap((c) => Object.keys(resolve(op.responses[c])?.content ?? {})))];
-    const command = (media, address, headers = [], payload = bodyExample) => {
+    // Recorded with another person's approval: without the header the command is refused.
+    const approved = (captured?.headers ?? []).some((h) => h.toLowerCase() === "apelora-approval");
+    const command = (media, address, headers = approved ? ["Apelora-Approval: $APPROVAL_ID"] : [], payload = bodyExample) => {
       // The export selects its representation with a query parameter, rather than Accept.
       const target = isExport && !/[?&]format=/.test(address) ? `${address}${address.includes("?") ? "&" : "?"}format=${media === "text/csv" ? "csv" : "jsonl"}` : address;
       const curl = [`curl --fail-with-body -sS -X ${M} "$APELORA_URL${target}"`];
@@ -319,7 +321,9 @@ export function apiPages(api, tagInfo = {}, verified = {}, options = {}) {
       const text = tsObject(bodyExample);
       parts.push(text.length <= 100 ? `body: ${text}` : "body /* the request body above */");
     }
+    if (file) parts.push('body: new Blob(["pool_size = 20\\n"])');
     if (idem) parts.push("idempotencyKey: newIdempotencyKey()");
+    if (approved) parts.push("approvalId");
     md += `**TypeScript:**\n\n\`\`\`ts\n${successes.some((c) => resolve(op.responses[c])?.content) ? "const result = " : ""}await client.request("${id}", ${parts.length ? `{ ${parts.join(", ")} }` : "{}"});\n\`\`\`\n\n`;
 
     for (const code of successes) {

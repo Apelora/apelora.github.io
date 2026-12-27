@@ -197,7 +197,7 @@ def check_typescript():
     for file in sorted((ROOT / "content/docs/api").glob("*.md")):
         calls += re.findall(r"```ts\n((?:const result = )?await client\.request\([\s\S]*?\);)\n```", file.read_text())
     source = 'import { createClient, newIdempotencyKey } from "../packages/api-client/src/index";\n'
-    source += 'const client = createClient({ baseUrl: "", token: () => null });\ndeclare const body: any;\n'
+    source += 'const client = createClient({ baseUrl: "", token: () => null });\ndeclare const body: any;\ndeclare const approvalId: string;\n'
     source += "".join(f"export async function call{i}() {{ {call} }}\n" for i, call in enumerate(calls))
     # The file must sit inside the product checkout to resolve the client; it is removed afterwards.
     with tempfile.TemporaryDirectory(prefix=".docs-ts-", dir=REPO) as folder:
@@ -206,7 +206,7 @@ def check_typescript():
     return len(calls)
 
 
-def check_curl_examples(env, url, tokens):
+def check_curl_examples(env, url, api):
     """Execute the exact documented read commands (with and without options) in a private directory,
     with the kind of credential each was recorded with."""
     count = 0
@@ -221,8 +221,12 @@ def check_curl_examples(env, url, tokens):
                 for command in re.findall(r"```sh\n(.*?)\n```", request_section, flags=re.S):
                     # Never execute illustrative writes or commands pointed at a supplied host.
                     assert re.search(r'curl --fail-with-body -sS -X GET "\$APELORA_URL/', command)
-                    token = tokens["ada" if successful[operation_id[1]] == "person" else "admin"]
-                    output = run("bash", "-c", command, cwd=downloads, env={**env, "APELORA_URL": url, "APELORA_TOKEN": token})
+                    token = api.tokens["ada" if successful[operation_id[1]] == "person" else "admin"]
+                    approval = {}
+                    if "$APPROVAL_ID" in command:
+                        assert operation_id[1] == "copy_file_out", f"{operation_id[1]}: ask for its approval here"
+                        approval["APPROVAL_ID"] = api.approved("instance.console", "instance:shop/shop-db-01", "Read the pool size")
+                    output = run("bash", "-c", command, cwd=downloads, env={**env, "APELORA_URL": url, "APELORA_TOKEN": token, **approval})
                     media = re.search(r'Accept: ([^"\n]+)', command)
                     if media and media[1] == "application/json":
                         op = OPS[operation_id[1]][2]
@@ -315,6 +319,12 @@ class Api:
                     capture["lines"] = len(lines)
             RESPONSES.append(capture)
         return parsed
+
+    def approved(self, action, target, reason):
+        """The id of an approval that Ada asked for and Grace gave; it is good for one use."""
+        asked = self.call("request_approval", token="ada", body={"action": action, "target": target, "reason": reason}, record=False, quiet=True, expect=201)
+        self.call("approve_approval", token="grace", params={"id": asked["id"]}, record=False, quiet=True, expect=200)
+        return asked["id"]
 
 
 def idem():
@@ -1046,7 +1056,7 @@ def main():
             if EXPLORE:
                 return
             count = check_examples()
-            curl_count = check_curl_examples(env, url, api.tokens)
+            curl_count = check_curl_examples(env, url, api)
             ts_count = check_typescript()
             print(f"{count} documented JSON examples schema-validated; {curl_count} exact documented curl commands executed; {ts_count} TypeScript calls type-checked.")
     finally:

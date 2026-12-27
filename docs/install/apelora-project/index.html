@@ -84,7 +84,7 @@
 <p>The reasons are in <a href="/docs/design/tenancy-isolation/">tenancy isolation</a> (the project) and <a href="/docs/decisions/0003-incus-identities-and-cluster-join/">ADR 0003</a> (the two identities).</p>
 <pre data-lang="sh" tabindex="0"><code>PROJECT=apelora              # the project; Apelora's APELORA_DEPLOY_PROJECTS names it
 UPLINK=uplink                # from the OVN page (incusbr0 on a trial bridge)
-SERVICE_RANGE=10.0.30.0/28   # from the OVN page</code></pre>
+SERVICE_RANGE=10.0.20.160/28 # from the OVN page</code></pre>
 <h2 id="1-create-the-project">1. Create the project</h2>
 <p>Run these on any member, after <a href="/docs/install/ovn-networking/">OVN</a>:</p>
 <pre data-lang="sh" tabindex="0"><code>incus project create &quot;$PROJECT&quot; \
@@ -111,7 +111,7 @@ incus profile show default --project &quot;$PROJECT&quot;</code></pre>
 <p>Apelora can also create a project per environment itself, with the admin identity below, using the same baseline written out key by key.</p>
 <h2 id="2-keep-replicas-apart-placement">2. Keep replicas apart (placement)</h2>
 <p>Incus decides which member a new instance goes to. Apelora ships a small placement script that puts replicas of one module on different members: <code>infra/incus/placement.star</code>. Install it on any member:</p>
-<pre data-lang="sh" tabindex="0"><code>TAG=v0.1.0-alpha.28        # the Apelora release you will install (see install Apelora)
+<pre data-lang="sh" tabindex="0"><code>TAG=v0.1.0-alpha.29        # the Apelora release you will install (see install Apelora)
 curl -fsSLo /root/placement.star &quot;https://raw.githubusercontent.com/Apelora/apelora-fabric/$TAG/infra/incus/placement.star&quot;
 incus config set &quot;instances.placement.scriptlet=$(cat /root/placement.star)&quot;
 incus config get instances.placement.scriptlet | head -3</code></pre>

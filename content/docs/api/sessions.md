@@ -125,16 +125,18 @@ Copies a file out of a running Linux module, read as the user a terminal session
 **Example request.** Replace sample names, IDs and body values with resources and settings from your installation.
 
 ```sh
+# APPROVAL_ID: the id of the approval another person granted (POST /api/v1/approvals).
 curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/applications/shop/instances/shop-db-01/file?path=%2Ftmp%2Fsettings.conf" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/octet-stream" \
+  -H "Apelora-Approval: $APPROVAL_ID" \
   --output settings.conf
 ```
 
 **TypeScript:**
 
 ```ts
-const result = await client.request("copy_file_out", { params: { name: "shop", instance: "shop-db-01" }, query: { path: "/tmp/settings.conf" } });
+const result = await client.request("copy_file_out", { params: { name: "shop", instance: "shop-db-01" }, query: { path: "/tmp/settings.conf" }, approvalId });
 ```
 
 **Response `200`** — The file's content.
@@ -184,9 +186,11 @@ Copies a file into a running Linux module, written as the user a terminal sessio
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
+# APPROVAL_ID: the id of the approval another person granted (POST /api/v1/approvals).
 curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/applications/shop/instances/shop-db-01/file?path=%2Ftmp%2Fsettings.conf" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
+  -H "Apelora-Approval: $APPROVAL_ID" \
   -H "Content-Type: application/octet-stream" \
   --upload-file settings.conf
 ```
@@ -204,7 +208,7 @@ curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/applications/shop/instance
 **TypeScript:**
 
 ```ts
-const result = await client.request("copy_file_in", { params: { name: "shop", instance: "shop-db-01" }, query: { path: "/tmp/settings.conf", replace: false } });
+const result = await client.request("copy_file_in", { params: { name: "shop", instance: "shop-db-01" }, query: { path: "/tmp/settings.conf", replace: false }, body: new Blob(["pool_size = 20\n"]), approvalId });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -271,9 +275,11 @@ Opens a session: checks the caller, the instance and the approval rule, and answ
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
+# APPROVAL_ID: the id of the approval another person granted (POST /api/v1/approvals).
 curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/instances/shop-db-01/remote-sessions" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
+  -H "Apelora-Approval: $APPROVAL_ID" \
   -H "Content-Type: application/json" \
   --data-raw '{"kind":"terminal","cols":120,"rows":32}'
 ```
@@ -281,7 +287,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/applications/shop/instanc
 **TypeScript:**
 
 ```ts
-const result = await client.request("open_remote_session", { params: { name: "shop", instance: "shop-db-01" }, body: { kind: "terminal", cols: 120, rows: 32 } });
+const result = await client.request("open_remote_session", { params: { name: "shop", instance: "shop-db-01" }, body: { kind: "terminal", cols: 120, rows: 32 }, approvalId });
 ```
 
 **Response `201`** — Created; the response describes what was created..
@@ -292,9 +298,9 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "78079ff4-be54-44c1-be16-976dd39c1e9c",
+  "id": "138e3cce-8029-4ba0-b012-174a22a883df",
   "ticket": "<one-time session ticket>",
-  "expiresAt": "2026-12-26T23:33:58.207501Z",
+  "expiresAt": "2026-12-27T02:17:00.590945Z",
   "connectPath": "/api/v1/remote-sessions/connect",
   "protocol": "apelora.session.v1",
   "kind": "terminal",
@@ -379,14 +385,14 @@ Ends a session within about a second, whichever control plane process serves it.
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/remote-sessions/78079ff4-be54-44c1-be16-976dd39c1e9c" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/remote-sessions/138e3cce-8029-4ba0-b012-174a22a883df" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("end_remote_session", { params: { id: "78079ff4-be54-44c1-be16-976dd39c1e9c" } });
+await client.request("end_remote_session", { params: { id: "138e3cce-8029-4ba0-b012-174a22a883df" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
