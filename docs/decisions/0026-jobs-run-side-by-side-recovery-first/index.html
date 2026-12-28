@@ -157,7 +157,12 @@ target. A claim is one short statement, so the wait is short. Tests:
 waited for replicas still queued with its ordinary retries (five attempts, about 30 s of
 back-off), so it failed when the creates took longer. <strong>A sync now waits without using an
 attempt while a missing replica's create is queued or running</strong> (<code>network::sync</code>, test
-<code>a_sync_waits_without_using_attempts_for_replicas_whose_create_is_queued</code>).</p>
+<code>a_sync_waits_without_using_attempts_for_replicas_whose_create_is_queued</code>). The same holds while
+a start, restart, recovery or move of an instance it waits for is queued or running, and for the
+create of a substitute. A service whose replicas are all on a server that does not answer is left
+as it is, and the sync is repeated once everything runs (tests
+<code>a_sync_keeps_its_attempts_while_an_instance_is_recovered_or_started</code>,
+<code>a_sync_leaves_a_service_on_a_failed_server_until_its_substitutes_are_made</code>).</p>
 <p>The third: a sync retried after a failure ran after a newer sync of the same application, and
 put back the network and ACLs the newer one (an empty design) had removed. <strong>A <code>network.sync</code>
 changes nothing when a newer <code>network.sync</code> or <code>network.resync</code> of its application was queued
