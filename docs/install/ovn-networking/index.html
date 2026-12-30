@@ -104,7 +104,7 @@ install -d -m 0700 &quot;$PKI&quot; &amp;&amp; cd &quot;$PKI&quot;
 
 # The CA (ECDSA P-384, 90 days, as on the lab)
 openssl ecparam -name secp384r1 -genkey -noout | openssl pkcs8 -topk8 -nocrypt -out ca.key
-openssl req -new -x509 -key ca.key -subj &quot;/CN=Apelora OVN CA&quot; -days 90 -out ca.crt \
+openssl req -new -x509 -key ca.key -subj &quot;/CN=Apelora OVN CA $(date +%Y%m%d%H%M%S)&quot; -days 90 -out ca.crt \
   -config &lt;(printf '[req]\ndistinguished_name=dn\nx509_extensions=v3\n[dn]\n[v3]\nbasicConstraints=critical,CA:TRUE\nkeyUsage=critical,keyCertSign,cRLSign\n')
 
 # issue &lt;file name&gt; &lt;common name&gt; &lt;subject alternative names&gt;
@@ -122,7 +122,7 @@ issue srv4 srv4 IP:10.0.10.14,DNS:srv4      # one line per member, database serv
 issue incus incus-ovn DNS:incus              # Incus's client certificate
 ls</code></pre>
 <p>Good: <code>ca.crt</code>, <code>ca.key</code>, <code>ca.srl</code> (the CA's serial-number counter), and a <code>.crt</code> and <code>.key</code> per server and for <code>incus</code>. Keep <code>-sha256</code>: some <code>openssl</code> builds (macOS's) sign with SHA-1 otherwise, and Debian's OpenSSL refuses such a certificate, so OVN never starts TLS. Check with <code>openssl x509 -in srv1.crt -noout -text | grep 'Signature Algorithm'</code>, which should say <code>ecdsa-with-SHA256</code>.</p>
-<p>These certificates expire after 90 days, the same as the lab's. Choose a longer life if you prefer, and plan to replace them before they expire. <em>Replacing OVN certificates on a running cluster has not been tried.</em></p>
+<p>These certificates expire after 90 days, the same as the lab's. Choose a longer life if you prefer, and <a href="#replace-the-certificates">replace them</a> before they expire.</p>
 <p>Copy each server's files to it, then install them on the server. If the server does not accept SSH logins as root, copy the files to your own account's home directory instead, and change <code>/root/</code> in the <code>install</code> and <code>rm</code> lines to that directory:</p>
 <pre data-lang="sh" tabindex="0"><code>scp ca.crt srv1.crt srv1.key root@10.0.10.11:/root/       # from the workstation; same for each server</code></pre>
 <pre data-lang="sh" tabindex="0"><code># on that server (srv1 here)
@@ -341,13 +341,50 @@ ovn-check-1,RUNNING,10.139.250.2 (eth0),apelora-test-3
 Network ovn-check deleted</code></pre>
 <p>The container has an address from the OVN network, the router's uplink address is in <code>ROUTER_RANGE</code>, and both pings answer. If the container has no address after a minute, check that every member is a chassis (step 6) and that UDP 6081 passes between members.</p>
 <p>Next: <a href="/docs/install/apelora-project/">the project and identities for Apelora</a>.</p>
+<h2 id="replace-the-certificates">Replace the certificates</h2>
+<p>Do this before the certificates expire, or at once when a key has been seen by somebody who should not have it. The applications keep running, and no service is restarted: the OVN programs read changed files by themselves. Both sides of every connection must trust each other throughout, so the order matters.</p>
+<ol><li><p><strong>On your workstation</strong>, make a new authority and new certificates in a new directory, with the commands of <a href="#2-make-the-certificates">step 2</a> and <code>PKI=$HOME/apelora-ovn-pki-new</code>. The authority's name must differ from the old one's, which is why it contains the time. With two authorities of one name, OpenSSL picks the wrong one and refuses the new certificates. Then put both authorities in one file:</p>
+<pre data-lang="sh" tabindex="0"><code>cat &quot;$HOME/apelora-ovn-pki/ca.crt&quot; ca.crt &gt; both.crt
+openssl x509 -in &quot;$HOME/apelora-ovn-pki/ca.crt&quot; -noout -subject
+openssl x509 -in ca.crt -noout -subject</code></pre>
+<p>Good: two different names.</p></li></ol>
+<ol start="2"><li><p><strong>Trust both authorities.</strong> Copy <code>both.crt</code> to every server and install it there. Then set it in Incus, on one member:</p>
+<pre data-lang="sh" tabindex="0"><code>install -m 0644 /root/both.crt /etc/ovn/apelora/ca.crt     # on every server</code></pre>
+<pre data-lang="sh" tabindex="0"><code>incus config set network.ovn.ca_cert=&quot;$(cat /root/both.crt)&quot;     # on one member</code></pre></li></ol>
+<ol start="3"><li><p><strong>Install the new certificates</strong>, one server after the other. Copy the server's new <code>.crt</code> and <code>.key</code> to it first (<code>srv1</code> here):</p>
+<pre data-lang="sh" tabindex="0"><code>cd /etc/ovn/apelora
+install -m 0600 /root/srv1.key key.key
+install -m 0644 /root/srv1.crt cert.crt
+touch key.key cert.crt
+rm -f /root/srv1.key /root/srv1.crt</code></pre>
+<p>The <code>touch</code> matters. OVN loads the key and the certificate only when it finds both changed at the same moment; without it, a server can keep the old pair. <strong>Check</strong> on each database server, about five seconds later:</p>
+<pre data-lang="sh" tabindex="0"><code>openssl x509 -in cert.crt -noout -fingerprint -sha256
+for port in 6641 6642; do
+  openssl s_client -connect 127.0.0.1:$port -cert cert.crt -key key.key &lt;/dev/null 2&gt;/dev/null | openssl x509 -noout -fingerprint -sha256
+done</code></pre>
+<p>Good: the same fingerprint three times. If one differs, run the <code>touch</code> line again.</p>
+<p>Then set Incus's own certificate, on one member, both settings in one command:</p>
+<pre data-lang="sh" tabindex="0"><code>incus config set network.ovn.client_cert=&quot;$(cat /root/incus.crt)&quot; network.ovn.client_key=&quot;$(cat /root/incus.key)&quot;
+rm -f /root/incus.crt /root/incus.key</code></pre>
+<p>Incus refuses the command when it cannot connect with them.</p></li></ol>
+<ol start="4"><li><p><strong>Check that every server can open new connections.</strong> The connections that were open stay open and would hide a mistake. On every server, with <code>$OVN_SB</code> from the start of this guide:</p>
+<pre data-lang="sh" tabindex="0"><code>cd /etc/ovn/apelora
+for db in $(echo &quot;$OVN_SB&quot; | tr , ' '); do
+  ovn-sbctl --no-leader-only --timeout=5 --db=$db -p key.key -c cert.crt -C ca.crt get SB_Global . nb_cfg &amp;&amp; echo &quot;$db answers&quot;
+done
+ovn-appctl -t ovn-controller connection-status</code></pre>
+<p>Good: every database answers, and <code>connected</code>. Go on only when this is so on every server. To go back instead, install the old certificates as in point 3, and then the old <code>ca.crt</code>.</p></li></ol>
+<ol start="5"><li><strong>Trust the new authority alone.</strong> Repeat point 2 with the new <code>ca.crt</code> in place of <code>both.crt</code>, and then the check of point 4. From now on the old keys are refused.</li></ol>
+<ol start="6"><li><p><strong>Let every program connect again</strong>, one server at a time. This closes the server's open OVN connections; the programs open new ones within seconds:</p>
+<pre data-lang="sh" tabindex="0"><code>ss -K '( dport = :6641 or dport = :6642 or dport = :6643 or dport = :6644 )'</code></pre>
+<p>Run the check of point 4 before you go to the next server. Then delete <code>both.crt</code> and the old directory on the workstation.</p></li></ol>
 <h2 id="before-you-rely-on-it">Before you rely on it</h2>
-<ul><li>The three-database OVN cluster with TLS (steps 2 to 7) is what the lab runs, with OVN 25.03: stopping the leader's databases elected another server, existing access rules were unchanged, and an instance kept reaching its router. The lab built it by converting the single-database layout (<code>scripts/test-cluster/ovn-ha.sh</code>). Step 9 was run on the lab as written.</li><li>Steps 1 to 9, with the bridge uplink of 8b, were also run as written on freshly installed packages on a two-server trial, with the certificates made by macOS's <code>openssl</code>. That trial had two database servers, not three: the second joined the first over TLS, both controllers registered, Incus connected to both databases, and step 9 passed. A third database server joining a fresh cluster has not been run.</li><li>A physical uplink (8a) has been tried on lab virtual machines only: a second card as the parent, a bridge on it, and a bridge on a single card that carries the server's address (<a href="/docs/install/servers-and-network/#before-you-rely-on-it">servers and network</a>). Not on physical servers.</li><li>Not tried: BGP, replacing OVN's certificates, and IPv6 for the servers' own addresses. The main lab's uplink is the managed bridge of 8b.</li></ul>
+<ul><li>The three-database OVN cluster with TLS (steps 2 to 7) is what the lab runs, with OVN 25.03: stopping the leader's databases elected another server, existing access rules were unchanged, and an instance kept reaching its router. The lab built it by converting the single-database layout (<code>scripts/test-cluster/ovn-ha.sh</code>). Step 9 was run on the lab as written.</li><li>Steps 1 to 9, with the bridge uplink of 8b, were also run as written on freshly installed packages on a two-server trial, with the certificates made by macOS's <code>openssl</code>. That trial had two database servers, not three: the second joined the first over TLS, both controllers registered, Incus connected to both databases, and step 9 passed. A third database server joining a fresh cluster has not been run.</li><li>A physical uplink (8a) has been tried on lab virtual machines only: a second card as the parent, a bridge on it, and a bridge on a single card that carries the server's address (<a href="/docs/install/servers-and-network/#before-you-rely-on-it">servers and network</a>). Not on physical servers.</li><li>The certificates were replaced on the running lab with <code>scripts/test-cluster/ovn-renew.sh</code>, which does the six points above: 24 seconds, and none of the requests that two-second rounds sent to eleven published services went unanswered. The old key was refused afterwards. The commands for real servers were not run one by one, by hand.</li><li>Not tried: BGP, and IPv6 for the servers' own addresses. The main lab's uplink is the managed bridge of 8b.</li></ul>
         </div>
         <p class="docs-source">This page is a copy of <a href="https://github.com/Apelora/apelora-fabric/blob/main/docs/guides/ovn-networking.md">docs/guides/ovn-networking.md</a> in the repository, which is the source of truth. <a href="https://github.com/Apelora/apelora-fabric/edit/main/docs/guides/ovn-networking.md">Suggest a change</a>.</p>
         <nav class="docs-pager" aria-label="Previous and next page"><a class="prev" href="/docs/install/incus-storage/"><span>Previous</span>Storage pools</a><a class="next" href="/docs/install/apelora-project/"><span>Next</span>Project and identities</a></nav>
       </article>
-      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#how-the-parts-fit">How the parts fit</a></li><li class="l2"><a href="#1-install-the-packages">1. Install the packages</a></li><li class="l2"><a href="#2-make-the-certificates">2. Make the certificates</a></li><li class="l2"><a href="#3-configure-the-ovn-controller-on-every-member">3. Configure the OVN controller on every member</a></li><li class="l2"><a href="#4-configure-the-three-databases">4. Configure the three databases</a></li><li class="l2"><a href="#5-start-the-databases-as-a-cluster">5. Start the databases as a cluster</a></li><li class="l2"><a href="#6-connect-every-members-controller">6. Connect every member's controller</a></li><li class="l2"><a href="#7-connect-incus-to-the-northbound-databases">7. Connect Incus to the northbound databases</a></li><li class="l3"><a href="#the-single-database-shortcut-trials-only">The single-database shortcut (trials only)</a></li><li class="l2"><a href="#8-the-uplink-network">8. The uplink network</a></li><li class="l3"><a href="#8a-a-physical-uplink-real-servers">8a. A physical uplink (real servers)</a></li><li class="l3"><a href="#8b-the-labs-bridge-uplink-trials-only">8b. The lab's bridge uplink (trials only)</a></li><li class="l3"><a href="#ipv6-service-addresses-optional">IPv6 service addresses (optional)</a></li><li class="l2"><a href="#9-check-that-it-works">9. Check that it works</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li></ul></nav>
+      <nav class="docs-toc" aria-labelledby="toc-t"><h2 id="toc-t">On this page</h2><ul><li class="l2"><a href="#how-the-parts-fit">How the parts fit</a></li><li class="l2"><a href="#1-install-the-packages">1. Install the packages</a></li><li class="l2"><a href="#2-make-the-certificates">2. Make the certificates</a></li><li class="l2"><a href="#3-configure-the-ovn-controller-on-every-member">3. Configure the OVN controller on every member</a></li><li class="l2"><a href="#4-configure-the-three-databases">4. Configure the three databases</a></li><li class="l2"><a href="#5-start-the-databases-as-a-cluster">5. Start the databases as a cluster</a></li><li class="l2"><a href="#6-connect-every-members-controller">6. Connect every member's controller</a></li><li class="l2"><a href="#7-connect-incus-to-the-northbound-databases">7. Connect Incus to the northbound databases</a></li><li class="l3"><a href="#the-single-database-shortcut-trials-only">The single-database shortcut (trials only)</a></li><li class="l2"><a href="#8-the-uplink-network">8. The uplink network</a></li><li class="l3"><a href="#8a-a-physical-uplink-real-servers">8a. A physical uplink (real servers)</a></li><li class="l3"><a href="#8b-the-labs-bridge-uplink-trials-only">8b. The lab's bridge uplink (trials only)</a></li><li class="l3"><a href="#ipv6-service-addresses-optional">IPv6 service addresses (optional)</a></li><li class="l2"><a href="#9-check-that-it-works">9. Check that it works</a></li><li class="l2"><a href="#replace-the-certificates">Replace the certificates</a></li><li class="l2"><a href="#before-you-rely-on-it">Before you rely on it</a></li></ul></nav>
     </div>
   </main>
   <footer class="site-footer">
