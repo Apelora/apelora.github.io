@@ -146,7 +146,9 @@ grep -c 'alert:' alerts.yml</code></pre>
 <p>Either its last start, shutdown, stop, restart or migration failed, or fewer instances run than it should have, or some are unhealthy. Open the application in the Fabric Console. Once the cause is fixed, start or restart it.</p>
 <h3 id="incus-cannot-be-reached">Incus cannot be reached</h3>
 <p><code>incus-unreachable</code> · subject: <code>incus</code>.</p>
-<p>The worker cannot read the cluster. Deployments, moves and recovery wait until it can. Rules that read Incus keep their alerts as they were meanwhile. See <a href="/docs/runbooks/member-failure/">A server fails</a>, <a href="/docs/runbooks/quorum-loss/">The cluster loses quorum</a>, and the worker's <code>APELORA_INCUS_*</code> settings (<a href="/docs/install/settings/">settings reference</a>).</p>
+<p>The worker cannot read the cluster. Deployments, moves and recovery wait until it can. Rules that read Incus keep their alerts as they were meanwhile.</p>
+<p>When the alert says <code>Incus answers, but could not read the instances on &lt;server&gt;</code>, that server is online but took longer than 30 s to answer the others. Its modules may be running normally. Apelora does not restore or replace replicas of the applications that have an instance there until Incus can read them again; it supervises the other applications as usual. Check that server's load and its network to the other servers.</p>
+<p>If Incus cannot be read at all, start with the cluster itself. See <a href="/docs/runbooks/member-failure/">A server fails</a>, <a href="/docs/runbooks/quorum-loss/">The cluster loses quorum</a>, and the worker's <code>APELORA_INCUS_*</code> settings (<a href="/docs/install/settings/">settings reference</a>).</p>
 <h3 id="a-cluster-member-is-not-online">A cluster member is not online</h3>
 <p><code>member-offline</code> · subject: the member.</p>
 <p>See <a href="/docs/runbooks/member-failure/">A server fails</a>. Two of three members offline puts the cluster's quorum at risk: see <a href="/docs/runbooks/quorum-loss/">The cluster loses quorum</a>.</p>

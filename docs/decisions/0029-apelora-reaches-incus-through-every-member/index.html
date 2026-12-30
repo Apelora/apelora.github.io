@@ -147,10 +147,14 @@ line names them. Error messages that reach the API still
 never name an Incus address.</li></ol>
 <h2 id="consequences">Consequences</h2>
 <ul><li>Losing the member in use costs time before the client moves. A request that was waiting on a
-connection to it waits out its answer limit (20 seconds, 120 seconds for a create or a rebuild).
+connection to it waits out its answer limit (20 seconds, 40 seconds for the instance list, 120
+seconds for a create or a rebuild).
 A connection attempt to an address that does not answer costs up to 5 seconds. The lab
 measurement is in <a href="/docs/concepts/availability-and-recovery/">availability and recovery</a>,
-row S10.</li><li>A change that got no answer from the lost member fails once, and its job retries it.</li><li>The order of the addresses matters. Put the members nearest to Apelora first. In a cluster that
+row S10.</li><li>A change that got no answer from the lost member fails once, and its job retries it.</li><li>Another address does not help when a member is slow, not lost: whichever member is asked for the
+instance list asks all the others, gives each 30 seconds, and then answers without the slow
+one's part. The client waits longer than that, and applications with an instance Incus could
+not read are left alone until it can.</li><li>The order of the addresses matters. Put the members nearest to Apelora first. In a cluster that
 mixes architectures, OCI modules are placed on the architecture of the member Apelora talks to
 (lessons learned, Incus), so after a switch that can change. List members of the same
 architecture first.</li><li>A member's API must listen on an address Apelora can reach (<code>core.https_address</code>). The lab's
