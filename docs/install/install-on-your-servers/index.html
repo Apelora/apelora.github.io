@@ -172,7 +172,8 @@ DB_TLS='?sslmode=verify-full&amp;sslrootcert=/etc/apelora/db-ca.crt'</code></pre
 <pre data-lang="sh" tabindex="0"><code>TAG=$(curl -fsS 'https://api.github.com/repos/Apelora/apelora-fabric/releases?per_page=1' | jq -r '.[0].tag_name')
 ARCH=$(uname -m)
 echo &quot;$TAG $ARCH&quot;</code></pre>
-<p>Good, at the time of writing: <code>v0.1.0-alpha.36 aarch64</code> (or <code>x86_64</code>). With the GitHub CLI, <code>gh release list --repo Apelora/apelora-fabric --limit 3</code> shows the same. All releases, with their notes: <a href="https://github.com/Apelora/apelora-fabric/releases" rel="noopener">https://github.com/Apelora/apelora-fabric/releases</a>.</p></li></ol>
+<p>Good, at the time of writing: <code>v0.1.0-alpha.36 aarch64</code> (or <code>x86_64</code>). With the GitHub CLI, <code>gh release list --repo Apelora/apelora-fabric --limit 3</code> shows the same. All releases, with their notes: <a href="https://github.com/Apelora/apelora-fabric/releases" rel="noopener">https://github.com/Apelora/apelora-fabric/releases</a>.</p>
+<p>If <code>curl</code> answers <code>403</code>, GitHub's hourly limit for your network address is used up: 60 requests without a sign-in, shared by everyone behind that address. Take the newest tag from the releases page and set it by hand, for example <code>TAG=v0.1.0-alpha.36</code>, then run the other two lines.</p></li></ol>
 <ol start="2"><li><p><strong>Download</strong> the two services for your processor, the two screens, the install files, and the checksum files:</p>
 <pre data-lang="sh" tabindex="0"><code>mkdir -p /root/apelora-$TAG &amp;&amp; cd /root/apelora-$TAG
 BASE=https://github.com/Apelora/apelora-fabric/releases/download/$TAG
