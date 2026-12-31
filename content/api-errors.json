@@ -133,8 +133,7 @@
   },
   "application": {
    "400": [
-    "invalid_request",
-    "unknown_sector"
+    "invalid_request"
    ],
    "403": [
     "forbidden",
@@ -144,8 +143,7 @@
     "not_found"
    ],
    "503": [
-    "database_not_configured",
-    "sector_not_configured"
+    "database_not_configured"
    ]
   },
   "application_access": {
@@ -328,16 +326,12 @@
    ]
   },
   "applications": {
-   "400": [
-    "unknown_sector"
-   ],
    "403": [
     "forbidden",
     "mfa_required"
    ],
    "503": [
-    "database_not_configured",
-    "sector_not_configured"
+    "database_not_configured"
    ]
   },
   "approvals": {

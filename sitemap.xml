@@ -77,6 +77,9 @@
   <url><loc>https://apelora.github.io/docs/decisions/0036-open-sessions-are-recorded-in-the-database/</loc></url>
   <url><loc>https://apelora.github.io/docs/decisions/0037-limits-on-guessing-are-counted-in-the-database/</loc></url>
   <url><loc>https://apelora.github.io/docs/decisions/0038-the-services-follow-the-database-server-that-takes-changes/</loc></url>
+  <url><loc>https://apelora.github.io/docs/decisions/0039-packages-and-files-inside-modules/</loc></url>
+  <url><loc>https://apelora.github.io/docs/decisions/0040-root-in-a-module-is-a-permission-of-its-own/</loc></url>
+  <url><loc>https://apelora.github.io/docs/decisions/0041-readings-of-the-cluster-are-kept-for-seconds/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/alerts/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/application-deployment/</loc></url>
@@ -84,6 +87,7 @@
   <url><loc>https://apelora.github.io/docs/design/applications-view/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/capacity-api-load/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/capacity-global-fabric/</loc></url>
+  <url><loc>https://apelora.github.io/docs/design/capacity-many-people/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/certificates-and-names/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/connection-rules/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/enterprise-readiness/</loc></url>

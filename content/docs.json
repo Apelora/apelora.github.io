@@ -120,6 +120,7 @@
       "design/tenancy-isolation",
       "design/capacity-global-fabric",
       "design/capacity-api-load",
+      "design/capacity-many-people",
       "architecture/STUDIO-MVP",
       "architecture/STUDIO-UI-SPEC",
       "design/certificates-and-names",
@@ -162,7 +163,10 @@
       "adr/0035-registry-accounts-belong-to-an-organisation",
       "adr/0036-open-sessions-are-recorded-in-the-database",
       "adr/0037-limits-on-guessing-are-counted-in-the-database",
-      "adr/0038-the-services-follow-the-database-server-that-takes-changes"
+      "adr/0038-the-services-follow-the-database-server-that-takes-changes",
+      "adr/0039-packages-and-files-inside-modules",
+      "adr/0040-root-in-a-module-is-a-permission-of-its-own",
+      "adr/0041-readings-of-the-cluster-are-kept-for-seconds"
     ],
     "contribute": [
       "development/TEST-CLUSTER",
@@ -335,6 +339,7 @@
     "design/connection-rules": "Connection rules",
     "design/capacity-global-fabric": "Capacity: a global fabric",
     "design/capacity-api-load": "Capacity: the API under load",
+    "design/capacity-many-people": "Capacity: many people at once",
     "guides/servers-and-network": "Servers and network",
     "guides/install-incus": "Install Incus",
     "guides/installing-apelora": "Install Apelora",
@@ -432,6 +437,7 @@
     "design/applications-view": "The Applications list: creating an application, opening its canvas, and its lifecycle.",
     "design/connection-rules": "What a module may connect to: roles for web servers and runtimes, and the rules planned next.",
     "design/capacity-api-load": "Measured on one workstation with a mock cluster: requests and jobs per second at 1,000 and 5,000 instances.",
+    "design/capacity-many-people": "What one control plane and its database do with 500, 2,000 and 5,000 people at once, and which setting to raise.",
     "design/capacity-global-fabric": "An order-of-magnitude estimate for a fabric of 50,000 servers and where the design must change.",
     "design/health-and-capacity": "The Health page and the capacity check: one place to ask whether Apelora is working.",
     "design/mobility-and-ha": "Moving modules between servers and surviving failures, with the measured timings.",
