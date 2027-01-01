@@ -109,12 +109,14 @@ With any other `DATABASE_URL`, both services refuse to start and say why. To acc
 
 TLS to PostgreSQL needs `v0.1.0-alpha.13` or newer. Earlier releases cannot encrypt this connection: with them, keep PostgreSQL on the Apelora host.
 
-### On the Apelora host (recommended)
+### Create the database
+
+Do this on the machine that will run PostgreSQL: the Apelora host, or the other server.
 
 1. Install it, and check that it runs and listens on loopback only (Debian's default):
 
    ```sh
-   apt-get install -y postgresql
+   apt-get update && apt-get install -y postgresql openssl sudo
    systemctl is-active postgresql
    ss -ltnp | grep 5432
    ```
@@ -143,7 +145,7 @@ TLS to PostgreSQL needs `v0.1.0-alpha.13` or newer. Earlier releases cannot encr
 
    Someone who learns the services' password therefore still cannot rewrite the audit trail.
 
-3. Check that both roles can sign in over TCP, as Apelora will:
+3. Check that both roles can sign in over TCP:
 
    ```sh
    PGPASSWORD="$DB_OWNER_PASSWORD" psql -h 127.0.0.1 -U "$DB_OWNER" -d "$DB_NAME" -c 'select current_user;'
@@ -154,6 +156,8 @@ TLS to PostgreSQL needs `v0.1.0-alpha.13` or newer. Earlier releases cannot encr
 
 Keep `DB_OWNER_PASSWORD` and `DB_PASSWORD` in this shell until step 5, which writes them into the environment files. They are not needed anywhere else.
 
+**With PostgreSQL on the Apelora host, go on with [step 3](#3-get-the-programs).** The next section is only for another server.
+
 ### On another server (over TLS)
 
 You need a server certificate for PostgreSQL from your certificate authority, and that authority's certificate. The certificate must:
@@ -162,65 +166,87 @@ You need a server certificate for PostgreSQL from your certificate authority, an
 - be a server certificate, not a certificate authority (`CA:FALSE`, with `serverAuth`);
 - be signed with SHA-256 or stronger, with an RSA key or an ECDSA key on a named curve.
 
-On the PostgreSQL server, as well as steps 2 and 3 above (the paths are for PostgreSQL 17; write 18 for PostgreSQL 18):
+On the PostgreSQL server, in the shell where you [created the database](#create-the-database) (the paths are for PostgreSQL 17; write 18 for PostgreSQL 18):
 
-1. Put the certificate and key where PostgreSQL reads them. Put the server's certificate first in `server.crt`, then any intermediate authorities. The key must belong to `postgres` with mode `0600`, or PostgreSQL refuses to start:
+1. Copy the certificate to this server as `/root/server.crt` and its key as `/root/server.key`. In `server.crt`, the server's own certificate comes first, then any intermediate authorities. Then put both where PostgreSQL reads them. The key must belong to `postgres` with mode `0600`, or PostgreSQL refuses to start:
 
    ```sh
    install -d -m 0750 -o postgres -g postgres /etc/postgresql/tls
-   install -m 0644 -o postgres -g postgres server.crt /etc/postgresql/tls/server.crt
-   install -m 0600 -o postgres -g postgres server.key /etc/postgresql/tls/server.key
+   install -m 0644 -o postgres -g postgres /root/server.crt /etc/postgresql/tls/server.crt
+   install -m 0600 -o postgres -g postgres /root/server.key /etc/postgresql/tls/server.key
+   shred -u /root/server.key
    ```
 
-2. Turn TLS on and listen on the server's private address. In `/etc/postgresql/17/main/postgresql.conf`, set:
+2. Turn TLS on and listen on the server's private address, here `10.0.10.20`:
 
-   ```text
-   listen_addresses = 'localhost,10.0.10.20'
+   ```sh
+   DB_ADDRESS=10.0.10.20
+   cat >/etc/postgresql/17/main/conf.d/apelora.conf <<EOF
+   listen_addresses = 'localhost,$DB_ADDRESS'
    ssl = on
    ssl_cert_file = '/etc/postgresql/tls/server.crt'
    ssl_key_file = '/etc/postgresql/tls/server.key'
+   EOF
    ```
 
-3. Let only the Apelora host in, only over TLS, for this database and its two roles, with password authentication. Add to `/etc/postgresql/17/main/pg_hba.conf`:
+3. Let only the Apelora host in, here `10.0.10.5`. It gets in only over TLS, with a password, and only to this database with its two roles:
 
-   ```text
-   hostssl    apelora    apelora,apelora_service    10.0.10.5/32    scram-sha-256
+   ```sh
+   APELORA_ADDRESS=10.0.10.5
+   echo "hostssl    $DB_NAME    $DB_OWNER,$DB_USER    $APELORA_ADDRESS/32    scram-sha-256" >>/etc/postgresql/17/main/pg_hba.conf
    ```
 
    `hostssl` refuses the same connection without TLS.
 
-4. Restart PostgreSQL, and allow TCP 5432 from the Apelora host only:
+4. Restart PostgreSQL, and check that it listens on both addresses:
 
    ```sh
    systemctl restart postgresql
-   systemctl is-active postgresql
+   systemctl is-active postgresql@17-main
+   ss -ltn | grep 5432
    ```
 
-   Good: `active`. If it is not, `journalctl -u postgresql@17-main -n 20` names the file it could not use.
+   Good: `active`, then `127.0.0.1:5432` and the server's private address. If it is not active, `journalctl -u postgresql@17-main -n 20` names the file it could not use. If this server has a firewall, allow TCP 5432 from the Apelora host only.
+
+5. Show the two passwords. You type them on the Apelora host in step 7:
+
+   ```sh
+   printf '%s\n' "$DB_OWNER_PASSWORD" "$DB_PASSWORD"
+   ```
+
+   The first is the owner's, the second the service role's. Do not keep them in a file here. Clear the screen once step 8 works.
 
 On the Apelora host:
 
-5. Copy your certificate authority's certificate to `/etc/apelora/db-ca.crt`. It is not secret, and the services must be able to read it:
+6. Copy your certificate authority's certificate to this host as `/root/db-ca.crt`. Then put it where the services can read it. It is not secret:
 
    ```sh
-   install -m 0644 -o root -g root db-ca.crt /etc/apelora/db-ca.crt
+   install -m 0644 -o root -g root /root/db-ca.crt /etc/apelora/db-ca.crt
    ```
 
-6. Set the values for step 5 of this page:
+7. Set the values for step 5 of this page. The two passwords are asked for, and not shown while you type:
 
    ```sh
    DB_HOST=db.example.internal
    DB_TLS='?sslmode=verify-full&sslrootcert=/etc/apelora/db-ca.crt'
+   DB_NAME=apelora DB_OWNER=apelora DB_USER=apelora_service
+   read -rs -p "Password of $DB_OWNER: " DB_OWNER_PASSWORD; echo
+   read -rs -p "Password of $DB_USER: " DB_PASSWORD; echo
    ```
 
-7. Check the connection with the same checks Apelora makes (`apt-get install -y postgresql-client`):
+   Keep this shell open until step 5 of this page.
+
+8. Check the connection with the same checks Apelora makes:
 
    ```sh
-   PGPASSWORD="$DB_PASSWORD" psql "host=$DB_HOST dbname=$DB_NAME user=$DB_USER sslmode=verify-full sslrootcert=/etc/apelora/db-ca.crt" \
-     -c 'select ssl, version from pg_stat_ssl where pid = pg_backend_pid();'
+   apt-get install -y postgresql-client
+   for role in "$DB_OWNER:$DB_OWNER_PASSWORD" "$DB_USER:$DB_PASSWORD"; do
+     PGPASSWORD="${role#*:}" psql "host=$DB_HOST dbname=$DB_NAME user=${role%%:*} sslmode=verify-full sslrootcert=/etc/apelora/db-ca.crt" \
+       -c 'select current_user, ssl, version from pg_stat_ssl where pid = pg_backend_pid();'
+   done
    ```
 
-   Good: one row, `t` and `TLSv1.3` (or `TLSv1.2`). An error about the certificate means the services would refuse it too: see [if something goes wrong](#if-something-goes-wrong).
+   Good: one row for `apelora` and one for `apelora_service`, each with `t` and `TLSv1.3` (or `TLSv1.2`). An error about the certificate means the services would refuse it too: see [if something goes wrong](#if-something-goes-wrong).
 
 To survive the loss of this server, add [a standby](database-standby.md) once the installation works.
 
@@ -914,9 +940,16 @@ rm -f /etc/nginx/sites-enabled/apelora.conf && systemctl reload nginx
 rm -f /usr/local/bin/apelora-control-plane /usr/local/bin/apelora-deployment-worker /usr/local/bin/apelora-dns
 rm -rf /srv/apelora /usr/local/share/doc/apelora
 shred -u /etc/apelora/*.key && rm -rf /etc/apelora
-sudo -u postgres psql -c 'DROP DATABASE apelora;' -c 'DROP ROLE IF EXISTS apelora_service;' -c 'DROP ROLE apelora;'    # after a last backup, if you may need the records
 userdel apelora
 ```
+
+Delete Apelora's records, on the machine that runs PostgreSQL. **This cannot be undone:** make a last backup first if you may need them.
+
+```sh
+sudo -u postgres psql -c 'DROP DATABASE apelora;' -c 'DROP ROLE IF EXISTS apelora_service;' -c 'DROP ROLE apelora;'
+```
+
+If that is another server, also delete `/etc/postgresql/17/main/conf.d/apelora.conf` and the `hostssl` line for Apelora in `pg_hba.conf`, and restart PostgreSQL.
 
 Then, on a cluster member, remove Apelora's identities from Incus (`incus config trust list` shows their fingerprints):
 
@@ -974,15 +1007,15 @@ More, with the log lines to look for: [troubleshooting with logs](../runbooks/tr
 
 ## Before you rely on it
 
-- **This page as written, on x86-64:** an automatic test installs the newest published release on a clean Debian 13 virtual machine. The cluster is one Incus server with OVN, and the virtual machine runs on that server, so this is a trial layout, not the recommended one. It types the commands of this page and of the two pages before it, and runs every week and whenever one of the pages changes ([how it works](../development/CI.md#the-installation-guides-as-written)). `v0.1.0-alpha.36` passed: PostgreSQL 17 on the same host, the two database roles, the attestations (checked on another machine), sign-in, preflight apart from the image-mirrors warning, the first application, and [uninstalling](#uninstalling). The certificates were self-signed and the names stood in the hosts file.
+- **This page as written, on x86-64:** an automatic test installs the newest published release on a clean Debian 13 virtual machine. The cluster is one Incus server with OVN, and the virtual machine runs on that server, so this is a trial layout, not the recommended one. It types the commands of this page and of the two pages before it, and runs every week and whenever one of the pages changes ([how it works](../development/CI.md#the-installation-guides-as-written)). `v0.1.0-alpha.36` passed twice, once with PostgreSQL 17 on the Apelora host and once with it [on another server](#on-another-server-over-tls): the two database roles, the attestations (checked on another machine), sign-in, preflight apart from the image-mirrors warning, the first application, and [uninstalling](#uninstalling). The certificates were self-signed and the names stood in the hosts file.
 - **What has run on the lab:** the control plane and worker against the four-server lab. These units, with one environment file (`root:apelora`, `0640`), and the NGINX example were started on one lab member from the October draft release with Debian 13's PostgreSQL 17 (`scripts/test-cluster/install-units.sh`): both units active under `apelora`, health connected to Incus, the Studio and Console answering over TLS through the proxy. CI also parses the units (`systemd-analyze verify`) and the NGINX files (`nginx -t`). Steps 8 to 10 match what the lab's screen test does through the Studio and the Console.
 - **`v0.1.0-alpha.14` on a lab member (11 December 2026):** the published release was installed over that October installation with the same script, as an upgrade: the archives' checksums and attestations checked, the units and NGINX files the same as in the release's install-files archive, the two environment files (`root:root`, `0600`), and one database role that owns the database, so the services applied the schema changes themselves when they started and logged the deprecation warning. Both units ran under `apelora` and reported `0.1.0-alpha.14`; health and readiness answered through the proxy, and the Studio and Console over TLS. `systemctl stop` stopped each service cleanly within a second (exit status 0, the drain in the journal), and each was ready again within a second of `systemctl start`. Nothing was running when they stopped.
 - **A published release, by this page:** `v0.1.0-alpha.12` was installed by following steps 1 to 10 as written on a fresh two-server Debian 13 arm64 trial cluster (virtual machines built with the Incus pages), with Apelora on one of the members, Debian's PostgreSQL 17, the step 3.6 files from the tag's raw URLs, and self-signed trial certificates. The attestations were checked on a workstation. Both units ran under `apelora`, the first administrator signed in to the Console in a browser, preflight passed apart from the image-mirrors warning, NGINX ran as two replicas on two members and answered, and everything came back after both machines restarted. The worker's drop-in kept the admin key out of the worker's reach, and the worker ran normally with it.
 - **Published `v0.1.0-alpha.22` on an ARM64 lab member.** The running programs, systemd units, NGINX files and both sites' entry pages matched the release archives. Both processes ran as `apelora`. Studio and Console each served their own page and reached the API over HTTPS with the lab certificates. This was an existing installation with one database role.
 - **The two database roles:** `migrate`, the service role's rights and the services' start-up checks have run against PostgreSQL 18 on a workstation, with a build from source: the steps 2, 5 and 6.1 commands, `token list` as the service role, and both services started as it. The service role was refused when it tried to delete audit entries or turn off the audit table's protection. A published release has since run with the two roles on Debian's PostgreSQL 17, in the x86-64 test above. Not yet on the lab. [Give the services a role of their own](#give-the-services-a-role-of-their-own) has been checked only in its file edits.
 - **The worker's drop-in** (step 5) ran with `v0.1.0-alpha.16` in a privileged container on a workstation, while writing [harden an Apelora installation](hardening-apelora.md): the admin key was an empty, unreadable file inside the worker's namespace, and a path that does not exist stopped the worker with `226/NAMESPACE`. Not yet on the lab or a production host.
-- **TLS to PostgreSQL:** the control plane and the worker have connected with `verify-full` to PostgreSQL 18 on another address, with a certificate from a private authority, in a test setup on a workstation. A wrong authority and a wrong name were refused.
-- **What has not:** a production host (issue #17): a machine of its own, certificates from a real authority, real DNS names. Also a PostgreSQL server on another host with these units, the control plane's drop-in for older units, a stop while requests or a job are running, and an upgrade on such a host (upgrades, going back and restoring the database have been done on the lab, see [upgrade Apelora](../runbooks/upgrade-apelora.md#before-you-rely-on-it)).
+- **TLS to PostgreSQL:** the control plane and the worker have connected with `verify-full` to PostgreSQL 18 on another address, with a certificate from a private authority, in a test setup on a workstation. A wrong authority and a wrong name were refused. With a published release and these units, both roles have also connected over TLS 1.3 to PostgreSQL 17 on another machine, in the x86-64 test above. That machine was a container on the same server, and its certificate came from an authority made for the test.
+- **What has not:** a production host (issue #17): a machine of its own, certificates from a real authority, real DNS names. Also a database on a physical server of its own, the control plane's drop-in for older units, a stop while requests or a job are running, and an upgrade on such a host (upgrades, going back and restoring the database have been done on the lab, see [upgrade Apelora](../runbooks/upgrade-apelora.md#before-you-rely-on-it)).
 - `"version"` in the health answer, and `--version`, give the release without its `v` from the first release after `v0.1.0-alpha.12`. Earlier releases report `0.0.0`; the release you run is then the `TAG` you installed. A build from source that is not a release reports `0.0.0-dev`.
 - Releases so far are early previews (alpha versions). Treat your first installation as an evaluation and report what you find.
 
