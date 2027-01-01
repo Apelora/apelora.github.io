@@ -202,17 +202,27 @@
   var wanted = new URLSearchParams(window.location.search).get("type");
   if (wanted && TYPES[wanted]) type.value = wanted;
   var status = document.getElementById("form-status");
-  var notice = document.getElementById("form-notice");
   var submit = form.querySelector("button[type=submit]");
-  if (!cfg.endpoint && notice) notice.hidden = false;
+  // With an endpoint the form sends a private message and asks who it is from. Without one, it opens a public discussion.
+  var isPrivate = Boolean(cfg.endpoint);
+  if (isPrivate) {
+    Array.prototype.forEach.call(form.querySelectorAll("[data-mode]"), function (el) { el.hidden = el.getAttribute("data-mode") !== "private"; });
+    submit.querySelector("span").textContent = "Send message";
+  }
+  var LONGEST = 7000; // GitHub refuses longer addresses
+  var discussion = function () {
+    var label = TYPES[type.value] || type.value;
+    return cfg.discussions + "?" + new URLSearchParams({ category: cfg.category, title: label, body: form.elements.message.value.trim() });
+  };
 
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var rules = {
     name: function (v) { return v ? "" : "Enter your name."; },
     email: function (v) { return !v ? "Enter your email address." : EMAIL.test(v) ? "" : "Enter an email address like name@company.com."; },
     type: function (v) { return v ? "" : "Choose what you would like to talk about."; },
-    message: function (v) { return v.length < 10 ? "Tell us a little about your environment or question (at least 10 characters)." : ""; },
+    message: function (v) { return v.length < 10 ? "Tell us a little about your environment or question (at least 10 characters)." : !isPrivate && discussion().length > LONGEST ? "This is too long to hand over to GitHub. Shorten it here; you can add more on GitHub before you post." : ""; },
   };
+  if (!isPrivate) { delete rules.name; delete rules.email; }
   var show = function (kind, title, text, withCopy) {
     status.hidden = false;
     status.className = "status " + kind;
@@ -259,8 +269,13 @@
     var bad = validate();
     if (bad) { bad.focus(); return; }
     if (form.elements.website && form.elements.website.value) return; // a bot filled the hidden field
-    if (!cfg.endpoint) {
-      show("warn", "Not sent", "This form is not connected to a message service yet, so nothing left your browser. Copy your message and send it through one of the channels beside the form.", true);
+    if (!isPrivate) {
+      var url = discussion();
+      window.open(url, "_blank", "noopener");
+      show("warn", "Not posted yet: finish on GitHub", "GitHub opens in a new tab with your message filled in. Check it there and post it.", false);
+      var again = document.createElement("a");
+      again.className = "btn btn-line btn-sm"; again.href = url; again.target = "_blank"; again.rel = "noopener"; again.textContent = "Open it again";
+      status.appendChild(again);
       return;
     }
     busy = true;

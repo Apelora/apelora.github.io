@@ -1,7 +1,7 @@
-<!--page {"title":"Privacy policy","description":"What this website collects about you (nothing by itself), what the contact form sends and to whom, how long it is kept, and your rights.","path":"/privacy/","nav":""} -->
+<!--page {"title":"Privacy policy","description":"What this website collects about you (nothing), how the contact form opens a public discussion on GitHub, and your rights.","path":"/privacy/","nav":""} -->
   <main id="main">
     <section class="page-head" style="padding-bottom:0">
-      <div class="wrap"><h1>Privacy policy</h1><p>This site collects nothing about you by itself. Its contact form is not connected yet and sends nothing; when it is, it will send only what you type into it.</p></div>
+      <div class="wrap"><h1>Privacy policy</h1><p>This site collects nothing about you. Its contact form opens a public discussion on GitHub with your message, and you decide there whether to post it.</p></div>
     </section>
     <section style="padding-top:clamp(24px,4vw,48px)">
       <div class="wrap prose">
@@ -12,12 +12,12 @@
         <ul>
           <li>No cookies, no analytics, no advertising or tracking tools, no fingerprinting, and nothing loaded from other sites: not fonts, scripts, maps, videos or social buttons.</li>
           <li>We ask for no account, no password and no payment on this site.</li>
-          <li>The contact form asks for what we need to reply: your name, your email address, what the message is about and the message. Your organisation is optional.</li>
-          <li>We use what you send only to answer you and, if you ask for one, to prepare a quote. We do not sell it, share it for advertising or add you to a mailing list.</li>
+          <li>The contact form asks what your message is about and for the message. It does not ask for your name or email address.</li>
+          <li>We use what you write to us only to answer you and, if you ask for one, to prepare a quote. We do not sell it, share it for advertising or add you to a mailing list.</li>
         </ul>
 
         <h2 id="who">Who is responsible</h2>
-        <p>Apelora, the open-source project behind Apelora Fabric and the services offered around it, is responsible for what you send through this site. The <a href="/contact/">contact form</a> is not connected yet, and a direct contact address will be added to this page. Until then, ask questions in <a href="https://github.com/Apelora/apelora-fabric/discussions">GitHub Discussions</a>, and report a security problem through a <a href="https://github.com/Apelora/apelora-fabric/security/advisories/new">private security advisory</a>. {{site:operator}}</p>
+        <p>Apelora, the open-source project behind Apelora Fabric and the services offered around it, is responsible for what you send through this site. There is no private contact address yet; one will be added to this page. Until then, use the <a href="/contact/">contact form</a>, which opens a public discussion, or ask in <a href="https://github.com/Apelora/apelora-fabric/discussions">GitHub Discussions</a>, and report a security problem through a <a href="https://github.com/Apelora/apelora-fabric/security/advisories/new">private security advisory</a>. {{site:operator}}</p>
 
         <h2 id="site">What this website collects</h2>
         <p>The pages are static files. They contain no code that records what you do. The site sets no cookies and stores nothing else in your browser; see the <a href="/cookies/">cookie policy</a>. The pages tell your browser not to load anything from another address, so a third-party tool cannot be added by accident. The documentation search runs in your browser against a file served from this site; what you type is not sent anywhere.</p>
@@ -26,20 +26,11 @@
         <p>The site is served by GitHub Pages. Like any web host, GitHub receives technical data when your browser asks for a page, such as your IP address and browser type, and may log it under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>. We do not receive those logs. Links to GitHub, such as the source code, issues and discussions, take you to a service with its own rules; what you post in a public issue or discussion is public.</p>
 
         <h2 id="form">The contact form</h2>
-        <p>The form currently sends nothing: it is not connected to a message service yet, and the page says so. When it is connected, this is what happens.</p>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="What the contact form collects and why"><table>
-          <thead><tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">Required</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Name</th><td>To know who to answer</td><td>Yes</td></tr>
-            <tr><th scope="row">Email address</th><td>To reply to you</td><td>Yes</td></tr>
-            <tr><th scope="row">Organisation</th><td>To understand your environment</td><td>No</td></tr>
-            <tr><th scope="row">What it is about, and the message</th><td>To answer the right question</td><td>Yes</td></tr>
-          </tbody>
-        </table></div>
+        <p>The form sends nothing to us. When you press its button, your browser opens GitHub with the subject and the message you typed in the address, so GitHub receives them at that moment. This website does not keep them.</p>
         <ul>
-          <li><strong>Where it goes.</strong> Your message is sent by a small program we run to an email inbox that we read. The mail provider that runs that inbox handles it for us. The program does not keep the message. It holds your connection's address in memory for up to an hour to stop one sender flooding the form, and does not write it down.</li>
-          <li><strong>Why we may use it.</strong> To answer your enquiry and take steps you ask for before an agreement, such as a quote. This is our legitimate interest in answering people who write to us, and, for a quote, the steps before a contract. You are not asked to tick a box, because the message is something you choose to send.</li>
-          <li><strong>How long we keep it.</strong> As long as it takes to answer you and to deal with any quote or engagement that follows, and as long as the law requires us to keep records of an engagement. If nothing follows, we delete the conversation. You can ask us to delete it at any time.</li>
+          <li><strong>Posting is your step.</strong> GitHub shows you the text as a new discussion. It becomes public only when you post it there, under your GitHub account.</li>
+          <li><strong>Who handles it.</strong> GitHub stores the discussion under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">its privacy statement</a>. You can edit or delete what you posted.</li>
+          <li><strong>What we do with it.</strong> We read it and answer you there. If you ask for a quote, we agree a private way to continue before you share any details.</li>
           <li><strong>Nothing else.</strong> No marketing emails, no newsletter, no sharing with other companies, and no decisions made about you by software.</li>
         </ul>
 
@@ -47,13 +38,13 @@
         <p>Apelora Fabric runs on your own servers. It does not call home, send telemetry or check a licence online; see <a href="/docs/concepts/disconnected/">running without internet access</a>. By default, Incus on your servers downloads each module's image from the upstream image server or registry its module class names. To keep those downloads inside your network, set up <a href="/docs/concepts/disconnected/#3-setting-up-image-mirrors">image mirrors</a> (<code>APELORA_IMAGE_MIRRORS</code>) and allow only them (<code>APELORA_IMAGE_SERVERS=mirrors-only</code>). What it stores about your users stays in your own database.</p>
 
         <h2 id="rights">Your rights</h2>
-        <p>Depending on where you live, you can ask us what we hold about you, correct it, delete it, limit or object to how we use it, and receive it in a usable form. The contact form is not connected yet, and a direct contact address will be added to this page. Until then, start a discussion in <a href="https://github.com/Apelora/apelora-fabric/discussions">GitHub Discussions</a>. Discussions are public, so say only what kind of request it is, without personal details, and we will agree a private way to continue. We answer within {{site:rightsResponse}}. You can also complain to your data protection authority. We do not send your message to anyone beyond the services described above.</p>
+        <p>Depending on where you live, you can ask us what we hold about you, correct it, delete it, limit or object to how we use it, and receive it in a usable form. There is no private contact address yet; one will be added to this page. Until then, start a discussion in <a href="https://github.com/Apelora/apelora-fabric/discussions">GitHub Discussions</a>. Discussions are public, so say only what kind of request it is, without personal details, and we will agree a private way to continue. We answer within {{site:rightsResponse}}. You can also complain to your data protection authority. We do not send your message to anyone beyond the services described above.</p>
 
         <h2 id="children">Children</h2>
         <p>This site is for people who run servers for work. It is not directed at children, and we do not knowingly collect their data.</p>
 
         <h2 id="changes">Changes</h2>
-        <p>If we change what is collected, for example by connecting the contact form, we change this page first and show the date above. Older versions are in the <a href="https://github.com/Apelora/apelora.github.io/commits/main/src/pages/privacy.html">history of the site's repository</a>.</p>
+        <p>If we change what is collected, for example by letting the contact form send private messages, we change this page first and show the date above. Older versions are in the <a href="https://github.com/Apelora/apelora.github.io/commits/main/src/pages/privacy.html">history of the site's repository</a>.</p>
       </div>
     </section>
   </main>
