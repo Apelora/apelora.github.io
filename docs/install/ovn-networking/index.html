@@ -378,7 +378,7 @@ ovn-appctl -t ovn-controller connection-status</code></pre>
 <ol start="6"><li><p><strong>Let every program connect again</strong>, one server at a time. This closes the server's open OVN connections; the programs open new ones within seconds:</p>
 <pre data-lang="sh" tabindex="0"><code>ss -K '( dport = :6641 or dport = :6642 or dport = :6643 or dport = :6644 )'</code></pre>
 <p>Run the check of point 4 before you go to the next server.</p></li></ol>
-<ol start="7"><li><p><strong>Restart Incus</strong>, one server at a time. Instances keep running. Without the restart, Incus goes on trying the old certificates hundreds of times a second. That takes more than one processor core on each server and fills the databases' logs with gigabytes a day.</p>
+<ol start="7"><li><p><strong>Restart Incus</strong>, one server at a time. Instances keep running. Without the restart, Incus goes on trying the old certificates hundreds of times a second. That takes more than one processor core on each server and fills the databases' logs with gigabytes a day. The Incus project has <a href="https://github.com/lxc/incus/issues/4746" rel="noopener">a report of this</a>.</p>
 <pre data-lang="sh" tabindex="0"><code>systemctl restart incus.service
 incus cluster list</code></pre>
 <p>Good: every server is <code>ONLINE</code>. Go to the next server only then.</p></li></ol>
