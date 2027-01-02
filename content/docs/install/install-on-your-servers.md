@@ -55,7 +55,7 @@ Set these in the shell you work in. Each step repeats the ones it needs.
 
 | Variable | Example | What it is, and where it comes from |
 |---|---|---|
-| `TAG` | `v0.1.0-alpha.36` | The release to install: the newest one, as step 3 shows. |
+| `TAG` | `v0.1.0-alpha.37` | The release to install: the newest one, as step 3 shows. |
 | `ARCH` | `aarch64` | The host's processor: `uname -m` prints `x86_64` or `aarch64`. |
 | `INCUS_URL` | `https://10.0.10.11:8443,https://10.0.10.12:8443,https://10.0.10.13:8443` | The API addresses of at least two cluster members, separated by commas ([collect what Apelora needs](apelora-project.md#5-collect-what-apelora-needs)). Apelora talks to one of them at a time and moves to the next when it stops answering. |
 | `CERT_NAME` | `srv1` | The name inside `cluster.crt` (same page). |
@@ -268,9 +268,9 @@ jq -rn --arg p 'p@ss:w/rd' '$p|@uri'        # prints p%40ss%3Aw%2Frd
    echo "$TAG $ARCH"
    ```
 
-   Good, at the time of writing: `v0.1.0-alpha.36 aarch64` (or `x86_64`). With the GitHub CLI, `gh release list --repo Apelora/apelora-fabric --limit 3` shows the same. All releases, with their notes: <https://github.com/Apelora/apelora-fabric/releases>.
+   Good, at the time of writing: `v0.1.0-alpha.37 aarch64` (or `x86_64`). With the GitHub CLI, `gh release list --repo Apelora/apelora-fabric --limit 3` shows the same. All releases, with their notes: <https://github.com/Apelora/apelora-fabric/releases>.
 
-   If `curl` answers `403`, GitHub's hourly limit for your network address is used up: 60 requests without a sign-in, shared by everyone behind that address. If it answers `Failed to connect to api.github.com`, this host cannot reach GitHub's API. In both cases, take the newest tag from the releases page and set it by hand, for example `TAG=v0.1.0-alpha.36`, then run the other two lines. The downloads in step 2 come from `github.com`, which this host must reach.
+   If `curl` answers `403`, GitHub's hourly limit for your network address is used up: 60 requests without a sign-in, shared by everyone behind that address. If it answers `Failed to connect to api.github.com`, this host cannot reach GitHub's API. In both cases, take the newest tag from the releases page and set it by hand, for example `TAG=v0.1.0-alpha.37`, then run the other two lines. The downloads in step 2 come from `github.com`, which this host must reach.
 
 2. **Download** the two services for your processor, the two screens, the install files, and the checksum files:
 
@@ -317,7 +317,7 @@ jq -rn --arg p 'p@ss:w/rd' '$p|@uri'        # prints p%40ss%3Aw%2Frd
    /usr/local/bin/apelora-deployment-worker --version
    ```
 
-   Good: three programs, and each program's name followed by the release without its `v`, for example `apelora-control-plane 0.1.0-alpha.36`. Releases up to `v0.1.0-alpha.12` do not know `--version`: the control plane prints `Error: "unknown arguments: --version"`, and the worker prints a warning that `DATABASE_URL is not set` and stops. Both are harmless, and the `ls` line is the check for those releases.
+   Good: three programs, and each program's name followed by the release without its `v`, for example `apelora-control-plane 0.1.0-alpha.37`. Releases up to `v0.1.0-alpha.12` do not know `--version`: the control plane prints `Error: "unknown arguments: --version"`, and the worker prints a warning that `DATABASE_URL is not set` and stops. Both are harmless, and the `ls` line is the check for those releases.
 
 6. **Install the service units and web server files.** They are in `apelora-install-files-$TAG.tar.gz`, at the same paths as in the source repository. The checksums and the attestations of steps 3 and 4 cover this archive too. **If your `TAG` is `v0.1.0-alpha.12` or earlier**, there is no such archive: skip the next block and use the one for those releases below it.
 
@@ -492,7 +492,7 @@ printf '[Service]\nInaccessiblePaths=/etc/apelora/admin.key\n' >/etc/systemd/sys
    Good:
 
    ```text
-   Applied <n> migration(s), 1 to <m>. The database schema is now at migration <m> (apelora 0.1.0-alpha.36).
+   Applied <n> migration(s), 1 to <m>. The database schema is now at migration <m> (apelora 0.1.0-alpha.37).
    New installation: changes to infrastructure and security need a sign-in with a second factor (access policy administrators-need-a-second-factor). API tokens are exempt.
    Granted the services' privileges to apelora_service: read and write Apelora's tables, append to the audit trail, no schema changes.
    ```
@@ -745,7 +745,7 @@ Do this once. The bundle route needs it.
 1. **Set the values,** with the new release's tag:
 
    ```sh
-   TAG=v0.1.0-alpha.36
+   TAG=v0.1.0-alpha.37
    ARCH=$(uname -m)
    SCRIPTS=/usr/local/lib/apelora/scripts
    BUNDLE=/srv/apelora-releases/apelora-bundle-$TAG-$ARCH.tar.gz
@@ -786,7 +786,7 @@ Do this once. The bundle route needs it.
    BUNDLE=$BUNDLE PREFIX=$PREFIX BACKUP=$BACKUP "$SCRIPTS/ops/upgrade.sh"
    ```
 
-   Good: the steps in order and `version in this bundle: v0.1.0-alpha.36`.
+   Good: the steps in order and `version in this bundle: v0.1.0-alpha.37`.
 7. **Stop the worker, then the control plane:**
 
    ```sh
@@ -801,7 +801,7 @@ Do this once. The bundle route needs it.
    APPLY=1 APELORA_SIGNERS=$APELORA_SIGNERS BUNDLE=$BUNDLE PREFIX=$PREFIX BACKUP=$BACKUP "$SCRIPTS/ops/upgrade.sh"
    ```
 
-   It checks the bundle again, on its own copy, and copies nothing if that check fails. Good: `upgrade: installed v0.1.0-alpha.36 under /usr/local/share/apelora …`.
+   It checks the bundle again, on its own copy, and copies nothing if that check fails. Good: `upgrade: installed v0.1.0-alpha.37 under /usr/local/share/apelora …`.
 9. **Put the programs and the screens in place:**
 
    ```sh
@@ -862,7 +862,7 @@ Do this once. The bundle route needs it.
    echo "${TAG#v}"
    ```
 
-   Good: the same line twice, for example `0.1.0-alpha.36`. The Console shows the same version under **Administration → System**, on the **Apelora control plane** row. A release up to `v0.1.0-alpha.12` always reports `0.0.0`; for those, the `TAG` you installed is the record of the version.
+   Good: the same line twice, for example `0.1.0-alpha.37`. The Console shows the same version under **Administration → System**, on the **Apelora control plane** row. A release up to `v0.1.0-alpha.12` always reports `0.0.0`; for those, the `TAG` you installed is the record of the version.
 
 To go back: stop both, put back the previous programs and screens, restore the database from step 1's backup with the owner's connection (not needed when the previous release keeps working on the upgraded tables, see [going back without a restore](#upgrading-apelora)) ([update without internet access](../runbooks/offline-update.md), section 7), and start them. If the previous release is `v0.1.0-alpha.13` or earlier, first put the owner's `DATABASE_URL` line from `migrate.env` into `apelora.env`, as for the bundle route.
 
@@ -1019,7 +1019,7 @@ More, with the log lines to look for: [troubleshooting with logs](../runbooks/tr
 
 ## Before you rely on it
 
-- **This page as written, on x86-64:** an automatic test installs the newest published release on a clean Debian 13 virtual machine. The cluster is one Incus server with OVN, and the virtual machine runs on that server, so this is a trial layout, not the recommended one. It types the commands of this page and of the two pages before it, and runs every week and whenever one of the pages changes ([how it works](../development/CI.md#the-installation-guides-as-written)). `v0.1.0-alpha.36` passed twice, once with PostgreSQL 17 on the Apelora host and once with it [on another server](#on-another-server-over-tls): the two database roles, the attestations (checked on another machine), sign-in, preflight apart from the image-mirrors warning, the first application, and [uninstalling](#uninstalling). The certificates were self-signed and the names stood in the hosts file.
+- **This page as written, on x86-64:** an automatic test installs the newest published release on a clean Debian 13 virtual machine. The cluster is one Incus server with OVN, and the virtual machine runs on that server, so this is a trial layout, not the recommended one. It types the commands of this page and of the two pages before it, and runs every week and whenever one of the pages changes ([how it works](../development/CI.md#the-installation-guides-as-written)). `v0.1.0-alpha.37` passed twice, once with PostgreSQL 17 on the Apelora host and once with it [on another server](#on-another-server-over-tls): the two database roles, the attestations (checked on another machine), sign-in, preflight apart from the image-mirrors warning, the first application, and [uninstalling](#uninstalling). The certificates were self-signed and the names stood in the hosts file.
 - **What has run on the lab:** the control plane and worker against the four-server lab. These units, with one environment file (`root:apelora`, `0640`), and the NGINX example were started on one lab member from the October draft release with Debian 13's PostgreSQL 17 (`scripts/test-cluster/install-units.sh`): both units active under `apelora`, health connected to Incus, the Studio and Console answering over TLS through the proxy. CI also parses the units (`systemd-analyze verify`) and the NGINX files (`nginx -t`). Steps 8 to 10 match what the lab's screen test does through the Studio and the Console.
 - **`v0.1.0-alpha.14` on a lab member (11 December 2026):** the published release was installed over that October installation with the same script, as an upgrade: the archives' checksums and attestations checked, the units and NGINX files the same as in the release's install-files archive, the two environment files (`root:root`, `0600`), and one database role that owns the database, so the services applied the schema changes themselves when they started and logged the deprecation warning. Both units ran under `apelora` and reported `0.1.0-alpha.14`; health and readiness answered through the proxy, and the Studio and Console over TLS. `systemctl stop` stopped each service cleanly within a second (exit status 0, the drain in the journal), and each was ready again within a second of `systemctl start`. Nothing was running when they stopped.
 - **A published release, by this page:** `v0.1.0-alpha.12` was installed by following steps 1 to 10 as written on a fresh two-server Debian 13 arm64 trial cluster (virtual machines built with the Incus pages), with Apelora on one of the members, Debian's PostgreSQL 17, the step 3.6 files from the tag's raw URLs, and self-signed trial certificates. The attestations were checked on a workstation. Both units ran under `apelora`, the first administrator signed in to the Console in a browser, preflight passed apart from the image-mirrors warning, NGINX ran as two replicas on two members and answered, and everything came back after both machines restarted. The worker's drop-in kept the admin key out of the worker's reach, and the worker ran normally with it.
