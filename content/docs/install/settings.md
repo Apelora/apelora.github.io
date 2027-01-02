@@ -139,6 +139,30 @@ How many days finished jobs (succeeded, failed or cancelled) and their attempts 
 - **If it is wrong:** Not a whole number in that range: the worker refuses to start.
 - **Related:** `APELORA_DB_BACKUP_DIR`
 
+### `APELORA_AUDIT_RETENTION_DAYS`
+
+How many days audit entries stay in the database. `apelora-control-plane audit archive` moves older ones to files, in whole months. Nothing leaves the database until you run that command or start its timer. Read only by that command.
+
+- **Read by:** control plane
+- **Required:** No
+- **Default:** `400`
+- **Allowed values:** `0` keeps them for ever. Otherwise whole days from `30` to `36500`.
+- **Example:** `730`
+- **If it is wrong:** Another value: the command stops and changes nothing.
+- **Related:** `APELORA_AUDIT_ARCHIVE_DIR`
+
+### `APELORA_AUDIT_ARCHIVE_DIR`
+
+Where `apelora-control-plane audit archive` writes the files with old audit entries. Read only by that command, which runs with the database owner's connection, so it belongs in `/etc/apelora/migrate.env`.
+
+- **Read by:** control plane
+- **Required:** To archive audit entries
+- **Default:** None
+- **Allowed values:** The absolute path of an existing directory, on storage that is backed up.
+- **Example:** `/srv/apelora-audit`
+- **If it is wrong:** Missing or not a directory: the command stops and changes nothing.
+- **Related:** `APELORA_AUDIT_RETENTION_DAYS`
+
 ## Incus connection
 
 Apelora reaches Incus only through its REST API, over TLS with client certificates. It uses two Incus identities ([ADR 0003](../adr/0003-incus-identities-and-cluster-join.md)). The *deploy identity* is restricted to Apelora's projects. Both services use it for instances, volumes and networks. The *admin identity* is unrestricted. Only the control plane uses it, for cluster administration such as join tokens and new projects. Without `APELORA_INCUS_URL`, each process uses its own simulated cluster (the *mock provider*), and every page says "Mock".

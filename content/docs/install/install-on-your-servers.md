@@ -380,7 +380,7 @@ Both services read their settings from environment variables, which systemd load
 
 - `/etc/apelora/apelora.env` holds the settings both services read. Both units load it.
 - `/etc/apelora/control-plane.env` holds the settings only the control plane reads, among them the unrestricted admin identity. Only the control plane's unit loads it, so the worker never receives them.
-- `/etc/apelora/migrate.env` holds the database owner's connection, for `apelora-control-plane migrate`. No unit loads it, so the services never receive the owner's password.
+- `/etc/apelora/migrate.env` holds the database owner's connection, for `apelora-control-plane migrate`. Neither service's unit loads it, so the services never receive the owner's password.
 
 systemd reads the files as root before it starts a service. So they belong to `root`, with mode `0600`: the `apelora` account never needs to read them.
 
@@ -940,6 +940,8 @@ rm -rf /usr/local/lib/apelora /var/lib/apelora-upgrade /var/lib/apelora-upgrade-
 ```
 
 If you scheduled [the database backups](../runbooks/apelora-database-backup.md#5-schedule-backups-and-drills), run `systemctl disable --now apelora-db-backup.timer apelora-db-restore-drill.timer`, then delete the four `apelora-db-*` files in `/etc/systemd/system/` and the scripts in `/opt/apelora/ops/`. The backups themselves stay in `/srv/apelora-backups`.
+
+If you scheduled [the audit archive](../runbooks/audit-archive.md), run `systemctl disable --now apelora-audit-archive.timer`, then delete the two `apelora-audit-archive.*` files in `/etc/systemd/system/`. The archived entries stay in their directory.
 
 Then remove Apelora:
 

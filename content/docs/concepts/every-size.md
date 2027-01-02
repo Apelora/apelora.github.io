@@ -311,7 +311,7 @@ Each item is small enough to review on its own. **(N)** marks items needed now, 
 | 6 | Incus event subscription per sector, with the periodic re-check kept. | No |
 | 7 | Per-sector bulkheads and the *unreachable* state, with sectors. | No. Registered sectors are probed and shown as connected or unreachable under Servers → Sectors, but jobs are not yet limited per sector. |
 | 8 | The infrastructure scope tree for roles, with sectors. | No |
-| 9 | Audit partitions, the daily digest and export. Filters came first. This item adds integrity and retention. | Filters and export only: `GET /api/v1/audit` filters by actor, target, action prefix, outcome and time. `GET /api/v1/audit/export` streams CSV or JSON lines and is audited as `audit.exported`. Partitions, the digest and retention are not built. |
+| 9 | Audit partitions, the daily digest and export. Filters came first. This item adds integrity and retention. | Filters and export only: `GET /api/v1/audit` filters by actor, target, action prefix, outcome and time. `GET /api/v1/audit/export` streams CSV or JSON lines and is audited as `audit.exported`. The digest is a chain of seals ([ADR 0031](../adr/0031-the-audit-trail-is-sealed-in-a-chain.md)). Retention is a command that moves old entries to files, without partitions ([ADR 0043](../adr/0043-old-audit-entries-leave-the-database-as-files.md)). |
 | 10 | A log level changed at run time, and the support bundle. | The support bundle only (Administration, permission `support.bundle`). |
 
 ## Status
@@ -320,7 +320,7 @@ The design on this page is only partly built. Built: rules 1, 2, 3, 5 and 8 with
 
 - the Incus event stream, per-sector bulkheads, the infrastructure scope tree, and the regional and global planes with their replication, roll-ups and `traceparent`;
 - the permission cache and its invalidation, and the sign-in settings reload between processes;
-- audit partitions, the daily digest, retention, the archive and write-once export;
+- write-once export of the audit trail;
 - an intermediate certificate authority per region, rate limits shared per region and a security-posture page. Each registered sector already has its own Incus client certificate, named by `APELORA_SECTOR_<NAME>_CLIENT_CERT`;
 - a log level changed at run time, consolidation advice, and backup tiers 2 and 3;
 - a collector module that scrapes what it is cabled to. The catalog's Prometheus module deploys, but it scrapes only itself: a cable to another module's `mon` output opens the network path, and the scrape targets are not written into its configuration;

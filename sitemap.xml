@@ -81,6 +81,7 @@
   <url><loc>https://apelora.github.io/docs/decisions/0040-root-in-a-module-is-a-permission-of-its-own/</loc></url>
   <url><loc>https://apelora.github.io/docs/decisions/0041-readings-of-the-cluster-are-kept-for-seconds/</loc></url>
   <url><loc>https://apelora.github.io/docs/decisions/0042-the-audit-trail-is-sent-to-the-log-collection/</loc></url>
+  <url><loc>https://apelora.github.io/docs/decisions/0043-old-audit-entries-leave-the-database-as-files/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/alerts/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/application-deployment/</loc></url>
@@ -135,6 +136,7 @@
   <url><loc>https://apelora.github.io/docs/runbooks/alerts/</loc></url>
   <url><loc>https://apelora.github.io/docs/runbooks/apelora-database-backup/</loc></url>
   <url><loc>https://apelora.github.io/docs/runbooks/api-outage/</loc></url>
+  <url><loc>https://apelora.github.io/docs/runbooks/audit-archive/</loc></url>
   <url><loc>https://apelora.github.io/docs/runbooks/backups-and-upgrades/</loc></url>
   <url><loc>https://apelora.github.io/docs/runbooks/certificates/</loc></url>
   <url><loc>https://apelora.github.io/docs/runbooks/deploy-identity/</loc></url>

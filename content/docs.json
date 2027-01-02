@@ -90,6 +90,7 @@
       "runbooks/security-incident",
       "runbooks/tenancy-quotas",
       "runbooks/apelora-database-backup",
+      "runbooks/audit-archive",
       "runbooks/upgrade-apelora",
       "runbooks/offline-update",
       {
@@ -167,7 +168,8 @@
       "adr/0039-packages-and-files-inside-modules",
       "adr/0040-root-in-a-module-is-a-permission-of-its-own",
       "adr/0041-readings-of-the-cluster-are-kept-for-seconds",
-      "adr/0042-the-audit-trail-is-sent-to-the-log-collection"
+      "adr/0042-the-audit-trail-is-sent-to-the-log-collection",
+      "adr/0043-old-audit-entries-leave-the-database-as-files"
     ],
     "contribute": [
       "development/TEST-CLUSTER",
@@ -462,6 +464,7 @@
     "runbooks/access-revocation": "Revoke someone's access, then check what they did since.",
     "runbooks/alerts": "What each alert means and what to do about it.",
     "runbooks/apelora-database-backup": "Back up and restore Apelora's own database, with a restore drill.",
+    "runbooks/audit-archive": "Move old audit entries from the database to files, one for each month, and check those files.",
     "runbooks/api-outage": "What still works when the control plane or the worker is down, and how to bring them back.",
     "runbooks/certificates": "Rotate the certificates Apelora uses to reach Incus.",
     "runbooks/deploy-identity": "The deploy identity cannot see its project: symptoms and fixes.",

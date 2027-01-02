@@ -665,6 +665,8 @@ Apelora writes every change and every refusal to its audit trail, in the same tr
 
    Good: the same answer as in step 6. After you restored the database from a backup, newer seals from the log no longer match: use one from before the backup.
 
+8. **Decide how long entries stay in the database.** Apelora keeps them for ever unless you set up the archive. It moves entries older than 400 days, or the period you choose, to files that can be checked against the seals: [archive old audit entries](../runbooks/audit-archive.md).
+
 ## 9. Backups of the database
 
 Follow [back up and restore Apelora's own database](../runbooks/apelora-database-backup.md). For a hardened installation, these points matter:

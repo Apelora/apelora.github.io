@@ -2,7 +2,7 @@
 title: Update Apelora without internet access
 section: runbooks
 slug: offline-update
-order: 22
+order: 23
 label: 
 source: docs/runbooks/offline-update.md
 summary: Use this page to move an installation that has no internet access to a new Apelora release. You check a release's signed upgrade bundle that was carried in on approved media, back up the database,…

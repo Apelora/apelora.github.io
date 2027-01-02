@@ -294,7 +294,9 @@ The worker adds a seal over new audit entries every ten minutes, and checks all 
 3. Compare those entries with a copy from before: the worker's log in your log collection (`outbox: message` lines), an export of the audit trail, or an older database backup.
 4. Find out who could sign in to PostgreSQL as the owner or a superuser since then. Change those passwords.
 
-If somebody removed entries on purpose, for example to delete old ones, the seals show that too. The alert lasts, because the trail stays altered: silence it once you know the reason. The check stops at the first mismatch, so it says nothing about later entries.
+Entries that left through [the archive](audit-archive.md) do not raise this alert. If it came right after you went back to an older release, that release may not know of archives: install the newer one again.
+
+If somebody removed entries in another way, for example to delete old ones, the seals show that too. The alert lasts, because the trail stays altered: silence it once you know the reason. The check stops at the first mismatch, so it says nothing about later entries.
 
 The rule is **Not set up** until a worker of a release with seals has run its first check, right after it starts.
 

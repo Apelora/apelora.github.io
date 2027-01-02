@@ -132,7 +132,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "jobId": "b07103ba-23b6-4bbf-9a3c-e24ad372eb0d",
+  "jobId": "f514778e-ce2c-4d17-aa5a-3f71004f213c",
   "created": true
 }
 ```
@@ -191,7 +191,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "jobId": "0b1fc5bd-f29a-4cb3-9ad4-31c3be658fe3",
+  "jobId": "f718de35-0168-44e0-9b74-c6c551dd87b5",
   "created": true
 }
 ```
@@ -254,7 +254,7 @@ Content-Type: `application/json`.
 {
   "source": {
     "provider": "mock",
-    "observedAt": "2026-12-27T11:08:30.034606Z"
+    "observedAt": "2027-01-02T13:59:35.295461Z"
   },
   "plan": {
     "instance": "mock-web-01",
@@ -345,7 +345,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "jobId": "25e01b39-6cff-4f0d-afd6-3faec74117f7",
+  "jobId": "026def65-9c0d-478f-9b5f-0fc9cb7d3226",
   "created": true
 }
 ```
@@ -419,7 +419,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "jobId": "6f4d7175-7d38-4d41-b8e2-32d2639775c1",
+  "jobId": "a285f5ae-8d12-4023-9bd5-18ca1ede3352",
   "created": true
 }
 ```
@@ -485,7 +485,7 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "0a6b5cf1-40ac-4714-a86a-7a6e32370769",
+      "id": "06c75474-491e-4b06-8fe9-ad37dbe63f64",
       "kind": "instance.create",
       "status": "pending",
       "attempts": 0,
@@ -493,7 +493,62 @@ Content-Type: `application/json`.
       "lastError": null,
       "incusOperation": null,
       "incusOperations": [],
-      "requestId": "d6799c63-050c-4491-8d09-286422f738a8",
+      "requestId": "8166fd7e-3d9c-4e5d-ab81-3c8c086452ed",
+      "request": {
+        "architectures": [
+          "x86_64",
+          "aarch64"
+        ],
+        "config": {
+          "environment.APELORA_SERVICE_CACHE_01": "shop-cache-01",
+          "environment.APELORA_SERVICE_DB_01": "shop-db-01",
+          "limits.cpu": "1",
+          "limits.memory": "512MiB"
+        },
+        "kind": "container",
+        "name": "shop-web-01",
+        "owner": {
+          "application": "shop",
+          "module": "web-01",
+          "replica": 1
+        },
+        "profiles": [],
+        "project": "shop-prod",
+        "source": {
+          "alias": "library/nginx@sha256:eb1c896deef834f4e056829fd6dadac8305501f16cc71ba65fb252c8d0aa168e",
+          "protocol": "oci",
+          "server": "https://docker.io"
+        },
+        "start": true
+      },
+      "createdAt": "2027-01-02T13:59:35.167836Z",
+      "updatedAt": "2027-01-02T13:59:35.167836Z",
+      "queuedBy": "token:docs-verifier",
+      "retryOf": null,
+      "retriedBy": null,
+      "cancelRequestedAt": null,
+      "cancelRequestedBy": null,
+      "actions": {
+        "retry": {
+          "allowed": false,
+          "reason": "Only failed jobs can be retried."
+        },
+        "cancel": {
+          "allowed": true,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "5bbd124c-a0af-40a9-8b9b-c7ffd953277f",
+      "kind": "instance.create",
+      "status": "pending",
+      "attempts": 0,
+      "maxAttempts": 5,
+      "lastError": null,
+      "incusOperation": null,
+      "incusOperations": [],
+      "requestId": "8166fd7e-3d9c-4e5d-ab81-3c8c086452ed",
       "request": {
         "architectures": [
           "x86_64",
@@ -529,71 +584,8 @@ Content-Type: `application/json`.
           }
         ]
       },
-      "createdAt": "2026-12-27T11:08:29.825472Z",
-      "updatedAt": "2026-12-27T11:08:29.825472Z",
-      "queuedBy": "token:docs-verifier",
-      "retryOf": null,
-      "retriedBy": null,
-      "cancelRequestedAt": null,
-      "cancelRequestedBy": null,
-      "actions": {
-        "retry": {
-          "allowed": false,
-          "reason": "Only failed jobs can be retried."
-        },
-        "cancel": {
-          "allowed": true,
-          "reason": null
-        }
-      }
-    },
-    {
-      "id": "47f04b0f-424e-4b96-adbc-313daa9c7495",
-      "kind": "instance.create",
-      "status": "pending",
-      "attempts": 0,
-      "maxAttempts": 5,
-      "lastError": null,
-      "incusOperation": null,
-      "incusOperations": [],
-      "requestId": "d6799c63-050c-4491-8d09-286422f738a8",
-      "request": {
-        "architectures": [
-          "x86_64",
-          "aarch64"
-        ],
-        "config": {
-          "limits.cpu": "1",
-          "limits.memory": "1GiB"
-        },
-        "kind": "container",
-        "name": "shop-cache-01",
-        "owner": {
-          "application": "shop",
-          "module": "cache-01",
-          "replica": 1
-        },
-        "profiles": [],
-        "project": "shop-prod",
-        "source": {
-          "alias": "debian/13",
-          "protocol": "simplestreams",
-          "server": "https://images.linuxcontainers.org"
-        },
-        "start": true,
-        "volumes": [
-          {
-            "class": "data-local",
-            "content": "filesystem",
-            "name": "cache",
-            "path": "/var/cache/shop",
-            "pool": "mock-local",
-            "sizeMib": 2048
-          }
-        ]
-      },
-      "createdAt": "2026-12-27T11:08:29.825472Z",
-      "updatedAt": "2026-12-27T11:08:29.825472Z",
+      "createdAt": "2027-01-02T13:59:35.167836Z",
+      "updatedAt": "2027-01-02T13:59:35.167836Z",
       "queuedBy": "token:docs-verifier",
       "retryOf": null,
       "retriedBy": null,
@@ -641,7 +633,7 @@ A queued job and its progress. Needs `read-inventory`.
 **Example request.** Replace sample names, IDs and body values with resources and settings from your installation.
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/jobs/fee230e2-ed58-4a78-8bdd-3bee120ff2c6" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/jobs/06c75474-491e-4b06-8fe9-ad37dbe63f64" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -649,7 +641,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/jobs/fee230e2-ed58-4a78-8b
 **TypeScript:**
 
 ```ts
-const result = await client.request("job", { params: { id: "fee230e2-ed58-4a78-8bdd-3bee120ff2c6" } });
+const result = await client.request("job", { params: { id: "06c75474-491e-4b06-8fe9-ad37dbe63f64" } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -660,7 +652,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "fee230e2-ed58-4a78-8bdd-3bee120ff2c6",
+  "id": "06c75474-491e-4b06-8fe9-ad37dbe63f64",
   "kind": "instance.create",
   "status": "succeeded",
   "attempts": 1,
@@ -670,7 +662,7 @@ Content-Type: `application/json`.
   "incusOperations": [
     "00000000-0000-4000-8000-000000000002"
   ],
-  "requestId": "d6799c63-050c-4491-8d09-286422f738a8",
+  "requestId": "8166fd7e-3d9c-4e5d-ab81-3c8c086452ed",
   "request": {
     "architectures": [
       "x86_64",
@@ -698,8 +690,8 @@ Content-Type: `application/json`.
     },
     "start": true
   },
-  "createdAt": "2026-12-27T11:08:29.825472Z",
-  "updatedAt": "2026-12-27T11:08:30.478808Z",
+  "createdAt": "2027-01-02T13:59:35.167836Z",
+  "updatedAt": "2027-01-02T13:59:35.718625Z",
   "queuedBy": "token:docs-verifier",
   "retryOf": null,
   "retriedBy": null,
@@ -747,7 +739,7 @@ Cancels a job. A waiting job with nothing in flight is cancelled at once (`cance
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/jobs/a27494de-7290-4333-9bbb-ff868483cc8b/cancel" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/jobs/938125f1-14c0-4dbc-9042-568bef76bf23/cancel" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -755,7 +747,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/jobs/a27494de-7290-4333-9
 **TypeScript:**
 
 ```ts
-const result = await client.request("cancel_job", { params: { id: "a27494de-7290-4333-9bbb-ff868483cc8b" } });
+const result = await client.request("cancel_job", { params: { id: "938125f1-14c0-4dbc-9042-568bef76bf23" } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -768,7 +760,7 @@ Content-Type: `application/json`.
 {
   "outcome": "cancelled",
   "job": {
-    "id": "a27494de-7290-4333-9bbb-ff868483cc8b",
+    "id": "938125f1-14c0-4dbc-9042-568bef76bf23",
     "kind": "instance.create",
     "status": "cancelled",
     "attempts": 0,
@@ -776,7 +768,7 @@ Content-Type: `application/json`.
     "lastError": null,
     "incusOperation": null,
     "incusOperations": [],
-    "requestId": "60bc7a1c-b82c-40c1-b803-21877e919d20",
+    "requestId": "efb4864c-9c7a-4476-9664-9f56dd4cefce",
     "request": {
       "architectures": [
         "x86_64"
@@ -796,12 +788,12 @@ Content-Type: `application/json`.
       },
       "start": true
     },
-    "createdAt": "2026-12-27T11:08:29.978695Z",
-    "updatedAt": "2026-12-27T11:08:29.987964Z",
+    "createdAt": "2027-01-02T13:59:35.257349Z",
+    "updatedAt": "2027-01-02T13:59:35.26369Z",
     "queuedBy": "token:docs-verifier",
     "retryOf": null,
     "retriedBy": null,
-    "cancelRequestedAt": "2026-12-27T11:08:29.987964Z",
+    "cancelRequestedAt": "2027-01-02T13:59:35.26369Z",
     "cancelRequestedBy": "token:docs-verifier",
     "actions": {
       "retry": {
@@ -845,7 +837,7 @@ A job with its attempts (worker, timings, outcome, error and the Incus operation
 **Example request.** Replace sample names, IDs and body values with resources and settings from your installation.
 
 ```sh
-curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/jobs/fee230e2-ed58-4a78-8bdd-3bee120ff2c6/detail" \
+curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/jobs/06c75474-491e-4b06-8fe9-ad37dbe63f64/detail" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -853,7 +845,7 @@ curl --fail-with-body -sS -X GET "$APELORA_URL/api/v1/jobs/fee230e2-ed58-4a78-8b
 **TypeScript:**
 
 ```ts
-const result = await client.request("job_detail", { params: { id: "fee230e2-ed58-4a78-8bdd-3bee120ff2c6" } });
+const result = await client.request("job_detail", { params: { id: "06c75474-491e-4b06-8fe9-ad37dbe63f64" } });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -865,7 +857,7 @@ Content-Type: `application/json`.
 ```json
 {
   "job": {
-    "id": "fee230e2-ed58-4a78-8bdd-3bee120ff2c6",
+    "id": "06c75474-491e-4b06-8fe9-ad37dbe63f64",
     "kind": "instance.create",
     "status": "succeeded",
     "attempts": 1,
@@ -875,7 +867,7 @@ Content-Type: `application/json`.
     "incusOperations": [
       "00000000-0000-4000-8000-000000000002"
     ],
-    "requestId": "d6799c63-050c-4491-8d09-286422f738a8",
+    "requestId": "8166fd7e-3d9c-4e5d-ab81-3c8c086452ed",
     "request": {
       "architectures": [
         "x86_64",
@@ -903,8 +895,8 @@ Content-Type: `application/json`.
       },
       "start": true
     },
-    "createdAt": "2026-12-27T11:08:29.825472Z",
-    "updatedAt": "2026-12-27T11:08:30.478808Z",
+    "createdAt": "2027-01-02T13:59:35.167836Z",
+    "updatedAt": "2027-01-02T13:59:35.718625Z",
     "queuedBy": "token:docs-verifier",
     "retryOf": null,
     "retriedBy": null,
@@ -923,14 +915,14 @@ Content-Type: `application/json`.
   },
   "application": "shop",
   "target": "shop-prod/shop-web-01",
-  "startedAt": "2026-12-27T11:08:30.453633Z",
-  "finishedAt": "2026-12-27T11:08:30.478808Z",
+  "startedAt": "2027-01-02T13:59:35.68787Z",
+  "finishedAt": "2027-01-02T13:59:35.718625Z",
   "attempts": [
     {
       "attempt": 1,
       "worker": "docs-worker",
-      "startedAt": "2026-12-27T11:08:30.453633Z",
-      "endedAt": "2026-12-27T11:08:30.478808Z",
+      "startedAt": "2027-01-02T13:59:35.68787Z",
+      "endedAt": "2027-01-02T13:59:35.718625Z",
       "outcome": "succeeded",
       "error": null,
       "incusOperations": [
@@ -940,20 +932,20 @@ Content-Type: `application/json`.
   ],
   "linked": [
     {
-      "id": "0a6b5cf1-40ac-4714-a86a-7a6e32370769",
+      "id": "5bbd124c-a0af-40a9-8b9b-c7ffd953277f",
       "kind": "instance.create",
       "status": "succeeded",
       "relation": "same-request",
       "target": "shop-prod/shop-db-01",
-      "createdAt": "2026-12-27T11:08:29.825472Z"
+      "createdAt": "2027-01-02T13:59:35.167836Z"
     },
     {
-      "id": "47f04b0f-424e-4b96-adbc-313daa9c7495",
+      "id": "e260fa80-4818-4d92-9bcb-764113e06781",
       "kind": "instance.create",
       "status": "succeeded",
       "relation": "same-request",
       "target": "shop-prod/shop-cache-01",
-      "createdAt": "2026-12-27T11:08:29.825472Z"
+      "createdAt": "2027-01-02T13:59:35.167836Z"
     }
   ],
   "safePoints": "Only before the instance is created. Once it exists, its volumes are attached and it is started, so a cancelled create never leaves a half-built instance. Its extra packages may be left out: the next deployment installs them."
@@ -992,7 +984,7 @@ This request can change state. Check permissions, prerequisites and any required
 ```sh
 # Generate once per distinct change; keep this value when retrying.
 IDEMPOTENCY_KEY=$(uuidgen)
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/jobs/407cca3d-798b-4bd3-829e-cbd804a17d67/retry" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/jobs/08abab8b-10d0-4a8b-85b5-a3d79dea2613/retry" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Idempotency-Key: $IDEMPOTENCY_KEY"
@@ -1001,7 +993,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/jobs/407cca3d-798b-4bd3-8
 **TypeScript:**
 
 ```ts
-const result = await client.request("retry_job", { params: { id: "407cca3d-798b-4bd3-829e-cbd804a17d67" }, idempotencyKey: newIdempotencyKey() });
+const result = await client.request("retry_job", { params: { id: "08abab8b-10d0-4a8b-85b5-a3d79dea2613" }, idempotencyKey: newIdempotencyKey() });
 ```
 
 **Response `202`** — Accepted: the work is queued; the response says how to follow it..
@@ -1012,7 +1004,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "jobId": "bca22951-9a46-4d0e-93a5-c5ef4f9d8301",
+  "jobId": "59b5ba72-286c-4002-b5a2-443c9801dc51",
   "created": true
 }
 ```

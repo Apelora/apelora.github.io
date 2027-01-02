@@ -62,7 +62,7 @@ costs one small row, only when there are new entries.
   a second format, told apart by the text the first digest starts from.
 - Retention has to keep the chain checkable: an archive must take whole seals, and the check must be
   able to start after the last archived one. Pseudonymisation must not change a sealed entry in
-  place. Neither is built.
+  place. Retention follows this ([ADR 0043](0043-old-audit-entries-leave-the-database-as-files.md)). Pseudonymisation is not built.
 
 ## Alternatives considered
 

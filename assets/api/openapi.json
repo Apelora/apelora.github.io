@@ -25502,6 +25502,13 @@
           "items"
         ],
         "properties": {
+          "archivedUpTo": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "RFC 3339: when the newest archived event was written. It and the older ones are in files\noutside Apelora; absent when nothing was archived."
+          },
           "items": {
             "type": "array",
             "items": {

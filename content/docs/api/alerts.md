@@ -65,7 +65,7 @@ Content-Type: `application/json`.
       "id": 3,
       "rule": "certificate-expiry-urgent",
       "title": "A certificate expires within a week",
-      "subject": "ca-bundle-a6b58bb5ed2f",
+      "subject": "ca-bundle-224cb67b447c",
       "severity": "critical",
       "state": "firing",
       "summary": "Trusted authority (trust bundle) (CN=Documentation run) expires in 0 days",
@@ -73,9 +73,9 @@ Content-Type: `application/json`.
       "threshold": 7,
       "comparison": "at-most",
       "unit": "days left",
-      "startedAt": "2026-12-27T11:08:30.436787Z",
-      "firedAt": "2026-12-27T11:08:30.436787Z",
-      "lastSeenAt": "2026-12-27T11:08:45.599086Z",
+      "startedAt": "2027-01-02T13:59:35.692945Z",
+      "firedAt": "2027-01-02T13:59:35.692945Z",
+      "lastSeenAt": "2027-01-02T13:59:50.813072Z",
       "resolvedAt": null,
       "clearingSince": null,
       "acknowledged": null,
@@ -86,7 +86,7 @@ Content-Type: `application/json`.
       "id": 2,
       "rule": "certificate-expiry",
       "title": "A certificate expires soon",
-      "subject": "ca-bundle-a6b58bb5ed2f",
+      "subject": "ca-bundle-224cb67b447c",
       "severity": "warning",
       "state": "firing",
       "summary": "Trusted authority (trust bundle) (CN=Documentation run) expires in 0 days",
@@ -94,9 +94,9 @@ Content-Type: `application/json`.
       "threshold": 30,
       "comparison": "at-most",
       "unit": "days left",
-      "startedAt": "2026-12-27T11:08:30.436787Z",
-      "firedAt": "2026-12-27T11:08:30.436787Z",
-      "lastSeenAt": "2026-12-27T11:08:45.599086Z",
+      "startedAt": "2027-01-02T13:59:35.692945Z",
+      "firedAt": "2027-01-02T13:59:35.692945Z",
+      "lastSeenAt": "2027-01-02T13:59:50.813072Z",
       "resolvedAt": null,
       "clearingSince": null,
       "acknowledged": null,
@@ -112,10 +112,10 @@ Content-Type: `application/json`.
     "needsAttention": 3
   },
   "evaluator": {
-    "lastPassAt": "2026-12-27T11:08:45.599086Z",
+    "lastPassAt": "2027-01-02T13:59:50.813072Z",
     "everySecs": 5,
     "worker": "docs-worker",
-    "durationSecs": 0.050340291,
+    "durationSecs": 0.028896292,
     "stale": false,
     "message": "Evaluated every 5 s by docs-worker."
   },
@@ -195,7 +195,7 @@ Content-Type: `application/json`.
   "id": 3,
   "rule": "certificate-expiry-urgent",
   "title": "A certificate expires within a week",
-  "subject": "ca-bundle-a6b58bb5ed2f",
+  "subject": "ca-bundle-224cb67b447c",
   "severity": "critical",
   "state": "firing",
   "summary": "Trusted authority (trust bundle) (CN=Documentation run) expires in 0 days",
@@ -203,15 +203,15 @@ Content-Type: `application/json`.
   "threshold": 7,
   "comparison": "at-most",
   "unit": "days left",
-  "startedAt": "2026-12-27T11:08:30.436787Z",
-  "firedAt": "2026-12-27T11:08:30.436787Z",
-  "lastSeenAt": "2026-12-27T11:08:45.599086Z",
+  "startedAt": "2027-01-02T13:59:35.692945Z",
+  "firedAt": "2027-01-02T13:59:35.692945Z",
+  "lastSeenAt": "2027-01-02T13:59:50.813072Z",
   "resolvedAt": null,
   "clearingSince": null,
   "acknowledged": {
     "by": "token:docs-verifier",
     "byName": "docs-verifier",
-    "at": "2026-12-27T11:08:47.463098Z",
+    "at": "2027-01-02T13:59:52.016042Z",
     "note": "Looking into the failed job"
   },
   "silencedBy": null,
@@ -264,7 +264,7 @@ Content-Type: `application/json`.
 {
   "items": [
     {
-      "id": "ccbea324-99ae-41b6-8480-32c3531629e3",
+      "id": "243a544c-bdce-4b6f-a4eb-2e49fed3dcca",
       "name": "On-call webhook",
       "kind": "webhook",
       "host": "hooks.example.invalid",
@@ -278,9 +278,9 @@ Content-Type: `application/json`.
         "lastError": null,
         "lastDeliveredAt": null
       },
-      "createdAt": "2026-12-27T11:08:30.215486Z",
+      "createdAt": "2027-01-02T13:59:35.445261Z",
       "createdBy": "token:docs-verifier",
-      "updatedAt": "2026-12-27T11:08:30.221959Z"
+      "updatedAt": "2027-01-02T13:59:35.452831Z"
     }
   ],
   "secretPrefix": "APELORA_ALERT_SECRET_",
@@ -361,7 +361,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "ccbea324-99ae-41b6-8480-32c3531629e3",
+  "id": "243a544c-bdce-4b6f-a4eb-2e49fed3dcca",
   "name": "On-call webhook",
   "kind": "webhook",
   "host": "hooks.example.invalid",
@@ -375,9 +375,9 @@ Content-Type: `application/json`.
     "lastError": null,
     "lastDeliveredAt": null
   },
-  "createdAt": "2026-12-27T11:08:30.215486Z",
+  "createdAt": "2027-01-02T13:59:35.445261Z",
   "createdBy": "token:docs-verifier",
-  "updatedAt": "2026-12-27T11:08:30.215486Z"
+  "updatedAt": "2027-01-02T13:59:35.445261Z"
 }
 ```
 
@@ -430,7 +430,7 @@ Changes a webhook channel. Needs `alert.configure`; audited as `alert.channel.up
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/alerts/channels/ccbea324-99ae-41b6-8480-32c3531629e3" \
+curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/alerts/channels/243a544c-bdce-4b6f-a4eb-2e49fed3dcca" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \
@@ -440,7 +440,7 @@ curl --fail-with-body -sS -X PUT "$APELORA_URL/api/v1/alerts/channels/ccbea324-9
 **TypeScript:**
 
 ```ts
-const result = await client.request("update_alert_channel", { params: { id: "ccbea324-99ae-41b6-8480-32c3531629e3" }, body /* the request body above */ });
+const result = await client.request("update_alert_channel", { params: { id: "243a544c-bdce-4b6f-a4eb-2e49fed3dcca" }, body /* the request body above */ });
 ```
 
 **Response `200`** — Done; the response holds the result..
@@ -451,7 +451,7 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "ccbea324-99ae-41b6-8480-32c3531629e3",
+  "id": "243a544c-bdce-4b6f-a4eb-2e49fed3dcca",
   "name": "On-call webhook",
   "kind": "webhook",
   "host": "hooks.example.invalid",
@@ -465,9 +465,9 @@ Content-Type: `application/json`.
     "lastError": null,
     "lastDeliveredAt": null
   },
-  "createdAt": "2026-12-27T11:08:30.215486Z",
+  "createdAt": "2027-01-02T13:59:35.445261Z",
   "createdBy": "token:docs-verifier",
-  "updatedAt": "2026-12-27T11:08:30.221959Z"
+  "updatedAt": "2027-01-02T13:59:35.452831Z"
 }
 ```
 
@@ -501,14 +501,14 @@ Deletes a webhook channel; messages still waiting for it are dropped by the rela
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/alerts/channels/ccbea324-99ae-41b6-8480-32c3531629e3" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/alerts/channels/243a544c-bdce-4b6f-a4eb-2e49fed3dcca" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("delete_alert_channel", { params: { id: "ccbea324-99ae-41b6-8480-32c3531629e3" } });
+await client.request("delete_alert_channel", { params: { id: "243a544c-bdce-4b6f-a4eb-2e49fed3dcca" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.
@@ -542,7 +542,7 @@ Queues a test notification for one channel through the same outbox path as real 
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/alerts/channels/ccbea324-99ae-41b6-8480-32c3531629e3/test" \
+curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/alerts/channels/243a544c-bdce-4b6f-a4eb-2e49fed3dcca/test" \
   -H "Authorization: Bearer $APELORA_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -550,7 +550,7 @@ curl --fail-with-body -sS -X POST "$APELORA_URL/api/v1/alerts/channels/ccbea324-
 **TypeScript:**
 
 ```ts
-const result = await client.request("test_alert_channel", { params: { id: "ccbea324-99ae-41b6-8480-32c3531629e3" } });
+const result = await client.request("test_alert_channel", { params: { id: "243a544c-bdce-4b6f-a4eb-2e49fed3dcca" } });
 ```
 
 **Response `202`** — Accepted: the work is queued; the response says how to follow it..
@@ -695,7 +695,7 @@ Content-Type: `application/json`.
       "sourceState": "ok",
       "firing": 1,
       "runbook": "alerts.md#jobs-are-failing",
-      "updatedAt": "2026-12-27T11:08:30.250531Z",
+      "updatedAt": "2027-01-02T13:59:35.480926Z",
       "updatedBy": "token:docs-verifier"
     },
     {
@@ -830,7 +830,7 @@ Content-Type: `application/json`.
   "sourceState": "unknown",
   "firing": 0,
   "runbook": "alerts.md#jobs-are-failing",
-  "updatedAt": "2026-12-27T11:08:30.250531Z",
+  "updatedAt": "2027-01-02T13:59:35.480926Z",
   "updatedBy": "token:docs-verifier"
 }
 ```
@@ -898,12 +898,12 @@ Content-Type: `application/json`.
 
 ```json
 {
-  "id": "fc1ff6c8-73ad-4b97-b7ea-cea378f193ab",
+  "id": "04beb6a6-98b7-4fb6-80e2-087a111ec678",
   "rule": "backup-age",
   "ruleTitle": "A backup is overdue",
   "subject": null,
-  "startsAt": "2026-12-27T11:08:30.265222Z",
-  "endsAt": "2026-12-27T13:08:30.265222Z",
+  "startsAt": "2027-01-02T13:59:35.496417Z",
+  "endsAt": "2027-01-02T15:59:35.496417Z",
   "note": "Backup pool maintenance tonight",
   "createdBy": "token:docs-verifier",
   "createdByName": "docs-verifier"
@@ -938,14 +938,14 @@ Ends a silence now. Needs `alert.respond`; audited as `alert.silence.end`. 404 w
 This request can change state. Check permissions, prerequisites and any required approval before running it.
 
 ```sh
-curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/alerts/silences/fc1ff6c8-73ad-4b97-b7ea-cea378f193ab" \
+curl --fail-with-body -sS -X DELETE "$APELORA_URL/api/v1/alerts/silences/04beb6a6-98b7-4fb6-80e2-087a111ec678" \
   -H "Authorization: Bearer $APELORA_TOKEN"
 ```
 
 **TypeScript:**
 
 ```ts
-await client.request("end_alert_silence", { params: { id: "fc1ff6c8-73ad-4b97-b7ea-cea378f193ab" } });
+await client.request("end_alert_silence", { params: { id: "04beb6a6-98b7-4fb6-80e2-087a111ec678" } });
 ```
 
 **Response `204`** — Done; nothing is returned., with no body.

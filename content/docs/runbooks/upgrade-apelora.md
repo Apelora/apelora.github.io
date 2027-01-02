@@ -2,7 +2,7 @@
 title: Upgrade Apelora
 section: runbooks
 slug: upgrade-apelora
-order: 21
+order: 22
 label: 
 source: docs/runbooks/upgrade-apelora.md
 summary: Use this page to move Apelora to a newer release with one command, or to let the host do it every night. It is for the administrator of an installation made with the install…

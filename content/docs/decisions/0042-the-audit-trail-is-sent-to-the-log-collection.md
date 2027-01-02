@@ -46,4 +46,4 @@ out the entry's detail, and nobody notices when the forwarding stops.
   rather than being dropped.
 - Entries from before the address was set were delivered to the log already and are not sent. An export
   covers them.
-- Retention with archives, and pseudonymisation, are still to be decided in B6.
+- Retention with archives is [ADR 0043](0043-old-audit-entries-leave-the-database-as-files.md). Pseudonymisation is still to be decided in B6.

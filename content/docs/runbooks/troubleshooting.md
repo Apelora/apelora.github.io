@@ -243,7 +243,7 @@ Only with `APELORA_CACHE_URL` set. Pages keep working without the server; each c
 
 ### `TRUNCATE audit_events` is refused
 
-This is by design. The error is `audit_events is append-only`. Triggers refuse `UPDATE`, `DELETE` and `TRUNCATE` on the audit table. Retention through monthly partitions is planned. Until then the table only grows. When you clean up test data, delete the other rows in their own statements and leave the audit trail alone.
+This is by design. The error is `audit_events is append-only`. Triggers refuse `UPDATE`, `DELETE` and `TRUNCATE` on the audit table. The only way out for old entries is [the archive](audit-archive.md), which writes them to files first. When you clean up test data, delete the other rows in their own statements and leave the audit trail alone.
 
 ### The outbox backlog grows
 
