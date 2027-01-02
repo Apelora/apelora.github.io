@@ -80,6 +80,7 @@
   <url><loc>https://apelora.github.io/docs/decisions/0039-packages-and-files-inside-modules/</loc></url>
   <url><loc>https://apelora.github.io/docs/decisions/0040-root-in-a-module-is-a-permission-of-its-own/</loc></url>
   <url><loc>https://apelora.github.io/docs/decisions/0041-readings-of-the-cluster-are-kept-for-seconds/</loc></url>
+  <url><loc>https://apelora.github.io/docs/decisions/0042-the-audit-trail-is-sent-to-the-log-collection/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/alerts/</loc></url>
   <url><loc>https://apelora.github.io/docs/design/application-deployment/</loc></url>
